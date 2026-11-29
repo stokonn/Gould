@@ -31,8 +31,12 @@ data class ActivitySnapshot(
     val weekly: WeeklyStatistics,
 )
 
-/** Android/Room adapter for the platform-free weekly rules. */
-class ActivityRepository(private val db: OpusDatabase) {
+/** Android/Room adapter for the platform-free weekly rules. [onDayStreak] receives the single
+ *  derived Day streak so permanent theme ownership can be recorded outside the database. */
+class ActivityRepository(
+    private val db: OpusDatabase,
+    private val onDayStreak: ((Int) -> Unit)? = null,
+) {
     private val refreshMutex = Mutex()
     val goals: Flow<List<ActivityWeeklyGoal>> get() = db.activityDao().goals()
     val manualEntries: Flow<List<ManualActivityEntry>> get() = db.activityDao().manualEntries()
@@ -111,6 +115,8 @@ class ActivityRepository(private val db: OpusDatabase) {
         val weekRecord = checkNotNull(db.activityDao().week(monday.toString()))
         val week = Week(monday.toEpochDay(), weekRecord.zoneId, weekRecord.beta)
         val goals = db.activityDao().allGoals().map { WeeklyGoal(LocalDate.parse(it.effectiveMonday).toEpochDay(), it.requiredSessions, it.minutesGoal) }
+        val betaWeeks = db.activityDao().weeks().asSequence().filter { it.beta }
+            .mapTo(mutableSetOf()) { LocalDate.parse(it.monday).toEpochDay() }
         val workouts = workouts(today, weekRecord.zoneId)
         val overview = activityOverview(today.toEpochDay(), weekRecord.zoneId, goals, workouts, week.beta)
         val goal = overview.goal
@@ -121,11 +127,14 @@ class ActivityRepository(private val db: OpusDatabase) {
         val currentMet = overview.goalMet
         val visibleStreak = state.currentStreak + if (currentMet) 1 else 0
         val uniqueWorkouts = workouts.distinctBy { it.sourceId }
+        // One shared Day streak for Home, Profile, Activity, theme unlocks and restored history.
+        val dailyStreak = dayStreak(today.toEpochDay(), uniqueWorkouts, goals, betaWeeks)
+        onDayStreak?.invoke(dailyStreak)
         ActivitySnapshot(firstUse, week, goal, daily, totals, uniqueWorkouts.size,
             uniqueWorkouts.fold(0L) { total, item -> saturatingAdd(total, item.durationMillis) } / 60_000L,
             visibleStreak, maxOf(state.longestStreak, visibleStreak), state.copy(currentStreak = visibleStreak, longestStreak = maxOf(state.longestStreak, visibleStreak)),
             uniqueWorkouts.filter { it.epochDay == today.toEpochDay() }.fold(0L) { total, item -> saturatingAdd(total, item.durationMillis) },
-            currentActivityStreak(uniqueWorkouts, today.toEpochDay()),
+            dailyStreak,
             (6 downTo 0).map { offset -> uniqueWorkouts.filter { it.epochDay == today.minusDays(offset.toLong()).toEpochDay() }.fold(0L) { total, item -> saturatingAdd(total, item.durationMillis) } },
             uniqueWorkouts.fold(0L) { total, item -> saturatingAdd(total, item.durationMillis) },
             weeklyStatistics(today.toEpochDay(), uniqueWorkouts))

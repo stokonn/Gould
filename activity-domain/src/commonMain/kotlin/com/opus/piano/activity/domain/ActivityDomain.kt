@@ -85,14 +85,70 @@ fun goalMet(totals: WeekTotals, goal: WeeklyGoal): Boolean =
 /** Manual entries are limited to today and the previous two calendar days. */
 fun manualActivityDates(today: Long): List<Long> = (today - 2L..today).toList()
 
-/** Daily activity streak across all persisted workout sources. Multiple activities on
- * one calendar date count as one streak day; a gap breaks the streak. */
+/** Activity-only day streak: a calendar date with at least one workout advances the run and a
+ * gap breaks it. This is the week-agnostic variant consumed by the existing iOS projection; every
+ * Android surface reads [dayStreak] instead, which also understands Weekly Goal completion and
+ * Day Off. */
 fun currentActivityStreak(workouts: List<Workout>, today: Long): Int {
     val days = workouts.asSequence().map { it.epochDay }.filter { it <= today }.toSet()
     var cursor = if (today in days) today else today - 1L
     var count = 0
     while (cursor in days) { count++; cursor-- }
     return count
+}
+
+/** One authoritative Day streak for every surface (Home, Profile, Activity, theme unlocks and
+ * backup-restored history).
+ *
+ * A calendar date advances the run when either
+ *  - it carries recorded activity (any source), or
+ *  - it is a legitimate rest day: the date sits in a week that already met its configured
+ *    Weekly Goal, or in the still-open current week that can still meet it.
+ *
+ * A closed week below its goal breaks the run, so an unfinished week is never treated as a
+ * success. Days before the first recorded activity never count, so a new installation cannot be
+ * credited for time it did not have. [betaWeekMondays] are neutral: they neither earn nor break.
+ *
+ * Without goals this degrades to the plain activity-only run, which keeps the historical
+ * behaviour honest for projections that do not know the user's weekly target. */
+fun dayStreak(
+    today: Long,
+    workouts: List<Workout>,
+    goals: List<WeeklyGoal> = emptyList(),
+    betaWeekMondays: Set<Long> = emptySet(),
+): Int {
+    val activeDays = workouts.asSequence().map { it.epochDay }.filter { it <= today }.toSet()
+    if (activeDays.isEmpty()) return 0
+    val firstActive = activeDays.min()
+    // Today only counts once it carries activity; an unfinished day is not a rest day yet.
+    var cursor = if (today in activeDays) today else today - 1
+    var count = 0
+    while (cursor >= firstActive) {
+        if (cursor in activeDays) { count++; cursor--; continue }
+        if (goals.isEmpty()) break
+        val monday = mondayOf(cursor)
+        if (monday in betaWeekMondays) { count++; cursor--; continue }
+        val week = Week(monday, "UTC")
+        val goal = activeGoal(goals, monday)
+        val totals = aggregate(workouts, week)
+        // A date is a Day Off when its week already reached the goal, or when the still-open
+        // current week can still reach it. A closed week below its goal breaks the run.
+        val closed = week.sunday < today
+        val stillAchievable = !closed && totals.sessions + (week.sunday - cursor + 1) >= goal.sessions
+        if (goalMet(totals, goal) || stillAchievable) { count++; cursor--; continue }
+        break
+    }
+    return count
+}
+
+/** Restore precedence for the user's Weekly Goal: a goal explicitly present in an imported backup
+ * wins for its own effective Monday, while goals already configured for other weeks are retained.
+ * A backup that predates weekly goals therefore never resets the destination to a default. */
+fun mergedGoals(destination: List<WeeklyGoal>, imported: List<WeeklyGoal>): List<WeeklyGoal> {
+    val importedWeeks = imported.mapTo(mutableSetOf()) { it.effectiveMonday }
+    return (destination.filterNot { it.effectiveMonday in importedWeeks } + imported)
+        .distinctBy { it.effectiveMonday }
+        .sortedBy { it.effectiveMonday }
 }
 
 /** Tests whether a week's totals meet every configured goal; callers decide eligibility timing and Beta treatment. */

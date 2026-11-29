@@ -26,6 +26,8 @@
   <string name="label_estimated">Odhad</string>
   <string name="label_expert">Expert</string>
   <string name="label_gold">Zlatá</string>
+  <string name="theme_unlock_requirement">Odemkne se při sérii %1$d dní</string>
+  <string name="theme_locked_title">Uzamčené motivy</string>
   <string name="label_good_afternoon">Dobré odpoledne</string>
   <string name="label_good_evening">Dobrý večer</string>
   <string name="label_good_morning">Dobré ráno</string>

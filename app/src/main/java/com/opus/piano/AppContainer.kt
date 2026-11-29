@@ -34,7 +34,8 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val media by lazy { MediaPreferences(app) }
     val appearance by lazy { AppearanceStore(app) }
     val achievements by lazy { AchievementStore(database) }
-    val activityRepository by lazy { ActivityRepository(database) }
+    /// Theme ownership is recorded from the one shared Day streak the Activity projection derives.
+    val activityRepository by lazy { ActivityRepository(database, onDayStreak = { streak -> appearance.recordStreakUnlocks(streak) }) }
     val repository by lazy { OpusRepository(database, achievements) }
     val recordings by lazy { RecordingRepository(database) }
     val catalogRepository by lazy { CatalogRepository(database, app.filesDir, achievements = achievements, mediaAllowed = { media.allowed() }) }
