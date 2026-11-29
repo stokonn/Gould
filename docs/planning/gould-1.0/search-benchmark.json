@@ -1,0 +1,166 @@
+{
+  "environment": "host Python sqlite3; NOT an Android runtime measurement",
+  "database": "build/tmp-catalogue/rel.db",
+  "queries": {
+    "Mozart": {
+      "old_ranked_ms": 2.01,
+      "new_ranked_ms": 1.93,
+      "results": 40
+    },
+    "moon": {
+      "old_ranked_ms": 0.75,
+      "new_ranked_ms": 0.68,
+      "results": 40
+    },
+    "allegro": {
+      "old_ranked_ms": 85.71,
+      "new_ranked_ms": 85.48,
+      "results": 40
+    },
+    "Moonlight Sonata": {
+      "old_ranked_ms": 1.02,
+      "new_ranked_ms": 0.99,
+      "results": 16
+    },
+    "Toccata and Fugue BWV 565": {
+      "old_ranked_ms": 4.03,
+      "new_ranked_ms": 3.93,
+      "results": 15
+    },
+    "Bach Goldberg": {
+      "old_ranked_ms": 0.39,
+      "new_ranked_ms": 0.34,
+      "results": 0
+    },
+    "zzzz-no-such-work": {
+      "old_ranked_ms": 7.16,
+      "new_ranked_ms": 7.05,
+      "results": 0
+    }
+  },
+  "differential": {
+    "Mozart": true,
+    "moon": true,
+    "allegro": true,
+    "Moonlight Sonata": true,
+    "Toccata and Fugue BWV 565": true,
+    "Bach Goldberg": true,
+    "zzzz-no-such-work": true
+  },
+  "filters": {
+    "Mozart+Classical": {
+      "old_json_predicate_results": 0,
+      "old_json_predicate_ms": 42.75,
+      "new_curated_period_results": 40,
+      "new_curated_period_ms": 19.55
+    },
+    "moon+Type:composition": {
+      "results": 40,
+      "ms": 29.54,
+      "kinds": [
+        "work"
+      ]
+    },
+    "combined": {
+      "results": 0,
+      "ms": 88.02
+    },
+    "sonata+Baroque+composition": {
+      "results": 40,
+      "ms": 116.02,
+      "kinds": [
+        "work"
+      ]
+    }
+  },
+  "suggestions": {
+    "Mo": {
+      "results": [
+        [
+          "Claudio Monteverdi",
+          "artist"
+        ],
+        [
+          "Wolfgang Amadeus Mozart",
+          "artist"
+        ],
+        [
+          "Модест Петрович Мусоргский",
+          "artist"
+        ],
+        [
+          "Charles‐Valentin Alkan",
+          "artist"
+        ],
+        [
+          "Leopold Mozart",
+          "artist"
+        ],
+        [
+          "\"Mohrentanz\" aus der Zauberflöte",
+          "work"
+        ],
+        [
+          "\"Moscow\" Cantata, TH 69, ČW 64",
+          "work"
+        ]
+      ],
+      "ms": 129.85
+    },
+    "Moz": {
+      "results": [
+        [
+          "Wolfgang Amadeus Mozart",
+          "artist"
+        ],
+        [
+          "Leopold Mozart",
+          "artist"
+        ],
+        [
+          "[unknown work by Mozart]",
+          "work"
+        ],
+        [
+          "Mozart",
+          "work"
+        ],
+        [
+          "Mozart and Saleiri: Act I, Scene 1",
+          "work"
+        ],
+        [
+          "Mozart and Saleiri: Act I, Scene 2",
+          "work"
+        ],
+        [
+          "Mozart and Salieri op. 48 (Моцарт и Сальери)",
+          "work"
+        ]
+      ],
+      "ms": 2.25
+    },
+    "Bach Goldberg": {
+      "results": [
+        [
+          "Goldberg Variations, BWV 988",
+          "work"
+        ],
+        [
+          "Goldberg Variations, BWV 988: Aria",
+          "work"
+        ]
+      ],
+      "ms": 62.45
+    },
+    "zzzz": {
+      "results": [],
+      "ms": 0.45
+    }
+  },
+  "evidence": {
+    "rows": 105132,
+    "stored_bytes": 3364224,
+    "distinct_values": 1
+  }
+}

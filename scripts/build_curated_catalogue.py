@@ -10,6 +10,12 @@ from pathlib import Path
 NAMESPACE = uuid.UUID("d4e6c45a-7528-5f53-9c75-ff7ee7ea8122")
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 SOURCE_DATABASE_SHA256 = "7dcd72951f21f3647c7a4e6e08efddba6855debe731156a6df30ea4f6dbadce5"
+SCHEMA_PATH = Path("app/schemas/com.opus.piano.data.catalogue.CatalogueDatabase/1.json")
+# Room validates a packaged catalogue against the entities, so only schema-declared indices
+# and Room's own FTS sync triggers may ship. A source database opened by a running app also
+# carries runtime-only objects (e.g. the additive relationships lookup index); copying those
+# makes the packaged database fail validation and no catalogue can be installed at all.
+FTS_TRIGGER_PREFIX = "room_fts_content_sync_"
 
 
 def sha256(path):
@@ -20,7 +26,43 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def build(source_path: Path, selection_path: Path, output_dir: Path):
+def copy_room_objects(source: sqlite3.Connection, target: sqlite3.Connection, declared_indices: set[str]) -> dict:
+    """Copy only what Room declares, and report everything else that was left behind.
+
+    A source database opened by a running app also carries runtime-only objects (for example the
+    additive relationships lookup index created by ``CatalogueValidation``). Room validates a
+    packaged catalogue strictly against its entities, so copying any of those makes installation
+    fail and every search return nothing. Copying is allow-list based on purpose.
+    """
+    dropped_indices, dropped_triggers = [], []
+    for name, sql in source.execute("SELECT name,sql FROM sqlite_master WHERE type='index' AND sql IS NOT NULL").fetchall():
+        if name not in declared_indices:
+            dropped_indices.append(name)
+            continue
+        try:
+            target.execute(sql)
+        except sqlite3.Error as error:
+            raise sqlite3.Error(f"creating catalogue index failed: {sql}: {error}") from error
+    for name, sql in source.execute("SELECT name,sql FROM sqlite_master WHERE type='trigger' AND sql IS NOT NULL").fetchall():
+        if not name.startswith(FTS_TRIGGER_PREFIX):
+            dropped_triggers.append(name)
+            continue
+        target.execute(sql)
+    shipped_indices = {row[0] for row in target.execute("SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL")}
+    missing = declared_indices - shipped_indices
+    if missing:
+        raise ValueError(f"source database is missing schema indices: {sorted(missing)}")
+    all_triggers = {row[0] for row in target.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
+    unexpected = {name for name in all_triggers if not name.startswith(FTS_TRIGGER_PREFIX)}
+    if unexpected:
+        raise ValueError(f"packaged catalogue carries runtime-only triggers: {sorted(unexpected)}")
+    return {"dropped_indices": sorted(dropped_indices), "dropped_triggers": sorted(dropped_triggers),
+            "shipped_indices": sorted(shipped_indices), "shipped_triggers": sorted(all_triggers)}
+
+
+def build(source_path: Path, selection_path: Path, output_dir: Path, schema_path: Path = SCHEMA_PATH):
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))["database"]
+    declared_indices = {index["name"] for entity in schema["entities"] for index in entity.get("indices", [])}
     selection = json.loads(selection_path.read_text(encoding="utf-8"))
     if len(selection) != 100 or len({row["mbid"] for row in selection}) != 100:
         raise ValueError("selection must contain exactly 100 unique MBIDs")
@@ -78,15 +120,10 @@ def build(source_path: Path, selection_path: Path, output_dir: Path):
         fts_sql = source.execute("SELECT sql FROM sqlite_master WHERE name='alias_fts'").fetchone()[0]
         target.execute(fts_sql)
         target.execute("INSERT INTO alias_fts(docid,normalized) SELECT rowid,normalized FROM aliases")
-        indexes = source.execute("SELECT sql FROM sqlite_master WHERE type='index' AND sql IS NOT NULL").fetchall()
-        for (sql,) in indexes:
-            try:
-                target.execute(sql)
-            except sqlite3.Error as error:
-                raise sqlite3.Error(f"creating catalogue index failed: {sql}: {error}") from error
-        triggers = source.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND sql IS NOT NULL").fetchall()
-        for (sql,) in triggers:
-            target.execute(sql)
+        copied = copy_room_objects(source, target, declared_indices)
+        if copied["dropped_indices"] or copied["dropped_triggers"]:
+            print(f"phase=schema_allowlist dropped_indices={copied['dropped_indices']} "
+                  f"dropped_triggers={copied['dropped_triggers']}", flush=True)
 
         composers = target.execute("SELECT count(*) FROM entities WHERE kind='artist'").fetchone()[0]
         work_count = target.execute("SELECT count(*) FROM entities WHERE kind='work'").fetchone()[0]
@@ -125,7 +162,7 @@ def build(source_path: Path, selection_path: Path, output_dir: Path):
             "lastError": None, "updatedAt": 1794615750000,
         }
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
-        return {"composers": composers, "works": work_count, "composer_relationships": credits, "database_bytes": size, "database_sha256": digest, "scope_entity_count": keep_count, "source_snapshot": snapshot, "source_archive_sha256": archive_hash}
+        return {"composers": composers, "works": work_count, "composer_relationships": credits, "database_bytes": size, "database_sha256": digest, "scope_entity_count": keep_count, "source_snapshot": snapshot, "source_archive_sha256": archive_hash, "schema_objects": copied}
     except BaseException:
         target.close()
         output.unlink(missing_ok=True)

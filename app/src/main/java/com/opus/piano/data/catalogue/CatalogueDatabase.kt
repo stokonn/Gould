@@ -45,6 +45,9 @@ internal interface CatalogueDao {
     @Query("SELECT * FROM relationships WHERE fromId=:id OR toId=:id ORDER BY type,medium,position,id LIMIT :limit") suspend fun allRelationships(id:String,limit:Int=100):List<CatalogueRelationship>
     @Query("SELECT normalized FROM aliases WHERE normalized>=:prefix AND normalized<:upper ORDER BY normalized LIMIT 200") suspend fun aliasPrefix(prefix:String,upper:String):List<String>
     @Query("SELECT DISTINCT valueJson FROM assertions WHERE field='epoch' AND selected=1 ORDER BY valueJson LIMIT 40") suspend fun availablePeriods():List<String>
+    @Query("SELECT DISTINCT workType FROM works ORDER BY workType LIMIT 20") suspend fun availableWorkTypes():List<String>
+    @Query("SELECT COUNT(*) FROM entities WHERE kind='artist' AND status='active'") suspend fun activeArtistCount():Int
+    @Query("SELECT COUNT(*) FROM entities WHERE status='active'") suspend fun activeEntityCount():Int
     @androidx.room.RawQuery suspend fun queryEntities(query:androidx.sqlite.db.SupportSQLiteQuery):List<CatalogueEntity>
     @Update suspend fun updateIdentity(row: CatalogueExternalIdentity)
     @Query("SELECT * FROM rights WHERE id = :id") suspend fun rights(id: String): CatalogueRights?

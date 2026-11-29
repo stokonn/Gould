@@ -43,9 +43,14 @@ class PortablePreferences(private val context:Context,private val namespace:Stri
         fun encode(a:Appearance)=JSONObject().put("accent",a.accent).put("cards",a.cards).put("homeSections",JSONArray(a.homeSections))
             .put("hiddenHome",JSONArray(a.hiddenHome.toList().sorted())).put("metrics",JSONArray(a.metrics)).put("profileSections",JSONArray(a.profileSections))
             .put("hiddenProfile",JSONArray(a.hiddenProfile.toList().sorted())).put("density",a.density).put("sort",a.sort)
+            .put("unlockedThemes",JSONArray(a.unlockedThemes.sorted()))
         fun validate(o:JSONObject):Appearance {
             BackupJson.keys(o,setOf("appearance","locale","previousMeteredConsent"));require(o.get("previousMeteredConsent") is Boolean && validLocale(o.getString("locale")))
-            val a=o.getJSONObject("appearance");BackupJson.keys(a,setOf("accent","cards","homeSections","hiddenHome","metrics","profileSections","hiddenProfile","density","sort"))
+            val a=o.getJSONObject("appearance")
+            // `unlockedThemes` arrived with Gould 1.0; format v9 backups written before it remain
+            // importable. A missing set means "no ownership recorded", not "revoke ownership".
+            val withUnlocks=a.has("unlockedThemes")
+            BackupJson.keys(a,setOf("accent","cards","homeSections","hiddenHome","metrics","profileSections","hiddenProfile","density","sort") + if(withUnlocks)setOf("unlockedThemes") else emptySet())
             fun list(key:String,allowed:List<String>,complete:Boolean=false):List<String> {
                 val array=a.getJSONArray(key);require(array.length()<=allowed.size)
                 val values=(0 until array.length()).map {array.getString(it)}
@@ -54,8 +59,13 @@ class PortablePreferences(private val context:Context,private val namespace:Stri
             require(a.getString("accent") in AppearanceRules.accents && a.getString("cards") in listOf("Soft","Outline","Open"))
             require(a.getString("density") in listOf("Compact","Comfortable") && a.getString("sort") in AppearanceRules.sorts)
             val metrics=list("metrics",AppearanceRules.metrics);require(metrics.size==2)
+            val unlocked=if(withUnlocks) {
+                val array=a.getJSONArray("unlockedThemes");require(array.length()<=AppearanceRules.accents.size)
+                val values=(0 until array.length()).map {array.getString(it)}
+                require(values.distinct()==values && values.all {it in AppearanceRules.accents});(values+"Gold").toSet()
+            } else (setOf("Gold")+a.getString("accent"))
             return Appearance(a.getString("accent"),a.getString("cards"),list("homeSections",AppearanceRules.home,true),list("hiddenHome",AppearanceRules.home).toSet(),metrics,
-                list("profileSections",AppearanceRules.profile,true),list("hiddenProfile",AppearanceRules.profile).toSet(),a.getString("density"),a.getString("sort"))
+                list("profileSections",AppearanceRules.profile,true),list("hiddenProfile",AppearanceRules.profile).toSet(),a.getString("density"),a.getString("sort"),unlocked)
         }
         fun writeAppearance(p:android.content.SharedPreferences,a:Appearance) = AppearanceRules.write(p,a)
     }

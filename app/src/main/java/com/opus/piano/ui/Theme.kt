@@ -18,16 +18,6 @@ val Gold = Color(0xFFB28B54)
 val Ivory = Color(0xFFF0E8DE)
 object JournalSpace { val tiny=4.dp; val small=8.dp; val medium=16.dp; val page=20.dp; val large=28.dp; val touch=48.dp }
 val LocalAppearance = androidx.compose.runtime.staticCompositionLocalOf { com.opus.piano.preferences.Appearance() }
-private val Palette = darkColorScheme(
-    primary=Color(0xFFE9C58A),onPrimary=Color(0xFF211C15),background=Color(0xFF0B0D0E),onBackground=Color(0xFFF0E8DE),
-    surface=Color(0xFF151819),onSurface=Color(0xFFF0E8DE),surfaceVariant=Color(0xFF242829),onSurfaceVariant=Color(0xFFBDBCB7),
-    outline=Color(0xFF827C70),outlineVariant=Color(0xFF343938),primaryContainer=Color(0xFF393024),onPrimaryContainer=Color(0xFFF2E4CF),
-    secondary=Color(0xFFE9C58A),secondaryContainer=Color(0xFF393024),onSecondaryContainer=Color(0xFFF2E4CF))
-private val LightPalette = lightColorScheme(
-    primary=Color(0xFF825E2C),onPrimary=Color.White,background=Color(0xFFF5F1EA),onBackground=Color(0xFF27221E),
-    surface=Color(0xFFFFFFFF),onSurface=Color(0xFF27221E),surfaceVariant=Color(0xFFECE5D9),onSurfaceVariant=Color(0xFF716656),
-    outline=Color(0xFF827665),outlineVariant=Color(0xFFE4DCD0),primaryContainer=Color(0xFFEFE1CC),onPrimaryContainer=Color(0xFF382918),
-    secondary=Color(0xFF825E2C),secondaryContainer=Color(0xFFEFE1CC),onSecondaryContainer=Color(0xFF382918))
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 private fun variableFamily(resource:Int)=FontFamily(*listOf(FontWeight.Normal,FontWeight.Medium,FontWeight.SemiBold,FontWeight.Bold).map { weight ->
     Font(resource,weight,variationSettings=FontVariation.Settings(FontVariation.weight(weight.weight)))
@@ -62,18 +52,6 @@ private fun journalTypography(system: Boolean): Typography {
     }
 }
 
-/** Shared semantic palette for Compose and platform RemoteViews; no widget-only accent copies. */
-internal fun journalColors(dark: Boolean, appearance: com.opus.piano.preferences.Appearance): ColorScheme {
-    val base=if(dark) Palette else LightPalette
-    val accent=when(appearance.accent) {
-        "Olive" -> if(dark) Color(0xFFB4BF95) else Color(0xFF516344)
-        "Rose" -> if(dark) Color(0xFFD6A3AE) else Color(0xFF8C4D5B)
-        "Slate" -> if(dark) Color(0xFFA6BACC) else Color(0xFF466179)
-        else -> base.primary
-    }
-    return base.copy(primary=accent,secondary=accent,surface=if(appearance.cards=="Open") base.background else base.surface)
-}
-
 /** Decorative palettes stay centralized; never use these for ordinary screen text. */
 object MusicalColors {
     val natural=Color(0xFFF3E7D2);val naturalPressed=Color(0xFFD2C0A3);val naturalInk=Color(0xFF27221E)
@@ -99,16 +77,7 @@ internal object ActivityColors {
         headlineSmall = type.headlineSmall.copy(fontFamily = family),
         titleLarge = type.titleLarge.copy(fontFamily = family),
     )
-    val colors = darkColorScheme(
-        background = Color(0xFF050505), onBackground = Color(0xFFF6F6F6),
-        surface = Color(0xFF242424), onSurface = Color(0xFFF6F6F6),
-        surfaceVariant = Color(0xFF171717), onSurfaceVariant = Color(0xFFA6A6A6),
-        primary = Color(0xFFF6F6F6), onPrimary = Color(0xFF050505),
-        primaryContainer = Color(0xFF292929), onPrimaryContainer = Color(0xFFF6F6F6),
-        secondary = Color(0xFFF6F6F6), secondaryContainer = Color(0xFF292929),
-        onSecondaryContainer = Color(0xFFF6F6F6), outline = Color(0xFF666666),
-        outlineVariant = Color(0xFF292929), surfaceTint = Color.Transparent,
-    )
+    val colors = adminColors()
     MaterialTheme(colorScheme = colors, typography = adminType) {
         Surface(modifier = androidx.compose.ui.Modifier.fillMaxSize(), color = colors.background, content = content)
     }

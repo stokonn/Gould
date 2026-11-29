@@ -177,7 +177,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
                 composable(Routes.REPERTOIRE) {
-                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},{nav.navigate("previous")})
+                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")})
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
                 composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }
@@ -186,7 +186,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 composable(Routes.CATALOG) { CatalogScreen(catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("catalog/work/$it") }, { nav.navigate("piece/$it") },profile=profile) }
                 composable(Routes.CATALOG_COMPOSER) { route -> ComposerScreen(route.arguments?.getString("id").orEmpty(), catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/work/$it") },identity=profile) }
                 composable(Routes.CATALOG_WORK) { route ->
-                    CompositionScreen(route.arguments?.getString("id"), null, catalog, experience, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("recordings/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(route.arguments?.getString("id"), null, catalog, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }
@@ -194,7 +194,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     }
                 }
                 composable(Routes.PIECE) { route ->
-                    CompositionScreen(null, route.arguments?.getString("id")?.toLongOrNull(), catalog, experience, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("recordings/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(null, route.arguments?.getString("id")?.toLongOrNull(), catalog, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }
@@ -265,9 +265,9 @@ private fun dayOf(timestamp: Long): LocalDate = Instant.ofEpochMilli(timestamp).
 @Composable internal fun SessionRow(session: PracticeSession, parts: List<SessionPart> = emptyList(), displayMillis: Long = session.durationMillis, untimed:Boolean=false) {
     var editNotes by remember { mutableStateOf(false) }
     if (editNotes) HistoricalReview(session, parts) { editNotes = false }
-    val title = if (parts.isNotEmpty()) parts.filter { it.durationMillis > 0 || it.notes.isNotBlank() }
+    val title = session.sessionTitle.ifBlank { if (parts.isNotEmpty()) parts.filter { it.durationMillis > 0 || it.notes.isNotBlank() }
         .joinToString(" · ") { it.displayTitle }.ifBlank { session.pieceTitle }
-        else if (session.pieceId == null && session.pieceTitle == "Free practice") L.fixed("Free practice") else session.pieceTitle
+        else if (session.pieceId == null && session.pieceTitle == "Free practice") L.fixed("Free practice") else session.pieceTitle }
     Surface(onClick = { editNotes = true }, modifier = Modifier.fillMaxWidth().semantics {
         contentDescription = L.s(R.string.msg_review_edit_session_notes_c195)
     }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {

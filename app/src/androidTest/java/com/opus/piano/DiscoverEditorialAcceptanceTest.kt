@@ -281,7 +281,7 @@ class DiscoverEditorialAcceptanceTest {
                                         }
                                         composable("piece") {
                                             val library by model.library.collectAsState()
-                                            CompositionScreen(null,pieceId,catalog,experience,library,model,{controller.popBackStack()},{},{},{_,_->},{})
+                                            CompositionScreen(null,pieceId,catalog,library,model,{controller.popBackStack()},{ _ -> },{ _, _ -> }) { _ -> }
                                         }
                                     }
                                 }

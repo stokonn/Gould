@@ -6,6 +6,8 @@ import androidx.room.Room
 import androidx.room.withTransaction
 import com.opus.piano.OpusApplication
 import com.opus.piano.activity.domain.ActivityCosmetics
+import com.opus.piano.activity.domain.WeeklyGoal
+import com.opus.piano.activity.domain.mergedGoals
 import com.opus.piano.data.backup.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
@@ -69,7 +71,7 @@ class BackupRepository(
         val budget=Budget()
         val local=db.practiceDao().localNow() ?: LocalAppState()
         fun section(data:JSONObject)=JSONObject().put("version",1).put("data",data).put("sha256",BackupJson.hash(data))
-        val root=JSONObject().put("format","goldberg-backup").put("version",8).put("journalSchema",13).put("createdAt",System.currentTimeMillis())
+        val root=JSONObject().put("format","goldberg-backup").put("version",9).put("journalSchema",14).put("createdAt",System.currentTimeMillis())
         val journal=JSONObject();journalTables.forEach {journal.put(it,rows(it,budget))}
         val identities=JSONObject();identityTables.forEach {identities.put(it,rows(it,budget))}
         val pending=db.backupStateDao().state()?.takeIf{it.status=="pending"}
@@ -92,7 +94,7 @@ class BackupRepository(
     suspend fun receive(input:java.io.InputStream):File=withContext(Dispatchers.IO){files.receive(File(directory,"input-${UUID.randomUUID()}.json"),input)}
     private fun sections(root:JSONObject):Map<String,JSONObject> {
         BackupJson.keys(root,setOf("format","version","journalSchema","createdAt","sections","sha256"))
-        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L)) && root.integer("createdAt")>0)
+        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L) || (root.integer("version")==9L && root.integer("journalSchema")==14L)) && root.integer("createdAt")>0)
         val expected=root.getString("sha256");root.remove("sha256")
         try {require(BackupJson.hash(root)==expected){"Backup integrity mismatch"}} finally {root.put("sha256",expected)}
         val sections=root.getJSONObject("sections");BackupJson.keys(sections,setOf("journal","identities","preferences","recovery") + (if(root.integer("version")>=6L)setOf("studio") else emptySet()) + (if(root.integer("version")>=7L)setOf("activity") else emptySet()))
@@ -100,6 +102,9 @@ class BackupRepository(
             val section=sections.getJSONObject(key);BackupJson.keys(section,setOf("version","sha256","data"));require(section.integer("version")==1L)
             section.getJSONObject("data").also {require(BackupJson.hash(it)==section.getString("sha256")){"Backup section integrity mismatch"}}
         }
+    }
+    private fun withSessionTitles(journal:JSONObject, addMissing:Boolean):JSONObject = JSONObject(journal.toString()).apply {
+        if(addMissing) getJSONArray("sessions").objects().forEach { if(!it.has("sessionTitle")) it.put("sessionTitle", "") }
     }
     private fun raw(row:JSONObject):ByteArray {
         val encoded=row.getString("rawBase64");require(encoded.length<=MAX_BYTES)
@@ -116,6 +121,71 @@ class BackupRepository(
             val values=columns.map<Triple<String,String,Boolean>,Any?> {(key,type,required)->val v=row.get(key);when {v===JSONObject.NULL->{require(!required);null};type=="INTEGER"->{require(v is Long || v is Int);(v as Number).toLong()};else->{require(v is String);v}}}.toTypedArray()
             sql.execSQL("INSERT ${if(ignore)"OR IGNORE " else ""}INTO `$table` (${columns.joinToString {"`${it.first}`"}}) VALUES (${columns.joinToString {"?"}})",values)
         }
+    }
+    /** Weekly streaks are derived, not stored: every closed week is evaluated from the journal
+     *  origin (`activity_settings.firstUseDay`) forward. Startup initializes that row with
+     *  "today" before an import can run, and the activity rows were restored with
+     *  INSERT OR IGNORE, so the imported origin was silently dropped and every week before the
+     *  restore day became invisible — the reported "weekly streak missing after restore".
+     *  Keep the earliest origin: imported history is evaluated again, and an installation that
+     *  already practised never has its own history re-dated. The zone follows the origin that
+     *  wins, because it is only metadata for weeks that have no immutable week record. */
+    private suspend fun restoreActivityOrigin(sql:androidx.sqlite.db.SupportSQLiteDatabase, imported:JSONArray) {
+        if(imported.length()==0)return
+        val row=imported.getJSONObject(0)
+        val day=java.time.LocalDate.parse(row.getString("firstUseDay"))
+        val existing=db.activityDao().settings()
+        when {
+            existing==null -> sql.execSQL("INSERT OR REPLACE INTO activity_settings(id,firstUseDay,firstUseZoneId) VALUES(1,?,?)",arrayOf(row.getString("firstUseDay"),row.getString("firstUseZoneId")))
+            day < java.time.LocalDate.parse(existing.firstUseDay) -> sql.execSQL("UPDATE activity_settings SET firstUseDay=?,firstUseZoneId=? WHERE id=1",arrayOf(row.getString("firstUseDay"),row.getString("firstUseZoneId")))
+            else -> Unit // The destination origin is earlier or identical; keep its zone and history.
+        }
+        settleBetaWeek(sql,db.activityDao().settings())
+    }
+    /** The Weekly Goal is the user's own setting and must survive a restore. Activity rows are
+     *  written with INSERT OR IGNORE so destination history is never duplicated or deleted, but
+     *  that also dropped the imported goal whenever the destination already owned a row for the
+     *  same Monday (a cleared installation always initializes one with the default). Here an
+     *  explicitly imported goal wins for its own effective Monday, goals for other weeks are
+     *  retained, and a backup without any goal row changes nothing (no reset to a default). */
+    private suspend fun restoreActivityGoals(imported:JSONArray) {
+        if(imported.length()==0)return
+        val parsed=(0 until imported.length()).map { index->
+            val row=imported.getJSONObject(index)
+            val monday=java.time.LocalDate.parse(row.getString("effectiveMonday"))
+            require(monday.dayOfWeek==java.time.DayOfWeek.MONDAY)
+            WeeklyGoal(monday.toEpochDay(),row.integer("requiredSessions").toInt(),if(row.isNull("minutesGoal"))null else row.integer("minutesGoal").toInt())
+        }
+        val destination=db.activityDao().allGoals().map {
+            WeeklyGoal(java.time.LocalDate.parse(it.effectiveMonday).toEpochDay(),it.requiredSessions,it.minutesGoal)
+        }
+        mergedGoals(destination,parsed).forEach { goal->
+            db.activityDao().saveGoal(ActivityWeeklyGoal(java.time.LocalDate.ofEpochDay(goal.effectiveMonday).toString(),goal.sessions,goal.minutes))
+        }
+    }
+    /** Only the week Activity actually started in can be a Beta Week. A cleared installation
+     *  records its startup week as Beta, and INSERT OR IGNORE kept that flag when the import
+     *  supplied older weeks, so the current week stayed neutral and its goal never counted
+     *  towards the streak. Clearing a flag is metadata only: no entries, sessions or weeks are
+     *  removed, and destination zones stay untouched. */
+    private fun settleBetaWeek(sql:androidx.sqlite.db.SupportSQLiteDatabase, settings:ActivitySettings?) {
+        val firstUse=settings?.let { runCatching { java.time.LocalDate.parse(it.firstUseDay) }.getOrNull() } ?: return
+        val betaMonday=if(firstUse.dayOfWeek==java.time.DayOfWeek.MONDAY)null else firstUse.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)).toString()
+        sql.execSQL("UPDATE activity_weeks SET beta=0 WHERE beta<>0 AND monday IS NOT ?",arrayOf(betaMonday))
+    }
+    /** Anchors the origin to the earliest restored practice day after import of a backup that
+     *  predates Activity, so the derived weekly streak reflects the restored history instead of
+     *  starting at the day the data was imported. */
+    private suspend fun anchorActivityOrigin(sql:androidx.sqlite.db.SupportSQLiteDatabase) {
+        val settings=db.activityDao().settings() ?: return
+        val recorded=sql.query("SELECT MIN(practiceDay) FROM sessions WHERE practiceDay IS NOT NULL AND practiceDay<>''").use { if(it.moveToFirst()&&!it.isNull(0))it.getString(0) else null }
+        val oldest=runCatching { recorded?.let { java.time.LocalDate.parse(it) } }.getOrNull()
+            // Rows written before practiceDay existed still carry their completion instant.
+            ?: sql.query("SELECT MIN(completedAt) FROM sessions WHERE completedAt>0").use { if(it.moveToFirst()&&!it.isNull(0))it.getLong(0) else null }
+                ?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
+            ?: return
+        if(oldest < java.time.LocalDate.parse(settings.firstUseDay)) sql.execSQL("UPDATE activity_settings SET firstUseDay=? WHERE id=1",arrayOf(oldest.toString()))
+        settleBetaWeek(sql,db.activityDao().settings())
     }
     private suspend fun validateActivityRows(target:OpusDatabase) {
         fun date(value:String):java.time.LocalDate = java.time.LocalDate.parse(value).also { require(it.toString()==value) }
@@ -138,8 +208,13 @@ class BackupRepository(
         require(owned.values.all { it.cosmeticId in ActivityCosmetics.byId && it.earnedAt>0 && (it.sourceWeekMonday==null || date(it.sourceWeekMonday).dayOfWeek==java.time.DayOfWeek.MONDAY) })
         dao.grants().forEach { grant ->
             require(date(grant.weekMonday).dayOfWeek==java.time.DayOfWeek.MONDAY && grant.grantedAt>0 && grant.acknowledgedAt>=0)
-            if(grant.result=="COSMETIC") require(grant.cosmeticId?.let(owned::get)?.sourceWeekMonday==grant.weekMonday)
-            else require(grant.result=="COLLECTION_COMPLETE" && grant.cosmeticId==null)
+            // Claiming is what creates ownership, so only a claimed grant must have it. Requiring
+            // it unconditionally rejected a backup while an earned reward was still unclaimed,
+            // which made that export permanently impossible to import.
+            if(grant.result=="COSMETIC") {
+                require(grant.cosmeticId in ActivityCosmetics.byId)
+                if(grant.acknowledgedAt>0) require(grant.cosmeticId?.let(owned::get)?.sourceWeekMonday==grant.weekMonday)
+            } else require(grant.result=="COLLECTION_COMPLETE" && grant.cosmeticId==null)
         }
         dao.allLoadout().forEach { equipped -> require(equipped.category in setOf("AVATAR","FRAME","BACKGROUND","HEATMAP","GRAPH") && equipped.cosmeticId in owned && ActivityCosmetics.byId[equipped.cosmeticId]?.category?.name==equipped.category) }
     }
@@ -155,13 +230,13 @@ class BackupRepository(
         }
     }
     private suspend fun validate(root:JSONObject):String {
-        if(root.integer("version") !in setOf(5L,6L,7L,8L))return legacy.validate(root.toString())
+        if(root.integer("version") !in setOf(5L,6L,7L,8L,9L))return legacy.validate(root.toString())
         val s=sections(root);val settings=s.getValue("preferences")
         BackupJson.keys(settings,setOf("appearance","locale","previousMeteredConsent","local"))
         val portable=JSONObject(settings.toString()).apply{remove("local")};PortablePreferences.validate(portable)
-        val local=settings.getJSONObject("local");BackupJson.keys(local,setOf("onboardingDone","reminderEnabled","reminderHour","reminderMinute") + if(root.integer("version")==8L)setOf("tourVersion","tourCompleted","tourSkipped","tourSeenSteps") else emptySet())
+        val local=settings.getJSONObject("local");BackupJson.keys(local,setOf("onboardingDone","reminderEnabled","reminderHour","reminderMinute") + if(root.integer("version")>=8L)setOf("tourVersion","tourCompleted","tourSkipped","tourSeenSteps") else emptySet())
         require(local.get("onboardingDone") is Boolean && local.get("reminderEnabled") is Boolean && local.integer("reminderHour") in 0..23 && local.integer("reminderMinute") in 0..59)
-        if(root.integer("version")==8L) {
+        if(root.integer("version")>=8L) {
             val version=local.integer("tourVersion")
             val completed=local.get("tourCompleted") as? Boolean ?: error("Invalid tour completion state")
             val skipped=local.get("tourSkipped") as? Boolean ?: error("Invalid tour skip state")
@@ -172,7 +247,7 @@ class BackupRepository(
         }
         val journal=s.getValue("journal");BackupJson.keys(journal,journalTables.toSet())
         // Reuse all historical semantic checks, without passing raw recovery bytes through strings.
-        val legacyTables=JSONObject().apply{journal.keys().forEach{k->put(k,journal.get(k))}}.put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
+        val legacyTables=withSessionTitles(journal, root.integer("version") < 9L).put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
         val summary=legacy.validateTables(legacyTables)
         val identities=s.getValue("identities");BackupJson.keys(identities,identityTables.toSet())
         val recovery=s.getValue("recovery");BackupJson.keys(recovery,setOf("drafts","archives","evidence","completions"))
@@ -225,7 +300,7 @@ class BackupRepository(
         val previous=exportSnapshot();phase("destination_preserved")
         val source=files.publish(File(directory,"import-${BackupJson.hash(root)}.json"),root)
         val sourceHash=BackupJson.hash(root)
-        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L)
+        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L)
         val sections=if(isStructured)sections(root) else emptyMap()
         db.withTransaction {
             val sql=db.openHelper.writableDatabase
@@ -241,7 +316,7 @@ class BackupRepository(
             sql.execSQL("DELETE FROM personal_catalogue_anchors");if(isStructured)sql.execSQL("DELETE FROM personal_catalogue_identities");sql.execSQL("DELETE FROM personal_catalogue_state")
             tables.asReversed().forEach {sql.execSQL("DELETE FROM `$it`")};sql.execSQL("DELETE FROM practice_drafts")
             if(isStructured) {
-                val journal=JSONObject(sections.getValue("journal").toString()).put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
+                val journal=withSessionTitles(sections.getValue("journal"), root.integer("version") < 9L).put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
                 legacy.insert(db,journal)
                 for(table in identityTables)insertRows(db,table,sections.getValue("identities").getJSONArray(table))
                 sections["activity"]?.let { activity ->
@@ -249,6 +324,8 @@ class BackupRepository(
                         val values=activity.getJSONArray(table)
                         for(index in 0 until values.length()) insertRows(db,table,JSONArray().put(values.getJSONObject(index)),ignore=true)
                     }
+                    restoreActivityOrigin(sql,activity.getJSONArray("activity_settings"))
+                    restoreActivityGoals(activity.getJSONArray("activity_weekly_goals"))
                 }
                 val recovery=sections.getValue("recovery")
                 for(i in 0 until recovery.getJSONArray("completions").length()) {
@@ -268,7 +345,7 @@ class BackupRepository(
                     db.backupStateDao().evidence(evidence)
                 }
                 val settings=sections.getValue("preferences");val local=settings.getJSONObject("local")
-                val tour=if(root.integer("version")==8L) oldLocal.copy(tourVersion=local.getInt("tourVersion"),tourCompleted=local.getBoolean("tourCompleted"),tourSkipped=local.getBoolean("tourSkipped"),tourSeenSteps=local.getString("tourSeenSteps")) else oldLocal
+                val tour=if(root.integer("version")>=8L) oldLocal.copy(tourVersion=local.getInt("tourVersion"),tourCompleted=local.getBoolean("tourCompleted"),tourSkipped=local.getBoolean("tourSkipped"),tourSeenSteps=local.getString("tourSeenSteps")) else oldLocal
                 db.practiceDao().local(tour.copy(onboardingDone=local.getBoolean("onboardingDone"),reminderEnabled=local.getBoolean("reminderEnabled"),reminderHour=local.getInt("reminderHour"),reminderMinute=local.getInt("reminderMinute"),generation=Math.addExact(oldLocal.generation,1),lastReminderDay=""))
                 val portable=JSONObject(settings.toString()).apply{remove("local")};val json=portable.toString()
                 db.backupStateDao().state(BackupRestoreState(generation=UUID.randomUUID().toString(),preferencesJson=json,preferencesSha256=BackupJson.hash(portable),status="pending",sourceSha256=sourceHash,previousSnapshot=previous.name))
@@ -276,6 +353,8 @@ class BackupRepository(
                 legacy.insert(db,legacy.parse(root.toString()))
                 sql.execSQL("INSERT INTO personal_catalogue_state VALUES(1,?)",arrayOf(UUID.randomUUID().toString()))
             }
+            // Journal formats written before Activity existed carry no history origin.
+            if(!sections.containsKey("activity")) anchorActivityOrigin(sql)
             db.experienceDao().unlock(originalUnlocks) // Permanent awards survive restoring an older journal.
             if(root.integer("version")>=6L) StudioBackup.merge(db,sections.getValue("studio"),audioDirectory)
             // Old imported awards are history; an absent notice never means a fresh unlock.

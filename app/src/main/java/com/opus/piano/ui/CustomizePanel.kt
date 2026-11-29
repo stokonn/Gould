@@ -19,7 +19,23 @@ import com.opus.piano.preferences.*
     var reset by remember { mutableStateOf(false) }
     JournalCard {
         CompactSection(L.s(R.string.ui010_color_and_surfaces))
-        Choice(L.s(R.string.msg_accent_color_e495),AppearanceRules.accents,a.accent,modifier=Modifier.fillMaxWidth()) { value->store.edit { it.copy(accent=value) } }
+        // Ownership is persisted (see Appearance.unlockedThemes); a locked accent is never offered
+        // and cannot be selected, while earned themes stay available after a streak reset.
+        val unlocked = AppearanceRules.accents.filter { it in a.unlockedThemes }
+        Choice(L.s(R.string.msg_accent_color_e495),unlocked,a.accent,modifier=Modifier.fillMaxWidth()) { value->
+            if (value in unlocked) store.edit { it.copy(accent=value) }
+        }
+        val locked = AppearanceRules.accents.filterNot { it in a.unlockedThemes }
+        if (locked.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(L.s(R.string.theme_locked_title), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                locked.forEach { theme ->
+                    val days = com.opus.piano.activity.domain.ActivityTheme.ofAccent(theme)?.requiredDays ?: 0
+                    Text(L.fixed(theme) + " · " + L.s(R.string.theme_unlock_requirement, days),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         Surface(color=MaterialTheme.colorScheme.primary,contentColor=MaterialTheme.colorScheme.onPrimary,shape=MaterialTheme.shapes.small) {Text(L.s(R.string.msg_start_practice_ae1b),Modifier.padding(12.dp))}
         Choice(L.s(R.string.msg_card_style_f910),listOf("Soft","Outline","Open"),a.cards,modifier=Modifier.fillMaxWidth()) { value->store.edit { it.copy(cards=value) } }
         AppearancePreview()

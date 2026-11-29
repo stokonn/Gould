@@ -136,7 +136,7 @@ import java.time.*
     val app=androidx.compose.ui.platform.LocalContext.current.appContainer
     val catalog by app.catalogRepository.snapshot.collectAsStateWithLifecycle(CatalogSnapshot(emptyList(),emptyList()))
     var expanded by remember {mutableStateOf(false)}
-    val matches=remember(value,catalog.composers) {composerSuggestions(catalog.composers,value)}
+    val matches=remember(value,catalog.canonicalComposers) {composerSuggestions(catalog.canonicalComposers,value)}
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(value,{change(it.take(120));expanded=true},label={Text(L.s(R.string.favorite_artist))},leadingIcon={Icon(Icons.Outlined.Search,null)},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=enabled)
         if(enabled && expanded && value.isNotBlank()) {

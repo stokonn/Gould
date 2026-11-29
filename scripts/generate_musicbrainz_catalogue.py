@@ -292,10 +292,15 @@ def build_catalogue(archive, output, *, expected_sha256=CORE_SNAPSHOT_SHA256, ex
                 LEFT JOIN (SELECT id, printf('%04d',cast(death_y as integer)) || CASE WHEN death_m IS NULL OR cast(death_m as integer)=0 THEN '' ELSE printf('-%02d',cast(death_m as integer)) || CASE WHEN death_d IS NULL OR cast(death_d as integer)=0 THEN '' ELSE printf('-%02d',cast(death_d as integer)) END END AS value,
                     CASE WHEN death_d IS NOT NULL AND cast(death_d as integer)<>0 THEN 'day' WHEN death_m IS NOT NULL AND cast(death_m as integer)<>0 THEN 'month' ELSE 'year' END AS precision FROM artists_raw WHERE death_y IS NOT NULL AND cast(death_y as integer)<>0) death ON death.id=a.id
                 ORDER BY a.gid""")
+            # Every identity in this pinned snapshot shares one provenance sentence. Store it once
+            # in catalogue_state and reference it, instead of repeating ~108 bytes 105k times.
+            shared_evidence = f"Core snapshot {SNAPSHOT_ID}; SHA-256 {expected_sha256}; CC0"
+            shared_key = f"musicbrainz-core-{SNAPSHOT_ID}"
+            db.execute("INSERT OR REPLACE INTO catalogue_state(`key`,value) VALUES(?,?)", (f"evidence:{shared_key}", shared_evidence))
             db.execute("""INSERT INTO external_identities(provider,providerKind,externalId,entityId,evidence,reviewState,revision,sourceId)
-                SELECT 'musicbrainz','work',gid,gid,?,'reviewed',1,? FROM works_raw ORDER BY gid""", (f"Core snapshot {SNAPSHOT_ID}; SHA-256 {expected_sha256}; CC0", source_id))
+                SELECT 'musicbrainz','work',gid,gid,?,'reviewed',1,? FROM works_raw ORDER BY gid""", (f"shared:{shared_key}", source_id))
             db.execute("""INSERT INTO external_identities(provider,providerKind,externalId,entityId,evidence,reviewState,revision,sourceId)
-                SELECT 'musicbrainz','composer',a.gid,a.gid,?,'reviewed',1,? FROM artists_raw a JOIN selected_artists s ON s.id=a.id ORDER BY a.gid""", (f"Core snapshot {SNAPSHOT_ID}; SHA-256 {expected_sha256}; CC0", source_id))
+                SELECT 'musicbrainz','composer',a.gid,a.gid,?,'reviewed',1,? FROM artists_raw a JOIN selected_artists s ON s.id=a.id ORDER BY a.gid""", (f"shared:{shared_key}", source_id))
 
             db.create_function("normalize_alias", 1, _normal)
             db.execute("INSERT INTO aliases(entityId,language,value,normalized,aliasType) SELECT gid,'und',name,normalize_alias(name),'name' FROM works_raw")

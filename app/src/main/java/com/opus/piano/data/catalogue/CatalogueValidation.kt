@@ -14,6 +14,9 @@ internal object CatalogueValidation {
     fun query(value: String): String = normalized(value.take(512)).split(' ').filter { it.isNotBlank() }.take(8).joinToString(" ") { "\"$it*\"" }
     /** Additive guards also apply to existing schema1 databases; no stored evidence is rewritten. */
     fun installEvidenceGuards(db:SupportSQLiteDatabase) {
+        // Additive lookup index for period/composer filters. No schema version, row or meaning
+        // changes: existing databases gain it on open and generated snapshots ship it once.
+        db.execSQL("CREATE INDEX IF NOT EXISTS index_relationships_type_toId ON relationships(type, toId)")
         listOf("assertions", "documents").forEach { table ->
             listOf("UPDATE", "DELETE").forEach { event ->
                 db.execSQL("CREATE TRIGGER IF NOT EXISTS immutable_${table}_$event BEFORE $event ON $table BEGIN SELECT RAISE(ABORT,'Immutable catalogue evidence'); END")

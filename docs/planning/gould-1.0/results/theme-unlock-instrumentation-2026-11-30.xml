@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="32" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-29T23:08:01" hostname="localhost">
+  <testsuite name="com.opus.piano.ThemeUnlockBackupTest" tests="4" failures="0" errors="0" skipped="0" time="0.312" timestamp="2026-11-29T23:08:01" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5586" />
+    </properties>
+    <testcase name="aSelectionWithoutAnOwnershipRecordIsGrandfathered" classname="com.opus.piano.ThemeUnlockBackupTest" time="0.002" />
+    <testcase name="repositoryPublishesTheSharedDayStreakForThemeOwnership" classname="com.opus.piano.ThemeUnlockBackupTest" time="0.085" />
+    <testcase name="portableBackupCarriesUnlockOwnershipIntoAnotherInstallation" classname="com.opus.piano.ThemeUnlockBackupTest" time="0.013" />
+    <testcase name="earnedThemesStayOwnedAfterTheStreakResets" classname="com.opus.piano.ThemeUnlockBackupTest" time="0.212" />
+  </testsuite>
+  <testsuite name="com.opus.piano.WeeklyGoalBackupTest" tests="5" failures="0" errors="0" skipped="0" time="1.519" timestamp="2026-11-29T23:08:01" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5586" />
+    </properties>
+    <testcase name="importedGoalWinsWhileUnrelatedDestinationHistoryStaysIntact" classname="com.opus.piano.WeeklyGoalBackupTest" time="0.332" />
+    <testcase name="unsupportedGoalValueIsRejectedBeforeAnyWrite" classname="com.opus.piano.WeeklyGoalBackupTest" time="0.175" />
+    <testcase name="freshRestoreKeepsTheExportedWeeklyGoal" classname="com.opus.piano.WeeklyGoalBackupTest" time="0.300" />
+    <testcase name="olderBackupWithoutActivitySectionNeverResetsTheGoal" classname="com.opus.piano.WeeklyGoalBackupTest" time="0.258" />
+    <testcase name="repeatedImportKeepsOneGoalRowPerWeek" classname="com.opus.piano.WeeklyGoalBackupTest" time="0.454" />
+  </testsuite>
+  <testsuite name="com.opus.piano.WeeklyStreakRestoreTest" tests="7" failures="0" errors="0" skipped="0" time="2.586" timestamp="2026-11-29T23:08:01" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5586" />
+    </properties>
+    <testcase name="repeatedImportNeitherDuplicatesActivityNorChangesTheStreak" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.562" />
+    <testcase name="backupWithoutActivitySectionDerivesStreakFromRestoredPractice" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.408" />
+    <testcase name="importIntoInstallationWithExistingHistoryKeepsItAndResumesStreak" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.326" />
+    <testcase name="exportClearDataImportRestoresWeeklyStreak" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.367" />
+    <testcase name="previousCompletedWeeksAreRestoredWithoutTheCurrentWeek" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.345" />
+    <testcase name="sundayAndMondayBelongToDifferentWeeksAfterRestore" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.279" />
+    <testcase name="interruptedStreakIsRestoredAsInterrupted" classname="com.opus.piano.WeeklyStreakRestoreTest" time="0.299" />
+  </testsuite>
+  <testsuite name="com.opus.piano.ActivityRepositoryTest" tests="16" failures="0" errors="0" skipped="0" time="1.491" timestamp="2026-11-29T23:08:01" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5586" />
+    </properties>
+    <testcase name="brokenPerfectWeekRunResetsOnlyFreezeProgressAndKeepsEarlierCosmeticsClaimable" classname="com.opus.piano.ActivityRepositoryTest" time="0.175" />
+    <testcase name="observedWeekKeepsItsTimeZoneUntilTheFollowingMonday" classname="com.opus.piano.ActivityRepositoryTest" time="0.066" />
+    <testcase name="manualAndRecordedWorkoutsShareTotalsStreakAndSurviveDatabaseReload" classname="com.opus.piano.ActivityRepositoryTest" time="0.091" />
+    <testcase name="cosmeticApplyRequiresOwnershipAndPersistsLoadoutAcrossDatabaseReload" classname="com.opus.piano.ActivityRepositoryTest" time="0.053" />
+    <testcase name="retrospectiveCorrectionRecomputesWeeksAndNeverConsumesFreezeTwice" classname="com.opus.piano.ActivityRepositoryTest" time="0.086" />
+    <testcase name="onePerfectWeekCreatesItsOwnClaimableCosmeticAndClaimPersists" classname="com.opus.piano.ActivityRepositoryTest" time="0.134" />
+    <testcase name="betaWeekGoalEffectiveDateAndManualBoundsArePersisted" classname="com.opus.piano.ActivityRepositoryTest" time="0.108" />
+    <testcase name="fourCompletedPerfectWeeksRecoverRewardsExactlyOnceAcrossDatabaseReload" classname="com.opus.piano.ActivityRepositoryTest" time="0.212" />
+    <testcase name="completedBetaWeekCanGrantCosmeticWithoutAdvancingOfficialStreak" classname="com.opus.piano.ActivityRepositoryTest" time="0.031" />
+    <testcase name="viewModelRechecksClosedWeekRewardsWhenActivityChangesAfterScreenLoad" classname="com.opus.piano.ActivityRepositoryTest" time="0.173" />
+    <testcase name="exhaustedCosmeticCollectionProducesSafeNonDuplicateResult" classname="com.opus.piano.ActivityRepositoryTest" time="0.095" />
+    <testcase name="legacyAutomaticallyOwnedRewardIsNotOfferedForASecondClaim" classname="com.opus.piano.ActivityRepositoryTest" time="0.025" />
+    <testcase name="fourPerfectWeeksGrantFourCosmeticsAndExactlyOneAdditionalFreeze" classname="com.opus.piano.ActivityRepositoryTest" time="0.078" />
+    <testcase name="activeBetaWeekWithSixSessionsAndNinetySixMinutesImmediatelyGrantsOneCosmetic" classname="com.opus.piano.ActivityRepositoryTest" time="0.058" />
+    <testcase name="snapshotIsReadOnlyAndRefreshOwnsRewardEvaluation" classname="com.opus.piano.ActivityRepositoryTest" time="0.082" />
+    <testcase name="yearHeatmapProjectionIncludesLegacySessionsAndSelectedManualDates" classname="com.opus.piano.ActivityRepositoryTest" time="0.024" />
+  </testsuite>
+</testsuites>

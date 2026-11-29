@@ -130,24 +130,28 @@ object WidgetRenderer {
             val expanded = weeklyWidgetLayout(width, height, font) == WeeklyWidgetLayout.WIDE
             val compact = height < 140f || width < 150f
             val tiny = height < 100f || width < 130f
-            val value = snapshot?.week?.total?.let { total ->
+            // Never present a finished week as the current one. The stored snapshot still feeds
+            // the stale status line, but its date and totals are withheld until a refresh lands.
+            val currentMonday = snapshot?.week?.monday?.let { widgetCurrentMonday(it, LocalDate.now(zone)) }
+            val shownTotal = if (currentMonday != null) snapshot?.week?.total else null
+            val value = shownTotal?.let { total ->
                 if (compact && total >= 3_600_000) L.s(R.string.widget_hours_short,
                     NumberFormat.getNumberInstance(L.locale).apply { maximumFractionDigits = 1 }.format(total / 3_600_000.0))
                 else localizedPracticeTime(total)
             } ?: "—"
-            val week = snapshot?.let { L.s(R.string.widget_week_of,
-                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it.week.monday)) }
+            val week = currentMonday?.let { L.s(R.string.widget_week_of,
+                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it)) }
                 ?: L.s(R.string.widget_unavailable)
-            val compactWeek = snapshot?.let {
+            val compactWeek = currentMonday?.let {
                 L.s(R.string.widget_week_range,
-                    DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it.week.monday),
-                    DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it.week.monday.plusDays(6)))
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it),
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(L.locale).format(it.plusDays(6)))
             } ?: L.s(R.string.widget_unavailable)
             text(R.id.widget_title, L.s(R.string.widget_weekly_title))
             text(R.id.widget_value, value, true)
             text(R.id.widget_context, if (compact) compactWeek else week)
             text(R.id.widget_status, status)
-            text(R.id.widget_details, snapshot?.let { L.s(R.string.widget_details,
+            text(R.id.widget_details, if (currentMonday == null) "" else snapshot?.let { L.s(R.string.widget_details,
                 L.quantity(R.plurals.sessions_count, it.week.sessions), L.quantity(R.plurals.days_count, it.week.practicedDays)) }.orEmpty())
             views.setTextViewTextSize(R.id.widget_value, TypedValue.COMPLEX_UNIT_SP, if (compact) 16f else 24f)
             views.setViewVisibility(R.id.widget_heatmap, if (showHeatmap) View.VISIBLE else View.GONE)
