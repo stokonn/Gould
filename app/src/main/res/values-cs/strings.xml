@@ -919,6 +919,14 @@
     <string name="discover_more_works">Další díla</string>
     <string name="discover_any_artist">Libovolný interpret nebo skladatel</string>
     <string name="discover_any_period">Libovolné období</string>
+    <string name="discover_filter_period">Období</string>
+    <string name="discover_filter_composer">Skladatel</string>
+    <string name="discover_filter_type">Typ</string>
+    <string name="discover_filter_clear">Zrušit</string>
+    <string name="discover_suggestions_loading">Hledám v uloženém katalogu…</string>
+    <string name="discover_suggestions_empty">Žádní odpovídající skladatelé ani díla.</string>
+    <string name="discover_suggestions_unavailable">Nápovědu se nepodařilo načíst.</string>
+    <string name="discover_catalogue_unavailable">Katalog hudby se nepodařilo načíst. Zkontrolujte volné úložiště a zkuste to znovu.</string>
     <string name="discover_refine_search">Byl dosažen limit výsledků. Pro další hudbu upřesněte hledání.</string>
     <string name="discover_unknown_entity">Neověřená položka</string>
     <string name="discover_unnamed_artist">Umělec bez jména</string>

@@ -48,6 +48,9 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     ksp("androidx.room:room-compiler:2.8.5")
     testImplementation("junit:junit:4.13.2")
+    // Test-only real SQLite: the production catalogue search pipeline is executed on the JVM
+    // against isolated databases (a synthetic fixture and the bundled snapshot). Not shipped.
+    testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     // Test-only real org.json so JVM unit tests can execute the manifest codec; the
     // Android mockable jar stubs org.json and throws "not mocked". Not shipped in the APK.

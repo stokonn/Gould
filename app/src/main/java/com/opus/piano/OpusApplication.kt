@@ -62,13 +62,16 @@ class OpusApplication : Application(), ContainerOwner {
         val manifest = com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_discovery") {
             assets.open("catalogue/musicbrainz-core-20261114/manifest.json").bufferedReader().use { it.readText() }
         }
+        val staged = java.io.File(cacheDir, "musicbrainz-core-catalogue.db")
+        // A previous decompression that was killed mid-copy leaves up to a full-size file in
+        // the cache that nothing ever removed. Clear it on every pass, installed or not.
+        staged.delete()
         val installed = com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("bundle_revision_check") {
             catalogueBundleInstaller.isBundledRevisionInstalled(manifest)
         }
         if (installed) return@withLock
         val expectedBytes = com.opus.piano.data.offline.BundleManifestCodec.decode(manifest).expectedBytes
         check(catalogueStorage.admitsInstall(expectedBytes, copies=2)) { "insufficient free space to install the bundled MusicBrainz catalogue safely" }
-        val staged = java.io.File(cacheDir, "musicbrainz-core-catalogue.db")
         try {
             com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_decompress") {
                 assets.open("catalogue/musicbrainz-core-20261114/catalogue.dbz").buffered(1024 * 1024).use { compressed ->

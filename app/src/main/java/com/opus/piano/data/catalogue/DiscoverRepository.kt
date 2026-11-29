@@ -106,8 +106,10 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
     suspend fun filters():DiscoverFilters = filters(CataloguePerformance.Context())
     internal suspend fun filters(context:CataloguePerformance.Context):DiscoverFilters {
         val startedAt=CataloguePerformance.start()
-        val access=store.access(context) {repo->DiscoverFilters(
-            repo.queryEntities(androidx.sqlite.db.SimpleSQLiteQuery("SELECT e.* FROM entities e WHERE e.kind='artist' AND e.status='active' AND EXISTS(SELECT 1 FROM relationships r WHERE r.type='credit' AND r.toId=e.id) ORDER BY e.title,e.id LIMIT 40")),repo.availablePeriods())
+        val access=store.access(context) {repo->
+            val rows=repo.queryEntities(androidx.sqlite.db.SimpleSQLiteQuery(ARTIST_FILTER_SQL))
+            val (artists,groups)=groupArtistFilterRows(rows)
+            DiscoverFilters(artists,repo.availablePeriods(),repo.availableWorkTypes(),groups)
         }
         val outcome=when(access) {
             is CatalogueAccess.Available->"ok"
@@ -119,6 +121,18 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
         return value
     }
     suspend fun page(query:String,filter:SearchFilter,cursor:String?=null)=local(query,filter,cursor)
+    /** Offline-only, bounded autocomplete over the local catalogue (no provider calls).
+     *  A catalogue that cannot be opened is a failure, not "no suggestions": callers must be
+     *  able to tell the user apart from a query that genuinely matches nothing. */
+    suspend fun suggestions(query:String,limit:Int=7):List<CatalogueEntity> {
+        if(query.trim().length<2)return emptyList()
+        prepareLocalOnce(CataloguePerformance.Context())
+        return when(val access=store.access {it.suggestions(query,limit)}) {
+            is CatalogueAccess.Available->access.value
+            is CatalogueAccess.Rejected->throw IllegalArgumentException(access.reason)
+            is CatalogueAccess.Unavailable->throw IllegalStateException(access.reason,access.cause)
+        }
+    }
     private fun combine(previous:SearchSource?,next:SearchSource):SearchSource {
         fun severity(state:SourceState)=when(state){SourceState.FRESH,SourceState.CACHED->0;SourceState.STALE->1;SourceState.MISSING->2;SourceState.UNAVAILABLE->3;SourceState.INVALID->4;SourceState.BLOCKED_RIGHTS->5;SourceState.RATE_LIMITED->6}
         return if(previous!=null && maxOf(severity(previous.state),previous.refreshState?.let(::severity) ?: 0)>maxOf(severity(next.state),next.refreshState?.let(::severity) ?: 0))previous else next
@@ -351,7 +365,50 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
     companion object {const val FRESH_MILLIS=24*60*60*1000L}
 }
 data class SourcedAssertion(val assertion:CatalogueAssertion,val source:CatalogueSource,val rights:CatalogueRights)
-data class DiscoverFilters(val artists:List<CatalogueEntity> = emptyList(),val periods:List<String> = emptyList())
+data class DiscoverFilters(
+    val artists:List<CatalogueEntity> = emptyList(),
+    val periods:List<String> = emptyList(),
+    val workTypes:List<String> = emptyList(),
+    /** Picker label ID -> every entity ID the label stands for. Empty for single-entity labels. */
+    val artistGroups:Map<String,List<String>> = emptyMap()
+)
+
+/**
+ * Composer picker source. Active, non-redirected artists that are credited with at least one work;
+ * the copy with the most credited works comes first so an identical name keeps the richest row as
+ * the label representative in [groupArtistFilterRows].
+ */
+internal val ARTIST_FILTER_SQL = """
+    SELECT e.* FROM entities e WHERE e.kind='artist' AND e.status='active'
+      AND NOT EXISTS(SELECT 1 FROM redirect_revisions rr WHERE rr.sourceId=e.id AND rr.targetId IS NOT NULL
+          AND rr.revision=(SELECT MAX(latest.revision) FROM redirect_revisions latest WHERE latest.sourceId=e.id))
+      AND EXISTS(SELECT 1 FROM relationships r WHERE r.type='credit' AND r.toId=e.id)
+    ORDER BY e.title,(SELECT COUNT(*) FROM relationships c WHERE c.type='credit' AND c.toId=e.id) DESC,e.id
+    LIMIT 120
+""".trimIndent()
+
+/**
+ * The composer picker is a choice list: it shows one entry per displayed artist name. A retained
+ * legacy import of a composer (for example an OpenOpus "Antonio Salieri" retained beside the
+ * bundled MusicBrainz artist of the same name) must not become a second, indistinguishable choice.
+ * The rows arrive ordered by title and by composer-credit count, so the first row of a name is the
+ * copy with the most credited works. Selecting the label applies every underlying ID, so no work is
+ * hidden, and no entity, alias or relationship is merged, rewritten or deleted: two composers that
+ * genuinely share a name stay one label but keep both identities in the filter selection.
+ */
+internal fun groupArtistFilterRows(rows:List<CatalogueEntity>):Pair<List<CatalogueEntity>,Map<String,List<String>>> {
+    val grouped=linkedMapOf<String,MutableList<CatalogueEntity>>()
+    rows.forEach {row->grouped.getOrPut(CatalogueValidation.normalized(row.title)){mutableListOf()} += row}
+    val artists=mutableListOf<CatalogueEntity>()
+    val groups=linkedMapOf<String,List<String>>()
+    grouped.values.forEach {members->
+        val representative=members.first()
+        artists+=representative
+        if(members.size>1)groups[representative.id]=members.map {it.id}
+    }
+    artists.sortWith(compareBy<CatalogueEntity>({CatalogueValidation.normalized(it.title)},{it.id}))
+    return artists to groups
+}
 data class DiscoverDetail(val entity:CatalogueEntity,val identities:List<CatalogueExternalIdentity>,val assertions:List<SourcedAssertion>,val relationships:List<Pair<CatalogueRelationship,CatalogueEntity>>,val workType:String?=null,val workTypes:Map<String,String> = emptyMap())
 
 /** History contains opaque entity IDs only, no raw queries; separate from journal/backups. */

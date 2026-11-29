@@ -9,10 +9,17 @@ class CatalogueBundleInstaller(
     private val bundles: BundleStore,
     private val catalogue: LocalCatalogueStore
 ) {
+    /** True only when the published generation carries this bundle's pin *and* still serves
+     *  searchable rows. A pin alone was accepted as proof of a healthy catalogue, so a
+     *  generation that lost its content was treated as up to date forever and local search
+     *  stayed empty until the user cleared application data. */
     suspend fun isBundledRevisionInstalled(manifestJson: String): Boolean {
         val manifest = BundleManifestCodec.decode(manifestJson)
-        val result = catalogue.access { it.state("musicbrainz_core_sha256") }
-        return (result as? CatalogueAccess.Available)?.value == manifest.files.singleOrNull()?.sha256
+        val pin = manifest.files.singleOrNull()?.sha256 ?: return false
+        val result = catalogue.access { repository ->
+            repository.state("musicbrainz_core_sha256") == pin && repository.activeEntityCount() > 0
+        }
+        return (result as? CatalogueAccess.Available)?.value == true
     }
 
     /** Installs the APK-bundled Core DB directly, avoiding a duplicate copy in BundleStore. */

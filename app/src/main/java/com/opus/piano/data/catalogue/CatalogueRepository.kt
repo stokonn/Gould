@@ -3,8 +3,36 @@ package com.opus.piano.data.catalogue
 import androidx.room.withTransaction
 
 /** Catalogue-only repository. No personal or practice writes. */
-class CatalogueRepository(private val db: CatalogueDatabase) {
+class CatalogueRepository(
+    private val db: CatalogueDatabase,
+    internal val periods: CataloguePeriods = CataloguePeriods.EMPTY
+) {
     private val dao = db.dao()
+    /** Search and suggestion primitives bound to the Room database (JVM tests bind SQLite). */
+    private val searchStore: CatalogueSearchStore by lazy { RoomSearchStore() }
+    private inner class RoomSearchStore : CatalogueSearchStore {
+        override suspend fun generation() = this@CatalogueRepository.generation()
+        override suspend fun queryEntities(query: androidx.sqlite.db.SupportSQLiteQuery) = dao.queryEntities(query)
+        override fun postingCount(match: String) = this@CatalogueRepository.postingCount(match)
+        override suspend fun workTypes(ids: List<String>) = this@CatalogueRepository.workTypes(ids)
+        override fun rowInfo(ids: List<String>) = this@CatalogueRepository.rowInfo(ids)
+        override suspend fun aliasPrefix(prefix: String) = this@CatalogueRepository.aliasPrefix(prefix)
+        override fun composerIds(selected: Set<String>) = this@CatalogueRepository.periods.composerIds(selected)
+    }
+    internal suspend fun searchPage(query:String,filter:SearchFilter=SearchFilter(),cursor:String?=null,limit:Int=40,excluded:Set<String> = emptySet()) =
+        searchStore.searchPage(query,filter,cursor,limit,excluded)
+    internal suspend fun suggestions(text: String, limit: Int = 7) = searchStore.suggestions(text, limit)
+    companion object {
+        /** Evidence shared by an entire pinned source is stored once and referenced by this prefix. */
+        const val SHARED_EVIDENCE_PREFIX = "shared:"
+        const val SHARED_EVIDENCE_STATE_PREFIX = "evidence:"
+    }
+    /** Expand a compact shared-evidence reference for callers and for new revision writes. */
+    private suspend fun expandedEvidence(value: String): String {
+        if (!value.startsWith(SHARED_EVIDENCE_PREFIX)) return value
+        val key = value.removePrefix(SHARED_EVIDENCE_PREFIX)
+        return dao.state(SHARED_EVIDENCE_STATE_PREFIX + key)?.value ?: value
+    }
     internal suspend fun quarantinePrivateIdentity(id:String) {
         db.openHelper.writableDatabase.execSQL("""UPDATE entities SET status='quarantined' WHERE id=? AND status='active'
             AND NOT EXISTS(SELECT 1 FROM assertions a JOIN rights r ON r.id=a.rightsId
@@ -70,11 +98,14 @@ class CatalogueRepository(private val db: CatalogueDatabase) {
     internal suspend fun boundedState(prefix:String,key:String,value:String,maxEntries:Int=200)=CatalogueObservationCache(db).put(prefix,key,value,maxEntries=maxEntries)
     internal suspend fun touchObservation(key:String)=CatalogueObservationCache(db).touch(key)
     suspend fun generation():String=dao.state("generation")?.value ?: "initial"
+    /** Searchable rows actually present. A generation that publishes the bundle pin but serves
+     *  no active entities can never answer a query, so it must not count as installed. */
+    internal suspend fun activeEntityCount():Int=dao.activeEntityCount()
     internal suspend fun workType(id:String)=dao.workType(id)
     internal suspend fun workTypes(ids:List<String>)=if(ids.isEmpty())emptyList() else dao.workTypes(ids)
     suspend fun assertions(id:String)=dao.assertions(id)
     suspend fun providerIdentity(provider:String,kind:String,id:String)=dao.identity(provider,kind,id)
-    suspend fun identities(id:String)=dao.identities(id)
+    suspend fun identities(id:String)=dao.identities(id).map { it.copy(evidence = expandedEvidence(it.evidence)) }
     suspend fun source(id:String)=dao.source(id)
     suspend fun rights(id:String)=dao.rights(id)
     suspend fun linked(id:String)=dao.allRelationships(id)
@@ -103,7 +134,12 @@ class CatalogueRepository(private val db: CatalogueDatabase) {
         return ids.associateWith {CatalogueRowInfo(types[it],composers[it]?.toList().orEmpty(),providers[it]?.toList().orEmpty())}
     }
     internal suspend fun aliasPrefix(prefix:String)=dao.aliasPrefix(prefix,prefix+"\uffff")
-    internal suspend fun availablePeriods()=dao.availablePeriods().mapNotNull {runCatching {org.json.JSONObject(it).getString("value").takeIf {v->v.isNotBlank() && v.length<=80}}.getOrNull()}.distinct()
+    /** Curated period labels, independent of the MusicBrainz core snapshot (which stores no epoch). */
+    internal suspend fun availablePeriods(): List<String> {
+        if (periods.periods.isEmpty() || dao.activeArtistCount() == 0) return emptyList()
+        return periods.periods.filter { label -> periods.composerIds(setOf(label)).isNotEmpty() }
+    }
+    internal suspend fun availableWorkTypes(): List<String> = dao.availableWorkTypes()
     internal suspend fun queryEntities(query:androidx.sqlite.db.SupportSQLiteQuery)=dao.queryEntities(query)
     internal fun postingCount(match:String):Long=db.openHelper.readableDatabase.query("SELECT COUNT(*) FROM alias_fts WHERE alias_fts MATCH ?",arrayOf(match)).use {it.moveToFirst();it.getLong(0)}
 
@@ -162,7 +198,7 @@ class CatalogueRepository(private val db: CatalogueDatabase) {
         require(row.revision == (previous?.revision ?: 0) + 1)
         require(previous == null || dao.entity(previous.entityId)?.kind == target.kind)
         if (previous != null && previous.entityId != row.entityId) require(row.reviewState == "reviewed")
-        val evidence=row.evidence+(row.sourceId?.let {"; accepted source:$it"} ?: "")
+        val evidence=expandedEvidence(row.evidence)+(row.sourceId?.let {"; accepted source:$it"} ?: "")
         dao.insert(CatalogueIdentityRevision(row.provider,row.providerKind,row.externalId,row.revision,row.entityId,evidence,row.reviewState))
         if(previous == null) dao.insert(row) else dao.updateIdentity(row)
     }

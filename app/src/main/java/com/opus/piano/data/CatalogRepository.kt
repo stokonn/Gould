@@ -104,7 +104,10 @@ class CatalogRepository(private val db: OpusDatabase, private val filesDir: File
     } }
 
     private val importLock = Mutex()
-    val snapshot = combine(dao.composers(), dao.works()) { composers, works -> CatalogSnapshot(composers, works) }
+    val snapshot = combine(dao.composers(), dao.works()) { composers, works ->
+        val (canonical, aliases) = canonicalCatalogueComposers(composers, works)
+        CatalogSnapshot(composers, works, canonical, aliases)
+    }
 
     private fun composer(json: JSONObject) = CatalogComposer(
         json.getString("id"), json.text("complete_name").ifBlank { json.getString("name") },

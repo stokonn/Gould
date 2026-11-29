@@ -2,8 +2,11 @@ package com.opus.piano.ui
 
 import com.opus.piano.appContainer
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,9 +18,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
@@ -59,41 +65,49 @@ private sealed interface DiscoverSearchUpdate {
     // Stage 7A round 3: Discover header privacy popover state (browser site-info style).
     var privacyInfo by remember {mutableStateOf(false)}
     var category by rememberSaveable {mutableStateOf("all")}
-    var artistId by rememberSaveable {mutableStateOf<String?>(null)}
-    var period by rememberSaveable {mutableStateOf<String?>(null)}
+    val selectionSaver = listSaver<List<String>, String>(save = { it }, restore = { it })
+    // Multi-select filters; selections survive detail navigation and recreation.
+    var selectedArtists by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
+    var selectedPeriods by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
+    var selectedTypes by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
     var availableFilters by remember {mutableStateOf(DiscoverFilters())}
     var supportError by remember {mutableStateOf(false)}
     var supportRetry by remember {mutableIntStateOf(0)}
-    var filtersExpanded by rememberSaveable {mutableStateOf(false)}
-    var artistMenu by remember {mutableStateOf(false)}
-    var periodMenu by remember {mutableStateOf(false)}
     var paging by remember {mutableStateOf(false)}
     var pageJob by remember {mutableStateOf<Job?>(null)}
     var searchEpoch by remember {mutableLongStateOf(0L)}
     val searchLifecycle=remember {DiscoverSearchLifecycle()}
     var limitReached by remember {mutableStateOf(false)}
-    val filter=SearchFilter(category,artistId,period)
+    val filter=SearchFilter(category,artistIds=selectedArtists.toSet(),periods=selectedPeriods.toSet(),workTypes=selectedTypes.toSet())
     var rows by remember {mutableStateOf(emptyList<CatalogueEntity>())}
     var recent by remember {mutableStateOf(emptyList<CatalogueEntity>())}
     var workTypes by remember {mutableStateOf(emptyMap<String,String>())}
     var rowInfo by remember {mutableStateOf(emptyMap<String,CatalogueRowInfo>())}
     var recentTypes by remember {mutableStateOf(emptyMap<String,String>())}
-    var toolsExpanded by rememberSaveable {mutableStateOf(false)}
     var sources by remember {mutableStateOf(emptyList<SearchSource>())}
     var candidates by remember {mutableStateOf(emptyList<CatalogueCandidate>())}
     var cursor by remember {mutableStateOf<String?>(null)}
     var loading by remember {mutableStateOf(false)}
     var error by remember {mutableStateOf(false)}
     var revision by remember {mutableIntStateOf(0)}
-    var cacheBytes by remember {mutableLongStateOf(0L)}
-    var historyEnabled by remember {mutableStateOf(app.discoverHistory.enabled)}
+    // Autocomplete is local-only, bounded and debounced. Obsolete queries are cancelled by the
+    // LaunchedEffect key, so a late database result can never replace newer suggestions.
+    var searchFocused by remember {mutableStateOf(false)}
+    var suggestionsVisible by remember {mutableStateOf(false)}
+    var suggestions by remember {mutableStateOf(emptyList<CatalogueEntity>())}
+        var suggestionLoading by remember {mutableStateOf(false) }
+    // A catalogue that cannot be opened must not look like a query with no matches.
+    var suggestionsFailed by remember {mutableStateOf(false) }
+    var catalogueFailed by remember {mutableStateOf(false) }
+    var suggestionQuery by remember {mutableStateOf("")}
+    val focusManager = LocalFocusManager.current
     var renderStartedAt by remember {mutableLongStateOf(0L)}
     var renderReported by remember {mutableStateOf(false)}
     var performanceSessionId by remember {mutableStateOf("startup")}
     var categorySwitchStartedAt by remember {mutableLongStateOf(0L)}
     val scope=rememberCoroutineScope()
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
-    val searchKey=listOf(query,category,artistId,period,active.toString(),catalogOnline.toString(),revision.toString(),language)
+    val searchKey=listOf(query,category,filter.bindingKey(),active.toString(),catalogOnline.toString(),revision.toString(),language)
     val currentSearchKey by rememberUpdatedState(searchKey)
     val recentTitleStyle=MaterialTheme.typography.titleSmall
     val recentTitleMeasurer=androidx.compose.ui.text.rememberTextMeasurer()
@@ -104,7 +118,7 @@ private sealed interface DiscoverSearchUpdate {
                 constraints=androidx.compose.ui.unit.Constraints(maxWidth=width),maxLines=2,overflow=TextOverflow.Ellipsis).size.height
         }?.toDp() ?: 0.dp
     }
-    LaunchedEffect(query,category,artistId,period,active,catalogOnline,revision,language) {
+    LaunchedEffect(query,category,filter.bindingKey(),active,catalogOnline,revision,language) {
         val sessionId=java.util.UUID.randomUUID().toString()
         val requestKey=searchKey
         val performanceContext=com.opus.piano.data.catalogue.CataloguePerformance.Context(sessionId,"local",category)
@@ -114,11 +128,9 @@ private sealed interface DiscoverSearchUpdate {
                 renderStartedAt=com.opus.piano.data.catalogue.CataloguePerformance.start()
                 renderReported=false
                 pageJob?.cancel();searchEpoch=request;paging=false;limitReached=false;sources=emptyList();candidates=emptyList()
-                error=false;loading=true;rows=emptyList();workTypes=emptyMap();rowInfo=emptyMap()
+                error=false;catalogueFailed=false;loading=true;rows=emptyList();workTypes=emptyMap();rowInfo=emptyMap()
             },
             execute={emit->
-                val bytes=com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("discover_provider_cache_measure",context=performanceContext) {app.providerCache.bytes()}
-                if(currentSearchKey==requestKey)cacheBytes=bytes
                 if(!active)emit(DiscoverSearchUpdate.Landing(discover.landing(sessionId)))
                 else discover.automaticSearch(query,filter,language,catalogOnline,sessionId).collect {result->
                     emit(DiscoverSearchUpdate.Results(result))
@@ -132,7 +144,12 @@ private sealed interface DiscoverSearchUpdate {
                     candidates=result.candidates;limitReached=result.limitReached
                 }
             }},
-            onFailure={_,_->if(currentSearchKey==requestKey)error=true},
+            onFailure={_,failure->if(currentSearchKey==requestKey){
+                error=true
+                // The local store reports an unusable catalogue as IllegalStateException and a
+                // rejected request as IllegalArgumentException; only the former is a catalogue fault.
+                catalogueFailed=failure is IllegalStateException
+            }},
             onFinish={_->if(currentSearchKey==requestKey) {
                 loading=false
                 com.opus.piano.data.catalogue.CataloguePerformance.event(
@@ -140,6 +157,27 @@ private sealed interface DiscoverSearchUpdate {
                 )
             }}
         )
+    }
+    LaunchedEffect(query,searchFocused) {
+        val requested=query.trim()
+        if(!searchFocused || requested.length<2) {
+            suggestions=emptyList();suggestionLoading=false;suggestionsFailed=false;suggestionQuery=requested;suggestionsVisible=false
+            return@LaunchedEffect
+        }
+        suggestionQuery=requested;suggestionLoading=true;suggestionsFailed=false;suggestionsVisible=true
+        delay(180)
+        var failed=false
+        val found=try {discover.suggestions(requested,7)} catch(e:CancellationException){throw e} catch(_:Exception){failed=true;emptyList()}
+        if(query.trim()==requested) {
+            suggestions=found;suggestionLoading=false;suggestionsFailed=failed;suggestionsVisible=true
+        }
+    }
+    LaunchedEffect(searchFocused) {
+        if(!searchFocused && suggestionsVisible) {
+            // Short grace period so tapping a suggestion wins over the focus-loss handler.
+            delay(250)
+            if(!searchFocused) suggestionsVisible=false
+        }
     }
     LaunchedEffect(discover,supportRetry) {
         val context=com.opus.piano.data.catalogue.CataloguePerformance.Context(performanceSessionId,"support",category)
@@ -210,49 +248,58 @@ private sealed interface DiscoverSearchUpdate {
                 }
             }
         }
-        EditorialSearchField(query,{searchEpoch=searchLifecycle.invalidate();session.query=it;active=true})
+        EditorialSearchField(query,{searchEpoch=searchLifecycle.invalidate();session.query=it;active=true},
+            modifier=Modifier.onFocusChanged { state -> searchFocused=state.isFocused })
+        // Option A: a compact, local-only suggestion panel directly below the search field.
+        if(suggestionsVisible && query.trim().length>=2) {
+            SearchSuggestions(suggestions,suggestionLoading,suggestionsFailed){entity->
+                suggestionsVisible=false;searchFocused=false;focusManager.clearFocus()
+                searchEpoch=searchLifecycle.invalidate()
+                session.query=entity.title
+                active=true
+                open(entity.id)
+            }
+        }
         if(active && !catalogOnline) {
             Text(L.s(R.string.stage7a_online_off_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        CatalogueFilterRow(
+            periods=availableFilters.periods,
+            selectedPeriods=selectedPeriods,
+            artists=availableFilters.artists,
+            artistGroups=availableFilters.artistGroups,
+            selectedArtists=selectedArtists,
+            types=availableFilters.workTypes,
+            selectedTypes=selectedTypes,
+            onPeriods={selectedPeriods=it},
+            onArtists={selectedArtists=it},
+            onTypes={selectedTypes=it}
+        ){searchEpoch=searchLifecycle.invalidate();active=true}
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
             listOf("all","works","artists","albums").forEach {key->
                 CategoryTile(key,category==key,Modifier.weight(1f)){
                 if(category!=key)categorySwitchStartedAt=com.opus.piano.data.catalogue.CataloguePerformance.start()
                 searchEpoch=searchLifecycle.invalidate();category=key
-                if(key=="all" && query.isBlank()){artistId=null;period=null;active=false}
+                if(key=="all" && query.isBlank()){selectedArtists=emptyList();selectedPeriods=emptyList();selectedTypes=emptyList();active=false}
                 else active=true
             }
             }
         }
       }
       LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=if(embedded)12.dp else 20.dp,vertical=if(embedded)8.dp else 12.dp),verticalArrangement=Arrangement.spacedBy(if(embedded)8.dp else 12.dp)) {
-        if(availableFilters.artists.isNotEmpty() || availableFilters.periods.isNotEmpty())item {
-            TextButton({filtersExpanded=!filtersExpanded}){Text(L.s(R.string.discover_filters))}
-            if(filtersExpanded) {
-                Box {
-                    TextButton({artistMenu=true}){Text(availableFilters.artists.firstOrNull {it.id==artistId}?.let {shownTitle("artist",it.title)} ?: L.s(R.string.discover_any_artist))}
-                    DropdownMenu(artistMenu,{artistMenu=false}) {
-                        DropdownMenuItem(text={Text(L.s(R.string.discover_any_artist))},onClick={searchEpoch=searchLifecycle.invalidate();artistId=null;artistMenu=false;active=true})
-                        availableFilters.artists.forEach {artist->DropdownMenuItem(text={Text(shownTitle("artist",artist.title))},onClick={searchEpoch=searchLifecycle.invalidate();artistId=artist.id;artistMenu=false;active=true})}
-                    }
-                }
-                Box {
-                    TextButton({periodMenu=true}){Text(period ?: L.s(R.string.discover_any_period))}
-                    DropdownMenu(periodMenu,{periodMenu=false}) {
-                        DropdownMenuItem(text={Text(L.s(R.string.discover_any_period))},onClick={searchEpoch=searchLifecycle.invalidate();period=null;periodMenu=false;active=true})
-                        availableFilters.periods.forEach {value->DropdownMenuItem(text={Text(value)},onClick={searchEpoch=searchLifecycle.invalidate();period=value;periodMenu=false;active=true})}
-                    }
-                }
-            }
-        }
         if(loading && rows.isEmpty())item {LinearProgressIndicator(Modifier.fillMaxWidth())}
-        if(error)item {Text(L.s(R.string.discover_error));TextButton({searchEpoch=searchLifecycle.invalidate();revision++}){Text(L.s(R.string.discover_retry))}}
+        if(error)item {
+            Text(L.s(if(catalogueFailed)R.string.discover_catalogue_unavailable else R.string.discover_error))
+            TextButton({searchEpoch=searchLifecycle.invalidate();revision++}){Text(L.s(R.string.discover_retry))}
+        }
         if(supportError)item {Text(L.s(R.string.discover_support_unavailable));TextButton({supportRetry++}){Text(L.s(R.string.discover_retry))}}
         val sourceFailure=sources.any {it.state !in setOf(SourceState.FRESH,SourceState.CACHED) || it.refreshState!=null}
         // Stage 7A (owner): never claim "no local content" on the landing screen while the
         // "Available offline" rows below show real local results — only a search with no
         // matches shows this.
-        if(active && rows.isEmpty() && !loading)item {Text(L.s(R.string.discover_empty))}
+        // Never claim "no matches" when the search itself failed: an unavailable catalogue,
+        // provider or support read is reported above as an error with a retry instead.
+        if(active && rows.isEmpty() && !loading && !error && !supportError)item {Text(L.s(R.string.discover_empty))}
         items(rows,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id]){open(entity.id)}}
         if(active && catalogOnline && query.trim().length>=2) {
             if(loading)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
@@ -296,39 +343,121 @@ private sealed interface DiscoverSearchUpdate {
                 OfflineRowCard(row) {if(row.pieceId!=null) openPiece(row.pieceId) else openCatalogWork(row.workId)}
             }
         }
-        item {EditorialDisclosure(L.s(R.string.discover_advanced),toolsExpanded,{toolsExpanded=!toolsExpanded})}
-        if(toolsExpanded) {
-            if(sources.isNotEmpty())item {EditorialSectionHeader(L.s(R.string.discover_search_sources))}
-            items(sources,key={"source:"+it.provider+":"+it.requestKind}) {source->
-                Text(providerLabel(source.provider)+source.requestKind?.let {" · "+sourceKindLabel(it)}.orEmpty(),style=MaterialTheme.typography.labelLarge)
-                Text(sourceLabel(source.refreshState ?: source.state),style=MaterialTheme.typography.bodySmall)
-                if(source.state==SourceState.STALE)Text(L.s(R.string.discover_cached_kept),style=MaterialTheme.typography.bodySmall)
-            }
-        item {
-            HorizontalDivider()
-            Text(L.s(R.string.discover_cache_consequences),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(android.text.format.Formatter.formatShortFileSize(LocalContext.current,cacheBytes),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick={scope.launch {discover.clearResponseCache();cacheBytes=app.providerCache.bytes()}}){Text(L.s(R.string.discover_clear_cache))}
-        }
-            item {
-                HorizontalDivider()
-                Row(verticalAlignment=Alignment.CenterVertically) {
-                    Switch(historyEnabled,{value->
-                        historyEnabled=value
-                        scope.launch {
-                            withContext(Dispatchers.IO){app.discoverHistory.enabled(value)}
-                            if(!value)recent=emptyList()
-                        }
-                    },modifier=Modifier.semantics {contentDescription=L.s(R.string.discover_history)})
-                    Text(L.s(R.string.discover_history))
-                }
-            }
-            item {TextButton({scope.launch {withContext(Dispatchers.IO){app.discoverHistory.clear()};recent=emptyList()}}){Text(L.s(R.string.discover_clear_history))}}
-        }
 
       }
     }
 }
+/** Local-only autocomplete panel. Bounded rows, type label, compact loading and empty states. */
+@Composable private fun SearchSuggestions(items:List<CatalogueEntity>,loading:Boolean,failed:Boolean=false,onSelect:(CatalogueEntity)->Unit) {
+    Surface(shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface,
+        border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation=2.dp,modifier=Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().heightIn(max=300.dp).verticalScroll(rememberScrollState())) {
+            if(loading && items.isEmpty()) {
+                LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp))
+                Text(L.s(R.string.discover_suggestions_loading),Modifier.padding(horizontal=12.dp,vertical=10.dp),
+                    style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if(failed) {
+                Text(L.s(R.string.discover_suggestions_unavailable),Modifier.padding(horizontal=12.dp,vertical=12.dp),
+                    style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if(items.isEmpty()) {
+                Text(L.s(R.string.discover_suggestions_empty),Modifier.padding(horizontal=12.dp,vertical=12.dp),
+                    style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            items.forEachIndexed { index,entity->
+                Row(Modifier.fillMaxWidth().clickable{onSelect(entity)}.padding(horizontal=12.dp,vertical=10.dp)
+                    .heightIn(min=32.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Icon(categoryIcon(entity.kind),null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
+                    Text(shownTitle(entity.kind,entity.title),Modifier.weight(1f),style=MaterialTheme.typography.titleSmall,
+                        maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Text(if(entity.kind=="artist")L.s(R.string.discover_composer) else kindLabel(entity.kind),
+                        style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1)
+                }
+                if(index<items.lastIndex) HorizontalDivider(Modifier.padding(horizontal=12.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
+            }
+        }
+    }
+}
+
+/** One horizontal row of compact, single-word filter categories. Only categories backed by real
+ *  catalogue values are shown; dropdowns support multi-select and an explicit clear action. */
+@Composable private fun CatalogueFilterRow(
+    periods:List<String>,selectedPeriods:List<String>,
+    artists:List<CatalogueEntity>,artistGroups:Map<String,List<String>>,selectedArtists:List<String>,
+    types:List<String>,selectedTypes:List<String>,
+    onPeriods:(List<String>)->Unit,onArtists:(List<String>)->Unit,onTypes:(List<String>)->Unit,
+    onChanged:()->Unit
+) {
+    if(periods.isEmpty() && artists.isEmpty() && types.isEmpty()) return
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically) {
+        if(periods.isNotEmpty()) {
+            FilterCategory(L.s(R.string.discover_filter_period),selectedPeriods.size,Modifier.weight(1f)) { close->
+                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
+                    onClick={onPeriods(emptyList());close();onChanged()},
+                    leadingIcon={if(selectedPeriods.isEmpty())Icon(Icons.Outlined.Check,null) else null})
+                periods.forEach {value->
+                    DropdownMenuItem(text={Text(L.fixed(value))},
+                        onClick={onPeriods(toggleSelection(selectedPeriods,value));onChanged()},
+                        leadingIcon={Checkbox(checked=value in selectedPeriods,onCheckedChange=null)})
+                }
+            }
+        }
+        if(artists.isNotEmpty()) {
+            FilterCategory(L.s(R.string.discover_filter_composer),selectedArtists.size,Modifier.weight(1f)) { close->
+                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
+                    onClick={onArtists(emptyList());close();onChanged()},
+                    leadingIcon={if(selectedArtists.isEmpty())Icon(Icons.Outlined.Check,null) else null})
+                artists.forEach {artist->
+                    // One label per displayed name; it selects every underlying identity of that name.
+                    val ids=artistGroups[artist.id]?.takeIf {it.isNotEmpty()} ?: listOf(artist.id)
+                    val selected=ids.all {it in selectedArtists}
+                    DropdownMenuItem(text={Text(shownTitle("artist",artist.title),maxLines=1,overflow=TextOverflow.Ellipsis)},
+                        onClick={onArtists(if(selected) selectedArtists.filterNot {it in ids} else (selectedArtists+ids).distinct());onChanged()},
+                        leadingIcon={Checkbox(checked=selected,onCheckedChange=null)})
+                }
+            }
+        }
+        if(types.isNotEmpty()) {
+            FilterCategory(L.s(R.string.discover_filter_type),selectedTypes.size,Modifier.weight(1f)) { close->
+                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
+                    onClick={onTypes(emptyList());close();onChanged()},
+                    leadingIcon={if(selectedTypes.isEmpty())Icon(Icons.Outlined.Check,null) else null})
+                types.forEach {value->
+                    DropdownMenuItem(text={Text(kindLabel(value))},
+                        onClick={onTypes(toggleSelection(selectedTypes,value));onChanged()},
+                        leadingIcon={Checkbox(checked=value in selectedTypes,onCheckedChange=null)})
+                }
+            }
+        }
+    }
+}
+
+private fun toggleSelection(selected:List<String>,value:String):List<String> =
+    if(value in selected) selected-value else selected+value
+
+@Composable private fun FilterCategory(label:String,selectedCount:Int,modifier:Modifier=Modifier,
+    content:@Composable ColumnScope.(close:()->Unit)->Unit) {
+    var expanded by remember {mutableStateOf(false) }
+    Box(modifier) {
+        Surface(onClick={expanded=true},shape=MaterialTheme.shapes.small,
+            color=if(selectedCount>0)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+            border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
+            Row(Modifier.fillMaxWidth().heightIn(min=44.dp).padding(horizontal=10.dp),
+                verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                Text(label,Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,
+                    color=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                    maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
+                if(selectedCount>0) Text(selectedCount.toString(),style=MaterialTheme.typography.labelSmall,
+                    color=MaterialTheme.colorScheme.onPrimaryContainer,maxLines=1)
+                Icon(Icons.Outlined.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        DropdownMenu(expanded,{expanded=false},modifier=Modifier.widthIn(min=220.dp).heightIn(max=380.dp)) {
+            content { expanded=false }
+        }
+    }
+}
+
 /** One row of the "Available offline" section; pieceId links personal repertoire, workId a cached catalogue work. */
 private class OfflineRow(val title:String,val composer:String,val meta:String,val pieceId:Long?,val workId:String,val composerRef:com.opus.piano.data.CatalogComposer?)
 @Composable private fun OfflineRowCard(row:OfflineRow,onClick:()->Unit) {
@@ -383,8 +512,9 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 Text(shownTitle(entity.kind,entity.title),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
                 if(!info?.composers.isNullOrEmpty())Text(info!!.composers.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
                 val type=when(info?.artistType){"composer"->L.s(R.string.discover_composer);"person"->L.s(R.string.discover_person);"group"->L.s(R.string.discover_group);else->kindLabel(workType ?: entity.kind)}
-                val provider=info?.providers.orEmpty().joinToString(" · "){providerLabel(it)}
-                Text(type+if(provider.isBlank())"" else " · "+provider,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
+                // Source/provider labels stay in the detail's provenance section; the result row
+                // shows only the entity type so discovery reads as music, not as a data feed.
+                Text(type,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
             }
             Icon(Icons.Outlined.ChevronRight,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
         }

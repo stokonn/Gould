@@ -44,7 +44,57 @@ data class CatalogWork(
 @Entity(tableName = "catalog_cache")
 data class CatalogCache(@PrimaryKey val cacheKey: String, val payload: String, val fetchedAt: Long)
 
-data class CatalogSnapshot(val composers: List<CatalogComposer>, val works: List<CatalogWork>)
+/** `composers` keeps every stored row for identity/links; `canonicalComposers` collapses only
+ *  rows that share the same normalized name AND the same stored life dates/period (never name
+ *  alone). `composerAliases` maps each collapsed legacy ID to the chosen canonical row so old
+ *  favourites, sessions and deep links still resolve. */
+data class CatalogSnapshot(
+    val composers: List<CatalogComposer>,
+    val works: List<CatalogWork>,
+    val canonicalComposers: List<CatalogComposer> = composers,
+    val composerAliases: Map<String, String> = emptyMap()
+) {
+    fun resolveComposerId(id: String): String = composerAliases[id] ?: id
+    fun composerFor(id: String): CatalogComposer? {
+        val resolved = resolveComposerId(id)
+        return composers.firstOrNull { it.id == resolved }
+    }
+    fun composerGroup(id: String): Set<String> {
+        val resolved = resolveComposerId(id)
+        return composerAliases.filterValues { it == resolved }.keys + resolved
+    }
+}
+
+/**
+ * Collapses legacy catalogue rows that are demonstrably the same artist: identical normalized
+ * display name, birth, death and period. A shared name alone is not identity evidence, so rows
+ * with missing dates/period remain separate. The row with the most works wins (ties: smallest
+ * stable ID); no database row is deleted or rewritten.
+ */
+fun canonicalCatalogueComposers(composers: List<CatalogComposer>, works: List<CatalogWork>): Pair<List<CatalogComposer>, Map<String, String>> {
+    val workCounts = works.groupingBy { it.composerId }.eachCount()
+    val groups = linkedMapOf<String, MutableList<CatalogComposer>>()
+    composers.forEach { composer ->
+        val birth = composer.birth.take(4)
+        val death = composer.death.take(4)
+        val period = catalogText(composer.epoch)
+        val key = if (composer.name.isBlank() || (birth.isBlank() && death.isBlank() && period.isBlank())) {
+            "id:${composer.id}"
+        } else {
+            listOf(catalogText(composer.name), birth, death, period).joinToString("|")
+        }
+        groups.getOrPut(key) { mutableListOf() } += composer
+    }
+    val canonical = mutableListOf<CatalogComposer>()
+    val aliases = mutableMapOf<String, String>()
+    groups.values.forEach { rows ->
+        val chosen = rows.sortedWith(compareByDescending<CatalogComposer> { workCounts[it.id] ?: 0 }.thenBy { it.id }).first()
+        canonical += chosen
+        rows.filterNot { it.id == chosen.id }.forEach { aliases[it.id] = chosen.id }
+    }
+    canonical.sortBy { catalogText(it.name) }
+    return canonical to aliases
+}
 
 data class Portrait(val url: String, val artist: String, val credit: String, val license: String, val licenseUrl: String, val sourceUrl: String)
 data class ComposerProfile(

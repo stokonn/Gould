@@ -27,7 +27,7 @@ internal class DiscoverPaging(private val now:()->Long) {
         const val MAX_SEEN=500
         const val MAX_PAGES=12
         fun binding(query:String,filter:SearchFilter,language:String,online:Boolean)=SearchText.hash(
-            org.json.JSONArray(listOf(query.trim(),filter.category,filter.artistId,filter.period,language,online,"append-relevance-uuid-v1")).toString())
+            org.json.JSONArray(listOf(query.trim(),filter.bindingKey(),language,online,"append-relevance-uuid-v1")).toString())
     }
     suspend fun issue(frame:DiscoverFrame):String?=lock.withLock {
         if(frame.ordinal>=MAX_PAGES || frame.seen.size>=MAX_SEEN || frame.seenCandidates.size>=MAX_SEEN)return@withLock null

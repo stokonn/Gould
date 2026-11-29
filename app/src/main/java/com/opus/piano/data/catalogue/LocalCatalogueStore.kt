@@ -21,6 +21,32 @@ sealed interface CatalogueAccess<out T> {
     data class Unavailable(val reason: String = "local_catalogue_unavailable", val cause: Throwable? = null) : CatalogueAccess<Nothing>
 }
 
+/** Which files in the catalogue directory may be removed once a generation is published.
+ *
+ * Publishing a new generation never deleted its predecessor, so every upgrade, rebuild and
+ * restore retained another full copy of the ~273 MB catalogue forever. The rule below is
+ * deliberately narrow and pure so it can be regression-tested without a device:
+ * only this store's own generation files are candidates, the published generation and its
+ * sidecars are always kept, and no journal, backup, media or bundle file can ever match. */
+internal object CatalogueGenerations {
+    private val generation = Regex(
+        "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:-(?:wal|shm|journal))?",
+    )
+    fun obsolete(names: List<String>, active: String, base: String): List<String> = names.filter { name ->
+        when {
+            // AtomicFile pointer and its rollback copy are tiny and always required.
+            name == "$base.current" || name == "$base.current.bak" -> false
+            name == active -> false
+            name.startsWith("$active-") -> false
+            // The bare database file predates the pointer and is never collected: it is the
+            // durable generation the application started with, kept even after a later
+            // generation is published.
+            name.startsWith("$base.") -> generation.matches(name.removePrefix("$base."))
+            else -> false
+        }
+    }
+}
+
 /** Application-owned, optional local store. No caller can hold a DB across a generation swap.
  * Construction does no I/O. All open/copy/query work runs on IO, outside journal transactions. */
 class LocalCatalogueStore(
@@ -31,10 +57,18 @@ class LocalCatalogueStore(
     private val opener: (String) -> CatalogueDatabase = { CatalogueDatabase.builder(context, it).build() },
     private val storage: CatalogueStorage? = null
 ) {
+    private val appContext = context.applicationContext
     private val directory = context.getDatabasePath(name).parentFile!!
     private val pointer = AtomicFile(java.io.File(directory, "$name.current"))
     private val lock = Mutex()
+    /** Packaged curated period attribution; read once, never inferred from dates. */
+    private val periods by lazy {
+        runCatching {
+            appContext.assets.open("catalogue/classical-composers.json").bufferedReader().use { CataloguePeriods.parse(it.readText()) }
+        }.getOrDefault(CataloguePeriods.EMPTY)
+    }
     private var opened: CatalogueDatabase? = null
+    private var pruned = false
     private fun selected(): String {
         if(!pointer.baseFile.exists()) return name
         val value = pointer.openRead().use { input -> input.readBytes().also { require(it.size <= 256) }.toString(Charsets.UTF_8) }
@@ -59,7 +93,23 @@ class LocalCatalogueStore(
                     CataloguePerformance.event("catalogue_search_indexes", "outcome=ok fts=$ftsVersion entity_index_count=$indexCount",context)
                 }
                 opened = db
+                // Startup recovery for storage leaks left by earlier versions: the published
+                // generation is open and readable, so superseded generations are dead weight.
+                if (!pruned) { pruned = true; prune(selected()) }
             } catch(e: Exception) { db.close(); throw e }
+        }
+    }
+    /** Deletes superseded generations and their sidecars. Only ever called with an already
+     *  published, opened generation, so a failed or interrupted install can never remove the
+     *  last usable copy. Idempotent: a second call finds nothing to delete. */
+    private fun prune(activeName: String) {
+        val names = directory.listFiles().orEmpty().filter { it.isFile }.map { it.name }
+        CatalogueGenerations.obsolete(names, activeName, name).forEach { obsolete ->
+            runCatching {
+                File(directory, obsolete).delete()
+                // Room keeps one advisory lock file per database name in the cache directory.
+                File(appContext.cacheDir, "$obsolete.lck").delete()
+            }.onFailure { android.util.Log.w("LocalCatalogueStore", "Could not remove superseded generation", it) }
         }
     }
     private suspend fun <T> attempt(block: suspend () -> T): CatalogueAccess<T> = try {
@@ -77,7 +127,7 @@ class LocalCatalogueStore(
             val scope=personal.personalCatalogueDao().scope()?.scope.orEmpty()
             val indexedScope=db.dao().state("personal_scope")?.value
             require(indexedScope==null || indexedScope==scope){"Catalogue belongs to a different journal scope"}
-            block(CatalogueRepository(db))
+            block(CatalogueRepository(db, periods))
         } }
     }
     /** At most 128 journal-owned identities per call. Progress and copied records commit together.
@@ -97,7 +147,7 @@ class LocalCatalogueStore(
         val after = dao.state("copy_cursor")?.value.orEmpty()
         val rows = personal.personalCatalogueDao().identities(after, 128)
         db.withTransaction {
-            val repository = CatalogueRepository(db)
+            val repository = CatalogueRepository(db, periods)
             rows.forEach { identity ->
                 currentCoroutineContext().ensureActive()
                 val existing = dao.entity(identity.canonicalId)
@@ -152,12 +202,16 @@ class LocalCatalogueStore(
             val candidateName = "$name.${UUID.randomUUID()}"
             val candidateFile = File(directory, candidateName)
             directory.mkdirs()
-            CataloguePerformance.measure("catalogue_install_copy", "bytes=$expectedBytes") { source.inputStream().buffered(1024 * 1024).use { input ->
-                candidateFile.outputStream().buffered(1024 * 1024).use { output -> input.copyTo(output, 1024 * 1024) }
-            } }
-            val candidate = opener(candidateName)
+            // A failed or cancelled install must not leave a half-written generation behind:
+            // each aborted first-search attempt would otherwise keep a full-size catalogue copy
+            // and eventually make every later install fail on the storage reserve.
+            var candidate: CatalogueDatabase? = null
             try {
-                val sql = CataloguePerformance.measure("catalogue_candidate_open") { candidate.openHelper.writableDatabase }
+                CataloguePerformance.measure("catalogue_install_copy", "bytes=$expectedBytes") { source.inputStream().buffered(1024 * 1024).use { input ->
+                    candidateFile.outputStream().buffered(1024 * 1024).use { output -> input.copyTo(output, 1024 * 1024) }
+                } }
+                val db = opener(candidateName).also { candidate = it }
+                val sql = CataloguePerformance.measure("catalogue_candidate_open") { db.openHelper.writableDatabase }
                 require(sql.version == 1)
                 CataloguePerformance.measure("catalogue_integrity_check") { sql.query("PRAGMA integrity_check").use { check(it.moveToFirst() && it.getString(0) == "ok") } }
                 CataloguePerformance.measure("catalogue_foreign_key_check") { sql.query("PRAGMA foreign_key_check").use { check(!it.moveToFirst()) } }
@@ -178,16 +232,23 @@ class LocalCatalogueStore(
                         check(it.moveToFirst() && it.getString(0).contains("VIRTUAL TABLE", ignoreCase = true)) { "Catalogue alias FTS index is unavailable" }
                     }
                 }
-                while (!copyBatch(candidate)) currentCoroutineContext().ensureActive()
-                candidate.dao().state(CatalogueState("generation", UUID.randomUUID().toString()))
+                while (!copyBatch(db)) currentCoroutineContext().ensureActive()
+                db.dao().state(CatalogueState("generation", UUID.randomUUID().toString()))
                 val previous = opened
                 previous?.close()
                 opened = null
                 val stream = pointer.startWrite()
                 try { stream.write(candidateName.toByteArray(Charsets.UTF_8)); pointer.finishWrite(stream) }
                 catch (e: Exception) { pointer.failWrite(stream); throw e }
-                opened = candidate
-            } catch (e: Exception) { candidate.close(); throw e }
+                opened = db
+                // The candidate is validated and published: the replaced generation is obsolete.
+                prune(candidateName)
+            } catch (e: Throwable) {
+                runCatching { candidate?.close() }
+                candidateFile.delete()
+                android.util.Log.e("CatalogueInstall", "Candidate generation rejected", e)
+                throw e
+            }
         } }
     }
     private suspend fun <T> admitted(bytes:Long,write:suspend ()->T):T =
@@ -226,6 +287,7 @@ class LocalCatalogueStore(
                 try { stream.write(candidateName.toByteArray(Charsets.UTF_8)); pointer.finishWrite(stream) }
                 catch(e: Exception) { pointer.failWrite(stream); throw e }
                 opened?.close(); opened = candidate
+                prune(candidateName)
             } catch(e: Exception) { candidate.close(); throw e }
     }
     private suspend fun copyLedger(previous:CatalogueDatabase,candidate:CatalogueDatabase)=candidate.withTransaction {
