@@ -30,3 +30,8 @@ __pycache__/
 
 # Private Gould design references, never app resources or public commits.
 docs/design/gould-0.12/references/
+
+# Private owner device screenshots supplied as references for the Gould 1.0 UI fixes,
+# together with their archive. Kept on disk, never staged or distributed.
+/docs/app screens for fix/
+/docs/app screens for fix.zip

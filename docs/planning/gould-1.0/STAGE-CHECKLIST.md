@@ -152,7 +152,220 @@ Verification (executed 2026-11-29 on `patchofbugsbfr1.0`):
 - Not executed: `--rebuild-source` against the provenance-pinned MusicBrainz Core snapshot (not
   present on this host) and any device run.
 
+## Graphical search audit — reported "no results" investigation (2026-11-29)
+
+Purpose: the owner reported that graphical music search still returns no results after installing
+the newly built APK. This audit followed the production UI → repository → SQLite path end to end on
+a disposable emulator before changing anything.
+
+### Scope
+
+`DiscoverScreen.kt`, `DiscoverRepository.kt`, `LocalCatalogueStore.kt`, EN/CZ strings, and
+`CatalogueBundledSearchTest.kt`. No schema, migration, catalogue data, version or signing change.
+
+### Method and executed evidence (emulator `sdk_gphone64_x86_64`, API 37, disposable AVD)
+
+- Path traced: `EditorialSearchField` → `DiscoverSearchSession.query` → `LaunchedEffect` →
+  `DiscoverSearchLifecycle` → `DiscoverRepository.automaticSearch` → `local()` →
+  `LocalCatalogueStore.access` → `CatalogueSearchStore.searchPage` (FTS4 + keyset) → `rows` →
+  `CatalogueRow`; autocomplete separately via `suggestions()`.
+- Reproduced on a fresh install of the APK built from this tree: `Chopin` → 40 results
+  (`Fryderyk Chopin`, `Ballades`, …); `Beeth`, `BEETHOVEN`, `Moonlight`, `Dvorak`, `nocturne` →
+  40/40/30/2/40; `zzzzqqq` → 0 (`outcome=empty`); multi-word `Chopin Nocturne`, `Bach Goldberg`,
+  `Symphony No. 5`, `Nocturne Op. 9`, `Clair de lune` → 40 each; Czech app locale → 40 results.
+  Each run logged `phase=catalogue_local_result … outcome=ok result_count=N`.
+- Also verified an upgrade from the previously installed generation (bundled sha marker `43f7248c…`),
+  a from-scratch bundle install (decompress 1.8 s, install 6.5 s, landing 25 artists), and tapping a
+  suggestion → work detail with the composer credit.
+- **Not reproduced:** the reported "no results" could not be reproduced on this build in any of those
+  states. The exact device failure therefore remains unattributed; the owner's `adb logcat -s
+  GouldCataloguePerf:*` from the failing session is still required.
+- Latent defects found while tracing (each converts an unexpected failure into an empty-looking
+  screen, which is exactly the reported symptom shape):
+  - `DiscoverScreen` rendered both the error line **and** `discover_empty` for a failed search.
+  - Autocomplete swallowed every failure (`catch(_:Exception){emptyList()}` and
+    `suggestions()` mapping `Unavailable`/`Rejected` to `emptyList()`), so an unreadable catalogue
+    looked like "no suggestions".
+  - Killing the app during a first-search install left a 246 MB orphan in `cache/`
+    (`musicbrainz-core-catalogue.db`, measured on the emulator); cancellation during
+    `installGeneratedDatabase` left the partially copied generation file too.
+
+### Fixes
+
+- [x] A failed local search no longer shows the "no matches" message; the catalogue-specific
+  failure shows `discover_catalogue_unavailable` (EN/CZ) with Retry, other failures keep
+  `discover_error`.
+- [x] `suggestions()` throws `IllegalStateException`/`IllegalArgumentException` instead of returning
+  an empty list; the panel shows `discover_suggestions_unavailable` (EN/CZ) rather than "no
+  matching composers or works". Genuine zero-result queries are unchanged.
+- [x] `installGeneratedDatabase` deletes its candidate file on any failure or cancellation, so
+  aborted installs can no longer accumulate full-size generations until the storage reserve
+  refuses every later install.
+- [x] Regression test `typedQueriesAreCaseAndAccentInsensitive` on the bundled snapshot
+  (`chopin` = `CHOPIN`, `chop` finds Chopin, `dvořák` = `dvorak`).
+
+### Verification (executed 2026-11-29)
+
+- `./gradlew :app:testDebugUnitTest`: PASS — 365 tests, 52 classes, 0 failures, 0 skipped.
+- `./gradlew :app:lintDebug`: PASS.
+- `./gradlew :app:assembleDebug :app:assembleDebugAndroidTest`: PASS; APK
+  `app/build/outputs/apk/debug/app-debug.apk`, 175,625,205 bytes, SHA-256
+  `a2fef8042aab2bddd73cd89a319f777b61eaa1cf9a290203092c8700e5ff0720`.
+- Fresh emulator install of that APK + typed graphical search: results render (see method above).
+- `python3 scripts/check_curated_catalogue.py`: PASS; `check_publication_workflows.py`: PASS.
+- Not executed: instrumentation runtime (sources compiled only), physical Galaxy A55, and a visual
+  check of the new failure message (the failure state could not be held long enough on the emulator
+  because a missing/corrupt catalogue is repaired automatically).
+
+### Completion status
+
+Not complete as an end-to-end resolution of the owner's report: the current build searches correctly
+in every state tested here, so the device-specific cause is still unknown. The silent-failure paths
+found during the audit are fixed and covered by the JVM suite.
+
 ### Completion status
 
 Implementation and JVM-tier verification complete; the stage remains open for owner device
 acceptance of the themed popup surfaces and the picker.
+
+## Data integrity, backup restore, catalogue upgrade and storage audit — 2026-11-29
+
+Owner report: (A) weekly streak missing after export → clear data → import, (B) graphical search only
+worked after clearing app data on an in-place upgrade, (C) Android reported ~15 GB of Gould storage.
+
+### A — Weekly streak after restore
+
+- [x] Traced the lifecycle: `activity_settings.firstUseDay` is the history origin, week rows are derived from it, and the streak is computed by `ActivityDomain.evaluateWeeks`, never stored as a counter.
+- [x] Confirmed root cause: startup (`ActivityViewModel.init → refresh()`) inserts `activity_settings` with `firstUseDay = today` via `INSERT OR IGNORE`, so restoring a backup could never replace the destination origin; the imported origin was silently discarded, `evaluateWeeks` saw an empty history and reported 0/1.
+- [x] Second defect: the destination week row kept `beta = 1` for the current week, so the restored week stayed neutral and never counted.
+- [x] Restore now merges the origin to the **earliest** of destination and backup (`restoreActivityOrigin`), anchors pre-Activity backups to the earliest restored practice day (`anchorActivityOrigin`), and clears stale `beta` on every non-origin week (`settleBetaWeek`) without deleting destination rows.
+- [x] User rows keep the existing `INSERT OR IGNORE` union semantics; destination data remains untouched (`previous = exportSnapshot()` unchanged).
+- [x] COSMETIC grant validation now requires ownership only when `acknowledgedAt > 0`, so a legitimate grant in an older backup no longer aborts the restore.
+- [x] New instrumentation suite `WeeklyStreakRestoreTest` covers: export → clear → import; multiple consecutive active weeks; interrupted streak; Monday boundary; backup without activity section; import into an installation with existing history; repeated import without duplicates.
+
+### B — Catalogue upgrade and recovery
+
+- [x] Confirmed root cause: `isBundledRevisionInstalled` accepted a generation from the pin alone. A generation that publishes `musicbrainz_core_sha256` but serves no active entities was treated as installed, so the app never replaced it with the bundled catalogue → empty graphical search until the user cleared data (which deleted the pin as well).
+- [x] Second contributor: obsolete generations were never deleted, so `usage().databaseBytes` inflated toward the 8 GiB admission budget and could refuse the reinstall that would have repaired the state.
+- [x] `isBundledRevisionInstalled` now requires the pin **and** `activeEntityCount() > 0` (`CatalogueDatabase`/`CatalogueRepository`).
+- [x] Interruption safety: the staged `cache/musicbrainz-core-catalogue.db` is deleted at the start of every install pass, so a partial decompression can never be adopted or left behind.
+- [x] `LocalCatalogueStore.open()` runs a once-per-process recovery prune, and publication/rebuild prune after a validated publish, always under the store lock.
+
+### C — Storage
+
+- [x] Measured the damaged upgrade state on emulator-5586: `databases` 566,296 KB holding two 273,305,600-byte generations (`42513fb2…` active, `eaa18d1f…` obsolete) and `cache` 59,136 KB holding a 59,768,832-byte partial staged copy.
+- [x] Confirmed the code paths: `installGeneratedDatabase`/`rebuildGeneration` only republished the pointer; nothing removed the previous generation, so every reinstall added ~267 MB permanently.
+- [x] `CatalogueGenerations.obsolete`/`prune` collects only `<base>.<uuid>` generation files (and their `-shm`/`-wal` sidecars) whose UUID is not the active one; the bare `<base>`, `.current`, `.current.bak`, `opus.db`, backups and media are never candidates.
+- [x] Combined workflow measured (see below): cleanup removed the obsolete generation and the partial staged file, storage returned to a constant ~268 MB and stayed there across repeated launches.
+
+### Verification executed
+
+- [x] Fresh install (Scenario D): one generation, `databases` 268,248 KB, `cache` 80 KB; typed graphical search rendered 25 artist results.
+- [x] In-place upgrade over existing data (Scenario A/B): reinstalled the APK over the initialised catalogue; 0 `bundle_decompress` events, search rendered 25 results in 528 ms, storage 268,260 KB.
+- [x] Interrupted install (Scenario C): deleted the pin, killed the app ~1 s into the install (`cache` 60,500 KB, partial 61,865,984 bytes, previous generation intact); next launch removed the partial file, published a new generation, pruned the old one and searched successfully (25 results); `cache` 80 KB, `databases` 268,256 KB.
+- [x] Repeated startup (Scenario E): three consecutive launches produced 0 `bundle_decompress` events and no storage change.
+- [ ] Scenario A with the previous production-signed release APK was not run: that APK is signed by the production certificate and cannot be installed over a debug build on the same emulator. The in-place upgrade was exercised with successive debug builds instead.
+- [ ] ~15 GB could not be reproduced: the emulator `/data` has ~7.9 GB free. The measured per-event growth is ~267 MB (obsolete generation) and up to ~267 MB (partial staged copy), i.e. 15 GB ≈ 55–59 leaked events; this is an arithmetic reconstruction, not an observed total.
+
+See the final audit report for the complete measurement tables and the remaining unverified scenarios.
+
+### Combined data-preservation check (emulator-5586)
+
+Forced a full catalogue reinstall (deleted the pin, relaunched, opened Catalog) with a backup file
+present in `files/personal-backups` and compared before/after:
+
+- `databases/opus.db` SHA-256 `b5f41308…db0e` — identical.
+- `files/personal-backups/keepme.json` SHA-256 `0ce0d72d…9216` — identical.
+- `files/` tree and `opus.db-wal` size (399,672 bytes) — identical.
+- Exactly one catalogue generation remained (`7d518f58…`); the previous one was pruned; `cache` held no staged copy.
+
+Catalogue publication and pruning therefore never touch the journal database, its WAL, or user files.
+
+### Verification executed (final artifact)
+
+- `./gradlew clean assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug --no-daemon --max-workers=1`: BUILD SUCCESSFUL (2 m 36 s), exit 0.
+- JVM unit tests: 369 tests / 53 classes / 0 failures / 0 skipped. Lint: 0 errors, 211 warnings (no new error-severity issues).
+- Static checks, all exit 0: `check_curated_catalogue`, `check_musicbrainz_catalogue`, `check_localization`, `check_migrations`, `check_admin_retirement`, `check_publication_workflows`, `check_backup_fixtures`, `check_history_paging`, `check_agent_policy`.
+- Instrumentation on emulator-5586 with the final APKs: `WeeklyStreakRestoreTest` OK (7), `CatalogueBundleInstallerTest` OK (3), `Stage4StorageAdmissionTest` OK (1), `ActivityRepositoryTest` OK (16), `ActivityMigrationTest` OK (1), `Stage3aBackupTest` OK (2), `Stage7aCatalogueBootstrapTest` OK (1).
+- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`, 171,990,414 bytes, SHA-256 `3b249f8762be74e6cf739e59a5f02c2511d477bfd6ea23d754cc89cb119b6e5e`.
+- Known pre-existing failure, not introduced here: `Stage3bBackupTest#fullV5PreservesIdentitiesJournalRawArchivesAndAllowlistedPreferences` fails at line 56 because the fixture stores journal JSON keys in a different order than the export produces; a field-by-field comparison showed identical values and lengths (e.g. `catalog_composers` 80 bytes both sides) and the export/serialisation path is untouched by this change.
+
+### Completion status
+
+A and C: root cause identified, fixed, and verified at JVM, instrumentation and emulator level. B: root
+cause identified and fixed, with fresh install, in-place upgrade, interrupted install and repeated
+startup all verified on the emulator. The exact 15 GB total was not reproduced (emulator storage
+limit); per-event growth is measured at ~267 MB and the arithmetic reconstruction is documented.
+
+## Gould 1.0 permanent theme ownership, shared Day streak and backup round-trip — 2026-11-30
+
+### Stage purpose
+
+Repair the two failing `ThemeUnlockBackupTest` cases, prove that earned theme ownership survives a
+streak reset and a portable export → import into another installation, and close the Day-streak
+threshold boundary coverage (11 / 31 / 51) that the owner-confirmed rules require.
+
+### Scope
+
+Test-only: `app/src/androidTest/java/com/opus/piano/ThemeUnlockBackupTest.kt` and
+`activity-domain/src/commonTest/.../DayStreakAndThemesTest.kt`, plus this checklist and a preserved
+instrumentation result under `docs/planning/gould-1.0/results/`. No production source, schema,
+migration, version, signing or release change; nothing was committed, pushed, merged or tagged.
+
+### Failures and root causes (both original failures)
+
+- [x] **`portableBackupCarriesUnlockOwnershipIntoAnotherInstallation`** — `expected:<[Gold, Slate,
+  Olive]> but was:<[Gold]>`. Root cause: the test helper built preference files as
+  `"$prefix-<uuid>-goldberg-appearance"` while production resolves `namespace +
+  "goldberg-appearance"`, i.e. `theme-src-<uuid>goldberg-appearance`. The snapshot therefore read a
+  different, empty `SharedPreferences` file (default `Appearance`, Gold only) and wrote a target file
+  the assertion never read. Fixed in the test by mirroring the production concatenation
+  (`appearancePrefsFor(namespace)`) and adopting the trailing-dash namespace convention already used
+  by every other portable-prefs suite (`stage3b-$id-`, `stage4-link-source-$key-`, …). Production
+  naming and the assertions themselves were not weakened.
+- [x] **`repositoryPublishesTheSharedDayStreakForThemeOwnership`** — `expected:<10> but was:<11>`.
+  Root cause: the fixture records activity on 2026-11-07 … 2026-11-16 and evaluates on 2026-11-18, so
+  2026-11-17 is an inactive day inside the still-open, still-achievable week 2026-11-16 … 2026-11-22
+  (default goal 3 sessions, 1 session recorded, 6 days left → 7 ≥ 3). The owner-confirmed rule credits
+  exactly that day: `DayStreakAndThemesTest.dayOffDoesNotInterruptAnAchievableOpenWeek` asserts 7
+  completed days + 3 open-week idle days = 10, and `goalAchievedEarlyNeedsNoFurtherActivityThatWeek`
+  asserts the run advances 3 → 4 → 5 → 6 across Day Off days. So 10 activity days + 1 credited Day Off
+  = 11, with today (11-18) not credited because it carries no activity. The expectation and its
+  inaccurate comment (it claimed "goal 7"; `initialize()` creates the default goal of 3) were corrected
+  to 11; no domain logic, product rule or assertion was relaxed.
+
+### Tasks
+
+- [x] Inspect Git status and preserve every pre-existing modification; no restart or discard of prior work.
+- [x] Fix the portable-backup preferences namespace mismatch in `ThemeUnlockBackupTest`.
+- [x] Correct the shared-streak expectation to the owner-confirmed value of 11 with a trace comment.
+- [x] Verify permanent ownership: earn at 10/30, drop the streak to 3, Gold/Slate/Olive stay owned, Rose stays locked.
+- [x] Verify the portable round-trip: seeded `unlockedThemes` and `accent` land in the destination installation.
+- [x] Add threshold boundary tests for 11 / 31 / 51 (9/10, 29/30, 49/50 were already asserted).
+- [x] Rerun the affected instrumentation suites on the disposable emulator.
+- [ ] Owner physical-device acceptance of theme selection and backup/restore (not performed by an agent).
+
+### Verification (executed 2026-11-30 on `patchofbugsbfr1.0` @ `2770160-dirty`)
+
+- `./gradlew :activity-domain:jvmTest`: PASS — `DayStreakAndThemesTest` 21 tests including the new
+  `oneDayAboveEachThresholdKeepsEveryEarnedThemeUnlocked`; module total 52 tests / 4 classes / 0 failures.
+- `./scripts/verify-fast.sh`: FAST PASS in 8 s (audit line appended to the script's default
+  `docs/planning/gould-0.15/verification-audit.jsonl`).
+- `./scripts/verify-release.sh`: RELEASE PASS in 63 s — mandatory policy command (clean
+  `assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug --no-daemon --max-workers=1`)
+  plus all seven mandatory policy checks.
+- JVM suite: **375 tests / 54 classes / 0 failures / 0 errors / 0 skipped**.
+- Instrumentation on emulator-5586 (AVD `gould014-api37-gapi`, API 37), rerun against the APKs
+  produced by the RELEASE gate: `ThemeUnlockBackupTest` 4/4, `WeeklyGoalBackupTest` 5/5,
+  `WeeklyStreakRestoreTest` 7/7, `ActivityRepositoryTest` 16/16 — **32 tests, 0 failures, 0 errors,
+  0 skipped**. Raw result: `docs/planning/gould-1.0/results/theme-unlock-instrumentation-2026-11-30.xml`.
+- Debug APK after the RELEASE gate: `app/build/outputs/apk/debug/app-debug.apk`, 172,007,730 bytes,
+  SHA-256 `c0be85cf79fb34f770165db4fa981346697ec472678e70615862a9522d08fed5`.
+- `git diff --check`: PASS.
+- Not executed: signing/artifact/upgrade release gates, physical Galaxy A55, and any visual acceptance.
+
+### Completion status
+
+Both original failures are fixed at their root causes and the affected suites pass on the emulator;
+threshold boundary coverage for 11/31/51 is in place. Host verification (FAST, RELEASE, JVM,
+instrumentation) is complete for this change; owner device acceptance remains open.
