@@ -100,6 +100,12 @@ fun widgetPractice(live: PracticeState?, durable: PracticeState?, unreadable: Bo
     return WidgetPractice(mode, if (free) "" else part!!.title.take(500), free)
 }
 
+/** A weekly widget may only label a week that is still the current week. A snapshot from a
+ *  finished week is kept for its numbers until the worker refreshes, but presenting its Monday as
+ *  "this week" (the reported "Week from 16 November" on 29 November) is never allowed. */
+fun widgetCurrentMonday(snapshotMonday: LocalDate, today: LocalDate): LocalDate? =
+    snapshotMonday.takeIf { widgetMonday(today) == it }
+
 fun widgetSnapshotStale(generatedAt: Long, now: Long, monday: LocalDate, today: LocalDate, zone: String, currentZone: ZoneId): Boolean =
     generatedAt <= 0 || generatedAt > now || now - generatedAt > 6 * 60 * 60 * 1000L ||
         monday != widgetMonday(today) || zone != currentZone.id

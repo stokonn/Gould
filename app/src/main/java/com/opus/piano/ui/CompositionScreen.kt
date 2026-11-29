@@ -18,11 +18,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.data.*
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun CompositionScreen(workId: String?, pieceId: Long?, catalogModel: CatalogViewModel, experience: ExperienceViewModel,
-    library: LibraryState, model: OpusViewModel, back: () -> Unit, composerPage: (String) -> Unit, recordingsPage: (String) -> Unit, history: (Long?, String?) -> Unit, practice: (Piece) -> Unit) {
+@Composable fun CompositionScreen(workId: String?, pieceId: Long?, catalogModel: CatalogViewModel,
+    library: LibraryState, model: OpusViewModel, back: () -> Unit, composerPage: (String) -> Unit, history: (Long?, String?) -> Unit, practice: (Piece) -> Unit) {
     val snapshot by catalogModel.snapshot.collectAsStateWithLifecycle()
     val page by catalogModel.work.collectAsStateWithLifecycle()
-    val recordings by experience.recordings.collectAsStateWithLifecycle()
     val adding by catalogModel.adding.collectAsStateWithLifecycle()
     val personal = library.pieces.firstOrNull { if (pieceId != null) it.id == pieceId else it.catalogWorkId == workId }
     val sourceId = workId ?: personal?.catalogWorkId
@@ -31,7 +30,6 @@ import com.opus.piano.data.*
     val title = if (pieceId != null) personal?.title ?: work?.title else work?.title ?: personal?.title
     val composerName = if (pieceId != null) personal?.composer ?: composer?.name.orEmpty() else composer?.name ?: personal?.composer.orEmpty()
     val key = sourceId?.let { "catalog:$it" } ?: pieceId?.let { "piece:$it" }
-    var studyExpanded by rememberSaveable { mutableStateOf(false) }
     var editor by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(sourceId) { if (pieceId == null) sourceId?.let { catalogModel.loadWork(it) } }
     val sessions=remember(library.sessions,library.parts,library.links,personal,sourceId) { PracticeInsights.forPiece(library.sessions,library.parts,personal?.id,sourceId,library.links) }
@@ -96,11 +94,6 @@ import com.opus.piano.data.*
                         JournalTextButton(onClick = { history(personal?.id, sourceId) }) { Text(L.s(R.string.msg_practice_history_76e7)) }
                     }
                 }
-            }
-            if(key!=null)item {EditorialDisclosure(L.s(R.string.msg_sources_study_bfcb),studyExpanded,{studyExpanded=!studyExpanded})}
-            if(key!=null && studyExpanded)item {
-                Text(L.s(R.string.msg_no_verified_movement_list_is_supplied_by_the_d571),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                ListenAndStudy(key,composerName,title,work?.catalogLabel.orEmpty(),recordings.filter {it.workKey==key},recordingsPage)
             }
             if(composer!=null || sourceId!=null)item { EditorialSectionHeader(L.s(R.string.stage7a_sources_references)) }
             if (composer != null) item { JournalTextButton(onClick = { composerPage(composer.id) }) { Text(L.s(R.string.msg_explore_composer_e4ca)) } }

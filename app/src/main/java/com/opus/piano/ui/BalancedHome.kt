@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -61,11 +62,15 @@ import java.time.*
                 }
                 JournalCard(Modifier.weight(1f).fillMaxHeight()) {
                     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {Icon(Icons.Outlined.LocalFireDepartment,null,Modifier.size(20.dp),tint=MaterialTheme.colorScheme.primary);Text(L.s(R.string.activity_current_streak),style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=TextOverflow.Ellipsis)}
-                    Text(L.quantity(R.plurals.activity_week_streak,activityState.snapshot?.currentWeeklyStreak ?: 0),style=MaterialTheme.typography.headlineMedium.copy(fontFamily=MaterialTheme.typography.bodyLarge.fontFamily,fontFeatureSettings="tnum"),maxLines=2,overflow=TextOverflow.Ellipsis)
+                    Box(Modifier.fillMaxWidth().heightIn(min=48.dp),contentAlignment=Alignment.Center) {
+                        Text(java.text.NumberFormat.getIntegerInstance(L.locale).format(activityState.snapshot?.currentWeeklyStreak ?: 0),Modifier.fillMaxWidth(),style=MaterialTheme.typography.headlineMedium.copy(fontFamily=MaterialTheme.typography.bodyLarge.fontFamily,fontFeatureSettings="tnum"),maxLines=1,textAlign=TextAlign.Center)
+                    }
                 }
                 JournalCard(Modifier.weight(1f).fillMaxHeight()) {
                     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {Icon(Icons.Outlined.LocalFireDepartment,null,Modifier.size(20.dp),tint=MaterialTheme.colorScheme.primary);Text(L.s(R.string.activity_daily_streak),style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=TextOverflow.Ellipsis)}
-                    Text(L.quantity(R.plurals.days_count,activityState.snapshot?.dailyStreak ?: 0),style=MaterialTheme.typography.headlineMedium.copy(fontFamily=MaterialTheme.typography.bodyLarge.fontFamily,fontFeatureSettings="tnum"),maxLines=2,overflow=TextOverflow.Ellipsis)
+                    Box(Modifier.fillMaxWidth().heightIn(min=48.dp),contentAlignment=Alignment.Center) {
+                        Text(java.text.NumberFormat.getIntegerInstance(L.locale).format(activityState.snapshot?.dailyStreak ?: 0),Modifier.fillMaxWidth(),style=MaterialTheme.typography.headlineMedium.copy(fontFamily=MaterialTheme.typography.bodyLarge.fontFamily,fontFeatureSettings="tnum"),maxLines=1,textAlign=TextAlign.Center)
+                    }
                 }
             }
             JournalCard {WeeklyJournalChart(activityState.snapshot?.recentDailyDurationMillis,library.sessions,today,history)}

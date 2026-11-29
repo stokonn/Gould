@@ -162,6 +162,14 @@ class WidgetProjectionTest {
         )
     }
 
+    @Test fun weeklyWidgetNeverLabelsAFinishedWeekAsTheCurrentOne() {
+        val today = LocalDate.parse("2026-11-29") // Sunday, current week starts 23 November
+        assertEquals(LocalDate.parse("2026-11-23"), widgetCurrentMonday(LocalDate.parse("2026-11-23"), today))
+        // The reported defect: on 29 November the widget still said "Week of 16 November".
+        assertNull(widgetCurrentMonday(LocalDate.parse("2026-11-16"), today))
+        assertNull(widgetCurrentMonday(LocalDate.parse("2026-11-30"), today))
+    }
+
     @Test fun practiceJustAfterMidnightBelongsToTheNewEuropePragueWeek() {
         // 00:30 Europe/Prague on Monday is still Sunday 23:30 in UTC.
         val instant = LocalDate.parse("2026-11-23").atTime(0, 30).atZone(prague).toInstant().toEpochMilli()

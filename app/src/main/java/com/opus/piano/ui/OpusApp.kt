@@ -186,7 +186,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 composable(Routes.CATALOG) { CatalogScreen(catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("catalog/work/$it") }, { nav.navigate("piece/$it") },profile=profile) }
                 composable(Routes.CATALOG_COMPOSER) { route -> ComposerScreen(route.arguments?.getString("id").orEmpty(), catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/work/$it") },identity=profile) }
                 composable(Routes.CATALOG_WORK) { route ->
-                    CompositionScreen(route.arguments?.getString("id"), null, catalog, experience, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("recordings/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(route.arguments?.getString("id"), null, catalog, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }
@@ -194,7 +194,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     }
                 }
                 composable(Routes.PIECE) { route ->
-                    CompositionScreen(null, route.arguments?.getString("id")?.toLongOrNull(), catalog, experience, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { nav.navigate("recordings/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(null, route.arguments?.getString("id")?.toLongOrNull(), catalog, library, model, { nav.popBackStack() }, { nav.navigate("catalog/composer/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }

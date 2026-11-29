@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { it?.let(profile::export) }
     val restore = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(profile::inspect) }
     val usage by profile.cacheUsage.collectAsStateWithLifecycle()
+    var discoverHistoryOn by remember { mutableStateOf(app.discoverHistory.enabled) }
     LaunchedEffect(Unit) { profile.measureCache() }
     replaceIdentity?.let {kind -> AlertDialog(onDismissRequest={replaceIdentity=null},title={Text(L.s(if(kind=="name") R.string.ui010_google_name else R.string.ui010_google_photo))},text={Text(L.s(R.string.ui010_identity_confirm))},confirmButton={JournalTextButton(onClick={if(kind=="name") profile.useGoogleName() else profile.replaceGooglePhoto();replaceIdentity=null}) {Text(L.s(R.string.ui010_apply))}},dismissButton={JournalTextButton(onClick={replaceIdentity=null}) {Text(L.s(R.string.ui010_keep_local))}})}
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -161,6 +162,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             }
         }
 
+        item { Panel {
+            SectionTitle(L.s(R.string.discover_history))
+            SettingsRow(L.s(R.string.discover_history),action={discoverHistoryOn=!discoverHistoryOn;scope.launch {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){app.discoverHistory.enabled(discoverHistoryOn)}
+            }},trailing={Switch(discoverHistoryOn,{value->discoverHistoryOn=value;scope.launch {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){app.discoverHistory.enabled(value)}
+            }},modifier=Modifier.semantics {contentDescription=L.s(R.string.discover_history)})})
+            Text(L.s(R.string.stage7a_recently_viewed),style=MaterialTheme.typography.bodySmall)
+            if(discoverHistoryOn) JournalSecondaryButton(onClick={scope.launch {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){app.discoverHistory.clear()}
+            }}) {Text(L.s(R.string.discover_clear_history))}
+        } }
         item { Panel {
             SectionTitle(L.s(R.string.msg_cache_management_d246))
             Text(usage?.let { L.s(R.string.msg_disposable_downloads_1f_mib_0ce1).format(it / 1048576.0) } ?: L.s(R.string.msg_measuring_downloaded_cache_2599))

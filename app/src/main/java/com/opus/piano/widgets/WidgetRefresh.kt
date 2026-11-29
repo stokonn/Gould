@@ -47,6 +47,10 @@ object WidgetRefresh {
         app.currentPracticeForWidgets()?.let { watchPractice(app, it) }
         val periodic = PeriodicWorkRequestBuilder<WidgetRefreshWorker>(6, TimeUnit.HOURS).addTag(TAG).build()
         WorkManager.getInstance(applicationContext).enqueueUniquePeriodicWork("gould-widget-periodic", ExistingPeriodicWorkPolicy.KEEP, periodic)
+        // Every app start re-arms the Monday/midnight refresh. Previously only a successful
+        // worker scheduled it, so a widget whose worker was throttled or killed could keep
+        // showing last week's "Week of <older Monday>" indefinitely.
+        rollover(applicationContext)
     }
     @Synchronized fun watchPractice(app: AppContainer, coordinator: PracticeCoordinator) {
         val context = app.context
@@ -66,6 +70,7 @@ object WidgetRefresh {
         WorkManager.getInstance(context).enqueueUniqueWork("gould-widget-refresh", ExistingWorkPolicy.REPLACE, work)
     }
     fun rollover(context: Context, now: ZonedDateTime = ZonedDateTime.now()) {
+        if (!installed(context)) return
         val next = widgetNextMidnight(now)
         val work = OneTimeWorkRequestBuilder<WidgetRefreshWorker>()
             .setInitialDelay(Duration.between(now, next).toMillis().coerceAtLeast(1), TimeUnit.MILLISECONDS).addTag(TAG).build()

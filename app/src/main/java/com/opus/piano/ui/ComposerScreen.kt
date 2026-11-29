@@ -36,8 +36,12 @@ import kotlinx.coroutines.launch
     val snapshot by model.snapshot.collectAsStateWithLifecycle()
     val page by model.composer.collectAsStateWithLifecycle()
     val adding by model.adding.collectAsStateWithLifecycle()
-    val composer = snapshot.composers.firstOrNull { it.id == id }
-    val works = remember(snapshot.works, id) { snapshot.works.filter { it.composerId == id } }
+    // A favourite/session may still point at a collapsed legacy row; resolve it to the canonical
+    // composer and include every collapsed ID's works so no legitimate relationship is hidden.
+    val composerId = snapshot.resolveComposerId(id)
+    val composerGroup = remember(snapshot.composerAliases, composerId) { snapshot.composerGroup(composerId) }
+    val composer = snapshot.composers.firstOrNull { it.id == composerId }
+    val works = remember(snapshot.works, composerGroup) { snapshot.works.filter { it.composerId in composerGroup } }
     val featured = remember(works) { works.filter { it.popular || it.recommended }.take(3) }
     val scope=rememberCoroutineScope()
     var tab by rememberSaveable(id) { mutableIntStateOf(0) }
@@ -47,10 +51,10 @@ import kotlinx.coroutines.launch
     var collection by rememberSaveable(id) { mutableStateOf("All") }
     var sort by rememberSaveable(id) { mutableStateOf("az") }
     var limit by rememberSaveable(id, query, genre, collection, sort) { mutableIntStateOf(40) }
-    val profile = page.takeIf { it.id == id }?.profile
+    val profile = page.takeIf { it.id == composerId }?.profile
     val personal = remember(library.pieces, composer, snapshot) { if (composer == null) emptyList() else library.pieces.filter { pieceComposerMatches(it, composer, snapshot) } }
     val linked = remember(personal, works, composer) { if (composer == null) emptySet() else works.filter { alreadyAdded(it, composer, personal) }.map { it.id }.toSet() }
-    val time = remember(library.sessions, library.parts, personal, snapshot, id) { attributedSessions(library.sessions, library.parts).filter { s -> if (s.composerId != null) s.composerId == id else sessionComposerId(s, library.pieces, snapshot) == id || s.pieceId in personal.map { p -> p.id } }.sumOf { it.durationMillis } }
+    val time = remember(library.sessions, library.parts, personal, snapshot, composerGroup) { attributedSessions(library.sessions, library.parts).filter { s -> if (s.composerId != null) s.composerId in composerGroup else (sessionComposerId(s, library.pieces, snapshot)?.let { it in composerGroup } == true) || s.pieceId in personal.map { p -> p.id } }.sumOf { it.durationMillis } }
     val matches = remember(works, query, genre, collection, sort, linked) {
         val tokens = catalogText(query).split(' ').filter { it.isNotBlank() }
         val found = works.filter { w -> tokens.all { catalogText("${w.title} ${w.catalogLabel} ${w.subtitle}").contains(it) } &&
@@ -61,19 +65,19 @@ import kotlinx.coroutines.launch
             else -> found.sortedWith(compareBy<CatalogWork>({ catalogText(it.title) }, { it.id }))
         }
     }
-    LaunchedEffect(id) { model.loadComposer(id) }
+    LaunchedEffect(composerId) { model.loadComposer(composerId) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(JournalSpace.medium)) {
         item { CatalogBack(L.s(R.string.msg_the_composer_s_archive_2190), back) }
-        if (composer == null) item { CatalogFeedback(L.s(R.string.composer_unavailable)) { model.loadComposer(id, true) } }
+        if (composer == null) item { CatalogFeedback(L.s(R.string.composer_unavailable)) { model.loadComposer(composerId, true) } }
         else {
             item {
-                ArtistHeroHeader(composer, profile?.portrait, model.repository, favorites.any { it.composerId == id }) { identity.favoriteComposer(id, !favorites.any { it.composerId == id }) }
+                ArtistHeroHeader(composer, profile?.portrait, model.repository, favorites.any { it.composerId == composerId }) { identity.favoriteComposer(composerId, !favorites.any { it.composerId == composerId }) }
             }
             item {
                 val app=androidx.compose.ui.platform.LocalContext.current.appContainer
                 val allowed by app.media.cellular.collectAsStateWithLifecycle()
-                JournalTextButton(onClick={if(app.media.allowed()) model.loadComposer(id,true,download=true) else model.repository.let { app.practice.notice.value=L.s(R.string.media_consent_needed) }}) {Text(L.s(if(profile?.portrait!=null || !profile?.text.isNullOrBlank()) R.string.refresh_supplement else R.string.download_supplement))}
-                if(profile?.portrait!=null || !profile?.text.isNullOrBlank()) JournalTextButton(onClick={scope.launch {try {model.repository.removeSupplement(id);model.loadComposer(id)} catch(c:CancellationException) {throw c} catch(_:Exception) {app.practice.notice.value=L.s(R.string.media_remove_failed)}}}) {Text(L.s(R.string.remove_supplement))}
+                JournalTextButton(onClick={if(app.media.allowed()) model.loadComposer(composerId,true,download=true) else model.repository.let { app.practice.notice.value=L.s(R.string.media_consent_needed) }}) {Text(L.s(if(profile?.portrait!=null || !profile?.text.isNullOrBlank()) R.string.refresh_supplement else R.string.download_supplement))}
+                if(profile?.portrait!=null || !profile?.text.isNullOrBlank()) JournalTextButton(onClick={scope.launch {try {model.repository.removeSupplement(composerId);model.loadComposer(composerId)} catch(c:CancellationException) {throw c} catch(_:Exception) {app.practice.notice.value=L.s(R.string.media_remove_failed)}}}) {Text(L.s(R.string.remove_supplement))}
                 if(page.profileLoading) {LinearProgressIndicator(Modifier.fillMaxWidth());JournalTextButton(onClick=model::cancelSupplement) {Text(L.s(R.string.msg_cancel_77df))}}
             }
             // Stage 7A refinement: ScrollableTabRow gives each tab its intrinsic width so
@@ -139,12 +143,12 @@ import kotlinx.coroutines.launch
                         profile?.origin?.takeIf { it.isNotBlank() }?.let { Text(L.s(R.string.msg_birthplace_citizenship_it_4edb, (it))) }
                     } }
                     item { ProfileCredits(profile) }
-                    item { CacheCaption(page.fetchedAt); JournalTextButton(onClick = { model.loadComposer(id, true) }) { Text(L.s(R.string.msg_refresh_composer_1c6b)) } }
+                    item { CacheCaption(page.fetchedAt); JournalTextButton(onClick = { model.loadComposer(composerId, true) }) { Text(L.s(R.string.msg_refresh_composer_1c6b)) } }
                 }
             }
-            page.error?.let { message -> item { CatalogFeedback(message) { model.loadComposer(id, true) } } }
-            page.profileError?.let { message -> item { CatalogFeedback(message) { model.loadComposer(id, true) } } }
-            page.warning?.let { message -> item { CatalogFeedback(message) { model.loadComposer(id, true) } } }
+            page.error?.let { message -> item { CatalogFeedback(message) { model.loadComposer(composerId, true) } } }
+            page.profileError?.let { message -> item { CatalogFeedback(message) { model.loadComposer(composerId, true) } } }
+            page.warning?.let { message -> item { CatalogFeedback(message) { model.loadComposer(composerId, true) } } }
         }
     }
 }
