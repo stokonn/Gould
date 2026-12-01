@@ -25,7 +25,7 @@ class Stage4StorageAdmissionTest {
         try {
             journal.dao().save(Piece(id=41,title="Private preserved work",composer="Private author",notes="Unchanged notes"))
             assertTrue(store.initialize() is CatalogueAccess.Available)
-            assertTrue(store.access {it.add(CatalogueEntity(key,"work","Authored accepted work"),CatalogueWork(key))} is CatalogueAccess.Available)
+            assertTrue(store.access {it.add(CatalogueEntity(id=key, kind="work", title="Authored accepted work"),CatalogueWork(0))} is CatalogueAccess.Available)
             val before=generations();val opened=opens
             permitted=false
             assertTrue(store.initialize() is CatalogueAccess.Rejected)

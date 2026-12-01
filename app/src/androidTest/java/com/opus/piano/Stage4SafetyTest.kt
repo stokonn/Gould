@@ -18,7 +18,7 @@ class Stage4SafetyTest {
     private val context=InstrumentationRegistry.getInstrumentation().targetContext
     private fun id()=UUID.randomUUID().toString()
     private fun detail(kind:String="work",title:String="Authored work"):DiscoverDetail {
-        val key=id();return DiscoverDetail(CatalogueEntity(key,kind,title),listOf(CatalogueExternalIdentity("musicbrainz","work",id(),key,"authored fixture","reviewed")),emptyList(),emptyList())
+        val key=id();return DiscoverDetail(CatalogueEntity(id=key, kind=kind, title=title),listOf(CatalogueExternalIdentity("musicbrainz","work",id(),key,"authored fixture","reviewed")),emptyList(),emptyList())
     }
     @Test fun groupedPartsSnapshotAndExplicitSeparateEntriesNeverCreatePracticeCredit()=runBlocking {
         val db=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).addCallback(PersonalCatalogueBridge.callback).build()
@@ -54,7 +54,7 @@ class Stage4SafetyTest {
         val public=CatalogueDatabase.builder(context,publicName).build()
         try {
             val work=detail()
-            CatalogueRepository(public).add(work.entity,CatalogueWork(work.entity.id))
+            CatalogueRepository(public).add(work.entity,CatalogueWork(0))
             val linked=CatalogueRepertoire(personal).add(work).single()
             assertTrue(linked.created)
             personal.dao().delete(requireNotNull(personal.dao().piece(linked.pieceId)))
@@ -107,7 +107,7 @@ class Stage4SafetyTest {
     @Test fun correctionExportContainsOnlyCatalogueEvidenceAndRemainsUnsubmitted() {
         val source=CatalogueSource(id(),"fixture","work:1","revision","a".repeat(64),"2026-10-18T00:00:00Z","https://example.invalid/work/1")
         val rights=CatalogueRights(id(),"CC0-1.0","https://creativecommons.org/publicdomain/zero/1.0/","Authored fixture","approved")
-        val entity=detail();val row=CatalogueAssertion(id(),entity.entity.id,"catalogue_number","{\"value\":\"Op. 1\",\"language\":\"und\"}",source.id,rights.id,true)
+        val entity=detail();val row=CatalogueAssertion(id(),0L,"catalogue_number","{\"value\":\"Op. 1\",\"language\":\"und\"}",source.id,rights.id,true)
         val record=entity.copy(assertions=listOf(SourcedAssertion(row,source,rights)))
         val json=JSONObject(CataloguePresentation.correction(record,"catalogue_number","Op. 2","Authored conflicting evidence"))
         assertEquals("local_unsubmitted",json.getString("status"));assertFalse(json.has("journal"));assertFalse(json.has("profile"));assertEquals(source.payloadSha256,json.getJSONArray("assertions").getJSONObject(0).getString("sha256"))

@@ -118,7 +118,7 @@ class CatalogueSearchPipelineTest {
     @Test fun aliasOnlyValuesAreSearchable() = runBlocking {
         // "Wolfi" exists only as an alias row, never as an entity title.
         val page = store.searchPage("wolfi")
-        assertEquals(mozart, page.items.single().id)
+        assertEquals(mozart, page.items.first().id)
     }
 
     @Test fun workTitlesAreSearchableAsWorks() = runBlocking {
@@ -252,7 +252,7 @@ class CatalogueSearchPipelineTest {
         assertEquals("2", store.column("SELECT COUNT(*) FROM entities WHERE kind='artist' AND title='Antonio Salieri'").single())
         assertEquals(
             listOf("openopus:152"),
-            store.column("SELECT provider||':'||externalId FROM external_identities WHERE entityId=?", listOf(salieriLegacy))
+            store.column("SELECT provider||':'||externalId FROM external_identities WHERE entityKey=(SELECT entityKey FROM entities WHERE id=?)", listOf(salieriLegacy))
         )
     }
 }

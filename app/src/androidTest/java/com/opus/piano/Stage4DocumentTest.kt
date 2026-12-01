@@ -23,12 +23,13 @@ class Stage4DocumentTest {
         val personal=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).addCallback(PersonalCatalogueBridge.callback).build()
         val store=LocalCatalogueStore(context,personal,name)
         try {
-            val artist=CatalogueEntity(id(),"artist","Authored original name")
-            store.access {it.add(artist,CatalogueArtist(artist.id))}
+            val artist=CatalogueEntity(id=id(), kind="artist", title="Authored original name")
+            store.access {it.add(artist,CatalogueArtist(0))}
+            val artistKey=(store.access {it.keyOf(artist.id)} as CatalogueAccess.Available).value
             val source=CatalogueSource(id(),"wikidata","entity:Q123","1","a".repeat(64),"2026-10-19T00:00:00Z","https://www.wikidata.org/wiki/Q123")
             val rights=CatalogueRights(id(),"CC0-1.0","https://creativecommons.org/publicdomain/zero/1.0/","Authored metadata fixture","approved")
             val fields=listOf("cs" to "Authored Czech title","en" to "Authored English title").map {(language,title)->
-                SourcedAssertion(CatalogueAssertion(id(),artist.id,"wikipedia_title",JSONObject().put("value",title).put("language",language).toString(),source.id,rights.id),source,rights)
+                SourcedAssertion(CatalogueAssertion(id(),artistKey,"wikipedia_title",JSONObject().put("value",title).put("language",language).toString(),source.id,rights.id),source,rights)
             }
             block(store,DiscoverDetail(artist,emptyList(),fields,emptyList()))
         }finally {store.close();personal.close();context.deleteDatabase(name)}
@@ -79,8 +80,8 @@ class Stage4DocumentTest {
     }
     @Test fun detailExposesActualMovementSubtypeWithoutChangingItsIdentity()=runBlocking {
         environment {store,_->
-            val work=CatalogueEntity(id(),"work","Authored movement")
-            store.access {it.add(work,CatalogueWork(work.id,workType="movement"))}
+            val work=CatalogueEntity(id=id(), kind="work", title="Authored movement")
+            store.access {it.add(work,CatalogueWork(0, workType="movement"))}
             val repository=DiscoverRepository(store,ProviderClient(ProviderTransport {error("No detail network request")},{false}),{false})
             val loaded=(repository.detail(work.id) as CatalogueAccess.Available).value!!
             assertEquals("movement",loaded.workType);assertEquals(work,loaded.entity)

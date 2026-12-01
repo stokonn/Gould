@@ -48,7 +48,7 @@ class Stage4CatalogueTest {
     @Test fun stablePagingRejectsOldGenerationAndDoesNotOverlap()=runBlocking {
         val name="stage4-${id()}";val db=CatalogueDatabase.builder(context,name).build();val repo=CatalogueRepository(db)
         try {
-            repeat(45){val key=id();repo.add(CatalogueEntity(key,"work","Fixture work $it"),CatalogueWork(key))}
+            repeat(45){val key=id();repo.add(CatalogueEntity(id=key, kind="work", title="Fixture work $it"),CatalogueWork(0))}
             val first=repo.searchPage("Fixture",limit=20);val second=repo.searchPage("Fixture",cursor=first.nextCursor,limit=20)
             assertEquals(20,first.items.size);assertTrue(first.items.map {it.id}.intersect(second.items.map {it.id}.toSet()).isEmpty())
             repo.state("generation",id());assertTrue(runCatching {repo.searchPage("Fixture",cursor=first.nextCursor)}.isFailure)
@@ -67,7 +67,7 @@ class Stage4CatalogueTest {
         val name="stage4-personal-${id()}";val db=personal(name)
         try {
             db.openHelper.writableDatabase
-            val external=id();val entity=CatalogueEntity(id(),"work","Authored jazz work")
+            val external=id();val entity=CatalogueEntity(id=id(), kind="work", title="Authored jazz work")
             val detail=DiscoverDetail(entity,listOf(CatalogueExternalIdentity("musicbrainz","work",external,entity.id,"fixture evidence","reviewed")),emptyList(),emptyList())
             val repo=CatalogueRepertoire(db);assertNull(repo.existingPiece(detail))
             val added=repo.add(detail).single();assertTrue(added.created)

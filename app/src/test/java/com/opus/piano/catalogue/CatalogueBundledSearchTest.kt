@@ -139,6 +139,48 @@ class CatalogueBundledSearchTest {
         assertNotNull(page.items.firstOrNull())
     }
 
+    @Test fun bundledManifestSatisfiesInstallerContract() {
+        Assume.assumeTrue("bundled catalogue asset is not available in this checkout", ASSET.isFile && DATABASE.isFile)
+        val manifest = com.opus.piano.data.offline.BundleManifestCodec.decode(MANIFEST.readText())
+        assertEquals(2, manifest.schemaVersion)
+        assertEquals(com.opus.piano.data.offline.BundleState.READY, manifest.state)
+        assertEquals(com.opus.piano.data.offline.BundleType.COLLECTION, manifest.type)
+        val file = manifest.files.single()
+        assertEquals("catalogue.db", file.relativePath)
+        assertEquals("application/vnd.sqlite3", file.mime)
+        assertEquals("CC0-1.0", file.rights.license)
+        assertEquals("https://creativecommons.org/publicdomain/zero/1.0/", file.rights.licenseUrl)
+        assertEquals(file.bytes, manifest.expectedBytes)
+        assertEquals(DATABASE.length(), file.bytes)
+        // Hash the asset bytes, not the opened test database: the JVM store runs schema
+        // statements on the extracted file, so the on-disk copy is not byte-identical.
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        GZIPInputStream(ASSET.inputStream().buffered(1 shl 20), 1 shl 20).use { input ->
+            val buffer = ByteArray(1 shl 20)
+            while (true) { val read = input.read(buffer); if (read < 0) break; digest.update(buffer, 0, read) }
+        }
+        assertEquals("bundled catalogue sha256 must match its manifest", file.sha256, digest.digest().joinToString("") { "%02x".format(it) })
+    }
+
+    @Test fun bundledCataloguePassesInstallerValidationQueries() {
+        Assume.assumeTrue("bundled catalogue asset is not available in this checkout", ASSET.isFile)
+        // LocalCatalogueStore.installGeneratedDatabase requires this Room schema version.
+        assertEquals(listOf("2"), store.column("PRAGMA user_version"))
+        assertEquals(listOf("ok"), store.column("PRAGMA integrity_check"))
+        assertTrue(store.column("PRAGMA foreign_key_check").isEmpty())
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM entities e WHERE length(trim(e.title))=0 OR length(trim(e.id))<>36"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM sources WHERE provider<>'musicbrainz'"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM rights WHERE license<>'CC0-1.0' OR reviewState<>'approved'"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM works w LEFT JOIN entities e ON e.entityKey=w.entityKey WHERE e.entityKey IS NULL"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM artists a LEFT JOIN entities e ON e.entityKey=a.entityKey WHERE e.entityKey IS NULL"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM search s LEFT JOIN entities e ON e.entityKey=s.entityKey WHERE e.entityKey IS NULL OR length(trim(s.text))=0"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM external_identities WHERE provider<>'musicbrainz'"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM documents"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM media"))
+        assertEquals(listOf("0"), store.column("SELECT COUNT(*) FROM entities WHERE kind NOT IN ('work','arrangement','artist','album','release','recording','collection')"))
+        assertTrue(store.column("SELECT sql FROM sqlite_master WHERE type='table' AND name='search_fts'").single().contains("VIRTUAL TABLE", ignoreCase = true))
+    }
+
     @Test fun bundledCatalogueShipsOnlyRoomSchemaObjects() {
         // Room validates a packaged catalogue against its entities before it is accepted. An index
         // or trigger that only the running app adds (not declared in the exported schema) makes
@@ -163,14 +205,17 @@ class CatalogueBundledSearchTest {
 
     companion object {
         private val ASSET = File("src/main/assets/catalogue/musicbrainz-core-20261114/catalogue.dbz")
-        private val SCHEMA = File("schemas/com.opus.piano.data.catalogue.CatalogueDatabase/1.json")
+        private val MANIFEST = File("src/main/assets/catalogue/musicbrainz-core-20261114/manifest.json")
+        private val SCHEMA = File("schemas/com.opus.piano.data.catalogue.CatalogueDatabase/2.json")
         private val DATABASE = File("build/tmp/gould-bundled-search/catalogue.db")
-        private const val EXPECTED_BYTES = 273_281_024L
+        private const val EXPECTED_BYTES = 69_763_072L
 
         @JvmStatic @BeforeClass fun decompressBundle() {
             if (!ASSET.isFile) return
             DATABASE.parentFile.mkdirs()
-            if (DATABASE.isFile && DATABASE.length() == EXPECTED_BYTES && DATABASE.lastModified() >= ASSET.lastModified()) return
+            // Always re-extract: a stale file with the same length would otherwise hide a
+            // changed bundled asset and make the checksum contract pass against old bytes.
+            DATABASE.delete()
             GZIPInputStream(ASSET.inputStream().buffered(1 shl 20), 1 shl 20).use { input ->
                 DATABASE.outputStream().buffered(1 shl 20).use { output -> input.copyTo(output, 1 shl 20) }
             }

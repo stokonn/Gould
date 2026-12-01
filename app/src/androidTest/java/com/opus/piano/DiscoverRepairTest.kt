@@ -43,10 +43,10 @@ class DiscoverRepairTest {
             val first=repository.search("Kanye West",SearchFilter("artists"),"en",online=true).toList().last()
             assertEquals("Kanye West",first.page.items.single().title)
             assertEquals(1,networkCalls)
-            val mbidIdentity=store.access {it.providerIdentity("musicbrainz","artist",mbid)} as CatalogueAccess.Available
-            assertEquals(first.page.items.single().id,mbidIdentity.value?.entityId)
+            val mbidIdentity=store.access {it.providerIdentityId("musicbrainz","artist",mbid)} as CatalogueAccess.Available
+            assertEquals(first.page.items.single().id,mbidIdentity.value)
             val cached=repository.search("Kanye West",SearchFilter("artists"),"en",online=true).toList().last()
-            assertEquals(1,cached.page.items.count {it.id==mbidIdentity.value?.entityId})
+            assertEquals(1,cached.page.items.count {it.id==mbidIdentity.value})
             assertEquals(1,networkCalls)
             val offline=ProviderClient(ProviderTransport {error("Offline lookup must use the response cache")},{false},cache=FileProviderCache(directory))
             val cachedResponse=offline.fetch(adapter,request)
@@ -68,7 +68,7 @@ class DiscoverRepairTest {
             val composer=ProviderRecord("composer","152","artist","Frédéric Chopin",listOf(FieldValue("epoch","Romantic")),subtype="person")
             val imported=repo.ingest(ProviderResult(request,SourceState.FRESH,listOf(composer),"1","a".repeat(64))).single()
             for(title in listOf("Chopin University Press","Chopin Themes","Chopin Died")) {
-                val key=id();repo.add(CatalogueEntity(key,"artist",title),CatalogueArtist(key,artistType="group"))
+                val key=id();repo.add(CatalogueEntity(id=key,kind="artist",title=title),CatalogueArtist(0,artistType="group"))
             }
             val first=repo.searchPage("Chopin",SearchFilter("artists"),limit=1)
             assertEquals(imported,first.items.single().id)
@@ -79,7 +79,7 @@ class DiscoverRepairTest {
             assertTrue(repo.searchPage("Chopin",SearchFilter("works")).items.isEmpty())
             val title="Goldberg Variations"
             val a=id();val b=id()
-            repo.add(CatalogueEntity(a,"work",title),CatalogueWork(a));repo.add(CatalogueEntity(b,"work",title),CatalogueWork(b))
+            repo.add(CatalogueEntity(id=a,kind="work",title=title),CatalogueWork(0));repo.add(CatalogueEntity(id=b,kind="work",title=title),CatalogueWork(0))
             assertEquals(setOf(a,b),repo.searchPage(title,SearchFilter("works")).items.map {it.id}.toSet())
         } finally {db.close();context.deleteDatabase(name)}
     }
@@ -94,7 +94,7 @@ class DiscoverRepairTest {
             store.access {repo->
                 (0 until 30).forEach {index->
                     val entityId=id();val title="Composer ${index.toString().padStart(2,'0')}"
-                    repo.add(CatalogueEntity(entityId,"artist",title),CatalogueArtist(entityId))
+                    repo.add(CatalogueEntity(id=entityId, kind="artist", title=title),CatalogueArtist(0))
                 }
             }
             val discovery=DiscoverRepository(store,ProviderClient(ProviderTransport {error("Landing must stay offline")},{false}),{false})
@@ -129,7 +129,7 @@ class DiscoverRepairTest {
             repository.automaticSearch("x",SearchFilter(),"en",true).toList();assertEquals(0,calls)
             val obsolete=launch {repository.automaticSearch("obsolete",SearchFilter(),"en",true).toList()}
             delay(150);obsolete.cancelAndJoin();assertEquals(0,calls)
-            val localId=id();store.access {it.add(CatalogueEntity(localId,"artist","Chopin University Press"),CatalogueArtist(localId,artistType="group"))}
+            val localId=id();store.access {it.add(CatalogueEntity(id=localId, kind="artist", title="Chopin University Press"),CatalogueArtist(0, artistType="group"))}
             val results=repository.automaticSearch("Chopin",SearchFilter("artists"),"en",true).toList()
             assertEquals(1,calls);assertEquals(localId,results.first().page.items.single().id)
             assertEquals("One search session must correlate local and online results",1,results.map {it.queryId}.distinct().size)

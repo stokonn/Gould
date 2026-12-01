@@ -176,7 +176,7 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
     }
     private suspend fun observedIds(result:ProviderResult):Set<String> =
         (store.access {repo->result.records.mapNotNull {record->
-            repo.providerIdentity(result.request.provider,record.providerKind,record.externalId)?.entityId?.let {repo.resolve(it)?.id}
+            repo.providerIdentityId(result.request.provider,record.providerKind,record.externalId)?.let { repo.resolve(it)?.id }
         }.toSet()} as? CatalogueAccess.Available)?.value.orEmpty()
     fun search(query:String,filter:SearchFilter,language:String,online:Boolean,sessionId:String=UUID.randomUUID().toString(),onlineStartedAtNanos:Long?=null,initial:DiscoverSearch?=null):Flow<DiscoverSearch> = channelFlow {
         require(query.length<=256 && language in setOf("cs","en"))
@@ -303,7 +303,7 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
         val result=client.fetch(adapter,adapter.lookup(candidate.providerKind,candidate.externalId))
         if(!usable(result.state))return null
         if(intake {it.ingest(result.copy(state=SourceState.FRESH))} !is CatalogueAccess.Available)return null
-        return (store.access {it.providerIdentity(candidate.provider,candidate.providerKind,candidate.externalId)?.entityId} as? CatalogueAccess.Available)?.value
+        return (store.access {it.providerIdentityId(candidate.provider,candidate.providerKind,candidate.externalId)} as? CatalogueAccess.Available)?.value
     }
     suspend fun refreshMetadata(detail:DiscoverDetail):SearchSource {
         val identity=detail.identities.firstOrNull {it.provider=="musicbrainz"} ?: return SearchSource("musicbrainz",SourceState.MISSING)
@@ -380,10 +380,10 @@ data class DiscoverFilters(
  */
 internal val ARTIST_FILTER_SQL = """
     SELECT e.* FROM entities e WHERE e.kind='artist' AND e.status='active'
-      AND NOT EXISTS(SELECT 1 FROM redirect_revisions rr WHERE rr.sourceId=e.id AND rr.targetId IS NOT NULL
-          AND rr.revision=(SELECT MAX(latest.revision) FROM redirect_revisions latest WHERE latest.sourceId=e.id))
-      AND EXISTS(SELECT 1 FROM relationships r WHERE r.type='credit' AND r.toId=e.id)
-    ORDER BY e.title,(SELECT COUNT(*) FROM relationships c WHERE c.type='credit' AND c.toId=e.id) DESC,e.id
+      AND NOT EXISTS(SELECT 1 FROM redirect_revisions rr WHERE rr.sourceKey=e.entityKey AND rr.targetKey IS NOT NULL
+          AND rr.revision=(SELECT MAX(latest.revision) FROM redirect_revisions latest WHERE latest.sourceKey=e.entityKey))
+      AND EXISTS(SELECT 1 FROM relationships r WHERE r.type='credit' AND r.toKey=e.entityKey)
+    ORDER BY e.title,(SELECT COUNT(*) FROM relationships c WHERE c.type='credit' AND c.toKey=e.entityKey) DESC,e.id
     LIMIT 120
 """.trimIndent()
 

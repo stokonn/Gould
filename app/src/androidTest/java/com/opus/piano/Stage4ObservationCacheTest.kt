@@ -21,7 +21,7 @@ class Stage4ObservationCacheTest {
     @Test fun leastRecentlyAccessedObservationsEvictWithoutTouchingAcceptedRows()=runBlocking {
         environment {db->
             val cache=CatalogueObservationCache(db);val repo=CatalogueRepository(db)
-            val id=UUID.randomUUID().toString();repo.add(CatalogueEntity(id,"work","Durable accepted title"),CatalogueWork(id))
+            val id=UUID.randomUUID().toString();repo.add(CatalogueEntity(id=id, kind="work", title="Durable accepted title"),CatalogueWork(0))
             repo.state("generation","protected-generation")
             cache.put("candidate:","candidate:a","a",100,2)
             cache.put("candidate:","candidate:b","b",100,2)
