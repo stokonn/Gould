@@ -34,7 +34,7 @@ class Stage4EvidenceLifecycleTest {
             assertEquals(accepted,repo.ingest(result("musicbrainz",music(external))).single())
             val namesake=repo.ingest(result("musicbrainz",music(id()).copy(title=q.title))).single()
             assertNotEquals(accepted,namesake)
-            assertEquals(accepted,repo.providerIdentity("wikidata","entity","Q123")!!.entityId)
+            assertEquals(accepted,repo.providerIdentityId("wikidata","entity","Q123")!!)
         }
     }
     @Test fun pendingWorkCanBeReplayedAfterItsTypedIdentityArrives()=runBlocking {
@@ -44,7 +44,7 @@ class Stage4EvidenceLifecycleTest {
             val observed=repo.candidates("Authored",SearchFilter()).single()
             val accepted=repo.ingest(result("musicbrainz",music(external,"work"))).single()
             assertEquals(listOf(accepted),repo.ingest(observation))
-            assertEquals(accepted,repo.providerIdentity("wikidata","entity","Q123")!!.entityId)
+            assertEquals(accepted,repo.providerIdentityId("wikidata","entity","Q123")!!)
             assertNull(repo.state("candidate:wikidata:entity:Q123"))
             assertNull(repo.entity(observed.id))
         }
@@ -59,8 +59,8 @@ class Stage4EvidenceLifecycleTest {
             val contradictoryEdge=ProviderEdge("credit",ProviderReference("entity","Q123","artist","Authored"),ProviderReference("entity","Q124","artist","Authored"),role="composer")
             val revised=result("wikidata",wikidata("Q123",second).copy(title="Conflicting incoming title",relationships=listOf(contradictoryEdge)),"2")
             assertTrue(repo.ingest(revised).isEmpty());assertTrue(repo.ingest(revised).isEmpty())
-            assertEquals(a,repo.providerIdentity("wikidata","entity","Q123")!!.entityId)
-            assertEquals(b,repo.providerIdentity("musicbrainz","artist",second)!!.entityId)
+            assertEquals(a,repo.providerIdentityId("wikidata","entity","Q123")!!)
+            assertEquals(b,repo.providerIdentityId("musicbrainz","artist",second)!!)
             val evidence=repo.assertions(a).single {it.field=="identity_conflict"}
             assertFalse(evidence.selected);assertTrue(evidence.valueJson.contains(second))
             assertEquals(revised.hash,repo.source(evidence.sourceId)!!.payloadSha256)
@@ -137,8 +137,8 @@ class Stage4EvidenceLifecycleTest {
             val original=(store.access {repo->
                 val a=repo.ingest(result("musicbrainz",music(id()))).single()
                 val b=repo.ingest(result("musicbrainz",music(id()))).single()
-                repo.redirect(CatalogueRedirect(a,1,b,"artist","Authored merge","Authored explicit evidence","test"))
-                repo.redirect(CatalogueRedirect(a,2,null,"artist","Authored reversal","Authored correction","test"))
+                repo.redirect(CatalogueRedirect(repo.keyOf(a),1,repo.keyOf(b),"artist","Authored merge","Authored explicit evidence","test"))
+                repo.redirect(CatalogueRedirect(repo.keyOf(a),2,null,"artist","Authored reversal","Authored correction","test"))
                 a to repo.assertions(a)
             } as CatalogueAccess.Available).value
             assertEquals(CatalogueAccess.Available(Unit),store.rebuild())
@@ -159,13 +159,13 @@ class Stage4EvidenceLifecycleTest {
             val keys=(store.access {repo->List(3){repo.ingest(result("musicbrainz",music(id()))).single()}} as CatalogueAccess.Available).value
             val a=keys[0];val b=keys[1]
             val cursor=(store.access {it.searchPage("Authored",limit=1).nextCursor} as CatalogueAccess.Available).value!!
-            store.access {it.redirect(CatalogueRedirect(a,1,b,"artist","Authored merge","Explicit authored evidence","fixture"))}
+            store.access {it.redirect(CatalogueRedirect(it.keyOf(a),1,it.keyOf(b),"artist","Authored merge","Explicit authored evidence","fixture"))}
             val search=(store.access {it.searchPage("Authored").items.map {row->row.id}} as CatalogueAccess.Available).value
             assertFalse(a in search);assertTrue(b in search)
             val discover=DiscoverRepository(store,ProviderClient(ProviderTransport {error("Local redirects cannot request network")},{false}),{false})
             assertEquals(b,(discover.detail(a) as CatalogueAccess.Available).value!!.entity.id)
             assertTrue(store.access {it.searchPage("Authored",cursor=cursor)} is CatalogueAccess.Rejected)
-            store.access {it.redirect(CatalogueRedirect(a,2,null,"artist","Authored reversal","Explicit correction","fixture"))}
+            store.access {it.redirect(CatalogueRedirect(it.keyOf(a),2,null,"artist","Authored reversal","Explicit correction","fixture"))}
             assertEquals(a,(discover.detail(a) as CatalogueAccess.Available).value!!.entity.id)
             assertEquals(3,(store.access {it.searchPage("Authored").items.size} as CatalogueAccess.Available).value)
         }finally {store.close();personal.close();context.deleteDatabase(name)}

@@ -61,7 +61,7 @@ class Stage4PagingTest {
     }
     @Test fun localPagingAndConcurrentContinuationStayBoundedAndNetworkFree()=runBlocking {
         environment {store->
-            store.access {repo->repeat(65){val key=id();repo.add(CatalogueEntity(key,"work","Authored $it"),CatalogueWork(key))}}
+            store.access {repo->repeat(65){val key=id();repo.add(CatalogueEntity(id=key, kind="work", title="Authored $it"),CatalogueWork(0))}}
             val calls=AtomicInteger();val repository=DiscoverRepository(store,ProviderClient(ProviderTransport {calls.incrementAndGet();error("Unexpected network")},{true}),{true})
             val first=repository.search("Authored",SearchFilter(),"en",false).toList().last()
             val cursor=first.continuation!!;assertEquals(40,first.page.items.size)

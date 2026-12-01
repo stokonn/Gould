@@ -29,7 +29,7 @@ class Stage3aPerformanceTest {
             val begin=SystemClock.elapsedRealtimeNanos()
             db.withTransaction { repeat(10000) {i ->
                 val id=UUID.nameUUIDFromBytes("isolated-performance:$i".toByteArray()).toString()
-                repo.add(CatalogueEntity(id,"work","Fixture study %05d".format(java.util.Locale.ROOT,i)),CatalogueWork(id))
+                repo.add(CatalogueEntity(id=id, kind="work", title="Fixture study %05d".format(java.util.Locale.ROOT,i)),CatalogueWork(0))
             } }
             val buildMs=(SystemClock.elapsedRealtimeNanos()-begin)/1_000_000.0
             val times=mutableListOf<Double>()

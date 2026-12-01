@@ -4,11 +4,6 @@
   "providerRevision": "20261114-002230",
   "tables": [
     "albums",
-    "alias_fts",
-    "alias_fts_docsize",
-    "alias_fts_segdir",
-    "alias_fts_segments",
-    "alias_fts_stat",
     "aliases",
     "arrangements",
     "artists",
@@ -26,63 +21,32 @@
     "releases",
     "rights",
     "room_master_table",
+    "search",
+    "search_fts",
+    "search_fts_docsize",
+    "search_fts_segdir",
+    "search_fts_segments",
+    "search_fts_stat",
     "sources",
     "sqlite_sequence",
+    "tokens",
     "works"
   ],
   "indices": [
     {
-      "name": "index_albums_id_kind",
-      "table": "albums",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_aliases_entityId_language_value",
-      "table": "aliases",
-      "unique": true,
-      "columns": [
-        "entityId",
-        "language",
-        "value"
-      ]
-    },
-    {
-      "name": "index_aliases_normalized_entityId",
+      "name": "index_aliases_entityKey",
       "table": "aliases",
       "unique": false,
       "columns": [
-        "normalized",
-        "entityId"
+        "entityKey"
       ]
     },
     {
-      "name": "index_arrangements_id_kind",
-      "table": "arrangements",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_artists_id_kind",
-      "table": "artists",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_assertions_entityId_field",
+      "name": "index_assertions_entityKey_field",
       "table": "assertions",
       "unique": false,
       "columns": [
-        "entityId",
+        "entityKey",
         "field"
       ]
     },
@@ -103,20 +67,11 @@
       ]
     },
     {
-      "name": "index_collections_id_kind",
-      "table": "collections",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_documents_entityId_language_sourceId_revision",
+      "name": "index_documents_entityKey_language_sourceId_revision",
       "table": "documents",
       "unique": true,
       "columns": [
-        "entityId",
+        "entityKey",
         "language",
         "sourceId",
         "revision"
@@ -139,30 +94,28 @@
       ]
     },
     {
-      "name": "index_entities_id_kind",
+      "name": "index_entities_id",
       "table": "entities",
       "unique": true,
       "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_entities_kind_title_id",
-      "table": "entities",
-      "unique": false,
-      "columns": [
-        "kind",
-        "title",
         "id"
       ]
     },
     {
-      "name": "index_external_identities_entityId",
+      "name": "index_entities_kind_title",
+      "table": "entities",
+      "unique": false,
+      "columns": [
+        "kind",
+        "title"
+      ]
+    },
+    {
+      "name": "index_external_identities_entityKey",
       "table": "external_identities",
       "unique": false,
       "columns": [
-        "entityId"
+        "entityKey"
       ]
     },
     {
@@ -174,11 +127,11 @@
       ]
     },
     {
-      "name": "index_identity_revisions_entityId",
+      "name": "index_identity_revisions_entityKey",
       "table": "identity_revisions",
       "unique": false,
       "columns": [
-        "entityId"
+        "entityKey"
       ]
     },
     {
@@ -206,75 +159,47 @@
       ]
     },
     {
-      "name": "index_recordings_id_kind",
-      "table": "recordings",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
-    },
-    {
-      "name": "index_redirect_revisions_sourceId_kind",
+      "name": "index_redirect_revisions_sourceKey_kind",
       "table": "redirect_revisions",
       "unique": false,
       "columns": [
-        "sourceId",
+        "sourceKey",
         "kind"
       ]
     },
     {
-      "name": "index_redirect_revisions_targetId_kind",
+      "name": "index_redirect_revisions_targetKey_kind",
       "table": "redirect_revisions",
       "unique": false,
       "columns": [
-        "targetId",
+        "targetKey",
         "kind"
       ]
     },
     {
-      "name": "index_relationships_fromId_fromKind",
+      "name": "index_relationships_fromKey",
       "table": "relationships",
       "unique": false,
       "columns": [
-        "fromId",
-        "fromKind"
+        "fromKey"
       ]
     },
     {
-      "name": "index_relationships_sourceId",
+      "name": "index_relationships_toKey",
       "table": "relationships",
       "unique": false,
       "columns": [
-        "sourceId"
+        "toKey"
       ]
     },
     {
-      "name": "index_relationships_toId_toKind",
-      "table": "relationships",
-      "unique": false,
-      "columns": [
-        "toId",
-        "toKind"
-      ]
-    },
-    {
-      "name": "index_relationships_type_fromId_position",
+      "name": "index_relationships_type_fromKey_position",
       "table": "relationships",
       "unique": false,
       "columns": [
         "type",
-        "fromId",
+        "fromKey",
         "position"
-      ]
-    },
-    {
-      "name": "index_releases_id_kind",
-      "table": "releases",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
       ]
     },
     {
@@ -286,33 +211,24 @@
         "recordId",
         "revision"
       ]
-    },
-    {
-      "name": "index_works_id_kind",
-      "table": "works",
-      "unique": false,
-      "columns": [
-        "id",
-        "kind"
-      ]
     }
   ],
   "triggers": [
-    "room_fts_content_sync_alias_fts_AFTER_INSERT",
-    "room_fts_content_sync_alias_fts_AFTER_UPDATE",
-    "room_fts_content_sync_alias_fts_BEFORE_DELETE",
-    "room_fts_content_sync_alias_fts_BEFORE_UPDATE"
+    "room_fts_content_sync_search_AFTER_INSERT",
+    "room_fts_content_sync_search_AFTER_UPDATE",
+    "room_fts_content_sync_search_BEFORE_DELETE",
+    "room_fts_content_sync_search_BEFORE_UPDATE"
   ],
-  "identityHash": "437013a61680fd9e34065937d3ef14a8",
-  "userVersion": 0,
-  "content": "e472c75cd55aee6d80de5a06663a7c08b6241b7dd06844b17f182ee8fa759d38",
+  "identityHash": "b7085e0c2a4e1f86c5c778f4771c0f27",
+  "userVersion": 2,
+  "content": "4e91ecf27f2b8566495a4219ec000e3f1ab350ea16a2cdd1f7cef14b981b7847",
   "database": {
-    "bytes": 273281024,
-    "sha256": "43f7248c5831275e2dc17a57c1f026587030ec7b5459177bb2ef5c611a9d907b"
+    "bytes": 69763072,
+    "sha256": "b9fc482cdac4a052f0344ba941e613f099a211e3ad71409b186987359f578e01"
   },
   "asset": {
     "file": "catalogue.dbz",
-    "bytes": 93715886,
-    "sha256": "1ec6486fbd0311ced8b5b88a40b8e7e2950efeeddd1a672c62fdd24bc578dfbb"
+    "bytes": 29300714,
+    "sha256": "95c35aaef9856e40faa392b7f7e64e651d364e8df8e2eed06c44b10bb561b821"
   }
 }

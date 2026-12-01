@@ -25,7 +25,7 @@ class CatalogueBundleInstaller(
     /** Installs the APK-bundled Core DB directly, avoiding a duplicate copy in BundleStore. */
     suspend fun importBundledPackage(manifestJson: String, databaseFile: File): CatalogueAccess<Unit> {
         val manifest = BundleManifestCodec.decode(manifestJson)
-        if (manifest.state != BundleState.READY || manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 1 ||
+        if (manifest.state != BundleState.READY || manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 2 ||
             manifest.files.size != 1 || manifest.expectedBytes != manifest.files.single().bytes) {
             return CatalogueAccess.Rejected("unsupported_catalogue_bundle")
         }
@@ -48,7 +48,7 @@ class CatalogueBundleInstaller(
     suspend fun importGeneratedPackage(manifestFile: File, databaseFile: File): CatalogueAccess<Unit> {
         require(manifestFile.isFile && manifestFile.length() <= BundleManifestCodec.MAX_ENCODED_BYTES)
         val manifest = BundleManifestCodec.decode(manifestFile.readText(Charsets.UTF_8))
-        if (manifest.state != BundleState.READY || manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 1 ||
+        if (manifest.state != BundleState.READY || manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 2 ||
             manifest.files.size != 1 || manifest.expectedBytes != manifest.files.single().bytes) {
             return CatalogueAccess.Rejected("unsupported_catalogue_bundle")
         }
@@ -83,7 +83,7 @@ class CatalogueBundleInstaller(
         val manifest = bundles.readPublished().manifests.singleOrNull {
             it.bundleId == bundleId && it.revision == revision && it.state == BundleState.READY
         } ?: return CatalogueAccess.Rejected("catalogue_bundle_not_ready")
-        if (manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 1 || manifest.files.size != 1 ||
+        if (manifest.type != BundleType.COLLECTION || manifest.schemaVersion != 2 || manifest.files.size != 1 ||
             manifest.expectedBytes != manifest.files.single().bytes) {
             return CatalogueAccess.Rejected("unsupported_catalogue_bundle")
         }

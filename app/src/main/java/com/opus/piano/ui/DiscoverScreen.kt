@@ -313,7 +313,7 @@ private sealed interface DiscoverSearchUpdate {
         val unresolved=candidates.filterNot {candidate->rows.any {it.id==candidate.id}}
         if(unresolved.isNotEmpty())item {EditorialSectionHeader(L.s(R.string.discover_results_to_check),L.s(R.string.discover_candidate))}
         items(unresolved,key={"candidate:"+it.id}) {candidate->
-            CatalogueRow(CatalogueEntity(candidate.id,candidate.kindHint,candidate.title,status="quarantined")){open(candidate.id)}
+            CatalogueRow(CatalogueEntity(id=candidate.id,kind=candidate.kindHint,title=candidate.title,status="quarantined")){open(candidate.id)}
         }
         if(limitReached)item {Text(L.s(R.string.discover_refine_search))}
         if(cursor!=null)item {TextButton(enabled=!paging && !loading,onClick={
@@ -507,7 +507,8 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
 @Composable internal fun CatalogueRow(entity:CatalogueEntity,workType:String?=null,info:CatalogueRowInfo?=null,onClick:()->Unit) {
     Surface(onClick=onClick,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Icon(categoryIcon(entity.kind),null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(20.dp))
+            if(entity.kind=="artist") BundledComposerAvatar(entity.id)
+            else Icon(categoryIcon(entity.kind),null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(20.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Text(shownTitle(entity.kind,entity.title),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
                 if(!info?.composers.isNullOrEmpty())Text(info!!.composers.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)

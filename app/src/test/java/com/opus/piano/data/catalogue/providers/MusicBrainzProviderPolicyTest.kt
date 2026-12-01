@@ -41,6 +41,6 @@ class MusicBrainzProviderPolicyTest {
         }
         val request = MusicBrainzAdapter().search("Bach", "works", "en").single()
         HttpsProviderTransport(connect = { connection }, allowed = { true }).get(request)
-        assertEquals("Gould/0.15.0 (https://github.com/stokonn/Gould)", connection.getRequestProperty("User-Agent"))
+        assertEquals("Gould/0.18.0 (https://github.com/stokonn/Gould)", connection.getRequestProperty("User-Agent"))
     }
 }

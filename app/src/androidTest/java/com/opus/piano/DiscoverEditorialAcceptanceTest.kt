@@ -396,8 +396,8 @@ class DiscoverEditorialAcceptanceTest {
             val fixtureWork=JSONObject(legacyFixture("goldberg").toString(Charsets.UTF_8)).getJSONArray("results")
             val external=(0 until fixtureWork.length()).map {fixtureWork.getJSONObject(it)}
                 .first {it.optJSONObject("work")!=null}.getJSONObject("work").getString("id")
-            val canonical=(app.localCatalogue.access {it.providerIdentity("openopus","work",external)} as CatalogueAccess.Available).value!!
-            val work=(repository.detail(canonical.entityId) as CatalogueAccess.Available).value!!.entity
+            val canonical=(app.localCatalogue.access {it.providerIdentityId("openopus","work",external)} as CatalogueAccess.Available).value!!
+            val work=(repository.detail(canonical) as CatalogueAccess.Available).value!!.entity
             // The legacy work is expected to already be in the repertoire (its detail offers
             // "Open existing"); create that link through the product path, not device history.
             val legacyDetail=(repository.detail(work.id) as CatalogueAccess.Available).value!!

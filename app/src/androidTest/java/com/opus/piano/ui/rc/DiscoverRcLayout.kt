@@ -196,7 +196,7 @@ internal class DiscoverSearchSession:androidx.lifecycle.ViewModel() {
         items(rows,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id]){open(entity.id)}}
         items(candidates.filterNot {candidate->rows.any {it.id==candidate.id}},key={"candidate:"+it.id}) {candidate->
             Text(L.s(R.string.discover_candidate),style=MaterialTheme.typography.labelSmall)
-            CatalogueRow(CatalogueEntity(candidate.id,candidate.kindHint,candidate.title,status="quarantined")){open(candidate.id)}
+            CatalogueRow(CatalogueEntity(id=candidate.id, kind=candidate.kindHint, title=candidate.title, status="quarantined")){open(candidate.id)}
         }
         if(limitReached)item {Text(L.s(R.string.discover_refine_search))}
         if(cursor!=null)item {TextButton(enabled=!paging && !loading,onClick={

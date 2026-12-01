@@ -21,13 +21,21 @@ import tempfile
 import uuid
 from pathlib import Path
 
-SCHEMA_PATH = Path("app/schemas/com.opus.piano.data.catalogue.CatalogueDatabase/1.json")
+SCHEMA_DIR = Path("app/schemas/com.opus.piano.data.catalogue.CatalogueDatabase")
+SCHEMA_PATH = SCHEMA_DIR / "1.json"
 PIN_PATH = Path("scripts/curated-catalogue-pin.json")
 FTS_TRIGGER_PREFIX = "room_fts_content_sync_"
 PIN_PURPOSE = ("Reviewed shipped catalogue. Bump only together with a reviewed rebuild; a leaked "
                "runtime index/trigger or a changed Room identity hash must fail this pin, never be re-pinned silently.")
 REQUIRED = {"Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Frédéric Chopin",
             "Franz Liszt", "Claude Debussy", "Antonín Dvořák", "Bedřich Smetana"}
+# Snapshot provenance recorded in the bundle's `sources` rows (MusicBrainz full-export archive).
+ARCHIVE_SHA256 = "da4f1afcbca8ca54eb6362ae45173543f079e8491d097a376d060551d1a03335"
+
+
+def schema_path(version) -> Path:
+    """The exported Room schema the shipped bundle must match for its manifest schemaVersion."""
+    return SCHEMA_DIR / f"{int(version)}.json"
 
 
 def schema_snapshot(connection: sqlite3.Connection) -> dict:
@@ -134,6 +142,9 @@ def check(database: Path | None, selection_path: Path, manifest_path: Path, comp
         if str(uuid.UUID(row["mbid"])) != row["mbid"]:
             raise AssertionError(f"invalid MBID: {row}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    schema_file = schema_path(manifest.get("schemaVersion", 1))
+    if not schema_file.is_file():
+        raise FileNotFoundError(f"exported Room schema for schemaVersion {manifest.get('schemaVersion')} is missing: {schema_file}")
     pin = json.loads(pin_path.read_text(encoding="utf-8")) if pin_path and pin_path.is_file() else None
     if pin is None and not write_pin:
         raise FileNotFoundError(f"reviewed catalogue pin is missing: {pin_path}; review the bundle, then record it with --write-pin")
@@ -146,12 +157,13 @@ def check(database: Path | None, selection_path: Path, manifest_path: Path, comp
             database = Path(temp) / "catalogue.db"
             with gzip.open(compressed, "rb") as source, database.open("wb") as target:
                 shutil.copyfileobj(source, target, 1024 * 1024)
-            return _check_database(database, selection, manifest, compressed, pin, pin_path, write_pin)
+            return _check_database(database, selection, manifest, compressed, pin, pin_path, write_pin, schema_file)
     return _check_database(database, selection, manifest, compressed if compressed and compressed.exists() else None,
-                           pin, pin_path, write_pin)
+                           pin, pin_path, write_pin, schema_file)
 
 
-def _check_database(database: Path, selection, manifest, compressed: Path | None, pin, pin_path, write_pin):
+def _check_database(database: Path, selection, manifest, compressed: Path | None, pin, pin_path, write_pin,
+                    schema_file: Path = SCHEMA_PATH):
     file = manifest["files"][0]
     compressed_bytes = compressed.stat().st_size if compressed else None
     ids = {row["mbid"] for row in selection}
@@ -167,21 +179,32 @@ def _check_database(database: Path, selection, manifest, compressed: Path | None
     db = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
     try:
         assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))["database"]
+        schema = json.loads(schema_file.read_text(encoding="utf-8"))["database"]
         snapshot = schema_snapshot(db)
         assert_room_schema_only(snapshot, schema)
         assert db.execute("PRAGMA foreign_key_check").fetchone() is None
-        artists = {row[0] for row in db.execute("SELECT externalId FROM external_identities WHERE provider='musicbrainz' AND providerKind='composer'")}
+        # Schema 2 keeps the public MusicBrainz MBID directly on the artist entity row.
+        artists = {row[0] for row in db.execute("SELECT id FROM entities WHERE kind='artist'")}
         assert artists == ids, (len(artists), len(ids), artists ^ ids)
         composers = db.execute("SELECT count(*) FROM entities WHERE kind='artist'").fetchone()[0]
         works = db.execute("SELECT count(*) FROM entities WHERE kind='work'").fetchone()[0]
         credits = db.execute("SELECT count(*) FROM relationships WHERE type='credit' AND role='composer'").fetchone()[0]
         assert composers == 100 and works > 0 and credits >= works
-        outside = db.execute("""SELECT count(*) FROM relationships r JOIN external_identities x
-            ON x.entityId=r.toId AND x.provider='musicbrainz' AND x.providerKind='composer'
-            WHERE r.type='credit' AND r.role='composer' AND x.externalId NOT IN (%s)""" % ",".join("?" for _ in ids), tuple(sorted(ids))).fetchone()[0]
+        outside = db.execute("""SELECT count(*) FROM relationships r JOIN entities et
+            ON et.entityKey=r.toKey
+            WHERE r.type='credit' AND r.role='composer' AND et.kind='artist' AND et.id NOT IN (%s)""" % ",".join("?" for _ in ids), tuple(sorted(ids))).fetchone()[0]
         assert outside == 0
+        non_artist = db.execute("""SELECT count(*) FROM relationships r JOIN entities et
+            ON et.entityKey=r.toKey
+            WHERE r.type='credit' AND r.role='composer' AND et.kind<>'artist'""").fetchone()[0]
+        assert non_artist == 0, "composer credit targets a non-artist entity"
         assert db.execute("SELECT count(*) FROM sources WHERE provider<>'musicbrainz'").fetchone()[0] == 0
+        # Shared provenance lives once in `sources`: every row is the pinned MusicBrainz snapshot
+        # and carries the full-export archive digest (schema 2 no longer repeats it per identity).
+        provenance = db.execute("SELECT recordId,payloadSha256 FROM sources").fetchall()
+        assert provenance, "bundle carries no MusicBrainz source provenance"
+        assert {row[0] for row in provenance} == {manifest["providerRevision"]}, provenance
+        assert all(row[1] == ARCHIVE_SHA256 for row in provenance), provenance
         assert db.execute("SELECT count(*) FROM external_identities WHERE provider<>'musicbrainz'").fetchone()[0] == 0
         assert db.execute("SELECT count(*) FROM documents").fetchone()[0] == 0
         assert db.execute("SELECT count(*) FROM media").fetchone()[0] == 0
@@ -195,8 +218,7 @@ def _check_database(database: Path, selection, manifest, compressed: Path | None
                 assert count > 1
                 key = "evidence:" + reference.removeprefix("shared:")
                 assert db.execute("SELECT length(value) FROM catalogue_state WHERE `key`=?", (key,)).fetchone(), reference
-        assert state["musicbrainz_snapshot"] == manifest["providerRevision"]
-        assert state["musicbrainz_archive_sha256"] == "da4f1afcbca8ca54eb6362ae45173543f079e8491d097a376d060551d1a03335"
+        assert state["musicbrainz_core_sha256"], "install pin key missing from catalogue_state"
         # Pin the reviewed bundle itself: schema objects, identity hash and both hashes. A future
         # rebuild that leaks a runtime object or changes content fails here instead of shipping.
         env = {"providerRevision": manifest["providerRevision"],
@@ -246,8 +268,8 @@ def check_rebuild(source: Path, selection: Path, pin_path: Path = PIN_PATH):
             snapshot = schema_snapshot(db)
         finally:
             db.close()
-        assert_room_schema_only(snapshot, json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))["database"])
         manifest = json.loads((Path(temp) / "manifest.json").read_text(encoding="utf-8"))
+        assert_room_schema_only(snapshot, json.loads(schema_path(manifest.get("schemaVersion", 1)).read_text(encoding="utf-8"))["database"])
         env = {"providerRevision": manifest["providerRevision"],
                "hashes": {"database": {"bytes": database.stat().st_size, "sha256": _file_sha256(database)},
                           "asset": {"file": pin["asset"]["file"], "bytes": None, "sha256": None}}}

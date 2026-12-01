@@ -51,11 +51,11 @@ class Stage4ExternalPortraitTest {
             if(ui) {
                 val app=context.applicationContext as OpusApplication
                 val stored=app.localCatalogue.access {repo->
-                    repo.add(CatalogueEntity(key,"artist","Michael Seltenreich — licensed portrait verification"),CatalogueArtist(key))
+                    repo.add(CatalogueEntity(id=key, kind="artist", title="Michael Seltenreich — licensed portrait verification"),CatalogueArtist(0))
                     val source=CatalogueSource(UUID.randomUUID().toString(),"commons","File:Composer, Michael Seltenreich in Central Park, New York.jpg",metadata.getString("timestamp"),portraits.credits(key)!!.getString("downloadSha256"),"2026-10-19T00:00:00Z",metadata.getString("descriptionurl"))
                     val rights=CatalogueRights(UUID.randomUUID().toString(),"CC-BY-SA-4.0","https://creativecommons.org/licenses/by-sa/4.0/","Dennis Christians; source credit retained in the portrait manifest","approved","Display scaling only; no crop")
                     repo.addSource(source);repo.addRights(rights)
-                    repo.addAssertion(CatalogueAssertion(UUID.randomUUID().toString(),key,"portrait_source",JSONObject().put("value",metadata.getString("descriptionurl")).put("language","und").toString(),source.id,rights.id,true))
+                    repo.addAssertion(CatalogueAssertion(UUID.randomUUID().toString(),repo.keyOf(key),"portrait_source",JSONObject().put("value",metadata.getString("descriptionurl")).put("language","und").toString(),source.id,rights.id,true))
                 }
                 assertTrue(stored is CatalogueAccess.Available)
                 File(context.filesDir,"stage4-public-portrait-id.txt").writeText(key)

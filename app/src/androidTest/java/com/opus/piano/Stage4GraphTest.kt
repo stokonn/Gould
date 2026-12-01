@@ -46,7 +46,7 @@ class Stage4GraphTest {
             val external=List(3){id()};val records=external.mapIndexed {index,key->ProviderRecord("work",key,"work","Authored $index")}
             val request=ProviderRequest("https://musicbrainz.org/ws/2/work/${external[0]}","musicbrainz","work",external[0])
             repo.ingest(ProviderResult(request,SourceState.FRESH,records,"1","a".repeat(64)))
-            val local=external.map {repo.providerIdentity("musicbrainz","work",it)!!.entityId}
+            val local=external.map {repo.providerIdentityId("musicbrainz","work",it)!!}
             db.openHelper.writableDatabase.execSQL("UPDATE works SET workType='part' WHERE id=?",arrayOf(local[1]))
             repo.relate(CatalogueRelationship(id(),"part",local[1],"work",local[0],"work",position=0))
             fun ref(index:Int)=ProviderReference("work",external[index],"work",records[index].title)
@@ -55,7 +55,7 @@ class Stage4GraphTest {
             assertEquals("composition",repo.workType(local[2]))
             assertTrue(repo.linked(local[2]).none {it.type=="part"})
             assertEquals(1,repo.states("diagnostic:").size)
-            assertEquals(local[2],repo.providerIdentity("musicbrainz","work",external[2])!!.entityId)
+            assertEquals(local[2],repo.providerIdentityId("musicbrainz","work",external[2])!!)
         }finally {db.close();context.deleteDatabase(name)}
     }
     @Test fun partsOrderAndRecordingPerformanceAreDifferentEdges() {
@@ -99,7 +99,7 @@ class Stage4GraphTest {
             val edge=ProviderEdge("performance",ProviderReference("recording",recording.externalId,"recording",recording.title),ProviderReference("work",work.externalId,"work",work.title))
             repo.ingest(ProviderResult(request,SourceState.FRESH,listOf(recording.copy(relationships=listOf(edge))),"2","b".repeat(64)))
             val local=repo.providerIdentity("musicbrainz","recording",recording.externalId)!!
-            val accepted=repo.linked(local.entityId).single {it.type=="performance"}
+            val accepted=repo.linked(repo.providerIdentityId("musicbrainz","recording",recording.externalId)!!).single {it.type=="performance"}
             assertEquals("b".repeat(64),repo.source(accepted.sourceId!!)!!.payloadSha256)
             assertEquals("a".repeat(64),repo.source(local.sourceId!!)!!.payloadSha256)
         }finally {db.close();context.deleteDatabase(name)}

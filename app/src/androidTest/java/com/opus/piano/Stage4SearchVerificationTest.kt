@@ -37,18 +37,18 @@ class Stage4SearchVerificationTest {
                 ProviderRecord("work","107","work","Electric Skyline",fields=listOf(FieldValue("genre","Electronic")))
             )
             repo.ingest(ProviderResult(ProviderRequest("https://api.openopus.org/fixture","openopus","search"),SourceState.FRESH,records,"1","8".repeat(64)))
-            val first=repo.providerIdentity("openopus","work","101")!!.entityId
+            val first=repo.providerIdentityId("openopus","work","101")!!
             assertEquals(first,repo.searchPage("BWV988").items.single().id)
             assertEquals(first,repo.searchPage("Bach Goldberg").items.single().id)
             assertEquals(first,repo.searchPage("Goldbergovy variace").items.single().id)
-            val expectedExact=listOf("101","102").map {repo.providerIdentity("openopus","work",it)!!.entityId}.sorted()
-            val prefix=repo.providerIdentity("openopus","work","103")!!.entityId
+            val expectedExact=listOf("101","102").map {repo.providerIdentityId("openopus","work",it)!!}.sorted()
+            val prefix=repo.providerIdentityId("openopus","work","103")!!
             assertEquals(expectedExact+prefix,repo.searchPage("Goldberg Variations").items.map {it.id})
             assertEquals("Nocturne Op. 9 No. 2",repo.searchPage("Chopin nocturne 9 2").items.single().title)
             assertEquals("Žluťoučká píseň",repo.searchPage("zlutoucka pisen").items.single().title)
             assertEquals("Blue Train",repo.searchPage("Blue Train").items.single().title)
             assertEquals("Electric Skyline",repo.searchPage("Electric Skyline").items.single().title)
-            val bach=repo.providerIdentity("openopus","composer","1")!!.entityId
+            val bach=repo.providerIdentityId("openopus","composer","1")!!
             assertEquals(first,repo.searchPage("Goldberg",SearchFilter(artistId=bach)).items.single().id)
             assertTrue(repo.searchPage("Goldberg",SearchFilter("artists")).items.isEmpty())
             assertEquals(first,repo.searchPage("Goldberg",SearchFilter("works",period="Baroque")).items.single().id)
@@ -72,9 +72,9 @@ class Stage4SearchVerificationTest {
                 ProviderRecord("arrangement","303","arrangement","Canon Jazz Arrangement")
             )
             repo.ingest(ProviderResult(ProviderRequest("https://api.openopus.org/fixture","openopus","search"),SourceState.FRESH,records,"1","7".repeat(64)))
-            val movement=repo.providerIdentity("openopus","work","301")!!.entityId
-            val canon=repo.providerIdentity("openopus","work","302")!!.entityId
-            val arrangement=repo.providerIdentity("openopus","arrangement","303")!!.entityId
+            val movement=repo.providerIdentityId("openopus","work","301")!!
+            val canon=repo.providerIdentityId("openopus","work","302")!!
+            val arrangement=repo.providerIdentityId("openopus","arrangement","303")!!
             val movementPage=repo.searchPage("prelude c major")
             assertEquals(listOf(movement),movementPage.items.map {it.id})
             assertEquals("movement",movementPage.workTypes[movement])
@@ -114,7 +114,7 @@ class Stage4SearchVerificationTest {
                 val begin=clock()
                 db.withTransaction {while(inserted<size) {
                     val key=UUID.nameUUIDFromBytes("stage4-performance:$inserted".toByteArray()).toString()
-                    repo.add(CatalogueEntity(key,"work","Fixture study %05d".format(java.util.Locale.ROOT,inserted)),CatalogueWork(key));inserted++
+                    repo.add(CatalogueEntity(id=key, kind="work", title="Fixture study %05d".format(java.util.Locale.ROOT,inserted)),CatalogueWork(0));inserted++
                 }}
                 val buildMs=(clock()-begin)/1e6
                 val heapBefore=Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory()

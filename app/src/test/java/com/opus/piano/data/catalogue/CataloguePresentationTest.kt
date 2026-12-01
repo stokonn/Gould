@@ -9,7 +9,7 @@ import org.junit.Test
 /** Legacy numeric/opaque fallbacks must never render as invented artist or work names. */
 class CataloguePresentationTest {
     private fun row(id:String,value:String,language:String="und",field:String="genre",selected:Boolean=true)=SourcedAssertion(
-        CatalogueAssertion(id,"entity",field,"{\"value\":\"$value\",\"language\":\"$language\"}","s$id","r$id",selected),
+        CatalogueAssertion(id,0L,field,"{\"value\":\"$value\",\"language\":\"$language\"}","s$id","r$id",selected),
         CatalogueSource("s$id","openopus","work:1",id,"a".repeat(64),"2026-10-25T12:34:56Z","https://api.openopus.org/work/detail/1.json"),
         CatalogueRights("r$id","CC0-1.0","https://creativecommons.org/publicdomain/zero/1.0/","Open Opus metadata","approved"))
     @Test fun groupedEvidencePreservesEveryRevisionConflictLanguageAndSelection() {
@@ -29,7 +29,7 @@ class CataloguePresentationTest {
     }
     @Test fun preparedDetailKeepsOriginalEvidenceAndDoesNotInventMissingContent() {
         val rows=listOf(row("1","Keyboard"),row("2","Keyboard",selected=false))
-        val detail=DiscoverDetail(CatalogueEntity("entity","work","Original title"),emptyList(),rows,emptyList())
+        val detail=DiscoverDetail(CatalogueEntity(id="entity",kind="work",title="Original title"),emptyList(),rows,emptyList())
         val prepared=CataloguePresentation.prepare(detail,"cs")
         assertEquals("Original title",prepared.title)
         assertEquals(rows,prepared.groups.single().evidence)

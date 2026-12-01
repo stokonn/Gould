@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.opus.piano"
     compileSdk = 37
-    defaultConfig { applicationId = "com.opus.piano"; minSdk = 30; targetSdk = 37; versionCode = 17; versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.15.0" else "0.15.0-dev"; testInstrumentationRunner = if (providers.gradleProperty("goldbergStage8Probe").orNull == "true") "com.opus.piano.Stage8bAssessmentProbe" else "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.opus.piano"; minSdk = 30; targetSdk = 37; versionCode = 18; versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.18.0" else "0.18.0-dev"; testInstrumentationRunner = if (providers.gradleProperty("goldbergStage8Probe").orNull == "true") "com.opus.piano.Stage8bAssessmentProbe" else "androidx.test.runner.AndroidJUnitRunner" }
     buildFeatures { compose = true }
     androidResources { noCompress += "dbz" }
     bundle { language { enableSplit = false } }

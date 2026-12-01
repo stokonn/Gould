@@ -23,21 +23,21 @@ internal class CatalogueEdges(private val db:CatalogueDatabase) {
             val from=o.getJSONObject("from");val to=o.getJSONObject("to")
             val fromIdentity=dao.identity(provider,from.getString("providerKind"),from.getString("externalId")) ?: continue
             val toIdentity=dao.identity(provider,to.getString("providerKind"),to.getString("externalId")) ?: continue
-            val a=dao.entity(fromIdentity.entityId) ?: continue;val b=dao.entity(toIdentity.entityId) ?: continue
-            if(dao.hasEdge(a.id,b.id,o.getString("type"))){repo.removeState(pending.key);continue}
+            val a=dao.entityByKey(fromIdentity.entityKey) ?: continue;val b=dao.entityByKey(toIdentity.entityKey) ?: continue
+            if(dao.hasEdge(a.entityKey,b.entityKey,o.getString("type"))){repo.removeState(pending.key);continue}
             val type=o.getString("type")
-            val previousWorkType=if(type=="part")dao.workType(a.id) else null
+            val previousWorkType=if(type=="part")dao.workType(a.entityKey) else null
             if(type=="part") {
                 // Only a parser with explicit structural evidence creates this edge.
-                db.openHelper.writableDatabase.execSQL("UPDATE works SET workType='part' WHERE id=? AND workType='composition'",arrayOf(a.id))
+                db.openHelper.writableDatabase.execSQL("UPDATE works SET workType='part' WHERE entityKey=? AND workType='composition'",arrayOf(a.entityKey))
             }
             try {
-                db.openHelper.writableDatabase.execSQL("INSERT INTO relationships(id,type,fromId,fromKind,toId,toKind,position,medium,role,creditedAs,sourceId) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                    arrayOf<Any?>(UUID.randomUUID().toString(),type,a.id,a.kind,b.id,b.kind,o.getInt("position"),o.getInt("medium"),o.getString("role"),"",o.optString("sourceId").takeIf {it.isNotBlank()} ?: fromIdentity.sourceId))
+                db.openHelper.writableDatabase.execSQL("INSERT INTO relationships(id,type,fromKey,toKey,position,medium,role,creditedAs,sourceId) VALUES(?,?,?,?,?,?,?,?,?)",
+                    arrayOf<Any?>(UUID.randomUUID().toString(),type,a.entityKey,b.entityKey,o.getInt("position"),o.getInt("medium"),o.getString("role"),"",o.optString("sourceId").takeIf {it.isNotBlank()} ?: fromIdentity.sourceId))
                 repo.removeState(pending.key)
             } catch(_:android.database.sqlite.SQLiteConstraintException) {
                 // A rejected relation cannot leave behind its tentative subtype promotion.
-                if(previousWorkType=="composition")db.openHelper.writableDatabase.execSQL("UPDATE works SET workType='composition' WHERE id=? AND workType='part'",arrayOf(a.id))
+                if(previousWorkType=="composition")db.openHelper.writableDatabase.execSQL("UPDATE works SET workType='composition' WHERE entityKey=? AND workType='part'",arrayOf(a.entityKey))
                 // Invalid/cyclic/competing assertions remain exportable diagnostics, not accepted edges.
                 repo.boundedState("diagnostic:","diagnostic:"+pending.key,o.put("state","quarantined_relationship").toString());repo.removeState(pending.key)
             }

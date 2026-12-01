@@ -34,7 +34,7 @@ class Stage3aCatalogueTest {
             val pieceId=personal.dao().insertCatalogPiece(Piece(title="Chopin Ballade in G minor",composer="Frédéric Chopin",difficulty=Difficulty.UNRATED,createdAt=1L))
             val identityKey=personal.personalCatalogueDao().anchors("piece",pieceId.toString()).single().identityKey
             val identity=requireNotNull(personal.personalCatalogueDao().identity(identityKey))
-            store.access {it.add(CatalogueEntity(identity.canonicalId,identity.kind,"Chopin Ballade in G minor"),CatalogueWork(identity.canonicalId))}
+            store.access {it.add(CatalogueEntity(id=identity.canonicalId, kind=identity.kind, title="Chopin Ballade in G minor"),CatalogueWork(0))}
             assertTrue(store.initialize() is CatalogueAccess.Available)
             assertEquals("quarantined",(store.access {it.entity(identity.canonicalId)} as CatalogueAccess.Available).value?.status)
             val results=(store.access {it.searchPage("Chopin")} as CatalogueAccess.Available).value.items
@@ -63,15 +63,15 @@ class Stage3aCatalogueTest {
             assertTrue(fixture.getBoolean("fictional"));assertEquals("CC0-1.0",fixture.getString("license"))
             val rows=fixture.getJSONArray("entities"); val roots=mutableMapOf<String,CatalogueEntity>();val keys=mutableMapOf<String,String>()
             for(i in 0 until rows.length()) {
-                val row=rows.getJSONObject(i);val id=row.getString("id");val kind=row.getString("kind");val root=CatalogueEntity(id,kind,row.getString("title")); roots[id]=root;keys[row.getString("key")]=id
+                val row=rows.getJSONObject(i);val id=row.getString("id");val kind=row.getString("kind");val root=CatalogueEntity(id=id, kind=kind, title=row.getString("title")); roots[id]=root;keys[row.getString("key")]=id
                 val subtype:Any=when(kind) {
-                    "work"->CatalogueWork(id,workType=row.getString("workType"))
-                    "arrangement"->CatalogueArrangement(id,instrumentation=row.optString("instrumentation"))
-                    "artist"->CatalogueArtist(id,artistType=row.getString("artistType"))
-                    "album"->CatalogueAlbum(id,albumType=row.getString("albumType"))
-                    "release"->CatalogueRelease(id)
-                    "recording"->CatalogueRecording(id,durationMillis=row.optLong("durationMs"))
-                    else->CatalogueCollection(id)
+                    "work"->CatalogueWork(0, workType=row.getString("workType"))
+                    "arrangement"->CatalogueArrangement(0, instrumentation=row.optString("instrumentation"))
+                    "artist"->CatalogueArtist(0, artistType=row.getString("artistType"))
+                    "album"->CatalogueAlbum(0, albumType=row.getString("albumType"))
+                    "release"->CatalogueRelease(0)
+                    "recording"->CatalogueRecording(0, durationMillis=row.optLong("durationMs"))
+                    else->CatalogueCollection(0)
                 }
                 repo.add(root,subtype)
                 if(kind=="release") repo.relate(CatalogueRelationship(id(),"edition",id,kind,row.getString("albumId"),"album"))
@@ -84,7 +84,7 @@ class Stage3aCatalogueTest {
             }
             assertEquals(26,repo.page(limit=100).size)
             val aliases=fixture.getJSONArray("aliases")
-            for(i in 0 until aliases.length()) {val a=aliases.getJSONObject(i);repo.addAlias(CatalogueAlias(entityId=a.getString("entityId"),language=a.getString("language"),value=a.getString("value"),normalized=a.getString("normalized")))}
+            for(i in 0 until aliases.length()) {val a=aliases.getJSONObject(i);repo.addAlias(CatalogueAlias(entityKey=repo.keyOf(a.getString("entityId")),language=a.getString("language"),value=a.getString("value")))}
             assertEquals(keys["work-classical"],repo.search("Žluťoučká sklad*").single().id)
             assertTrue(repo.search("\" OR * NEAR ( )").isEmpty())
             assertEquals(2,repo.relationships(keys["medley"]!!).size)
@@ -94,7 +94,7 @@ class Stage3aCatalogueTest {
             assertEquals(repo.relationships(arrangement).single().toId,repo.relationships(other).single().toId)
             val artist=roots.values.first {it.kind=="artist"}
             rejects {repo.relate(CatalogueRelationship(id(),"arrangement_source",arrangement,"arrangement",artist.id,"artist"))}
-            rejects {repo.add(CatalogueEntity(id(),"work","Wrong subtype"),CatalogueArtist(id()))}
+            rejects {repo.add(CatalogueEntity(id=id(), kind="work", title="Wrong subtype"),CatalogueArtist(0))}
             rejects {repo.relate(CatalogueRelationship(id(),"member",keys["collection"]!!,"collection",artist.id,"artist",0))}
             rejects {repo.relate(CatalogueRelationship(id(),"part",keys["movement-1"]!!,"work",keys["movement-1"]!!,"work"))}
             val page=repo.page(limit=10);val second=repo.page(after=page.last().id,limit=10)
@@ -107,18 +107,18 @@ class Stage3aCatalogueTest {
         val name="stage3a-mapping-${id()}.db";val db=CatalogueDatabase.builder(context,name).build();val repo=CatalogueRepository(db)
         try {
             val a=id();val b=id();val c=id();val artist=id()
-            listOf(a,b,c).forEach {repo.add(CatalogueEntity(it,"work","Same name"),CatalogueWork(it,workType="medley"))}
-            repo.add(CatalogueEntity(artist,"artist","Same name"),CatalogueArtist(artist))
+            listOf(a,b,c).forEach {repo.add(CatalogueEntity(id=it, kind="work", title="Same name"),CatalogueWork(0, workType="medley"))}
+            repo.add(CatalogueEntity(id=artist, kind="artist", title="Same name"),CatalogueArtist(0))
             repo.map(CatalogueExternalIdentity("fixture-a","work","87",a,"fictional evidence","reviewed"))
             repo.map(CatalogueExternalIdentity("fixture-b","work","87",b,"different namespace","reviewed"))
             repo.map(CatalogueExternalIdentity("fixture-a","work","87",b,"reviewed correction","reviewed",2))
             repo.map(CatalogueExternalIdentity("fixture-a","work","87",a,"reviewed reversal","reviewed",3))
             rejects {repo.map(CatalogueExternalIdentity("fixture-a","work","87",artist,"wrong kind","reviewed",4))}
-            repo.redirect(CatalogueRedirect(a,1,b,"work","duplicate","fictional proof","fixture reviewer"))
+            repo.redirect(CatalogueRedirect(repo.keyOf(a),1,repo.keyOf(b),"work","duplicate","fictional proof","fixture reviewer"))
             assertEquals(b,repo.resolve(a)!!.id)
-            rejects {repo.redirect(CatalogueRedirect(b,1,a,"work","cycle","fixture","fixture"))}
-            rejects {repo.redirect(CatalogueRedirect(b,1,artist,"work","wrong type","fixture","fixture"))}
-            repo.redirect(CatalogueRedirect(a,2,null,"work","reverse","preserved evidence","fixture reviewer"))
+            rejects {repo.redirect(CatalogueRedirect(repo.keyOf(b),1,repo.keyOf(a),"work","cycle","fixture","fixture"))}
+            rejects {repo.redirect(CatalogueRedirect(repo.keyOf(b),1,repo.keyOf(artist),"work","wrong type","fixture","fixture"))}
+            repo.redirect(CatalogueRedirect(repo.keyOf(a),2,null,"work","reverse","preserved evidence","fixture reviewer"))
             assertEquals(a,repo.resolve(a)!!.id)
             repo.relate(CatalogueRelationship(id(),"source",a,"work",b,"work"))
             repo.relate(CatalogueRelationship(id(),"source",b,"work",c,"work"))
@@ -130,16 +130,16 @@ class Stage3aCatalogueTest {
         val name="stage3a-rights-${id()}.db";val db=CatalogueDatabase.builder(context,name).build();val repo=CatalogueRepository(db)
         try {
             val work=id();val source=id();val blocked=id();val approved=id()
-            repo.add(CatalogueEntity(work,"work","Authored fixture"),CatalogueWork(work))
+            repo.add(CatalogueEntity(id=work, kind="work", title="Authored fixture"),CatalogueWork(0))
             repo.addSource(CatalogueSource(source,"fixture","original","v1","a".repeat(64),"2026-10-18T00:00:00Z","https://github.com/stokonn/Goldberg"))
             repo.addRights(CatalogueRights(blocked,"unknown","","","unknown"))
             rejects {repo.addRights(CatalogueRights(id(),"CC-BY-NC-4.0","https://example.invalid","Attribution","approved"))}
-            rejects {repo.addDocument(CatalogueDocument(id(),work,"cs","v1","b".repeat(64),blocked,source,"text/fixture.txt","https://example.invalid/revision","https://example.invalid/history"))}
+            rejects {repo.addDocument(CatalogueDocument(id(),repo.keyOf(work),"cs","v1","b".repeat(64),blocked,source,"text/fixture.txt","https://example.invalid/revision","https://example.invalid/history"))}
             repo.addRights(CatalogueRights(approved,"CC0-1.0","https://creativecommons.org/publicdomain/zero/1.0/","Goldberg authored fixture","approved","original text"))
-            repo.addDocument(CatalogueDocument(id(),work,"en","v1","b".repeat(64),approved,source,"text/fixture.txt","https://example.invalid/revision","https://example.invalid/history"))
+            repo.addDocument(CatalogueDocument(id(),repo.keyOf(work),"en","v1","b".repeat(64),approved,source,"text/fixture.txt","https://example.invalid/revision","https://example.invalid/history"))
             rejects {repo.addMedia(CatalogueMedia(id(),"b".repeat(64),4,approved,source,"../private"))}
-            rejects {repo.addAssertion(CatalogueAssertion(id(),work,"biography","{}",source,blocked,true))}
-            repo.addAssertion(CatalogueAssertion(id(),work,"genre","\"fictional\"",source,approved,true))
+            rejects {repo.addAssertion(CatalogueAssertion(id(),repo.keyOf(work),"biography","{}",source,blocked,true))}
+            repo.addAssertion(CatalogueAssertion(id(),repo.keyOf(work),"genre","\"fictional\"",source,approved,true))
         } finally {db.close();cleanup(name)}
     }
     @Test fun catalogueFailureDeletionRebuildAndJournalOffline()=runBlocking {

@@ -1,0 +1,82 @@
+package com.opus.piano.data.catalogue
+
+import android.content.res.AssetManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.LruCache
+import org.json.JSONObject
+import java.security.MessageDigest
+
+/**
+ * Licensed composer portraits bundled as WebP assets, kept entirely outside the catalogue
+ * database. Each entry records its attribution, source page, license and SHA-256; the image is
+ * only decoded after its bytes match the recorded digest, so a corrupted or swapped asset is
+ * treated as unavailable rather than displayed.
+ */
+class BundledPortraits(private val assets: AssetManager) {
+    data class Entry(
+        val composerId: String,
+        val assetPath: String,
+        val sha256: String,
+        val bytes: Long,
+        val width: Int,
+        val height: Int,
+        val author: String,
+        val credit: String,
+        val license: String,
+        val licenseUrl: String,
+        val sourceUrl: String
+    )
+
+    private val decoded = LruCache<String, Bitmap>(48)
+
+    val entries: Map<String, Entry> by lazy { loadManifest() }
+
+    fun entry(composerId: String): Entry? = entries[composerId]
+
+    /** Decode a bundled avatar after verifying its recorded SHA-256. Null means placeholder. */
+    fun bitmap(composerId: String): Bitmap? {
+        decoded.get(composerId)?.let { return it }
+        val entry = entries[composerId] ?: return null
+        return try {
+            val bytes = assets.open("catalogue/" + entry.assetPath).use { it.readBytes() }
+            if (sha256(bytes) != entry.sha256) return null
+            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+            decoded.put(composerId, bitmap)
+            bitmap
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun loadManifest(): Map<String, Entry> = try {
+        val text = assets.open("catalogue/portraits/manifest.json").bufferedReader().use { it.readText() }
+        val composers = JSONObject(text).getJSONObject("composers")
+        buildMap {
+            for (id in composers.keys()) {
+                val o = composers.getJSONObject(id)
+                put(
+                    id,
+                    Entry(
+                        composerId = id,
+                        assetPath = o.getString("asset"),
+                        sha256 = o.getString("sha256"),
+                        bytes = o.getLong("bytes"),
+                        width = o.getInt("width"),
+                        height = o.getInt("height"),
+                        author = o.optString("author"),
+                        credit = o.optString("credit"),
+                        license = o.getString("license"),
+                        licenseUrl = o.optString("licenseUrl"),
+                        sourceUrl = o.getString("sourceUrl")
+                    )
+                )
+            }
+        }
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
+    private fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+}

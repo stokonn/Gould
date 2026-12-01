@@ -47,7 +47,8 @@ class CatalogueBundleInstallerTest {
         assertEquals("20261114-002230", manifest.providerRevision)
         assertEquals("CC0-1.0", manifest.files.single().rights.license)
         assertEquals("MusicBrainz", manifest.files.single().rights.sourceName)
-        assertTrue(manifest.expectedBytes in 200_000_000L..400_000_000L)
+        assertEquals(2, manifest.schemaVersion)
+        assertTrue(manifest.expectedBytes in 50_000_000L..200_000_000L)
         assertEquals(manifest.expectedBytes, manifest.files.single().bytes)
     }
 
@@ -85,10 +86,10 @@ class CatalogueBundleInstallerTest {
             val entityId = id()
             val sourceId = id()
             val rightsId = id()
-            repository.add(CatalogueEntity(entityId, "work", "Synthetic authored work"), CatalogueWork(entityId))
+            repository.add(CatalogueEntity(id = entityId, kind = "work", title = "Synthetic authored work"), CatalogueWork(0))
             repository.addSource(CatalogueSource(sourceId, "musicbrainz", "00000000-0000-4000-8000-000000000001", "fixture-r1", "a".repeat(64), "2026-11-14T00:00:00Z", "https://musicbrainz.org/work/00000000-0000-4000-8000-000000000001"))
             repository.addRights(CatalogueRights(rightsId, "CC0-1.0", "https://creativecommons.org/publicdomain/zero/1.0/", "MusicBrainz Core test fixture", "approved"))
-            repository.addAssertion(CatalogueAssertion(id(), entityId, "title", "\"Synthetic authored work\"", sourceId, rightsId, true))
+            // Schema 2 stores the title on the entity row; no title assertion is required.
             generated.close()
             generated = null
 
@@ -98,7 +99,7 @@ class CatalogueBundleInstallerTest {
             val bundleId = id()
             val now = 1_794_614_400_000L
             val manifest = BundleManifest(
-                bundleId = bundleId, type = BundleType.COLLECTION, entityId = id(), schemaVersion = 1,
+                bundleId = bundleId, type = BundleType.COLLECTION, entityId = id(), schemaVersion = 2,
                 revision = 1, language = "und", createdAt = now, validatedAt = now, dependencies = emptyList(),
                 expectedBytes = bytes,
                 files = listOf(BundleFile(digest, bytes, "application/vnd.sqlite3", "catalogue.db", null,

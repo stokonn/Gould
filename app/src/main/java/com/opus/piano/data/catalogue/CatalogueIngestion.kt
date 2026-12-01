@@ -39,10 +39,10 @@ internal class CatalogueIngestion(private val db:CatalogueDatabase) {
             val identity=dao.identity(result.request.provider,record.providerKind,record.externalId)
             val cross=record.fields.singleOrNull {it.field=="verified_musicbrainz_identity"}?.value?.split('/')
             val verifiedCross=if(result.request.provider=="wikidata" && cross?.size==2)dao.identity("musicbrainz",cross[0],cross[1]) else null
-            val originalClaim=identity?.let {dao.assertions(it.entityId,"verified_musicbrainz_identity").firstOrNull {a->a.selected}?.valueJson?.let {raw->JSONObject(raw).optString("value")}}
+            val originalClaim=identity?.let {dao.assertions(it.entityKey,"verified_musicbrainz_identity").firstOrNull {a->a.selected}?.valueJson?.let {raw->JSONObject(raw).optString("value")}}
             val crossConflict=identity!=null && result.request.provider=="wikidata" && cross?.size==2 && (
                 originalClaim!=null && originalClaim!=cross.joinToString("/") ||
-                verifiedCross!=null && repo.resolve(identity.entityId)?.id!=repo.resolve(verifiedCross.entityId)?.id)
+                verifiedCross!=null && repo.resolve(dao.entityByKey(identity.entityKey)!!.id)?.id!=repo.resolve(dao.entityByKey(verifiedCross.entityKey)!!.id)?.id)
             if(crossConflict) {
                 // Preserve the contradictory claim as accepted evidence, without retargeting either
                 // identity or applying its labels/credits to the previously accepted entity.
@@ -53,61 +53,61 @@ internal class CatalogueIngestion(private val db:CatalogueDatabase) {
                         "aliases" to record.aliases.map {mapOf("language" to it.first,"value" to it.second)},
                         "credits" to record.credits.map {mapOf("id" to it.id,"name" to it.name,"role" to it.role)},
                         "relationships" to record.relationships.map {mapOf("type" to it.type,"fromKind" to it.from.providerKind,"fromId" to it.from.externalId,"toKind" to it.to.providerKind,"toId" to it.to.externalId,"position" to it.position,"medium" to it.medium,"role" to it.role)}))).toString()
-                if(!dao.hasAssertionValue(identity!!.entityId,"identity_conflict",observed.id,payload))
-                    repo.addAssertion(CatalogueAssertion(uuid(),identity.entityId,"identity_conflict",payload,observed.id,rights().id,false))
+                if(!dao.hasAssertionValue(identity!!.entityKey,"identity_conflict",observed.id,payload))
+                    repo.addAssertion(CatalogueAssertion(uuid(),identity.entityKey,"identity_conflict",payload,observed.id,rights().id,false))
                 repo.observeCandidate(result,record,"contradictory_cross_identity")
                 recordSources.remove(record.providerKind to record.externalId)
                 continue
             }
-            if(verifiedCross!=null && dao.entity(verifiedCross.entityId)?.kind!=record.kind) {
+            if(verifiedCross!=null && dao.entityByKey(verifiedCross.entityKey)?.kind!=record.kind) {
                 repo.observeCandidate(result,record,"typed_identity_conflict");recordSources.remove(record.providerKind to record.externalId);continue
             }
-            val id=identity?.entityId ?: verifiedCross?.entityId?.takeIf {dao.entity(it)?.kind==record.kind}
+            val id=identity?.let { dao.entityByKey(it.entityKey)?.id } ?: verifiedCross?.let { dao.entityByKey(it.entityKey)?.id }?.takeIf { dao.entity(it)?.kind==record.kind }
                 ?: repo.candidateId(result.request.provider,record.providerKind,record.externalId) ?: uuid()
             if(dao.entity(id)==null) {
-                val root=CatalogueEntity(id,record.kind,record.title)
+                val root=CatalogueEntity(id=id,kind=record.kind,title=record.title)
                 val subtype:Any=when(record.kind){
-                    "artist"->CatalogueArtist(id,artistType=record.subtype.takeIf {it in setOf("person","group","other")} ?: "other",sortName=record.title)
-                    "album"->CatalogueAlbum(id,albumType=record.subtype.takeIf {it in setOf("album","ep","single","soundtrack")} ?: "unknown")
-                    "release"->CatalogueRelease(id)
-                    "recording"->CatalogueRecording(id)
-                    "arrangement"->CatalogueArrangement(id)
-                    "collection"->CatalogueCollection(id)
-                    else->CatalogueWork(id,workType=record.subtype.takeIf {it in setOf("composition","movement","part","medley","mashup")} ?: "composition")
+                    "artist"->CatalogueArtist(0,artistType=record.subtype.takeIf {it in setOf("person","group","other")} ?: "other",sortName=record.title)
+                    "album"->CatalogueAlbum(0,albumType=record.subtype.takeIf {it in setOf("album","ep","single","soundtrack")} ?: "unknown")
+                    "release"->CatalogueRelease(0)
+                    "recording"->CatalogueRecording(0)
+                    "arrangement"->CatalogueArrangement(0)
+                    "collection"->CatalogueCollection(0)
+                    else->CatalogueWork(0,workType=record.subtype.takeIf {it in setOf("composition","movement","part","medley","mashup")} ?: "composition")
                 }
                 repo.add(root,subtype)
             } else if(dao.entity(id)?.kind!=record.kind) {
                 repo.observeCandidate(result,record,"typed_identity_conflict");recordSources.remove(record.providerKind to record.externalId);continue
             }
-            if(identity!=null && identity.reviewState!="reviewed")repo.map(identity.copy(reviewState="reviewed",revision=identity.revision+1,evidence="provider typed primary identifier confirmed",sourceId=observed.id))
+            if(identity!=null && identity.reviewState!="reviewed")repo.map(CatalogueExternalIdentity(identity.provider,identity.providerKind,identity.externalId,dao.entityByKey(identity.entityKey)!!.id,"provider typed primary identifier confirmed","reviewed",identity.revision+1,observed.id))
             if(identity==null)repo.map(CatalogueExternalIdentity(result.request.provider,record.providerKind,record.externalId,id,if(verifiedCross!=null)"explicit Wikidata typed MusicBrainz claim: ${cross!!.joinToString("/")}" else "provider typed primary identifier; no cross-provider equivalence","reviewed",sourceId=observed.id))
             if(result.request.provider=="wikidata" && cross?.size==2 && verifiedCross==null && record.kind!="work")repo.map(CatalogueExternalIdentity("musicbrainz",cross[0],cross[1],id,"explicit Wikidata typed MusicBrainz claim: ${cross.joinToString("/")}","reviewed",sourceId=observed.id))
             repo.removeState(candidateKey(result.request.provider,record.providerKind,record.externalId))
             if(record.kind=="work" && record.subtype in setOf("movement","part","medley","mashup"))
-                db.openHelper.writableDatabase.execSQL("UPDATE works SET workType=? WHERE id=? AND workType='composition'",arrayOf(record.subtype,id))
+                db.openHelper.writableDatabase.execSQL("UPDATE works SET workType=? WHERE entityKey=? AND workType='composition'",arrayOf<Any?>(record.subtype,requireNotNull(dao.keyOf(id))))
             val fields=(listOf(FieldValue("title",record.title))+record.fields+record.aliases.map {FieldValue("alias",it.second,it.first)}).distinct()
             for(field in fields) {
                 val payload=JSONObject().put("value",field.value).put("language",field.language).put("confidence","provider_assertion").put("reviewState","source_verified").put("providerRevision",result.revision).toString()
                 // First accepted value remains selected; contradictions are retained and visible.
-                val selected=!dao.hasAssertion(id,field.field)
-                if(!dao.hasAssertionValue(id,field.field,observed.id,payload))repo.addAssertion(CatalogueAssertion(uuid(),id,field.field,payload,observed.id,rights().id,selected))
+                val selected=!dao.hasAssertion(requireNotNull(dao.keyOf(id)),field.field)
+                if(!dao.hasAssertionValue(requireNotNull(dao.keyOf(id)),field.field,observed.id,payload))repo.addAssertion(CatalogueAssertion(uuid(),requireNotNull(dao.keyOf(id)),field.field,payload,observed.id,rights().id,selected))
             }
             val aliases=record.aliases+listOf("und" to (record.title+" "+record.credits.joinToString(" "){it.name}+" "+record.fields.filter {it.field in setOf("catalogue","catalogue_number","searchterms","subtitle")}.joinToString(" "){it.value}))
-            for((language,value) in aliases.distinct())if(value.isNotBlank() && !dao.hasAlias(id,language,value))repo.addAlias(CatalogueAlias(entityId=id,language=language,value=value,normalized=CatalogueValidation.normalized(value)))
+            for((language,value) in aliases.distinct())if(value.isNotBlank() && !dao.hasAlias(requireNotNull(dao.keyOf(id)),language,value))repo.addAlias(CatalogueAlias(entityKey=requireNotNull(dao.keyOf(id)),language=language,value=value))
             ids+=id
         }
         // Credits with provider IDs are explicit evidence, independently typed. Never title-match.
         for(record in result.records) {
             val observed=recordSources[record.providerKind to record.externalId] ?: continue
-            val from=dao.identity(result.request.provider,record.providerKind,record.externalId)?.entityId ?: continue
+            val from=dao.identity(result.request.provider,record.providerKind,record.externalId)?.let { dao.entityByKey(it.entityKey)?.id } ?: continue
             for((position,credit) in record.credits.withIndex()) {
                 val providerKind=if(result.request.provider=="openopus")"composer" else "artist"
-                var target=dao.identity(result.request.provider,providerKind,credit.id)?.entityId
+                var target=dao.identity(result.request.provider,providerKind,credit.id)?.let { dao.entityByKey(it.entityKey)?.id }
                 if(target==null) {
-                    target=uuid();repo.add(CatalogueEntity(target,"artist",credit.name),CatalogueArtist(target,artistType="other"))
+                    target=uuid();repo.add(CatalogueEntity(id=target,kind="artist",title=credit.name),CatalogueArtist(0,artistType="other"))
                     repo.map(CatalogueExternalIdentity(result.request.provider,providerKind,credit.id,target,"explicit provider artist credit","reviewed",sourceId=observed.id))
                 }
-                if(!dao.hasEdge(from,target,"credit"))repo.relate(CatalogueRelationship(uuid(),"credit",from,record.kind,target,"artist",position,role=credit.role,creditedAs=credit.name,sourceId=observed.id))
+                if(!dao.hasEdge(requireNotNull(dao.keyOf(from)),requireNotNull(dao.keyOf(target)),"credit"))repo.relate(CatalogueRelationship(uuid(),"credit",from,record.kind,target,"artist",position,role=credit.role,creditedAs=credit.name,sourceId=observed.id))
             }
         }
         CatalogueEdges(db).ingest(result.copy(records=result.records.filter {recordSources.containsKey(it.providerKind to it.externalId)}))

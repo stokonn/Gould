@@ -80,8 +80,8 @@ class LocalCatalogueStore(
             try {
                 val sql = db.openHelper.writableDatabase
                 CataloguePerformance.measure("catalogue_search_index_availability", context=context) {
-                    val fts = sql.query("SELECT sql FROM sqlite_master WHERE type='table' AND name='alias_fts'").use {
-                        check(it.moveToFirst()) { "Catalogue alias search index is missing" }
+                    val fts = sql.query("SELECT sql FROM sqlite_master WHERE type='table' AND name='search_fts'").use {
+                        check(it.moveToFirst()) { "Catalogue search index is missing" }
                         it.getString(0)
                     }
                     val indexCount = sql.query("PRAGMA index_list('entities')").use { cursor ->
@@ -93,10 +93,18 @@ class LocalCatalogueStore(
                     CataloguePerformance.event("catalogue_search_indexes", "outcome=ok fts=$ftsVersion entity_index_count=$indexCount",context)
                 }
                 opened = db
+                cleanupLegacyGenerations()
                 // Startup recovery for storage leaks left by earlier versions: the published
                 // generation is open and readable, so superseded generations are dead weight.
                 if (!pruned) { pruned = true; prune(selected()) }
             } catch(e: Exception) { db.close(); throw e }
+        }
+    }
+    /** One-time removal of the retired schema-1 catalogue files. The catalogue is disposable and
+     *  regenerated from the bundled asset, so deleting these never touches personal data. */
+    private fun cleanupLegacyGenerations() {
+        for (legacy in CatalogueDatabase.LEGACY_FILENAMES) {
+            directory.listFiles()?.filter { it.isFile && (it.name == legacy || it.name.startsWith("$legacy.")) }?.forEach { runCatching { it.delete() } }
         }
     }
     /** Deletes superseded generations and their sidecars. Only ever called with an already
@@ -157,15 +165,15 @@ class LocalCatalogueStore(
                     // Local snapshots have unreviewed rights and are NOT publication evidence.
                     val title = snapshot?.originalTitle?.ifBlank { null } ?: identity.legacyId ?: identity.identityKey
                     // These journal-owned identities support linking only; they are not public results.
-                    val root = CatalogueEntity(identity.canonicalId,identity.kind,title,status="quarantined")
+                    val root = CatalogueEntity(id=identity.canonicalId,kind=identity.kind,title=title,status="quarantined")
                     when(identity.kind) {
-                        "work" -> repository.add(root,CatalogueWork(root.id))
-                        "artist" -> repository.add(root,CatalogueArtist(root.id,sortName=title))
-                        "arrangement" -> repository.add(root,CatalogueArrangement(root.id))
-                        "album" -> repository.add(root,CatalogueAlbum(root.id))
-                        "release" -> repository.add(root,CatalogueRelease(root.id))
-                        "recording" -> repository.add(root,CatalogueRecording(root.id))
-                        "collection" -> repository.add(root,CatalogueCollection(root.id))
+                        "work" -> repository.add(root,CatalogueWork(0))
+                        "artist" -> repository.add(root,CatalogueArtist(0,sortName=title))
+                        "arrangement" -> repository.add(root,CatalogueArrangement(0))
+                        "album" -> repository.add(root,CatalogueAlbum(0))
+                        "release" -> repository.add(root,CatalogueRelease(0))
+                        "recording" -> repository.add(root,CatalogueRecording(0))
+                        "collection" -> repository.add(root,CatalogueCollection(0))
                         else -> error("Unsupported personal identity kind")
                     }
                     if(identity.legacyId != null && identity.provider == "openopus") {
@@ -212,24 +220,30 @@ class LocalCatalogueStore(
                 } }
                 val db = opener(candidateName).also { candidate = it }
                 val sql = CataloguePerformance.measure("catalogue_candidate_open") { db.openHelper.writableDatabase }
-                require(sql.version == 1)
+                require(sql.version == CatalogueDatabase.SCHEMA_VERSION)
                 CataloguePerformance.measure("catalogue_integrity_check") { sql.query("PRAGMA integrity_check").use { check(it.moveToFirst() && it.getString(0) == "ok") } }
                 CataloguePerformance.measure("catalogue_foreign_key_check") { sql.query("PRAGMA foreign_key_check").use { check(!it.moveToFirst()) } }
                 CataloguePerformance.measure("catalogue_provenance_check") {
-                    sql.query("SELECT COUNT(*) FROM entities e WHERE NOT EXISTS (SELECT 1 FROM assertions a JOIN rights r ON r.id=a.rightsId JOIN sources s ON s.id=a.sourceId WHERE a.entityId=e.id AND a.field='title' AND a.selected=1 AND r.reviewState='approved')").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    // Schema 2 has no title assertion: the title is a NOT NULL column on entities and
+                    // the single curated source/rights row is approved. Verify both instead.
+                    sql.query("SELECT COUNT(*) FROM entities e WHERE length(trim(e.title))=0 OR length(trim(e.id))<>36").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    sql.query("SELECT COUNT(*) FROM sources WHERE provider<>'musicbrainz'").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    sql.query("SELECT COUNT(*) FROM rights WHERE license<>'CC0-1.0' OR reviewState<>'approved'").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    sql.query("SELECT COUNT(*) FROM works w LEFT JOIN entities e ON e.entityKey=w.entityKey WHERE e.entityKey IS NULL").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    sql.query("SELECT COUNT(*) FROM artists a LEFT JOIN entities e ON e.entityKey=a.entityKey WHERE e.entityKey IS NULL").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
+                    sql.query("SELECT COUNT(*) FROM search s LEFT JOIN entities e ON e.entityKey=s.entityKey WHERE e.entityKey IS NULL OR length(trim(s.text))=0").use { check(it.moveToFirst() && it.getLong(0) == 0L) }
                 }
                 CataloguePerformance.measure("catalogue_policy_checks") { listOf(
                     "SELECT 1 FROM sources WHERE provider <> 'musicbrainz' LIMIT 1",
                     "SELECT 1 FROM external_identities WHERE provider <> 'musicbrainz' LIMIT 1",
                     "SELECT 1 FROM rights WHERE license <> 'CC0-1.0' OR reviewState <> 'approved' LIMIT 1",
-                    "SELECT 1 FROM assertions WHERE field NOT IN ('title','type','sort-name','disambiguation','birth','death') LIMIT 1",
                     "SELECT 1 FROM documents LIMIT 1",
                     "SELECT 1 FROM media LIMIT 1",
                     "SELECT 1 FROM entities WHERE kind NOT IN ('work','arrangement','artist','album','release','recording','collection') LIMIT 1"
                 ).forEach { query -> sql.query(query).use { check(!it.moveToFirst()) { "Catalogue contains unsupported source or metadata" } } } }
                 CataloguePerformance.measure("catalogue_fts_check") {
-                    sql.query("SELECT sql FROM sqlite_master WHERE type='table' AND name='alias_fts'").use {
-                        check(it.moveToFirst() && it.getString(0).contains("VIRTUAL TABLE", ignoreCase = true)) { "Catalogue alias FTS index is unavailable" }
+                    sql.query("SELECT sql FROM sqlite_master WHERE type='table' AND name='search_fts'").use {
+                        check(it.moveToFirst() && it.getString(0).contains("VIRTUAL TABLE", ignoreCase = true)) { "Catalogue search FTS index is unavailable" }
                     }
                 }
                 while (!copyBatch(db)) currentCoroutineContext().ensureActive()
@@ -296,7 +310,7 @@ class LocalCatalogueStore(
         // Dependency order is explicit. FTS is regenerated by alias insertion, never copied as
         // opaque shadow tables. A CursorWindow and one bound row keep retained history off heap.
         val tables=listOf("entities","works","arrangements","artists","albums","releases","recordings","collections",
-            "sources","rights","external_identities","identity_revisions","redirect_revisions","aliases","assertions","relationships","documents","media","catalogue_state")
+            "sources","rights","external_identities","identity_revisions","redirect_revisions","aliases","assertions","relationships","documents","media","search","tokens","catalogue_state")
         for(table in tables) {
             source.query("SELECT * FROM `$table`").use {cursor->
                 val columns=cursor.columnNames.joinToString(","){"`$it`"}
