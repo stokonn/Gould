@@ -47,9 +47,9 @@ Gould brings the practical parts of piano practice together without turning your
     <th align="center">Profile</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/wiki/images/gould-0.13/home-en-ivory.png" width="220" alt="Gould 0.13 Home in English"></td>
-    <td align="center"><img src="docs/wiki/images/gould-0.13/practice-en-nocturne.png" width="220" alt="Gould 0.13 Practice Studio in English"></td>
-    <td align="center"><img src="docs/wiki/images/gould-0.13/profile-en-ivory.png" width="220" alt="Gould 0.13 Profile in English"></td>
+    <td align="center"><img src="docs/wiki/images/home-gould-0.18.png" width="220" alt="Gould Home in English"></td>
+    <td align="center"><img src="docs/wiki/images/studio-gould-0.18.png" width="220" alt="Gould Practice Studio in English"></td>
+    <td align="center"><img src="docs/wiki/images/profile-gould-0.18.png" width="220" alt="Gould Profile in English"></td>
   </tr>
 </table>
 
