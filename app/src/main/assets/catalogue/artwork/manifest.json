@@ -1,0 +1,89 @@
+{
+  "assetVersion": 1,
+  "works": {
+    "11e7e520-f430-306c-90b8-183cbf3cc761": {
+      "asset": "artwork/11e7e520-f430-306c-90b8-183cbf3cc761.webp",
+      "author": "Ludwig van Beethoven",
+      "bytes": 77116,
+      "credit": "Sonata for Piano no. 14 in C-sharp minor, op. 27 no. 2 'Moonlight' — Beethoven, Sonata op. 27 no. 2, first edition title page (1802)",
+      "height": 718,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "6905df91bd8ea2d49563f28b5ef760046c1cbcbb8a59bc51bca3dd44aaa537fa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_Piano_Sonata_14_-_title_page_1802.jpg",
+      "width": 1024
+    },
+    "1e14127f-0686-3b29-b56f-501044d019b3": {
+      "asset": "artwork/1e14127f-0686-3b29-b56f-501044d019b3.webp",
+      "author": "Frédéric Chopin (music); engraving by Wikimedia Commons user RoodyAlien",
+      "bytes": 22276,
+      "credit": "Nocturne no. 2 in E-flat major, op. 9 no. 2 — Chopin, Nocturne op. 9 no. 2, opening bars",
+      "height": 316,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "b56e59747ee2bfc5282f9524cb24eb8bf29c4c99c837645caa09bfd14f2d6999",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nocturne_in_E_flat_major,_Op._9,_No._2_-_first_bars.png",
+      "width": 1024
+    },
+    "44933da0-ec90-3545-9b1b-7cb7812889bf": {
+      "asset": "artwork/44933da0-ec90-3545-9b1b-7cb7812889bf.webp",
+      "author": "Johann Sebastian Bach",
+      "bytes": 79930,
+      "credit": "The Well-Tempered Clavier, Book I: Prelude no. 1 in C major, BWV 846 — Bach, Das Wohltemperierte Klavier I, Prelude BWV 846, autograph",
+      "height": 1024,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "0fef11d8b3eeb36f576c8e7e3e68272aa91b643e09b8337dfb9cb856e407489e",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bach-wtc1-prelude1-ms.jpg",
+      "width": 648
+    },
+    "8d331505-4d88-39ae-81c7-bec5da77af96": {
+      "asset": "artwork/199790bc-a069-36ea-ace3-400dff7a2fc1.webp",
+      "author": "Claude Debussy",
+      "bytes": 67838,
+      "credit": "Suite bergamasque: Clair de lune — Debussy, Clair de lune, first edition (1905), page 1",
+      "height": 1024,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "19a60ece284d1f62ff718c9d39002af827a53b50d775d6fc31a078b4845fdaba",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Debussy)_-_first_edition,_1905.jpg",
+      "width": 845
+    },
+    "aced4197-c0f2-3964-b0b3-d71288bf5b20": {
+      "asset": "artwork/aced4197-c0f2-3964-b0b3-d71288bf5b20.webp",
+      "author": "Ludwig van Beethoven/Ludwig Nohl",
+      "bytes": 58634,
+      "credit": "Bagatelle for Piano in A minor, WoO 59 (Für Elise) — Beethoven, Für Elise, first edition (1867)",
+      "height": 658,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "a42ed290e25d05f1807f3afbc0da3a17f0f10b5496f0d9f27cb2a8b922a00f41",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_WoO_59_Erstausgabe.png",
+      "width": 572
+    },
+    "c62b3c0e-fa80-3755-a675-ffd555cbd546": {
+      "asset": "artwork/014afbad-24bf-4607-931b-8330587b7bfe.webp",
+      "author": "Erik Satie",
+      "bytes": 64136,
+      "credit": "Gymnopédie Nº 1 — Satie, Gymnopédie no. 1, autograph manuscript",
+      "height": 1024,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "cdbed4ec319fe0438f8e6878ae2a768595c72b5a00e29e54e13c71034682e480",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_1_d%27Erik_Satie,_autographe.jpg",
+      "width": 825
+    },
+    "d754d820-2036-39f6-9fd5-636cda85b3b2": {
+      "asset": "artwork/11e7e520-f430-306c-90b8-183cbf3cc761.webp",
+      "author": "Ludwig van Beethoven",
+      "bytes": 77116,
+      "credit": "Sonata for Piano no. 14 in C-sharp minor, op. 27 no. 2 'Moonlight' — Beethoven, Sonata op. 27 no. 2, first edition title page (1802)",
+      "height": 718,
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sha256": "6905df91bd8ea2d49563f28b5ef760046c1cbcbb8a59bc51bca3dd44aaa537fa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_Piano_Sonata_14_-_title_page_1802.jpg",
+      "width": 1024
+    }
+  }
+}

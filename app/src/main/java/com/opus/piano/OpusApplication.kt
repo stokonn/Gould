@@ -100,6 +100,8 @@ class OpusApplication : Application(), ContainerOwner {
     val cataloguePortraits by lazy { com.opus.piano.data.catalogue.CataloguePortraits(java.io.File(cacheDir,"catalogue-stage4/portraits"),reserveBytes={catalogueStorage.requiredReserve()},intake=catalogueStorage.intake) { media.allowed() } }
     /** Licensed 128px composer avatars bundled in assets; never part of the catalogue database. */
     val bundledPortraits by lazy { com.opus.piano.data.catalogue.BundledPortraits(assets) }
+    /** Licensed rectangular composition artwork bundled in assets; empty until artwork is curated. */
+    val bundledArtwork by lazy { com.opus.piano.data.catalogue.BundledCompositionArtwork(assets) }
     // Stage 5 offline bundles (D5.1 file store, D5.3 WorkManager, D7 budgets/consent).
     // Lazy on purpose: nothing in journal/recovery/startup paths ever touches these.
     // Downloaded bundles keep their own 256 MiB ceiling (D7). The pinned offline

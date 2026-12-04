@@ -2,7 +2,9 @@ package com.opus.piano.ui
 
 import com.opus.piano.i18n.L
 import com.opus.piano.R
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -12,6 +14,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,7 +29,10 @@ import com.opus.piano.data.*
     val personal = library.pieces.firstOrNull { if (pieceId != null) it.id == pieceId else it.catalogWorkId == workId }
     val sourceId = workId ?: personal?.catalogWorkId
     val work = snapshot.works.firstOrNull { it.id == sourceId }
-    val composer = snapshot.composers.firstOrNull { it.id == work?.composerId }
+    // Identity-based lookup: two composers may share a display name, so only the work's stored
+    // composer reference decides which composer screen opens.
+    val composer = compositionComposer(work, snapshot.composers)
+    val composerTarget = work?.composerId
     val title = if (pieceId != null) personal?.title ?: work?.title else work?.title ?: personal?.title
     val composerName = if (pieceId != null) personal?.composer ?: composer?.name.orEmpty() else composer?.name ?: personal?.composer.orEmpty()
     val key = sourceId?.let { "catalog:$it" } ?: pieceId?.let { "piece:$it" }
@@ -43,6 +49,15 @@ import com.opus.piano.data.*
         } else {
             // Header: verified title, composer attribution and catalogue designation; artwork only
             // from the real licensed portrait pipeline, with a graceful fallback (Stage 7A).
+            // Rectangular work artwork, near the top. The detail screen never substitutes the
+            // composer's photograph for missing work artwork; the shared neutral fallback is used.
+            // Keyed by the composition's own catalogue id, which is present even when the legacy
+            // personal catalogue has no row for it. Never switched to the composer's portrait.
+            sourceId?.let { workId -> item {
+                // The whole licensed picture is shown inside the same rounded slot; `Fit` avoids
+                // cropping a 16:9 hero that is wider or narrower than the 1.78 slot.
+                CompositionArtwork(workId, composer?.id, Modifier.fillMaxWidth().aspectRatio(16f / 9f), cornerRadius = 20.dp, fallbackToComposer = false, description = title, placeholderHeight = 96.dp, contentScale = ContentScale.Fit)
+            } }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(JournalSpace.medium)) {
                     // Work Profile (Stage 7A, owner): music/work-specific fallback artwork;
@@ -50,7 +65,9 @@ import com.opus.piano.data.*
                     ComposerPortrait(composer, Modifier.width(96.dp).height(116.dp), fallbackIcon = Icons.Outlined.MusicNote, placeholderDescription = L.s(R.string.stage7a_work_art_unavailable))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
-                        if (composerName.isNotBlank()) Text(composerName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (composerName.isNotBlank()) Text(composerName,
+                            style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            modifier = if (composerTarget != null) Modifier.clickable(role = Role.Button, onClickLabel = L.s(R.string.msg_explore_composer_e4ca)) { composerPage(composerTarget) } else Modifier)
                         val catalogue = work?.catalogLabel.orEmpty().takeUnless { catalogText(title).contains(catalogText(it)) }.orEmpty()
                         if (catalogue.isNotBlank()) Text(catalogue, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

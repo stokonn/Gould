@@ -29,6 +29,13 @@ internal object Routes {
 }
 
 internal const val PROFILE_ROUTE = Routes.PROFILE
+
+/** Routes are always built from a catalogue ID, never from a display name. Ids are UUIDs/MBIDs. */
+internal fun composerRoute(composerId: String): String = "catalog/composer/$composerId"
+
+/** Resolve a composition's composer by the stored database reference (id), not by its name. */
+internal fun compositionComposer(work: com.opus.piano.data.CatalogWork?, composers: List<com.opus.piano.data.CatalogComposer>): com.opus.piano.data.CatalogComposer? =
+    work?.composerId?.let { id -> composers.firstOrNull { it.id == id } }
 internal const val SETTINGS_ROUTE = Routes.SETTINGS
 internal fun selectedTab(route: String): String = when {
     route == SETTINGS_ROUTE || route == PROFILE_ROUTE -> PROFILE_ROUTE

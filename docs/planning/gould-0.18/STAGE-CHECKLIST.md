@@ -183,4 +183,228 @@ was created. Device-level instrumentation, on-device backup/restore and agent
 visual checks remain unexecuted and are recorded as such. Personal `opus.db`,
 backups and signing material were not modified.
 
+## Pre-release improvement — Weekly Bonus cosmetics audit and reward `LOCKED` state
+
+**Purpose:** audit the existing Weekly Bonus (weekly cosmetic reward) system and
+fix the reward card that never returned to `LOCKED` after the first claim. No
+release, tag, version bump or GitHub operation is part of this work.
+
+**Scope:** `activity-domain` catalog review (read-only), Android
+`ActivityUiState.cosmeticRewardState`, iOS parity reward card, JVM regression
+tests, and the audit document
+`docs/planning/gould-0.18/WEEKLY-BONUS-COSMETICS-AUDIT.md`. No database, backup,
+preference, asset or signing change.
+
+- [x] Inspect the 16-item catalog, reward selection, claim, ownership, loadout,
+  collection and Profile rendering.
+- [x] Identify the root cause: `claimedReward` is the latest claim ever, so any
+  historical claim mapped to `Claimed` and suppressed `LOCKED` permanently.
+- [x] Scope `Claimed` to the reward slot current for the rendered week (previous
+  Monday, or this Monday during a Beta Week); older claims fall through to
+  `Locked` in `ActivityViewModel.kt`.
+- [x] Mirror the same rule in the iOS parity card (`ActivityStore.swift`).
+- [x] Add JVM regression tests for locked, claimed, Beta-claimed and
+  pending-precedence transitions.
+- [x] Write the prioritized cosmetics audit and recommendations.
+- [ ] NOT RUN — iOS compilation/execution (no Swift toolchain in this
+  environment).
+- [ ] NOT RUN — device/emulator visual review of the reward card and cosmetics
+  (agent device access is unavailable and prohibited).
+- [ ] PENDING — GitHub Issue/Project synchronization (not performed; no GitHub
+  operation was authorized for this bounded change).
+
+**Verification actually run:** `./gradlew :app:testDebugUnitTest --tests
+"com.opus.piano.WeeklyCosmeticRewardStateTest" --max-workers=1 --no-parallel
+--offline` — 8 tests, 0 failures, 0 errors, 0 skipped. FAST tier
+(`scripts/verify-fast.sh --tests com.opus.piano.WeeklyCosmeticRewardStateTest`)
+PASS in 7 s; the script recorded it as `FAST PASS 7s @676fae0-dirty` in
+`docs/planning/gould-0.15/verification-audit.jsonl` (the script's configured
+audit path). Instrumentation was neither
+required nor executed; the Android UI test that asserts the locked label exists
+was not rerun because no emulator/device is available.
+
+## Post-release functional repair — owner-reported five outstanding issues
+
+**Purpose:** the owner tested the installed application and reported that none of five requested
+behaviours worked. This entry records the independent diagnosis, the implemented repairs and what
+was actually verified. No version, application ID, commit, tag or release was created by this work.
+No personal `opus.db`, backup or signing material was touched.
+
+**Baseline evidence (why the earlier report did not describe the device):** the APK installed on
+the test emulator has SHA-256 `8b7ac5b8…c1e6`, i.e. the 20:52 release candidate. The later
+source tree and the 21:24 `app-release.apk` (`15c093ba…92ec`) were never installed, and the
+installed build still showed the catalogue categories as a single **dropdown** ("Catalogue · All").
+The previous PASS report therefore described an artifact the owner never ran; it was not treated
+as evidence here.
+
+**Scope:** `ui/ActivityViewModel.kt`, `ui/ActivityScreen.kt`, `ui/ProfileScreen.kt`,
+`ui/ComposerPortrait.kt`, `ui/RepertoireScreen.kt`, `ui/DiscoverScreen.kt`,
+`ui/CompositionArtwork.kt`, `ui/CompositionScreen.kt`, `ui/CompositionArtwork.kt`,
+`data/catalogue/CatalogueArtists.kt` (new), `data/catalogue/CatalogueSearch.kt`,
+`data/catalogue/CatalogueRepository.kt`, `widgets/WidgetProjection.kt`, `widgets/WidgetRenderer.kt`,
+`widgets/PracticeWidgets.kt`, `res/xml/weekly_activity_widget.xml`,
+`res/layout/widget_annual_activity_wide.xml`, EN/CS strings, iOS reward-state parity, JVM tests.
+
+### 1. Weekly Bonus
+
+- **Expected:** the card and week panel always describe the actual current week; an old claim never
+  keeps its "For week starting …" label on screen or unlocks the new week's slot; eligibility stays
+  Active Days **AND** Minutes.
+- **Actual:** after claiming, the following week still showed "Reward claimed — For week starting
+  <previous Monday>" because the previous fix scoped `Claimed` to *last* week's Monday.
+- **Root cause:** the reward slot was deliberately set to `currentMonday − 1 week`, which is exactly
+  the stale label the owner reported; the snapshot was also rendered whenever it existed, never
+  gated on the current week.
+- **Fix:** `cosmeticRewardState(today)` maps `Claimed` only when the grant's `weekMonday` equals the
+  current Monday (a Beta Week can grant this Monday, so Beta keeps working). Pending grants stay
+  claimable because dropping them would lose a real award. `ActivityUiState.currentWeekSnapshot(today)`
+  returns the summary only for the current Monday; the ViewModel drops a finished week's summary on
+  refresh even if that refresh fails, and the screen renders the gated snapshot with an explicit
+  "Week of …" label. Eligibility rules in `activity-domain` were not changed.
+- **Tests:** `WeeklyCosmeticRewardStateTest` — 11 tests, including rollover after a claim, an older
+  claim, a future claim, Beta Week, stale-snapshot hiding and a year-boundary week.
+
+### 2. Library layout and filtering
+
+- **Expected:** All / Works / Artists as three separate primary categories side by side; compact
+  filters and sorting separate from that navigation.
+- **Actual (installed build):** a single dropdown labelled "Catalogue · All"; the last source edit
+  had replaced it with chips but was never installed, and the filter controls claimed a full row
+  each (`fillMaxWidth` inside a `FlowRow`), so they stacked full-width instead of reading as a
+  compact strip.
+- **Fix:** one full-width row of three equal-height, equal-weight segments with Tab semantics and
+  the selected state exposed to accessibility; a separate right-aligned `FlowRow` strip above it
+  holding Sort, Period, Composer and Type, whose controls now wrap their own content. Category
+  selection, filtering and sorting remain independent state; the category row cannot wrap or stack.
+- **Verified:** on the API 37 emulator the three categories are visible in one row, selecting Works
+  shows only works, selecting Artists shows only artists, and filters/sort stay at the top-right.
+
+### 3. Annual Activity widget
+
+- **Expected:** genuine launcher resize, content adapting to the real dimensions, balanced
+  (non-stretched) calendar cells and readable labels.
+- **Actual:** resizing changed the widget frame but the content stayed at the initial layout; the
+  fixed `RemoteViews` size table was never selected for larger sizes.
+- **Root cause:** the launcher picks the largest supplied `SizeF` entry that still fits the real
+  widget, so a fixed table of 120×80 / 140×160 / 280×160 / 280×220 always resolved to the small
+  compact entry. Additionally, the calendar geometry capped cell height arbitrarily and could
+  disagrees with the bitmap height.
+- **Fix:** the size map is now generated from the instance's own reported sizes
+  (`OPTION_APPWIDGET_SIZES`) plus small fallbacks, so the annual layout is chosen at ≥250×150 dp and
+  the rendered bitmap matches the real size; `onAppWidgetOptionsChanged` re-renders that instance at
+  the exact post-resize size. The provider declares a real resize range (110×70 to 500×400 dp,
+  horizontal|vertical). Calendar geometry uses square cells that fit the available box, month and
+  weekday labels only where legible, `fitCenter` (no stretching), and a snapshot from another
+  calendar year is never presented as "this year".
+- **Tests:** `WidgetProjectionTest` — 31 tests, including square cells and fit across nine widget
+  sizes at three font scales, label thresholds, leap/normal years, year-boundary and current-year
+  guards.
+- **Verified on emulator (API 37, Pixel launcher):** placed the widget, resized 2×2 → 4×3 → annual
+  calendar with month/weekday labels, resized back → weekly compact layout; the weekly view showed
+  the correct current week (Nov 30 – Dec 6).
+
+### 4. Favorite Artist portrait
+
+- **Expected:** the card shows the portrait of the artist it names, resolved through catalogue
+  identity and the bundled asset, never an unrelated image.
+- **Actual:** the card resolved the stored name against the legacy personal catalogue
+  (`catalog_composers`), which is empty on a bundled-catalogue installation, so no identity and no
+  portrait; the artist picker was empty for the same reason.
+- **Fix:** `resolveCatalogueArtist` resolves the stored display name against the bundled catalogue's
+  canonical artist rows (exact normalized name only, deterministic catalogue order for genuinely
+  duplicated names, no partial matches); `ArtistPortrait` loads the bundled SHA-256 verified portrait
+  by that artist id with the shared provenance dialog; the profile picker now suggests real
+  catalogue artists. No database or backup format changed.
+- **Tests:** `CatalogueArtistTest` — 5 tests covering accents, partial names, shared names, work rows
+  and local suggestions.
+- **Verified on emulator:** picking "Fryderyk Chopin" from the picker and saving shows Chopin's
+  bundled portrait in the Favorite Artist card.
+
+### 5. Composition artwork
+
+- **Expected:** every composition shows its own artwork in list and detail views, keyed to the work.
+- **Actual:** work rows showed only a category icon; the existing `CompositionArtwork` component was
+  used only by the dead legacy catalogue screen, and the personal composition screen keyed its
+  artwork on a legacy row that does not exist in the bundled catalogue.
+- **Fix:** the manifest-driven, SHA-256 checked `BundledCompositionArtwork` pipeline is wired into
+  the live catalogue rows (key = entity id), the catalogue work detail hero, the personal
+  composition detail (key = `catalogWorkId`) and the repertoire rows (artwork first, composer
+  portrait only as an identified fallback there). Work rows and work detail never substitute a
+  composer portrait for cover art, and an empty slot is a compact neutral music placeholder.
+- **Assets (added 2026-12-04):** six public-domain images now ship in
+  `app/src/main/assets/catalogue/artwork/` with `manifest.json` (`assetVersion` 1) in the documented
+  format. They are first editions and autographs of Beethoven (Für Elise WoO 59; Sonata op. 27 no. 2
+  title page, 1802), Debussy (Clair de lune, 1905), Chopin (Nocturne op. 9 no. 2), Satie (Gymnopédie
+  no. 1 autograph) and Bach (WTC I Prelude BWV 846 autograph), all from Wikimedia Commons with the
+  file page, author and public-domain statement recorded per asset in
+  [the provenance record](COMPOSITION-ARTWORK-PROVENANCE.md). They map to **7 canonical** catalogue
+  work entities (duplicate MusicBrainz entities of the same composition); the other **96,417**
+  compositions keep the neutral placeholder because no verified per-work image exists. Nothing was
+  fabricated and no composer portrait is used as a cover. Eight earlier ids that MusicBrainz stores
+  as *arrangements* (e.g. "for guitar, Tárrega", "orch. Stokowski", "catch-all for arrangements")
+  were removed during the release-hardening audit; `CompositionArtworkAssetsTest` now fails if an
+  arrangement entity is ever mapped again.
+- **Assets are optimised** to WebP (quality 72, longest side ≤ 1024 px, metadata stripped):
+  384 KB in total for six images; the signed release APK is 38,906,990 bytes.
+- **Tests:** `CompositionArtworkAssetsTest` (3 tests) verifies every manifest entry's file, byte
+  count, SHA-256, dimensions, licence, source page and credit, that every mapped id is a real
+  `composition` work entity in the bundled catalogue and not an arrangement, and that no artwork
+  file ships unreferenced. The assets extracted from the signed APK were also hashed against the
+  manifest (7/7 identical).
+- **Scaling (owner-approved, 2026-12-04):** `CompositionArtwork` now takes an explicit
+  `contentScale` (default `Crop`). The composition detail hero and the 84 dp Essential-works card
+  use `ContentScale.Fit` so the whole scanned page is visible; every slot of 64 dp or smaller
+  (catalogue rows 56×44, search panel 40 dp, `WorkCard` 64×48, repertoire 44×54) keeps `Crop` so a
+  small tile stays filled. Clipping shapes, corner radii and the neutral placeholder background are
+  unchanged, and the work-id → asset mapping code was not touched (mapping re-verified 7/7 in the
+  rebuilt APK). Not visually inspected — no working Android target.
+
+### Release-hardening audit (2026-12-04)
+
+The post-build audit is recorded in [RELEASE-HARDENING-AUDIT.md](RELEASE-HARDENING-AUDIT.md). It
+fixed the stale audit-trail path, removed eight arrangement-entity artwork mappings (15 → 7 ids),
+fixed three hardcoded widget strings, removed 155 dead resources and one unused layout, repaired the
+stale schema-v2 search benchmark and the pin-driven APK catalogue guard, and added the missing
+repertoire/history/piece-link/favourite backup test. It also records the measured catalogue search
+cost and the two decisions left to the owner (bundle SQLite statistics; artwork crop).
+
+### Verification actually executed
+
+- `./gradlew :app:compileDebugKotlin --offline --max-workers=1` — success.
+- `./gradlew :app:testDebugUnitTest --offline --max-workers=1 --no-parallel` — re-run after the
+  artwork `Fit`/`Crop` change (results dir cleared first so the suite genuinely executed):
+  **405 tests, 0 failures, 0 errors, 0 skipped** across 57 suites, including the three
+  `CompositionArtworkAssetsTest` tests.
+- `./gradlew :app:testDebugUnitTest --offline --max-workers=1` — **405 tests, 0 failures,
+  0 errors, 0 skipped** across the JVM suite (includes the three artwork-asset tests).
+- `./gradlew :app:assembleDebugAndroidTest --offline` — success (compiled only; instrumentation not
+  executed because there is no instrumentation harness for these screens).
+- `./gradlew :app:lintDebug` and `:app:lintRelease` — success, 0 errors. Warnings fell from 214 to
+  56 in the release-hardening audit (1 hardcoded widget placeholder fixed, 155 dead resources
+  removed); the remainder are advisory (`UseKtx`, `UsableSpace`, API-level attributes, Compose
+  `ModifierParameter`, launcher-icon shape).
+- `bash scripts/verify-fast.sh` — **FAST PASS**, audit line written to
+  `docs/planning/gould-0.18/verification-audit.jsonl` (the default path had been stale at
+  `gould-0.15`; fixed).
+- `git diff --check` — clean.
+- Emulator (API 37, disposable AVD, never the owner's phone): visual checks of the Library layout,
+  Works and Artists categories, work detail, Favorite Artist card, Activity week/reward state and
+  launcher widget resize. Screenshots were inspected, not merely captured.
+- **Not executed:** physical-device acceptance (prohibited for agents), iOS compilation/execution
+  (no Swift toolchain), instrumentation execution, and on-device install/upgrade of the signed
+  artifact by the owner.
+
+### Composition artwork — verification gap (reported, not waived)
+
+The artwork manifest and assets are verified structurally (above), and the same `CompositionArtwork`
+call sites were exercised on the emulator earlier in this session with the neutral placeholder
+(catalogue rows and search panel, work detail hero, personal composition detail). **The six new
+scans were not seen rendered on screen.** After that point the emulator on this host stopped working:
+repeated `SIGSEGV` with the SwiftShader/`swiftshader_indirect` and `-gpu off` backends, then — after
+a `-wipe-data` reset — a device that boots with `-gpu host`/`-gpu swangle` but stays `unauthorized`
+because its ADB keys were lost with the wiped image and there is no display to accept the prompt.
+Seeding `/data/misc/adb/adb_keys` directly into the userdata image did not restore authorization.
+Emulator visual verification is therefore **not** claimed for the new artwork; the owner's device
+check remains the acceptance step for how the images look.
+
 created by stokonn with love <3

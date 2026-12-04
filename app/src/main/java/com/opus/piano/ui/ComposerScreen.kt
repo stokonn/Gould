@@ -71,7 +71,7 @@ import kotlinx.coroutines.launch
         if (composer == null) item { CatalogFeedback(L.s(R.string.composer_unavailable)) { model.loadComposer(composerId, true) } }
         else {
             item {
-                ArtistHeroHeader(composer, profile?.portrait, model.repository, favorites.any { it.composerId == composerId }) { identity.favoriteComposer(composerId, !favorites.any { it.composerId == composerId }) }
+                ArtistHeroHeader(composer, favorites.any { it.composerId == composerId }) { identity.favoriteComposer(composerId, !favorites.any { it.composerId == composerId }) }
             }
             item {
                 val app=androidx.compose.ui.platform.LocalContext.current.appContainer
@@ -153,11 +153,16 @@ import kotlinx.coroutines.launch
     }
 }
 
-/** Editorial hero header for the Artist Profile (Stage 7A): licensed portrait with a graceful fallback. */
-@Composable private fun ArtistHeroHeader(composer: CatalogComposer, portrait: Portrait?, repository: CatalogRepository, favorite: Boolean, toggle: () -> Unit) {
-    var bitmap by remember(portrait?.url) { mutableStateOf<android.graphics.Bitmap?>(null) }
-    if (portrait != null) LaunchedEffect(portrait.url) {
-        bitmap = try { repository.portrait(portrait.url) } catch (c: CancellationException) { throw c } catch (_: Exception) { null }
+/**
+ * Editorial hero header for the Artist Profile, inspired by streaming-service artist pages: a wide
+ * image, the composer name overlaid bottom-left and a subtle bottom scrim for readability. The
+ * image is the same bundled, SHA-256 verified portrait used by the catalogue and Favorite Artist
+ * card, so no separate image source or duplicated asset is involved.
+ */
+@Composable private fun ArtistHeroHeader(composer: CatalogComposer, favorite: Boolean, toggle: () -> Unit) {
+    val portraits = androidx.compose.ui.platform.LocalContext.current.appContainer.bundledPortraits
+    val bitmap by produceState<android.graphics.Bitmap?>(null, composer.id) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { portraits.bitmap(composer.id) }
     }
     val hasImage = bitmap != null
     // Stage 7A (owner): the artist name/dates/favorite column must never overlap the
@@ -166,16 +171,21 @@ import kotlinx.coroutines.launch
     // bottom scrim so the overlaid text stays readable at any font scale.
     // Fallback case: side-by-side Row — overlap is impossible by construction.
     if (hasImage) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 210.dp), contentAlignment = Alignment.BottomStart) {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant) {
-                Image(bitmap!!.asImageBitmap(), L.s(R.string.stage7a_portrait_of_artist, composer.name), contentScale = ContentScale.Crop)
-            }
-            Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .45f to Color(0x33000000), 1f to Color(0xC0000000))))
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(JournalSpace.tiny)) {
-                Text(composer.name, style = MaterialTheme.typography.headlineMedium, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                val roles = listOf(L.fixed(composer.epoch), composer.years).filter { it.isNotBlank() }.joinToString(" · ")
-                if (roles.isNotBlank()) Text(roles, style = MaterialTheme.typography.bodyMedium, color = Color(0xE6FFFFFF), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                ComposerFavoriteButton(composer, favorite) { _, _ -> toggle() }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Responsive: a wide screen gets a taller hero, a narrow one stays compact. The minimum
+            // keeps the overlaid name legible at large font scales without clipping it.
+            val heroHeight = (maxWidth * 0.54f).coerceIn(210.dp, 320.dp)
+            Box(Modifier.fillMaxWidth().heightIn(min = heroHeight).clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)), contentAlignment = Alignment.BottomStart) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Image(bitmap!!.asImageBitmap(), L.s(R.string.stage7a_portrait_of_artist, composer.name), contentScale = ContentScale.Crop)
+                }
+                Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .45f to Color(0x33000000), 1f to Color(0xC0000000))))
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(JournalSpace.tiny)) {
+                    Text(composer.name, style = MaterialTheme.typography.headlineLarge, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    val roles = listOf(L.fixed(composer.epoch), composer.years).filter { it.isNotBlank() }.joinToString(" · ")
+                    if (roles.isNotBlank()) Text(roles, style = MaterialTheme.typography.bodyMedium, color = Color(0xE6FFFFFF), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    ComposerFavoriteButton(composer, favorite) { _, _ -> toggle() }
+                }
             }
         }
     } else {
@@ -187,7 +197,7 @@ import kotlinx.coroutines.launch
                     if (roles.isNotBlank()) Text(roles, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     ComposerFavoriteButton(composer, favorite) { _, _ -> toggle() }
                 }
-                Icon(Icons.Outlined.PersonOutline, L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.size(84.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = .45f))
+                Icon(Icons.Outlined.PersonOutline, L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.size(96.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = .45f))
             }
         }
     }
@@ -196,7 +206,8 @@ import kotlinx.coroutines.launch
 @Composable private fun EssentialWorkCard(work: CatalogWork, composer: CatalogComposer?, open: () -> Unit) {
     Surface(onClick = open, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.width(140.dp)) {
-            ComposerPortrait(composer, Modifier.fillMaxWidth().height(84.dp))
+            // Compact card: show the whole portable artwork rather than a centre crop.
+            CompositionArtwork(work.id, composer?.id, Modifier.fillMaxWidth().height(84.dp), description = work.title, contentScale = ContentScale.Fit)
             Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(work.title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Icon(Icons.Outlined.ChevronRight, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)

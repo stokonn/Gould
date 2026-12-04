@@ -72,6 +72,7 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val legacyCatalogueImport get() = app.legacyCatalogueImport
     val cataloguePortraits get() = app.cataloguePortraits
     val bundledPortraits get() = app.bundledPortraits
+    val bundledArtwork get() = app.bundledArtwork
     val bundleStore get() = app.bundleStore
     val bundleJobs get() = app.bundleJobs
     val bundleNetwork get() = app.bundleNetwork
