@@ -132,7 +132,7 @@ internal fun alreadyAdded(work: CatalogWork, composer: CatalogComposer?, pieces:
 @Composable internal fun WorkCard(work: CatalogWork, composer: CatalogComposer?, added: Boolean, adding: Boolean, open: () -> Unit, add: () -> Unit) {
     Surface(onClick = open, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ComposerPortrait(composer)
+            CompositionArtwork(work.id, composer?.id, Modifier.size(width = 64.dp, height = 48.dp), description = work.title)
             PieceRowContent(work.title,composer?.name.orEmpty(),
                 listOf(work.catalogLabel.takeUnless { catalogText(work.title).contains(catalogText(it)) }.orEmpty(),L.fixed(work.genre),if(added) L.s(R.string.msg_in_repertoire_b185) else "").filter { it.isNotBlank() }.joinToString(" · "),
                 Modifier.weight(1f))

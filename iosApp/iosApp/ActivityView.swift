@@ -179,7 +179,7 @@ struct ActivityView: View {
                         .buttonStyle(.borderedProminent)
                         .disabled(reward.cosmeticId == nil)
                 }
-            } else if let reward = store.claimedReward,
+            } else if let reward = store.visibleClaimedReward,
                       let cosmetic = ActivityCosmetics.shared.all.first(where: { $0.id == reward.cosmeticId }) {
                 Label(tr("activity.rewardClaimed"), systemImage: "checkmark.seal.fill")
                     .foregroundStyle(.tint)

@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "purpose": "Reviewed shipped catalogue. Bump only together with a reviewed rebuild; a leaked runtime index/trigger or a changed Room identity hash must fail this pin, never be re-pinned silently.",
-  "providerRevision": "20261114-002230",
+  "providerRevision": "20261205-012900",
   "tables": [
     "albums",
     "aliases",
@@ -213,22 +213,17 @@
       ]
     }
   ],
-  "triggers": [
-    "room_fts_content_sync_search_AFTER_INSERT",
-    "room_fts_content_sync_search_AFTER_UPDATE",
-    "room_fts_content_sync_search_BEFORE_DELETE",
-    "room_fts_content_sync_search_BEFORE_UPDATE"
-  ],
+  "triggers": [],
   "identityHash": "b7085e0c2a4e1f86c5c778f4771c0f27",
   "userVersion": 2,
-  "content": "4e91ecf27f2b8566495a4219ec000e3f1ab350ea16a2cdd1f7cef14b981b7847",
+  "content": "0d7258a359943eaaa3c2257f1d7f37af9f7092253a82f4227a189078e310ac05",
   "database": {
-    "bytes": 69763072,
-    "sha256": "b9fc482cdac4a052f0344ba941e613f099a211e3ad71409b186987359f578e01"
+    "bytes": 82952192,
+    "sha256": "91cf521af31c7df281e4e68960e8eb597c1fa1038c08e297286bc1bbe4692378"
   },
   "asset": {
     "file": "catalogue.dbz",
-    "bytes": 29300714,
-    "sha256": "95c35aaef9856e40faa392b7f7e64e651d364e8df8e2eed06c44b10bb561b821"
+    "bytes": 29767842,
+    "sha256": "4edc17f3f6f96ce4f72e55534eb7f1865a0e581e4f4c1bda6687f447a8da3b49"
   }
 }

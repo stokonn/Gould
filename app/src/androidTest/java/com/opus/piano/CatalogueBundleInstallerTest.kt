@@ -41,7 +41,7 @@ class CatalogueBundleInstallerTest {
     private fun id() = UUID.randomUUID().toString()
 
     @Test fun packagedMusicBrainzManifestDecodesAndPinsCoreProvenance() {
-        val raw = context.assets.open("catalogue/musicbrainz-core-20261114/manifest.json").bufferedReader().use { it.readText() }
+        val raw = context.assets.open("catalogue/musicbrainz-core-20261205/manifest.json").bufferedReader().use { it.readText() }
         val manifest = BundleManifestCodec.decode(raw)
         assertEquals(BundleState.READY, manifest.state)
         assertEquals("20261114-002230", manifest.providerRevision)
@@ -53,7 +53,7 @@ class CatalogueBundleInstallerTest {
     }
 
     @Test fun packagedCataloguePayloadRetainsGzipBytesForStreamingInstall() {
-        context.assets.open("catalogue/musicbrainz-core-20261114/catalogue.dbz").use { input ->
+        context.assets.open("catalogue/musicbrainz-core-20261205/catalogue.dbz").use { input ->
             assertEquals(0x1f, input.read())
             assertEquals(0x8b, input.read())
         }

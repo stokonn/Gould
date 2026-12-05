@@ -170,6 +170,95 @@ class WidgetProjectionTest {
         assertNull(widgetCurrentMonday(LocalDate.parse("2026-11-30"), today))
     }
 
+    @Test fun annualActivityAggregatesRealPracticeByCalendarDay() {
+        val rows = listOf(row("2026-10-25"), row("2026-10-26", 10_000), row("2026-11-01", 20_000), row("2026-11-02"))
+        val year = widgetYear(rows, LocalDate.parse("2026-11-15"), prague)
+        assertEquals(2026, year.year)
+        assertEquals(365, year.days.size)
+        assertEquals(60_000L + 10_000L, year.on(LocalDate.parse("2026-10-25")) + year.on(LocalDate.parse("2026-10-26")))
+        assertEquals(20_000L, year.on(LocalDate.parse("2026-11-01")))
+        assertEquals(4, year.sessions)
+        assertEquals(4, year.practicedDays)
+    }
+    @Test fun annualActivityRespectsLeapYears() {
+        val leapToday = LocalDate.parse("2024-02-29")
+        val leapYear = widgetYear(emptyList(), leapToday, prague)
+        assertEquals(366, leapYear.days.size)
+        val normalYear = widgetYear(emptyList(), LocalDate.parse("2025-02-28"), prague)
+        assertEquals(365, normalYear.days.size)
+    }
+    @Test fun annualActivityStaysInsideTheCalendarYearAcrossBoundaries() {
+        val rows = listOf(row("2025-12-31"), row("2026-01-01"), row("2026-12-31"), row("2027-01-01"))
+        val year = widgetYear(rows, LocalDate.parse("2026-12-31"), prague)
+        assertEquals(60_000L, year.on(LocalDate.parse("2026-01-01")))
+        assertEquals(60_000L, year.on(LocalDate.parse("2026-12-31")))
+        assertEquals(0L, year.on(LocalDate.parse("2025-12-31")))
+        assertEquals(0L, year.on(LocalDate.parse("2027-01-01")))
+    }
+    @Test fun annualActivityIncludesManualEntriesAndIgnoresFutureDays() {
+        val manual = ManualActivityEntry("manual-1", "2026-10-28", prague.id, 90_000, 1)
+        val future = ManualActivityEntry("manual-2", "2026-12-31", prague.id, 90_000, 2)
+        val year = widgetYear(emptyList(), LocalDate.parse("2026-10-29"), prague, listOf(manual, future))
+        assertEquals(90_000L, year.on(LocalDate.parse("2026-10-28")))
+        assertEquals(0L, year.on(LocalDate.parse("2026-12-31")))
+    }
+    @Test fun annualCalendarLayoutAdaptsCellSizeAndLabels() {
+        val small = annualCalendarLayout(160f, 120f, 1f, widgetYearWeeks(2026))
+        val large = annualCalendarLayout(300f, 220f, 1f, widgetYearWeeks(2026))
+        assertTrue(large.cellWidth >= small.cellWidth)
+        assertTrue(large.cellHeight >= small.cellHeight)
+        assertFalse(small.showMonthLabels)
+        assertTrue(large.showMonthLabels)
+        assertTrue(large.showWeekdayLabels)
+        assertTrue(small.cellWidth > 0f && small.cellHeight > 0f)
+        // The grid never overflows the available width.
+        assertTrue(widgetYearWeeks(2026) * (large.cellWidth + large.gap) - large.gap <= 300f)
+    }
+    /**
+     * Resizing must not stretch calendar cells: every size keeps square cells, fits the available
+     * area exactly and never overflows it.
+     */
+    @Test fun annualCalendarCellsAreSquareAndAlwaysFitTheResizedWidget() {
+        val weeks = widgetYearWeeks(2026)
+        listOf(
+            110f to 70f, 140f to 90f, 180f to 120f, 240f to 140f, 280f to 160f,
+            300f to 220f, 360f to 200f, 420f to 260f, 500f to 400f,
+        ).forEach { (width, height) ->
+            listOf(1f, 1.3f, 2f).forEach { font ->
+                val layout = annualCalendarLayout(width, height, font, weeks)
+                assertEquals("$width x $height @$font keeps square cells", layout.cellWidth, layout.cellHeight, .0001f)
+                assertTrue("used width fits", layout.usedWidth <= width + .001f)
+                assertTrue("used height fits", layout.usedHeight <= height + .001f)
+                assertTrue("cells stay drawable", layout.cellWidth >= 1f && layout.gap >= 1f)
+                assertTrue("no excess tallness", layout.cellHeight <= layout.cellWidth * 1.0001f)
+            }
+        }
+    }
+
+    @Test fun annualCalendarLabelsOnlyAppearWhereTheyRemainLegible() {
+        assertFalse(annualCalendarLayout(120f, 80f, 2f, 53).showWeekdayLabels)
+        assertFalse(annualCalendarLayout(120f, 80f, 2f, 53).showMonthLabels)
+        assertTrue(annualCalendarLayout(280f, 160f, 1f, 53).showMonthLabels)
+        assertTrue(annualCalendarLayout(280f, 160f, 1f, 53).showWeekdayLabels)
+        // Larger font scale reserves more label space instead of overlapping the grid.
+        val normal = annualCalendarLayout(280f, 160f, 1f, 53)
+        val scaled = annualCalendarLayout(280f, 160f, 2f, 53)
+        assertTrue(scaled.weekdayLabelWidth > normal.weekdayLabelWidth)
+        assertTrue(scaled.monthLabelHeight > normal.monthLabelHeight)
+    }
+
+    @Test fun annualWidgetNeverShowsAnotherYearsSnapshot() {
+        val year = widgetYear(emptyList(), LocalDate.parse("2026-12-31"), prague)
+        assertEquals(year, widgetCurrentYear(year, LocalDate.parse("2026-12-31")))
+        assertNull(widgetCurrentYear(year, LocalDate.parse("2027-01-01")))
+        assertNull(widgetCurrentYear(null, LocalDate.parse("2026-12-31")))
+    }
+
+    @Test fun annualCalendarWeeksCoverLeapAndNormalYears() {
+        assertEquals(53, widgetYearWeeks(2024))
+        assertEquals(53, widgetYearWeeks(2026))
+        assertEquals(53, widgetYearWeeks(2025))
+    }
     @Test fun practiceJustAfterMidnightBelongsToTheNewEuropePragueWeek() {
         // 00:30 Europe/Prague on Monday is still Sunday 23:30 in UTC.
         val instant = LocalDate.parse("2026-11-23").atTime(0, 30).atZone(prague).toInstant().toEpochMilli()

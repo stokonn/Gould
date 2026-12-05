@@ -26,6 +26,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
@@ -37,6 +42,13 @@ import com.opus.piano.i18n.L
 import com.opus.piano.data.catalogue.*
 import com.opus.piano.data.catalogue.providers.SourceState
 import kotlinx.coroutines.*
+
+/** Catalogue sort is display ordering of the rows already loaded; paging order is unchanged. */
+internal fun catalogueDisplayOrder(rows:List<CatalogueEntity>,descending:Boolean):List<CatalogueEntity> =
+    rows.sortedWith(
+        if(descending) compareByDescending<CatalogueEntity>{SearchText.normalize(it.title)}.thenBy {it.id}
+        else compareBy<CatalogueEntity>({SearchText.normalize(it.title)},{it.id})
+    )
 
 internal fun artistWorkProjection(rows:List<CatalogueEntity>,workTypes:Map<String,String>,selectedType:String,descending:Boolean):List<CatalogueEntity> =
     rows.filter {selectedType=="All" || workTypes[it.id]==selectedType}.sortedWith(
@@ -65,6 +77,9 @@ private sealed interface DiscoverSearchUpdate {
     // Stage 7A round 3: Discover header privacy popover state (browser site-info style).
     var privacyInfo by remember {mutableStateOf(false)}
     var category by rememberSaveable {mutableStateOf("all")}
+    // The curated default order is the initial mode; explicit title sorting remains available and
+    // the chosen mode survives navigation.
+    var sortMode by rememberSaveable {mutableStateOf("curated")}
     val selectionSaver = listSaver<List<String>, String>(save = { it }, restore = { it })
     // Multi-select filters; selections survive detail navigation and recreation.
     var selectedArtists by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
@@ -167,7 +182,8 @@ private sealed interface DiscoverSearchUpdate {
         suggestionQuery=requested;suggestionLoading=true;suggestionsFailed=false;suggestionsVisible=true
         delay(180)
         var failed=false
-        val found=try {discover.suggestions(requested,7)} catch(e:CancellationException){throw e} catch(_:Exception){failed=true;emptyList()}
+        // The repository caps this at three; the full catalogue stays reachable through search.
+        val found=try {discover.suggestions(requested)} catch(e:CancellationException){throw e} catch(_:Exception){failed=true;emptyList()}
         if(query.trim()==requested) {
             suggestions=found;suggestionLoading=false;suggestionsFailed=failed;suggestionsVisible=true
         }
@@ -249,7 +265,8 @@ private sealed interface DiscoverSearchUpdate {
             }
         }
         EditorialSearchField(query,{searchEpoch=searchLifecycle.invalidate();session.query=it;active=true},
-            modifier=Modifier.onFocusChanged { state -> searchFocused=state.isFocused })
+            modifier=Modifier.onFocusChanged { state -> searchFocused=state.isFocused },
+            onSearch={suggestionsVisible=false;searchFocused=false;focusManager.clearFocus()})
         // Option A: a compact, local-only suggestion panel directly below the search field.
         if(suggestionsVisible && query.trim().length>=2) {
             SearchSuggestions(suggestions,suggestionLoading,suggestionsFailed){entity->
@@ -263,6 +280,9 @@ private sealed interface DiscoverSearchUpdate {
         if(active && !catalogOnline) {
             Text(L.s(R.string.stage7a_online_off_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        // Filtering and sorting live in one compact strip at the upper-right of the catalogue,
+        // separate from the primary category navigation below. The strip wraps on narrow windows
+        // instead of clipping or scrolling sideways.
         CatalogueFilterRow(
             periods=availableFilters.periods,
             selectedPeriods=selectedPeriods,
@@ -271,18 +291,39 @@ private sealed interface DiscoverSearchUpdate {
             selectedArtists=selectedArtists,
             types=availableFilters.workTypes,
             selectedTypes=selectedTypes,
+            sortMode=sortMode,
+            onSort={sortMode=it},
             onPeriods={selectedPeriods=it},
             onArtists={selectedArtists=it},
             onTypes={selectedTypes=it}
         ){searchEpoch=searchLifecycle.invalidate();active=true}
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-            listOf("all","works","artists","albums").forEach {key->
-                CategoryTile(key,category==key,Modifier.weight(1f)){
-                if(category!=key)categorySwitchStartedAt=com.opus.piano.data.catalogue.CataloguePerformance.start()
-                searchEpoch=searchLifecycle.invalidate();category=key
-                if(key=="all" && query.isBlank()){selectedArtists=emptyList();selectedPeriods=emptyList();selectedTypes=emptyList();active=false}
-                else active=true
-            }
+        // Primary navigation: All / Works / Artists are three separate categories in one
+        // horizontal row of equal segments. They are never a dropdown and never stacked, and the
+        // equal segments stay visible and usable at narrow widths and large font scales.
+        Row(Modifier.fillMaxWidth().selectableGroup().testTag("catalogue-primary-categories"),
+            horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+            listOf("all","works","artists").forEach { key ->
+                val chosen=category==key
+                Surface(
+                    onClick={
+                        if(category!=key)categorySwitchStartedAt=com.opus.piano.data.catalogue.CataloguePerformance.start()
+                        searchEpoch=searchLifecycle.invalidate();category=key
+                        if(key=="all" && query.isBlank()){selectedArtists=emptyList();selectedPeriods=emptyList();selectedTypes=emptyList();active=false}
+                        else active=true
+                    },
+                    modifier=Modifier.weight(1f).heightIn(min=44.dp)
+                        .semantics { selected=chosen; role=Role.Tab },
+                    shape=MaterialTheme.shapes.small,
+                    color=if(chosen)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                    border=BorderStroke(1.dp,if(chosen)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal=4.dp,vertical=12.dp),contentAlignment=Alignment.Center) {
+                        Text(categoryLabel(key),style=MaterialTheme.typography.labelLarge,
+                            color=if(chosen)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                            textAlign=androidx.compose.ui.text.style.TextAlign.Center,maxLines=1,
+                            overflow=TextOverflow.Ellipsis)
+                    }
+                }
             }
         }
       }
@@ -300,7 +341,10 @@ private sealed interface DiscoverSearchUpdate {
         // Never claim "no matches" when the search itself failed: an unavailable catalogue,
         // provider or support read is reported above as an error with a retry instead.
         if(active && rows.isEmpty() && !loading && !error && !supportError)item {Text(L.s(R.string.discover_empty))}
-        items(rows,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id]){open(entity.id)}}
+        // Curated mode keeps the query layer's order (curated composers, then relevance/title);
+        // the title modes re-sort only the rows already loaded.
+        val displayed=if(sortMode=="curated") rows else catalogueDisplayOrder(rows,sortMode=="za")
+        items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id]){open(entity.id)}}
         if(active && catalogOnline && query.trim().length>=2) {
             if(loading)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
             if(sourceFailure)item {
@@ -367,7 +411,10 @@ private sealed interface DiscoverSearchUpdate {
             items.forEachIndexed { index,entity->
                 Row(Modifier.fillMaxWidth().clickable{onSelect(entity)}.padding(horizontal=12.dp,vertical=10.dp)
                     .heightIn(min=32.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-                    Icon(categoryIcon(entity.kind),null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
+                    // Works carry their own licensed artwork here too; other kinds keep the
+                    // category glyph so the panel stays compact.
+                    if(entity.kind=="work") CompositionArtwork(entity.id,null,Modifier.size(40.dp),cornerRadius=8.dp,fallbackToComposer=false,description=entity.title)
+                    else Icon(categoryIcon(entity.kind),null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
                     Text(shownTitle(entity.kind,entity.title),Modifier.weight(1f),style=MaterialTheme.typography.titleSmall,
                         maxLines=1,overflow=TextOverflow.Ellipsis)
                     Text(if(entity.kind=="artist")L.s(R.string.discover_composer) else kindLabel(entity.kind),
@@ -379,72 +426,112 @@ private sealed interface DiscoverSearchUpdate {
     }
 }
 
-/** One horizontal row of compact, single-word filter categories. Only categories backed by real
- *  catalogue values are shown; dropdowns support multi-select and an explicit clear action. */
+/**
+ * Compact catalogue controls aligned to the upper-right: Sort and one compact Filter button that
+ * opens a floating menu over the catalogue. Period, Composer and Type keep every existing option
+ * and multi-select behaviour; the menu is bounded and scrolls, so it never becomes a full screen
+ * or pushes the catalogue away on a narrow phone. Albums are not a catalogue filter any more
+ * (album metadata in entity details is unaffected).
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable private fun CatalogueFilterRow(
     periods:List<String>,selectedPeriods:List<String>,
     artists:List<CatalogueEntity>,artistGroups:Map<String,List<String>>,selectedArtists:List<String>,
     types:List<String>,selectedTypes:List<String>,
+    sortMode:String,onSort:(String)->Unit,
     onPeriods:(List<String>)->Unit,onArtists:(List<String>)->Unit,onTypes:(List<String>)->Unit,
     onChanged:()->Unit
 ) {
-    if(periods.isEmpty() && artists.isEmpty() && types.isEmpty()) return
-    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically) {
-        if(periods.isNotEmpty()) {
-            FilterCategory(L.s(R.string.discover_filter_period),selectedPeriods.size,Modifier.weight(1f)) { close->
-                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
-                    onClick={onPeriods(emptyList());close();onChanged()},
-                    leadingIcon={if(selectedPeriods.isEmpty())Icon(Icons.Outlined.Check,null) else null})
-                periods.forEach {value->
-                    DropdownMenuItem(text={Text(L.fixed(value))},
-                        onClick={onPeriods(toggleSelection(selectedPeriods,value));onChanged()},
-                        leadingIcon={Checkbox(checked=value in selectedPeriods,onCheckedChange=null)})
-                }
+    FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp,Alignment.End),
+        verticalArrangement=Arrangement.spacedBy(6.dp),itemVerticalAlignment=Alignment.CenterVertically) {
+        val sortOptions=listOf("curated" to R.string.artist_sort_curated,
+            "az" to R.string.artist_sort_title_az,"za" to R.string.artist_sort_title_za)
+        FilterCategory(L.s(R.string.msg_sort_adc4),0,Modifier.widthIn(min=116.dp),
+            display=L.s(sortOptions.first {it.first==sortMode}.second)) { close->
+            sortOptions.forEach {(mode,label)->
+                DropdownMenuItem(text={Text(L.s(label))},
+                    onClick={onSort(mode);close()},
+                    leadingIcon={if(sortMode==mode)Icon(Icons.Outlined.Check,null) else null})
             }
         }
-        if(artists.isNotEmpty()) {
-            FilterCategory(L.s(R.string.discover_filter_composer),selectedArtists.size,Modifier.weight(1f)) { close->
-                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
-                    onClick={onArtists(emptyList());close();onChanged()},
-                    leadingIcon={if(selectedArtists.isEmpty())Icon(Icons.Outlined.Check,null) else null})
-                artists.forEach {artist->
-                    // One label per displayed name; it selects every underlying identity of that name.
-                    val ids=artistGroups[artist.id]?.takeIf {it.isNotEmpty()} ?: listOf(artist.id)
-                    val selected=ids.all {it in selectedArtists}
-                    DropdownMenuItem(text={Text(shownTitle("artist",artist.title),maxLines=1,overflow=TextOverflow.Ellipsis)},
-                        onClick={onArtists(if(selected) selectedArtists.filterNot {it in ids} else (selectedArtists+ids).distinct());onChanged()},
-                        leadingIcon={Checkbox(checked=selected,onCheckedChange=null)})
+        FilterCategory(L.s(R.string.discover_filter),
+            selectedPeriods.size+selectedArtists.size+selectedTypes.size,
+            Modifier.widthIn(min=96.dp).testTag("catalogue-filter"),
+                icon=Icons.Outlined.FilterList,
+                enabled=periods.isNotEmpty() || artists.isNotEmpty() || types.isNotEmpty()) { close->
+                // The menu itself is height-bounded and scrollable; a nested scroll here would
+                // fight it on short screens.
+                Column(Modifier.widthIn(min=240.dp).testTag("catalogue-filter-menu")) {
+                    if(periods.isNotEmpty()) {
+                        FilterSectionHeader(L.s(R.string.discover_filter_period))
+                        FilterClearRow(selectedPeriods.isEmpty()){onPeriods(emptyList());close();onChanged()}
+                        periods.forEach {value->
+                            // Selecting a value applies it and dismisses the popover, as a menu
+                            // selection should; reopening shows the retained selection.
+                            DropdownMenuItem(text={Text(L.fixed(value))},
+                                onClick={onPeriods(toggleSelection(selectedPeriods,value));onChanged();close()},
+                                leadingIcon={Checkbox(checked=value in selectedPeriods,onCheckedChange=null)})
+                        }
+                    }
+                    // Short sections first: Composer carries the full 100-name index, so leaving
+                    // it last keeps Type reachable without scrolling through every composer.
+                    if(types.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical=4.dp))
+                        FilterSectionHeader(L.s(R.string.discover_filter_type))
+                        FilterClearRow(selectedTypes.isEmpty()){onTypes(emptyList());close();onChanged()}
+                        types.forEach {value->
+                            DropdownMenuItem(text={Text(kindLabel(value))},
+                                onClick={onTypes(toggleSelection(selectedTypes,value));onChanged();close()},
+                                leadingIcon={Checkbox(checked=value in selectedTypes,onCheckedChange=null)})
+                        }
+                    }
+                    if(artists.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical=4.dp))
+                        FilterSectionHeader(L.s(R.string.discover_filter_composer))
+                        FilterClearRow(selectedArtists.isEmpty()){onArtists(emptyList());close();onChanged()}
+                        artists.forEach {artist->
+                            // One label per displayed name; it selects every identity of that name.
+                            val ids=artistGroups[artist.id]?.takeIf {it.isNotEmpty()} ?: listOf(artist.id)
+                            val selected=ids.all {it in selectedArtists}
+                            DropdownMenuItem(text={Text(shownTitle("artist",artist.title),maxLines=1,overflow=TextOverflow.Ellipsis)},
+                                onClick={onArtists(if(selected) selectedArtists.filterNot {it in ids} else (selectedArtists+ids).distinct());onChanged();close()},
+                                leadingIcon={Checkbox(checked=selected,onCheckedChange=null)})
+                        }
+                    }
                 }
             }
-        }
-        if(types.isNotEmpty()) {
-            FilterCategory(L.s(R.string.discover_filter_type),selectedTypes.size,Modifier.weight(1f)) { close->
-                DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},
-                    onClick={onTypes(emptyList());close();onChanged()},
-                    leadingIcon={if(selectedTypes.isEmpty())Icon(Icons.Outlined.Check,null) else null})
-                types.forEach {value->
-                    DropdownMenuItem(text={Text(kindLabel(value))},
-                        onClick={onTypes(toggleSelection(selectedTypes,value));onChanged()},
-                        leadingIcon={Checkbox(checked=value in selectedTypes,onCheckedChange=null)})
-                }
-            }
-        }
     }
+}
+
+@Composable private fun FilterSectionHeader(label:String) {
+    Text(label,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,
+        modifier=Modifier.padding(start=12.dp,top=6.dp,bottom=2.dp))
+}
+
+@Composable private fun FilterClearRow(clear:Boolean,onClick:()->Unit) {
+    DropdownMenuItem(text={Text(L.s(R.string.discover_filter_clear))},onClick=onClick,
+        leadingIcon={if(clear)Icon(Icons.Outlined.Check,null) else null})
 }
 
 private fun toggleSelection(selected:List<String>,value:String):List<String> =
     if(value in selected) selected-value else selected+value
 
 @Composable private fun FilterCategory(label:String,selectedCount:Int,modifier:Modifier=Modifier,
+    display:String?=null,icon:androidx.compose.ui.graphics.vector.ImageVector?=null,
+    enabled:Boolean=true,
     content:@Composable ColumnScope.(close:()->Unit)->Unit) {
     var expanded by remember {mutableStateOf(false) }
     Box(modifier) {
-        Surface(onClick={expanded=true},shape=MaterialTheme.shapes.small,
+        // Always present in the header; it only opens once the catalogue's filter values exist.
+        Surface(onClick={expanded=true},enabled=enabled,shape=MaterialTheme.shapes.small,
             color=if(selectedCount>0)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
             border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
-            Row(Modifier.fillMaxWidth().heightIn(min=44.dp).padding(horizontal=10.dp),
-                verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                Text(label,Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,
+            // Compact by design: the control wraps its own content inside the right-aligned
+            // filter strip instead of claiming a full row.
+            Row(Modifier.heightIn(min=48.dp).padding(horizontal=10.dp),
+                verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                icon?.let { Icon(it,null,Modifier.size(18.dp),tint=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary) }
+                Text(display?.let { "$label · $it" } ?: label,style=MaterialTheme.typography.labelLarge,
                     color=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                     maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
                 if(selectedCount>0) Text(selectedCount.toString(),style=MaterialTheme.typography.labelSmall,
@@ -474,15 +561,6 @@ private class OfflineRow(val title:String,val composer:String,val meta:String,va
         }
     }
 }
-@Composable private fun CategoryTile(key:String,selected:Boolean,modifier:Modifier=Modifier,onClick:()->Unit) {
-    val tint=MaterialTheme.colorScheme.primary
-    Surface(modifier=modifier,onClick=onClick,shape=MaterialTheme.shapes.small,color=if(selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface) {
-        Column(Modifier.fillMaxWidth().padding(horizontal=2.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            Icon(categoryIcon(key),null,tint=tint,modifier=Modifier.size(20.dp))
-            Text(categoryLabel(key),style=MaterialTheme.typography.labelMedium,color=if(selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,maxLines=1,softWrap=false,overflow=TextOverflow.Clip)
-        }
-    }
-}
 @Composable private fun RecentCard(entity:CatalogueEntity,workType:String?,titleHeight: androidx.compose.ui.unit.Dp,open:()->Unit,remove:()->Unit) {
     Surface(onClick=open,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
         Column(Modifier.width(150.dp)) {
@@ -508,6 +586,12 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
     Surface(onClick=onClick,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             if(entity.kind=="artist") BundledComposerAvatar(entity.id)
+            // A composition row shows that composition's own artwork, keyed by its catalogue id.
+            // The composer portrait is never substituted for work artwork in a list row.
+            else if(entity.kind=="work" || entity.kind=="arrangement") CompositionArtwork(
+                workId=entity.id,composerId=info?.composerIds?.firstOrNull(),
+                modifier=Modifier.size(width=56.dp,height=44.dp),fallbackToComposer=false,description=entity.title
+            )
             else Icon(categoryIcon(entity.kind),null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(20.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Text(shownTitle(entity.kind,entity.title),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
@@ -591,6 +675,17 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
         if(data!=null) {
             item {
                 Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
+                    // The work's own artwork, resolved by the work's catalogue id. No composer
+                    // portrait is presented here as if it were this composition's cover.
+                    if(data.entity.kind in setOf("work","arrangement")) CompositionArtwork(
+                        workId=data.entity.id,
+                        composerId=data.relationships.firstOrNull {it.first.type=="credit" && it.first.role=="composer"}?.second?.id,
+                        modifier=Modifier.fillMaxWidth().heightIn(min=120.dp,max=220.dp),
+                        fallbackToComposer=false,
+                        description=presentation?.title ?: data.entity.title,
+                        // Without real artwork the slot stays a small, honest placeholder.
+                        placeholderHeight=96.dp,
+                    )
                     Text(shownTitle(data.entity.kind,presentation?.title ?: data.entity.title),style=MaterialTheme.typography.headlineMedium,modifier=Modifier.semantics {heading()})
                     // A MusicBrainz artist credited as the composer of a work is a composer even
                     // though the provider only types it as a person; the credit edge is evidence.

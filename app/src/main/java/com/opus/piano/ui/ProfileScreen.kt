@@ -49,7 +49,20 @@ import java.time.*
     var showcaseEdit by rememberSaveable {mutableStateOf(false)}
     val avatar by produceState<android.graphics.Bitmap?>(null,settings.avatar) {value=withContext(Dispatchers.Default) {runCatching {val bytes=android.util.Base64.decode(settings.avatar,android.util.Base64.DEFAULT);android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size)}.getOrNull()}}
     val catalog by app.catalogRepository.snapshot.collectAsStateWithLifecycle(CatalogSnapshot(emptyList(),emptyList()))
-    val artist=catalog.composers.firstOrNull {catalogText(it.name)==catalogText(settings.favoriteArtist)}
+    // The Favorite Artist card must show the portrait of the artist it names. The displayed
+    // catalogue is the bundled one, so the stored display name is resolved to that catalogue's
+    // canonical artist identity; the legacy personal catalogue is only used for the optional
+    // life-dates line and never supplies the portrait.
+    val catalogueArtist by produceState<com.opus.piano.data.catalogue.CatalogueEntity?>(null, settings.favoriteArtist) {
+        val name = settings.favoriteArtist
+        value = if (name.isBlank()) null else withContext(Dispatchers.IO) {
+            runCatching {
+                com.opus.piano.data.catalogue.resolveCatalogueArtist(name, app.discover.filters().artists)
+            }.getOrNull()
+        }
+    }
+    val artist=catalog.canonicalComposers.firstOrNull {catalogText(it.name)==catalogText(settings.favoriteArtist)}
+        ?: catalog.composers.firstOrNull {catalogText(it.name)==catalogText(settings.favoriteArtist)}
     val showcased=settings.badgeIds.mapNotNull {id->badges.firstOrNull {it.definition.id==id && it.unlocked}}.take(5)
     val fontScale=LocalDensity.current.fontScale
     JournalViewport(spacing=12.dp) {
@@ -79,7 +92,9 @@ import java.time.*
             }
             val combined = cosmeticState.snapshot
             val metrics=mapOf("time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.fixed("Total practice")),"pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.fixed("Repertoire pieces")),"sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.fixed("Practice sessions")),"streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.fixed("Weekly streak")),"daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.fixed("Daily streak")))
-            combined?.weekly?.let { weekly ->
+            // "This week" is only shown for the actual current week; a finished week's summary
+            // would otherwise be labelled as this week.
+            cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
                 JournalCard {
                     Text(L.fixed("This week"), style = MaterialTheme.typography.titleSmall)
                     Text(L.fixed("${weekly.sessions} sessions · ${weekly.minutes} min · ${weekly.activeDays} active days"), style = MaterialTheme.typography.bodyMedium)
@@ -106,7 +121,7 @@ import java.time.*
             CompactSection(L.s(R.string.favorite_artist))
             JournalCard(Modifier.clickable(role=Role.Button,onClick=profile::beginProfileEdit)) {
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    ComposerPortrait(artist,Modifier.size(width=52.dp,height=64.dp))
+                    ArtistPortrait(catalogueArtist?.id, settings.favoriteArtist, Modifier.size(width=52.dp,height=64.dp))
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                         Text(settings.favoriteArtist.ifBlank {L.s(R.string.ui010_select_artist)},style=MaterialTheme.typography.titleMedium)
                         artist?.let {Text(listOf(L.fixed(it.epoch),it.years).filter {it.isNotBlank()}.joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
@@ -132,18 +147,28 @@ import java.time.*
     if(showcaseEdit) ShowcaseEditor(settings,badges,busy,profile) {showcaseEdit=false}
 }
 
+/**
+ * Favorite-artist picker over the bundled catalogue's canonical artist rows. It suggests real
+ * catalogue identities (never free-form names), while the stored value stays the display name so
+ * no profile or backup format changes.
+ */
 @Composable internal fun ArtistAutocomplete(value:String,change:(String)->Unit, enabled:Boolean = true) {
     val app=androidx.compose.ui.platform.LocalContext.current.appContainer
-    val catalog by app.catalogRepository.snapshot.collectAsStateWithLifecycle(CatalogSnapshot(emptyList(),emptyList()))
-    var expanded by remember {mutableStateOf(false)}
-    val matches=remember(value,catalog.canonicalComposers) {composerSuggestions(catalog.canonicalComposers,value)}
+    var expanded by remember{mutableStateOf(false)}
+    var artists by remember{mutableStateOf(emptyList<com.opus.piano.data.catalogue.CatalogueEntity>())}
+    LaunchedEffect(Unit) {
+        artists = withContext(Dispatchers.IO) {
+            runCatching { app.discover.filters().artists }.getOrDefault(emptyList())
+        }
+    }
+    val matches=remember(value,artists) {com.opus.piano.data.catalogue.catalogueArtistSuggestions(artists,value)}
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(value,{change(it.take(120));expanded=true},label={Text(L.s(R.string.favorite_artist))},leadingIcon={Icon(Icons.Outlined.Search,null)},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=enabled)
         if(enabled && expanded && value.isNotBlank()) {
             if(matches.isEmpty()) Text(L.s(R.string.ui010_local_no_match),style=MaterialTheme.typography.bodySmall)
             else Column(Modifier.heightIn(max=240.dp).verticalScroll(rememberScrollState())) {matches.forEach {composer->
-                Surface(onClick={change(composer.name);expanded=false},color=MaterialTheme.colorScheme.surface) {
-                    Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {ComposerPortrait(composer);Text(composer.name,style=MaterialTheme.typography.bodyMedium)}
+                Surface(onClick={change(composer.title);expanded=false},color=MaterialTheme.colorScheme.surface) {
+                    Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {ArtistPortrait(composer.id,composer.title);Text(composer.title,style=MaterialTheme.typography.bodyMedium)}
                 }
             }}
         }

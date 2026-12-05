@@ -127,6 +127,7 @@ class CatalogueRepository(
         val placeholders=ids.joinToString(","){"?"};val args=ids.toTypedArray()
         val types=mutableMapOf<String,String>();val providers=mutableMapOf<String,MutableSet<String>>()
         val composers=mutableMapOf<String,MutableSet<String>>()
+        val composerIds=mutableMapOf<String,MutableSet<String>>()
         db.openHelper.readableDatabase.query("SELECT e.id,a.artistType FROM artists a JOIN entities e ON e.entityKey=a.entityKey WHERE e.id IN ($placeholders)",args).use {c->
             while(c.moveToNext())types[c.getString(0)]=c.getString(1)
         }
@@ -137,10 +138,13 @@ class CatalogueRepository(
                 if(provider=="openopus" && c.getString(2)=="composer")types[id]="composer"
             }
         }
-        db.openHelper.readableDatabase.query("SELECT ef.id,et.title FROM relationships r JOIN entities ef ON ef.entityKey=r.fromKey JOIN entities et ON et.entityKey=r.toKey WHERE r.type='credit' AND r.role='composer' AND ef.id IN ($placeholders) ORDER BY r.position,et.id",args).use {c->
-            while(c.moveToNext())composers.getOrPut(c.getString(0)){linkedSetOf()}.add(c.getString(1))
+        db.openHelper.readableDatabase.query("SELECT ef.id,et.title,et.id FROM relationships r JOIN entities ef ON ef.entityKey=r.fromKey JOIN entities et ON et.entityKey=r.toKey WHERE r.type='credit' AND r.role='composer' AND ef.id IN ($placeholders) ORDER BY r.position,et.id",args).use {c->
+            while(c.moveToNext()) {
+                composers.getOrPut(c.getString(0)){linkedSetOf()}.add(c.getString(1))
+                composerIds.getOrPut(c.getString(0)){linkedSetOf()}.add(c.getString(2))
+            }
         }
-        return ids.associateWith {CatalogueRowInfo(types[it],composers[it]?.toList().orEmpty(),providers[it]?.toList().orEmpty())}
+        return ids.associateWith {CatalogueRowInfo(types[it],composers[it]?.toList().orEmpty(),providers[it]?.toList().orEmpty(),composerIds[it]?.toList().orEmpty())}
     }
     internal suspend fun aliasPrefix(prefix:String)=dao.tokenPrefix(prefix,prefix+"\uffff")
     /** Curated period labels, independent of the MusicBrainz core snapshot (which stores no epoch). */

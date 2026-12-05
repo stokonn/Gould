@@ -14,8 +14,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.temporal.TemporalAdjusters
 
 data class ActivityUiState(
     val loading: Boolean = true,
@@ -31,14 +33,38 @@ data class ActivityUiState(
     val claimedReward: ActivityRewardGrant? = null,
     val rewardStateLoaded: Boolean = false,
 ) {
-    val cosmeticRewardState: WeeklyCosmeticRewardState
-        get() = when {
-            !rewardStateLoaded -> WeeklyCosmeticRewardState.Loading
-            pendingReward != null -> WeeklyCosmeticRewardState.Claim(pendingReward)
-            claimedReward != null -> WeeklyCosmeticRewardState.Claimed(claimedReward)
-            snapshot != null -> WeeklyCosmeticRewardState.Locked
-            else -> WeeklyCosmeticRewardState.Loading
+    /**
+     * The one week the Activity screen is allowed to present: the actual Monday of [today].
+     * A snapshot for any other week is stale and must never drive the "current week" UI.
+     * [today] is injectable so rollover behaviour is deterministic in tests.
+     */
+    fun currentWeekMonday(today: LocalDate = LocalDate.now()): LocalDate =
+        today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+
+    /** The snapshot only while it describes the actual current week; null for a stale week. */
+    fun currentWeekSnapshot(today: LocalDate = LocalDate.now()): ActivitySnapshot? =
+        snapshot?.takeIf { it.week.monday == currentWeekMonday(today).toEpochDay() }
+
+    /**
+     * The Weekly Bonus card always describes the reward slot of the actual current week.
+     *
+     * - A pending grant is a reward the user earned and has not claimed yet; it stays claimable
+     *   wherever it sits in history, because dropping it would lose a real award.
+     * - A claim only counts as this week's `Claimed` state when its stored week is the current
+     *   Monday. A claim from any earlier week is history: it must not unlock (or relabel) the
+     *   current week's slot, and its old "For week starting …" date must disappear on rollover.
+     */
+    fun cosmeticRewardState(today: LocalDate = LocalDate.now()): WeeklyCosmeticRewardState {
+        if (!rewardStateLoaded) return WeeklyCosmeticRewardState.Loading
+        pendingReward?.let { return WeeklyCosmeticRewardState.Claim(it) }
+        val claimed = claimedReward
+        val currentMonday = currentWeekMonday(today).toString()
+        return if (claimed != null && claimed.weekMonday == currentMonday) {
+            WeeklyCosmeticRewardState.Claimed(claimed)
+        } else {
+            WeeklyCosmeticRewardState.Locked
         }
+    }
 }
 
 sealed interface WeeklyCosmeticRewardState {
@@ -93,7 +119,10 @@ class ActivityViewModel(private val repository: ActivityRepository) : ViewModel(
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
         val previous = _state.value
-        _state.value = previous.copy(loading = true, error = null)
+        // A summary for a finished week is not a "current week" summary; never keep it (even if
+        // this refresh fails) because every surface would then present the wrong week.
+        val staleWeek = previous.snapshot?.week?.monday != _state.value.currentWeekMonday().toEpochDay()
+        _state.value = previous.copy(loading = true, error = null, snapshot = if (staleWeek) null else previous.snapshot)
         try {
             val today = LocalDate.now()
             val zone = ZoneId.systemDefault()
@@ -111,7 +140,13 @@ class ActivityViewModel(private val repository: ActivityRepository) : ViewModel(
      *  background 30-second watcher or forcing a refresh on every resume. */
     fun revalidate(today: LocalDate = LocalDate.now()) {
         val snapshot = _state.value.snapshot ?: return
-        if (weekRolloverRequired(snapshot.week.monday, today.toEpochDay())) refresh()
+        if (weekRolloverRequired(snapshot.week.monday, today.toEpochDay())) {
+            // The finished week's summary can no longer describe "this week". Drop it before the
+            // refresh so a slow or failing refresh cannot leave the old week on screen, and keep
+            // the day/year history that is not week-scoped.
+            _state.value = _state.value.copy(snapshot = null, loading = true)
+            refresh()
+        }
     }
 
     fun changeGoals(sessions: Int, minutes: Int?) = viewModelScope.launch {

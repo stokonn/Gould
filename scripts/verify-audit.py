@@ -13,10 +13,12 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-# Active version's audit trail; older versions' files remain historical evidence.
-# Override with GOULD_AUDIT_FILE for cross-version investigations.
+# The active release's audit trail. This must name the version under development: a stale
+# default silently filed 0.18 runs under 0.15. Override with GOULD_AUDIT_FILE for
+# cross-version investigations.
+ACTIVE_VERSION = "gould-0.18"
 audit = Path(__import__("os").environ.get(
-    "GOULD_AUDIT_FILE", "docs/planning/gould-0.15/verification-audit.jsonl"))
+    "GOULD_AUDIT_FILE", f"docs/planning/{ACTIVE_VERSION}/verification-audit.jsonl"))
 if not audit.is_absolute():
     audit = root / audit
 

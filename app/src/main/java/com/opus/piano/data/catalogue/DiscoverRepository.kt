@@ -97,11 +97,18 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
             throw e
         }
     }
-    suspend fun landing(sessionId:String=UUID.randomUUID().toString()):CatalogueSearchPage = local("",SearchFilter("artists"),limit=25,sessionId=sessionId)
+    /** The catalogue's opening list, shown by Library → All before any query. It is the curated
+     *  composer order, not the alphabetical index; the tabs and search still reach every entity. */
+    suspend fun landing(sessionId:String=UUID.randomUUID().toString()):CatalogueSearchPage =
+        local("",SearchFilter("artists",defaultOrder=true),limit=25,sessionId=sessionId)
     /** Same local data, identity, pagination and detail path in both tabs. No network. */
     suspend fun library(query:String,category:String="all",cursor:String?=null,sessionId:String=UUID.randomUUID().toString()):CatalogueSearchPage {
         require(query.length<=256 && category in setOf("all","artists","works"))
-        return local(query,SearchFilter(category=category),cursor,sessionId=sessionId)
+        // An unfiltered All listing starts with the owner-curated 25 composers in their reviewed
+        // order; later pages continue through the complete catalogue. Text queries and the other
+        // tabs keep their existing relevance/alphabetical behaviour.
+        val curatedDefault=category=="all" && query.isBlank()
+        return local(query,SearchFilter(category=category,defaultOrder=curatedDefault),cursor,sessionId=sessionId)
     }
     suspend fun filters():DiscoverFilters = filters(CataloguePerformance.Context())
     internal suspend fun filters(context:CataloguePerformance.Context):DiscoverFilters {
@@ -124,7 +131,7 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
     /** Offline-only, bounded autocomplete over the local catalogue (no provider calls).
      *  A catalogue that cannot be opened is a failure, not "no suggestions": callers must be
      *  able to tell the user apart from a query that genuinely matches nothing. */
-    suspend fun suggestions(query:String,limit:Int=7):List<CatalogueEntity> {
+    suspend fun suggestions(query:String,limit:Int=SUGGESTION_LIMIT):List<CatalogueEntity> {
         if(query.trim().length<2)return emptyList()
         prepareLocalOnce(CataloguePerformance.Context())
         return when(val access=store.access {it.suggestions(query,limit)}) {

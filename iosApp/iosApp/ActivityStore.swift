@@ -246,6 +246,15 @@ final class ActivityStore: ObservableObject {
             .max { $0.weekMonday < $1.weekMonday }
     }
 
+    /// The claim that describes the reward slot of the actual current week (this Monday, which a
+    /// Beta Week can grant immediately). A claim from any earlier week is history: it must not
+    /// relabel or unlock the current slot, and its old "For week starting …" date disappears on
+    /// rollover. Pending grants remain claimable wherever they sit in history.
+    var visibleClaimedReward: StoredRewardGrant? {
+        guard let reward = claimedReward else { return nil }
+        return reward.weekMonday == mondayOf(todayEpochDay) ? reward : nil
+    }
+
     var allTimeWorkoutCount: Int { kotlinWorkouts().count }
     var allTimeMinutes: Int64 {
         kotlinWorkouts().reduce(Int64(0)) { ActivityDomainKt.saturatingAdd(left: $0, right: $1.durationMillis) } / 60_000
