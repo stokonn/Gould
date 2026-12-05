@@ -113,6 +113,40 @@ class StudioBackupTest {
             assertNull(target.activityDao().settings())
         }
     } }
+    /** Repertoire, practice history, untimed piece links and composer favourites are the
+     *  journal data no other backup test exercised. They must survive export, validation
+     *  and restore unchanged, including session attribution fields. */
+    @Test fun journalRestoresRepertoireHistoryPieceLinksAndFavourites()=runBlocking { fixture { source,root ->
+        val nocturne=Piece(title="Nocturne in E-flat major, op. 9 no. 2",composer="Fryderyk Chopin",
+            difficulty=Difficulty.ADVANCED,status=LearningStatus.POLISHING,notes="Pedal and rubato",musicalEra="Romantic")
+        val ballade=Piece(title="Ballade no. 1 in G minor, op. 23",composer="Fryderyk Chopin",difficulty=Difficulty.EXPERT)
+        source.dao().save(nocturne);source.dao().save(ballade)
+        val savedNocturne=source.dao().allPieces().first {it.title==nocturne.title}
+        val savedBallade=source.dao().allPieces().first {it.title==ballade.title}
+        val sessionId=source.dao().insert(PracticeSession(pieceId=savedNocturne.id,pieceTitle=savedNocturne.title,
+            startedAt=1762800000000L,completedAt=1762800600000L,durationMillis=600000L,practiceDay="2026-11-10",
+            practiceZone="Europe/Prague",notes="Slow practice",sessionTitle="Evening session"))
+        source.journalEditsDao().insertLink(SessionPieceLink(sessionId,savedBallade.id,savedBallade.title,
+            savedBallade.composer,null,null,"Romantic",1762800600000L))
+        source.journalEditsDao().insertFavorite(FavoriteComposer("c0e2ba44-2f6f-4a1f-8f33-5e57c1a4b6c1",1762800600000L))
+        val text=backup(source,root).export()
+        assertTrue(backup(source,root).validate(text).isNotBlank())
+        fixture { target,targetRoot ->
+            backup(target,targetRoot).restore(text)
+            val pieces=target.dao().allPieces()
+            assertEquals(2,pieces.size)
+            assertEquals("Pedal and rubato",pieces.first {it.title==nocturne.title}.notes)
+            assertEquals(savedNocturne.createdAt,pieces.first {it.title==nocturne.title}.createdAt)
+            val session=target.dao().allSessions().single()
+            assertEquals(savedNocturne.id,session.pieceId);assertEquals("Evening session",session.sessionTitle)
+            assertEquals(600000L,session.durationMillis);assertEquals("2026-11-10",session.practiceDay)
+            assertEquals("Europe/Prague",session.practiceZone);assertEquals("Slow practice",session.notes)
+            val link=target.journalEditsDao().allLinks().single()
+            assertEquals(session.id,link.sessionId);assertEquals(savedBallade.id,link.pieceId)
+            assertEquals(savedBallade.title,link.title);assertEquals("Romantic",link.musicalEra)
+            assertEquals("c0e2ba44-2f6f-4a1f-8f33-5e57c1a4b6c1",target.journalEditsDao().allFavorites().single().composerId)
+        }
+    } }
     @Test fun interruptedJournalTransactionRetainsDestinationAndAudio()=runBlocking { fixture { source,root ->
         source.personalDao().saveSettings(ProfileSettings(username="Incoming"));val text=backup(source,root).export()
         fixture { target,targetRoot ->
