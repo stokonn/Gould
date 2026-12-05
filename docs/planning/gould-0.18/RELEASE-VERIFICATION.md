@@ -87,3 +87,19 @@ the host emulator failed (see Outstanding checks).
 - SHA-256: `8b7ac5b8e7e4fe28a1e3eea0e6ec652a672b35a98b785beaf96ae19acbd6c1e6` (38,570,694 bytes)
 - It predates the functional repairs recorded in `STAGE-CHECKLIST.md` and is retained only as
   evidence of the artifact the owner originally tested.
+
+## Superseded artifact — curated catalogue replacement (2026-12-05)
+
+The signed release APK recorded above was built from the previous 100-composer catalogue
+snapshot. The bundled catalogue was then replaced with the owner-specified curated top-100
+composers (`CURATED-TOP-100-CATALOGUE.md`), so the earlier APK hash and catalogue pin no
+longer describe the current tree. The rebuilt, re-pinned artifact for owner review is:
+
+- `app/build/outputs/apk/release/app-release.apk`, 39,345,960 bytes
+- SHA-256 `34e2384b62198a62cb5291d4e0e5d650caa1868b48af38b1715b9d9b4b3a855b`
+- `versionName 0.18.0`, `versionCode 18`, V2 cert SHA-256 `53eface4…d59e`
+- Catalogue asset `musicbrainz-core-20261205/catalogue.dbz`, 29,767,842 bytes,
+  SHA-256 `4edc17f3f6f96ce4f72e55534eb7f1865a0e581e4f4c1bda6687f447a8da3b49`
+
+The earlier build remains valid evidence for the code it was built from; it is not the
+current artifact.

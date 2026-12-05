@@ -407,4 +407,43 @@ Seeding `/data/misc/adb/adb_keys` directly into the userdata image did not resto
 Emulator visual verification is therefore **not** claimed for the new artwork; the owner's device
 check remains the acceptance step for how the images look.
 
+
+## Catalogue replacement — curated top-100 composers (2026-12-05)
+
+**Purpose.** Replace the bundled default composer set with the owner-specified 100 composers,
+with verified MusicBrainz identities, their credited works, search aliases and portraits
+(see `CURATED-TOP-100-CATALOGUE.md`).
+
+**Scope.** Bundled catalogue asset (`musicbrainz-core-20261205`), composer selection JSON,
+portrait manifest and images, acquisition/build/check scripts, bundled-catalogue JVM tests,
+`quality.yml`/`verify-fast.sh` static gates, `docs/LICENSES.md`.
+
+- [x] Acquisition script with per-request cache, UA and rate limiting
+  (`scripts/fetch_curated_catalogue.py`).
+- [x] All 100 names resolved to one MusicBrainz `Person` each, verified on name/alias tokens
+  plus lifespan/area; reviewed MBIDs committed (`scripts/curated-composer-mbids.json`).
+- [x] Composer-typed artist-work relationships only (91,222 credits) imported with work titles,
+  types, disambiguations and aliases; no recordings/releases used as works.
+- [x] 97 verified Wikidata/Commons portraits with full provenance; 3 gaps documented, no
+  fabricated images, no orphaned files (53 retired-portrait files deleted).
+- [x] Bundle rebuilt to the exact Room v2 compact schema: 100 artists, 82,896 works, 82,949
+  credits, FTS4 search, tokens, CC0 provenance, `user_version` 2.
+- [x] Retired the previous snapshot asset and updated every hardcoded bundle path.
+- [x] Re-pinned the reviewed bundle (`scripts/curated-catalogue-pin.json`).
+- [x] New static gate `scripts/check_curated_composers.py` wired into `quality.yml` and FAST.
+
+**Verification (executed).**
+
+- `check_curated_catalogue.py --write-pin` — PASS; `check_curated_composers.py` — PASS,
+  0 problems.
+- `:app:testDebugUnitTest` — **405 tests, 0 failures/errors/skips**, including the new
+  "bundled artists are exactly the curated composers with their MBID" test.
+- Signed release APK — 39,345,960 B, `0.18.0`/18, trusted V2 cert, single catalogue entry;
+  `check_curated_apk.py` PASS; database 82,952,192 B (< 100 MB).
+- `PRAGMA integrity_check` `ok`, `foreign_key_check` clean, `user_version` 2.
+
+**Not executed.** On-device/emulator install, upgrade, backup/restore and visual review of the
+new portraits/search; instrumentation has no disposable target here and the owner's phone was
+not accessed. Historical personal data was untouched (no personal database or backup opened).
+
 created by stokonn with love <3
