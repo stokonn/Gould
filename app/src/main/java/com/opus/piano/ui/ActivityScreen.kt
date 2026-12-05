@@ -85,7 +85,7 @@ import java.util.Locale
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
       Column(Modifier.fillMaxHeight().widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         TourAnchor("activity") { EditorialHeader(L.s(R.string.activity_title), actions = {
-            IconButton(onClick = { goalEditor = true }, enabled = state.snapshot != null, modifier = Modifier.testTag("activity-edit-goal-header")) {
+            IconButton(onClick = { goalEditor = true }, enabled = state.currentWeekSnapshot(today) != null, modifier = Modifier.testTag("activity-edit-goal-header")) {
                 Icon(Icons.Outlined.Edit, L.s(R.string.activity_edit_goal))
             }
         }) }
@@ -93,13 +93,17 @@ import java.util.Locale
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
         val graphAccent = state.loadout.firstOrNull { it.category == "GRAPH" }?.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Color(it.color.toInt()) }
-        val rewardUiState = state.cosmeticRewardState
+        val rewardUiState = state.cosmeticRewardState(today)
+        // Only the actual current week may be rendered. A snapshot left over from a finished week
+        // (or a refresh that has not landed yet) is not a "this week" summary.
+        val summary = state.currentWeekSnapshot(today)
+        if (summary == null && state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         // This section is driven independently from the summary snapshot so a
         // persisted pending reward cannot be hidden while summary loading fails.
-        if (state.snapshot != null || rewardUiState is WeeklyCosmeticRewardState.Claim || rewardUiState is WeeklyCosmeticRewardState.Claimed) {
+        if (summary != null || rewardUiState is WeeklyCosmeticRewardState.Claim || rewardUiState is WeeklyCosmeticRewardState.Claimed) {
             Panel(Modifier.testTag("activity-weekly-goal-section")) {
                 Text(L.s(R.string.activity_sessions_goal), style = MaterialTheme.typography.titleLarge)
-                state.snapshot?.let { summary ->
+                summary?.let { summary ->
                     val minutesTarget = summary.goal.minutes
                     Text(L.s(R.string.activity_goal_minimum), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(L.quantityFormat(R.plurals.activity_sessions_progress, summary.goal.sessions, summary.totals.sessions, summary.goal.sessions), style = MaterialTheme.typography.titleMedium)
@@ -144,12 +148,17 @@ import java.util.Locale
             }
         }
 
-        state.snapshot?.let { summary ->
+        summary?.let { summary ->
             Panel {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L.s(R.string.activity_week_overview), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     Text(L.s(R.string.activity_freezes, summary.freezes.balance), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
+                // State the exact week this card shows, so a stale week can never be mistaken
+                // for the current one.
+                Text(L.s(R.string.activity_week_of, formatDate(LocalDate.ofEpochDay(summary.week.monday))),
+                    Modifier.testTag("activity-current-week-label"),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (summary.week.beta) Text(L.s(R.string.activity_beta_week), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 WeekOverview(summary)
             }
@@ -269,7 +278,8 @@ import java.util.Locale
         }
     }
     if (addEditor) ManualActivityDialog(today, state.error, onDismiss = { addEditor = false; model.clearError() }, onAdd = { date, minutes -> model.addManual(date, minutes); addEditor = false })
-    if (goalEditor && state.snapshot != null) GoalEditor(state.snapshot, state.goalHistory, model) { goalEditor = false }
+    val currentWeek = state.currentWeekSnapshot(today)
+    if (goalEditor && currentWeek != null) GoalEditor(currentWeek, state.goalHistory, model) { goalEditor = false }
     deleteEntry?.let { entry ->
         AlertDialog(onDismissRequest = { deleteEntry = null }, title = { Text(L.s(R.string.activity_delete_title)) }, text = { Text(L.s(R.string.activity_delete_message)) },
             confirmButton = { JournalPrimaryButton(onClick = { model.deleteManual(entry.id); deleteEntry = null }) { Text(L.s(R.string.activity_delete)) } },
