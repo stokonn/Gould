@@ -58,9 +58,13 @@ import com.opus.piano.data.compactPracticeTime
 }
 
 /** One rounded search field style for editorial destinations (Stage 7A). */
-@Composable internal fun EditorialSearchField(query: String, change: (String) -> Unit, modifier: Modifier = Modifier) {
+@Composable internal fun EditorialSearchField(query: String, change: (String) -> Unit, modifier: Modifier = Modifier, onSearch: (() -> Unit)? = null) {
     OutlinedTextField(query, change, modifier.fillMaxWidth(), label = { Text(L.s(R.string.stage7a_search_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Outlined.Search, null) }, singleLine = true,
+        // Submitting a search ends suggestion mode; the suggestion panel is an editing aid only.
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+            imeAction = if (onSearch != null) androidx.compose.ui.text.input.ImeAction.Search else androidx.compose.ui.text.input.ImeAction.Default),
+        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { onSearch?.invoke() }),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
 }
 

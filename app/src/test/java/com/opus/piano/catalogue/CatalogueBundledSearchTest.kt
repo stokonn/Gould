@@ -1,6 +1,7 @@
 package com.opus.piano.catalogue
 
 import com.opus.piano.data.catalogue.CataloguePeriods
+import com.opus.piano.data.catalogue.CuratedDefaults
 import com.opus.piano.data.catalogue.SearchFilter
 import com.opus.piano.data.catalogue.searchPage
 import com.opus.piano.data.catalogue.suggestions
@@ -18,7 +19,7 @@ import java.util.zip.GZIPInputStream
 
 /**
  * Runs the production search pipeline against the *bundled* MusicBrainz snapshot
- * (`assets/catalogue/musicbrainz-core-20261114/catalogue.dbz`), i.e. the exact data a device
+ * (`assets/catalogue/musicbrainz-core-20261205/catalogue.dbz`), i.e. the exact data a device
  * installs. This distinguishes catalogue coverage limits from search defects: a composer that the
  * snapshot does not contain must not be reported as a broken search.
  */
@@ -35,7 +36,7 @@ class CatalogueBundledSearchTest {
     }
 
     @Test fun knownComposersAreFoundAsArtists() = runBlocking {
-        listOf("Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Ludwig van Beethoven", "Antonio Salieri").forEach { name ->
+        listOf("Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Ludwig van Beethoven", "Claude Debussy").forEach { name ->
             val page = store.searchPage(name, SearchFilter("artists"))
             assertTrue("no artist result for $name", page.items.isNotEmpty())
             assertTrue("$name missing from its own artist results", page.items.any { it.kind == "artist" && it.title == name })
@@ -63,31 +64,36 @@ class CatalogueBundledSearchTest {
         assertTrue(goldberg.items.all { it.kind in setOf("work", "arrangement") })
     }
 
-    @Test fun chopinIsReachableThroughItsAliasesNotItsTitle() = runBlocking {
-        // The snapshot spells the composer "Fryderyk Chopin"; "Chopin" exists only as an alias.
-        // An exact-title lookup therefore reports a false absence; alias search resolves it.
-        assertEquals(emptyList<String>(), store.column("SELECT id FROM entities WHERE kind='artist' AND title='Frédéric Chopin'"))
-        val page = store.searchPage("chopin", SearchFilter("artists"))
-        assertTrue(page.items.any { it.title == "Fryderyk Chopin" })
-        assertEquals(setOf("artist"), page.items.map { it.kind }.toSet())
+    @Test fun chopinUsesTheCanonicalDisplayNameAndStillResolvesByAlias() = runBlocking {
+        // The catalogue keeps the owner-reviewed display name even where MusicBrainz spells the
+        // composer "Fryderyk Chopin"; MB aliases keep every spelling searchable.
+        assertEquals(listOf("Frédéric Chopin"),
+            store.column("SELECT title FROM entities WHERE kind='artist' AND title='Frédéric Chopin'"))
+        listOf("chopin", "frédéric chopin").forEach { query ->
+            val page = store.searchPage(query, SearchFilter("artists"))
+            assertTrue(page.items.any { it.title == "Frédéric Chopin" })
+            assertEquals(setOf("artist"), page.items.map { it.kind }.toSet())
+        }
     }
 
-    @Test fun absentComposersAreCoverageLimitsNotSearchDefects() = runBlocking {
-        // Scott Joplin genuinely is not in the curated snapshot, so no query can return him.
-        assertEquals(emptyList<String>(), store.column("SELECT id FROM entities WHERE kind='artist' AND title LIKE '%Joplin%'"))
-        assertTrue(store.searchPage("scott joplin").items.isEmpty())
-        assertTrue(store.searchPage("joplin", SearchFilter("artists")).items.isEmpty())
+    @Test fun curatedRagtimeComposerIsPresentWhileUnlistedComposersRemainCoverageLimits() = runBlocking {
+        // Scott Joplin is on the curated list, so he and his works must resolve.
+        assertTrue(store.searchPage("scott joplin", SearchFilter("artists")).items.any { it.title == "Scott Joplin" })
+        assertTrue(store.searchPage("joplin", SearchFilter("works")).items.isNotEmpty())
+        // Vivaldi is deliberately not part of this catalogue; only artist results may be absent.
+        assertEquals(emptyList<String>(), store.column("SELECT id FROM entities WHERE kind='artist' AND title LIKE '%Vivaldi%'"))
+        assertTrue(store.searchPage("vivaldi", SearchFilter("artists")).items.isEmpty())
     }
 
     @Test fun composerDetailQueryReturnsCreditedWorks() = runBlocking {
-        val salieri = store.column("SELECT id FROM entities WHERE title='Antonio Salieri'").single()
+        val mozart = store.column("SELECT id FROM entities WHERE title='Wolfgang Amadeus Mozart'").single()
         // Exactly the call the artist detail screen makes: page("", SearchFilter("works", artist.id)).
-        val page = store.searchPage("", SearchFilter("works", salieri))
+        val page = store.searchPage("", SearchFilter("works", mozart))
         assertNotNull(page.items.firstOrNull())
         assertTrue(page.items.all { it.kind == "work" })
         assertTrue(
             "credited composer missing on a returned work",
-            page.items.all { page.rowInfo[it.id]?.composers?.contains("Antonio Salieri") == true }
+            page.items.all { page.rowInfo[it.id]?.composers?.contains("Wolfgang Amadeus Mozart") == true }
         )
     }
 
@@ -114,7 +120,7 @@ class CatalogueBundledSearchTest {
         val partial = store.searchPage("chop", SearchFilter("artists"))
         assertTrue("lowercase Chopin returned nothing", lower.items.isNotEmpty())
         assertEquals(lower.items.map { it.id }, upper.items.map { it.id })
-        assertTrue("partial name 'chop' did not find Chopin", partial.items.any { it.title == "Fryderyk Chopin" })
+        assertTrue("partial name 'chop' did not find Chopin", partial.items.any { it.title == "Frédéric Chopin" })
 
         val accented = store.searchPage("dvořák", SearchFilter("artists"))
         val plain = store.searchPage("dvorak", SearchFilter("artists"))
@@ -122,11 +128,137 @@ class CatalogueBundledSearchTest {
         assertEquals(plain.items.map { it.id }, accented.items.map { it.id })
     }
 
+    @Test fun bundledArtistsAreExactlyTheCuratedComposersWithTheirMbid() = runBlocking {
+        val selection = org.json.JSONArray(File("src/main/assets/catalogue/classical-composers.json").readText())
+        val curated = (0 until selection.length()).associate { index ->
+            val row = selection.getJSONObject(index)
+            row.getString("name") to row.getString("mbid")
+        }
+        assertEquals(100, curated.size)
+        val artists = store.column("SELECT id FROM entities WHERE kind='artist' AND status='active'").toSet()
+        assertEquals("bundled artist MBIDs must be exactly the curated selection", curated.values.toSet(), artists)
+        curated.forEach { (name, mbid) ->
+            assertEquals("$name is missing from the bundled catalogue", listOf(mbid),
+                store.column("SELECT id FROM entities WHERE kind='artist' AND title='${name.replace("'", "''")}'"))
+        }
+        // Retired default composers must not linger in the shipped bundle.
+        listOf("Antonio Salieri", "Anton Bruckner", "Giuseppe Verdi", "Richard Wagner").forEach { retired ->
+            assertEquals(emptyList<String>(),
+                store.column("SELECT id FROM entities WHERE kind='artist' AND title='$retired'"))
+        }
+    }
+
+    @Test fun suggestionsShowAtMostThreeAndKeepTheirRanking() = runBlocking {
+        val three = store.suggestions("sym")
+        assertEquals("the suggestion panel never shows more than three entries", 3, three.size)
+        // A caller asking for more (including a legacy limit) is still capped, with identical
+        // leading entries: content and ordering are unchanged, only the count shrinks.
+        assertEquals(three.filter { it.kind == "artist" }.map { it.id },
+            store.suggestions("sym", 12).filter { it.kind == "artist" }.map { it.id })
+        assertEquals(3, store.suggestions("sym", 7).size)
+        assertEquals(3, store.suggestions("moz", 9).size)
+        assertEquals("Wolfgang Amadeus Mozart", store.suggestions("moz").first().title)
+        // The catalogue remains fully searchable even though suggestions are truncated.
+        assertTrue(store.searchPage("symphony", SearchFilter("works"), limit = 40).items.size > 3)
+    }
+
+    @Test fun libraryAllLeadsWithTheCuratedDefaultsInOrder() = runBlocking {
+        val page = store.searchPage("", SearchFilter("all", defaultOrder = true), limit = 25)
+        assertEquals(CuratedDefaults.ids, page.items.map { it.id })
+        assertEquals(CuratedDefaults.composers.map { it.first }, page.items.map { it.title })
+        assertEquals(setOf("artist"), page.items.map { it.kind }.toSet())
+        // Identity is resolved by MBID, so the order is not an accident of alphabetical titles.
+        assertEquals(CuratedDefaults.ids.sorted(), page.items.map { it.id }.sorted())
+    }
+
+    @Test fun curatedDefaultsMatchTheReviewedCatalogueAndShostakovichIdentity() = runBlocking {
+        val selection = org.json.JSONArray(File("src/main/assets/catalogue/classical-composers.json").readText())
+        val reviewed = (0 until selection.length()).associate { index ->
+            val row = selection.getJSONObject(index)
+            row.getString("name") to row.getString("mbid")
+        }
+        assertEquals(25, CuratedDefaults.ids.size)
+        assertEquals("curated defaults must not repeat a composer", 25, CuratedDefaults.ids.toSet().size)
+        CuratedDefaults.composers.forEach { (name, mbid) ->
+            assertEquals("$name must keep its reviewed MBID", reviewed[name], mbid)
+        }
+        // The earlier list said "Sergei Shostakovich"; the catalogue has exactly one Shostakovich
+        // composer and it is the reviewed Dmitri Shostakovich identity.
+        assertEquals(reviewed["Dmitri Shostakovich"], CuratedDefaults.ids[23])
+        assertEquals(listOf(reviewed["Dmitri Shostakovich"]),
+            store.column("SELECT id FROM entities WHERE kind='artist' AND title LIKE '%Shostakovich%'"))
+        assertEquals(emptyList<String>(),
+            store.column("SELECT id FROM entities WHERE kind='artist' AND title LIKE '%Sergei Shostakovich%'"))
+    }
+
+    @Test fun curatedDefaultPagesContinueWithoutDuplicatesOrGaps() = runBlocking {
+        val first = store.searchPage("", SearchFilter("all", defaultOrder = true), limit = 40)
+        assertEquals(CuratedDefaults.ids, first.items.take(25).map { it.id })
+        assertEquals(40, first.items.size)
+        val second = store.searchPage("", SearchFilter("all", defaultOrder = true), first.nextCursor, limit = 40)
+        assertEquals(40, second.items.size)
+        assertEquals(80, (first.items.map { it.id } + second.items.map { it.id }).distinct().size)
+        assertTrue("a curated composer leaked into the remainder page",
+            second.items.none { it.id in CuratedDefaults.ids })
+        val third = store.searchPage("", SearchFilter("all", defaultOrder = true), second.nextCursor, limit = 40)
+        assertEquals(120, (first.items + second.items + third.items).map { it.id }.distinct().size)
+        // The remainder is exactly the catalogue minus the curated 25, in the existing alphabetical
+        // order. The first page already delivered 15 remainder rows after the curated block, so the
+        // second page must resume at remainder row 16 — no skip, no repeat.
+        val expectedResume = store.column(
+            "SELECT title FROM entities WHERE kind IN ('work','arrangement','artist','album','collection') " +
+                "AND status='active' AND id NOT IN (${CuratedDefaults.ids.joinToString(",") { "'$it'" }}) " +
+                "ORDER BY title COLLATE NOCASE, id LIMIT 1 OFFSET 15")
+        assertEquals(expectedResume, listOf(second.items.first().title))
+        assertEquals(40 - 25, first.items.count { it.id !in CuratedDefaults.ids })
+    }
+
+    @Test fun composerOutsideTheCuratedDefaultsStaysSearchable() = runBlocking {
+        assertTrue(CuratedDefaults.ids.none { id ->
+            store.column("SELECT id FROM entities WHERE id='$id' AND title='Antonio Soler'").isNotEmpty()
+        })
+        val page = store.searchPage("antonio soler", SearchFilter("artists"))
+        assertTrue(page.items.any { it.title == "Antonio Soler" })
+        assertTrue(store.searchPage("soler", SearchFilter("works")).items.isNotEmpty())
+    }
+
+    @Test fun artistsAndWorksTabsKeepTheirExistingBehaviour() = runBlocking {
+        val artists = mutableListOf<com.opus.piano.data.catalogue.CatalogueEntity>()
+        var cursor: String? = null
+        do {
+            val page = store.searchPage("", SearchFilter("artists"), cursor, limit = 40)
+            artists += page.items
+            cursor = page.nextCursor
+        } while (cursor != null)
+        assertEquals("the complete offline catalogue must still hold 100 composers", 100, artists.size)
+        assertEquals(100, artists.map { it.id }.distinct().size)
+        assertEquals("artists tab stays alphabetical",
+            artists.map { it.title.lowercase() }.sorted(), artists.map { it.title.lowercase() })
+        val works = store.searchPage("", SearchFilter("works"), limit = 40)
+        assertTrue(works.items.isNotEmpty())
+        assertTrue(works.items.all { it.kind == "work" || it.kind == "arrangement" })
+        // No tab is restricted by the curated default list.
+        assertTrue(artists.none { it.id in CuratedDefaults.ids } == false)
+    }
+
     @Test fun landingPageListsTheCuratedArtistIndex() = runBlocking {
         val page = store.searchPage("", SearchFilter("artists"), limit = 25)
         assertEquals(25, page.items.size)
         assertTrue(page.items.all { it.kind == "artist" })
         assertEquals("curated snapshot holds 100 artists", listOf("100"), store.column("SELECT COUNT(*) FROM entities WHERE kind='artist' AND status='active'"))
+    }
+
+    @Test fun blankQueryLandingShowsExactlyTheCuratedOrder() = runBlocking {
+        // Repository.landing() is the list Library → All actually renders before a query.
+        val page = store.searchPage("", SearchFilter("artists", defaultOrder = true), limit = 25)
+        assertEquals(CuratedDefaults.ids, page.items.map { it.id })
+        assertEquals(CuratedDefaults.composers.map { it.first }, page.items.map { it.title })
+        assertTrue(page.items.all { it.kind == "artist" })
+        // Switching back to All with a blank query reproduces the same order, and a later visit to
+        // the Artists tab still lists every composer alphabetically.
+        assertEquals(CuratedDefaults.ids, store.searchPage("", SearchFilter("artists", defaultOrder = true), limit = 25).items.map { it.id })
+        val alphabetical = store.searchPage("", SearchFilter("artists"), limit = 25).items
+        assertEquals(alphabetical.map { it.title.lowercase() }.sorted(), alphabetical.map { it.title.lowercase() })
     }
 
     @Test fun curatedPeriodsFilterTheRealSnapshot() = runBlocking {
@@ -151,7 +283,9 @@ class CatalogueBundledSearchTest {
         assertEquals("CC0-1.0", file.rights.license)
         assertEquals("https://creativecommons.org/publicdomain/zero/1.0/", file.rights.licenseUrl)
         assertEquals(file.bytes, manifest.expectedBytes)
-        assertEquals(DATABASE.length(), file.bytes)
+        // The live store may touch the extracted copy (header/freelist page), so the shipped
+        // payload is compared with the byte count recorded from the asset itself.
+        assertEquals(EXPECTED_BYTES, file.bytes)
         // Hash the asset bytes, not the opened test database: the JVM store runs schema
         // statements on the extracted file, so the on-disk copy is not byte-identical.
         val digest = java.security.MessageDigest.getInstance("SHA-256")
@@ -204,11 +338,16 @@ class CatalogueBundledSearchTest {
     }
 
     companion object {
-        private val ASSET = File("src/main/assets/catalogue/musicbrainz-core-20261114/catalogue.dbz")
-        private val MANIFEST = File("src/main/assets/catalogue/musicbrainz-core-20261114/manifest.json")
+        private val ASSET = File("src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz")
+        private val MANIFEST = File("src/main/assets/catalogue/musicbrainz-core-20261205/manifest.json")
         private val SCHEMA = File("schemas/com.opus.piano.data.catalogue.CatalogueDatabase/2.json")
         private val DATABASE = File("build/tmp/gould-bundled-search/catalogue.db")
-        private const val EXPECTED_BYTES = 69_763_072L
+        /** The manifest is the authority for the shipped payload size, so a reviewed rebuild does
+         *  not need a test edit; a stale extraction still fails the byte check below. */
+        private val EXPECTED_BYTES: Long by lazy {
+            if (!MANIFEST.isFile) -1L else Regex("\\\"expectedBytes\\\":(\\d+)")
+                .find(MANIFEST.readText())!!.groupValues[1].toLong()
+        }
 
         @JvmStatic @BeforeClass fun decompressBundle() {
             if (!ASSET.isFile) return

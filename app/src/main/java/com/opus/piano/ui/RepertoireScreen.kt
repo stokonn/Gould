@@ -31,7 +31,14 @@ import com.opus.piano.data.catalogue.DiscoverRepository
     var deleting by remember { mutableStateOf<Piece?>(null) }
     val sort=appearance.sort
     val works = remember(catalog.works) { catalog.works.associateBy { it.id } }
-    val composerMap = remember(catalog.composers) { catalog.composers.associateBy { it.id } }
+    // Composer portraits come from the bundled catalogue the user actually browses; the legacy
+    // personal catalogue row is not available on a 0.18 installation.
+    val app=androidx.compose.ui.platform.LocalContext.current.appContainer
+    val catalogueArtists by produceState(emptyList<com.opus.piano.data.catalogue.CatalogueEntity>()) {
+        value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { app.discover.filters().artists }.getOrDefault(emptyList())
+        }
+    }
     val lastPractice = state.summary.lastPractice
     val practiceTotals = state.summary.practiceTotals
     val pieces = remember(state.pieces,sort,lastPractice) { PracticeInsights.sorted(state.pieces,sort,lastPractice) }
@@ -69,7 +76,11 @@ import com.opus.piano.data.catalogue.DiscoverRepository
             Surface(modifier = Modifier.animateItem(), onClick = { detail(piece.id) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = if(appearance.density=="Compact") 8.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                        ComposerPortrait(composerMap[ComposerIdentity.resolve(piece,works)])
+                        // The piece's own artwork when a licensed asset exists; the composer
+                        // portrait is the explicitly identified fallback for a saved composition.
+                        CompositionArtwork(piece.catalogWorkId,
+                            com.opus.piano.data.catalogue.resolveCatalogueArtist(piece.composer,catalogueArtists)?.id,
+                            Modifier.size(width=44.dp,height=54.dp),fallbackToComposer=true,description=piece.title)
                         PieceRowContent(piece.title,piece.composer,
                             works[piece.catalogWorkId]?.catalogLabel?.takeIf { it.isNotBlank() && !catalogText(piece.title).contains(catalogText(it)) }.orEmpty(),
                             Modifier.weight(1f))
