@@ -9,7 +9,10 @@ import com.opus.piano.appContainer
 import kotlinx.coroutines.launch
 
 abstract class PracticeWidget : AppWidgetProvider() {
-    private fun refresh(context: Context) {
+    /** Which provider this is, so a resize can re-render it with its own layout. */
+    protected abstract val quick: Boolean
+
+    private fun refresh(context: Context, resizedId: Int? = null, options: Bundle? = null) {
         // Install an explicit safe tap immediately. The framework's XML-only initial
         // view can otherwise fall back to the app's Home launcher intent while the
         // verified snapshot is loading. No file/database access in this fast path.
@@ -18,7 +21,13 @@ abstract class PracticeWidget : AppWidgetProvider() {
         WidgetRefresh.scope.launch {
             try {
                 com.opus.piano.i18n.L.refresh()
-                WidgetRenderer.renderAll(context, WidgetSnapshotStore(context).read())
+                val snapshot = WidgetSnapshotStore(context).read()
+                WidgetRenderer.renderAll(context, snapshot)
+                // Content must adapt to the dimensions the launcher actually gave this instance,
+                // not only to the representative sizes used during the resize gesture.
+                if (resizedId != null && options != null) {
+                    WidgetRenderer.renderInstance(context, resizedId, quick, snapshot, options)
+                }
                 WidgetRefresh.observe(context.applicationContext, context.appContainer)
                 WidgetRefresh.request(context)
             } catch (_: Exception) {
@@ -28,7 +37,8 @@ abstract class PracticeWidget : AppWidgetProvider() {
         }
     }
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh(context)
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) = refresh(context)
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
+        refresh(context, id, options)
     override fun onEnabled(context: Context) = refresh(context)
     override fun onDisabled(context: Context) = WidgetRefresh.disabled(context)
     override fun onReceive(context: Context, intent: Intent) {
@@ -39,5 +49,9 @@ abstract class PracticeWidget : AppWidgetProvider() {
     }
 }
 
-class QuickPracticeWidget : PracticeWidget()
-class WeeklyActivityWidget : PracticeWidget()
+class QuickPracticeWidget : PracticeWidget() {
+    override val quick get() = true
+}
+class WeeklyActivityWidget : PracticeWidget() {
+    override val quick get() = false
+}

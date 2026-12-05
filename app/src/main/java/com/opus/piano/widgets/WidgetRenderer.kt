@@ -46,12 +46,28 @@ object WidgetRenderer {
         val manager = AppWidgetManager.getInstance(context)
         listOf(QuickPracticeWidget::class.java to true, WeeklyActivityWidget::class.java to false).forEach { (type, quick) ->
             manager.getAppWidgetIds(ComponentName(context, type)).forEach { id ->
+                val options = manager.getAppWidgetOptions(id)
                 val views = if (Build.VERSION.SDK_INT >= 31) {
-                    val sizes = if (quick) listOf(SizeF(48f, 48f), SizeF(120f, 52f), SizeF(120f, 90f), SizeF(250f, 90f), SizeF(250f, 180f))
-                        else listOf(SizeF(120f, 80f), SizeF(140f, 160f), SizeF(280f, 160f), SizeF(280f, 220f))
-                    RemoteViews(sizes.associateWith { view(context, snapshot, quick, id, it.width, it.height, forceStale) })
+                    // The launcher selects the largest supplied size that still fits the real
+                    // widget, so the map must contain an entry at (or just under) the actual
+                    // dimensions. A fixed table only ever matched the small layout. Entries are
+                    // generated from the instance's own reported sizes, which change on resize.
+                    val candidates = linkedMapOf<SizeF, RemoteViews>()
+                    fun offer(width: Float, height: Float) {
+                        if (width < 40f || height < 40f) return
+                        val size = SizeF(width, height)
+                        if (candidates.containsKey(size)) return
+                        candidates[size] = view(context, snapshot, quick, id, width, height, forceStale)
+                    }
+                    widgetSizes(options)?.forEach { size ->
+                        // A hair under the reported size guarantees the entry "fits".
+                        offer(size.width - 1f, size.height - 1f)
+                    }
+                    // Unambiguous fallbacks for the first frame or an unexpected host size.
+                    if (quick) { offer(48f, 48f); offer(150f, 60f) }
+                    else { offer(110f, 70f); offer(250f, 150f) }
+                    RemoteViews(candidates)
                 } else {
-                    val options = manager.getAppWidgetOptions(id)
                     val landscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
                     val width = options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 140)
                     val height = options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 140)
@@ -61,11 +77,34 @@ object WidgetRenderer {
             }
         }
     }
+    /**
+     * Re-render one instance at the exact size the launcher resized it to. The size map above
+     * covers the resize gesture; this makes the resting widget match its real dimensions instead
+     * of the nearest representative size.
+     */
+    fun renderInstance(context: Context, id: Int, quick: Boolean, snapshot: WidgetSnapshot?, options: android.os.Bundle, forceStale: Boolean = false) {
+        val landscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val reported = widgetSizes(options).orEmpty()
+        val picked = if (landscape) reported.maxByOrNull { it.width } ?: reported.firstOrNull()
+            else reported.minByOrNull { it.width } ?: reported.firstOrNull()
+        val width = picked?.width ?: options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0).toFloat()
+        val height = picked?.height ?: options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0).toFloat()
+        if (width < 40f || height < 40f) return
+        AppWidgetManager.getInstance(context).updateAppWidget(id, view(context, snapshot, quick, id, width, height, forceStale))
+    }
+
+    /** Every size (in dp) the host reports for this instance, for the current and other orientations. */
+    private fun widgetSizes(options: android.os.Bundle): List<SizeF>? =
+        options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+            ?.filter { it.width >= 40f && it.height >= 40f }
+            ?.distinctBy { it.width to it.height }
+            ?.takeIf { it.isNotEmpty() }
+
     internal fun view(context: Context, snapshot: WidgetSnapshot?, quick: Boolean, id: Int, width: Float, height: Float, forceStale: Boolean = false): RemoteViews {
         val wideWeekly = !quick && weeklyWidgetLayout(width, height, context.resources.configuration.fontScale) == WeeklyWidgetLayout.WIDE
         val layout = when {
             quick -> R.layout.widget_quick_practice
-            wideWeekly -> R.layout.widget_weekly_activity_wide
+            wideWeekly -> R.layout.widget_annual_activity_wide
             else -> R.layout.widget_weekly_activity
         }
         val views = RemoteViews(context.packageName, layout)
@@ -94,6 +133,9 @@ object WidgetRenderer {
         val status = if (last == null) L.s(R.string.widget_unavailable)
             else L.s(if (stale) R.string.widget_stale else R.string.widget_verified, last)
         val font = context.resources.configuration.fontScale
+        val density = context.resources.displayMetrics.density
+        // The annual calendar replaces the weekly section only in the larger widget.
+        val annual = !quick && weeklyWidgetLayout(width, height, font) == WeeklyWidgetLayout.WIDE
         if (quick) {
             val compact = width < 96f
             val titleOnly = !compact && font >= 1.5f && width < 180f
@@ -125,6 +167,46 @@ object WidgetRenderer {
             }
             views.setInt(R.id.widget_content, "setGravity", if (compact) Gravity.CENTER else Gravity.CENTER_VERTICAL)
             views.setContentDescription(R.id.widget_root, L.s(R.string.widget_accessibility, L.s(R.string.widget_open_studio), label, status))
+        } else if (annual) {
+            // Annual calendar branch: replaces the weekly activity section in the larger widget.
+            // A cached snapshot from another year is never presented as "this year".
+            val today = LocalDate.now(zone)
+            val year = widgetCurrentYear(snapshot?.year, today)
+            val compact = height < 150f || width < 170f
+            val tiny = height < 110f || width < 140f
+            text(R.id.widget_title, L.s(R.string.widget_year_title))
+            text(R.id.widget_value, if (year == null) "—" else localizedPracticeTime(year.total), true)
+            text(R.id.widget_context, year?.year?.toString().orEmpty())
+            text(R.id.widget_status, status)
+            text(R.id.widget_details, if (year == null) "" else L.s(R.string.widget_details,
+                L.quantity(R.plurals.sessions_count, year.sessions), L.quantity(R.plurals.days_count, year.practicedDays)))
+            views.setTextViewTextSize(R.id.widget_value, TypedValue.COMPLEX_UNIT_SP, if (compact) 16f else 20f)
+            views.setViewVisibility(R.id.widget_details, if (compact) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.widget_title, if (compact) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.widget_value, if (tiny) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.widget_context, View.VISIBLE)
+            views.setViewVisibility(R.id.widget_status, if (compact) View.GONE else View.VISIBLE)
+            val padding = if (compact) 4f else 10f
+            views.setViewPadding(R.id.widget_content, (padding * density).toInt(), (padding * density).toInt(),
+                (padding * density).toInt(), (padding * density).toInt())
+            // The calendar gets the space that the text rows and the status line do not use.
+            val headerDp = if (compact) 18f * font.coerceAtMost(2f) else 22f * font.coerceAtMost(2f)
+            val detailsDp = if (compact) 0f else 16f * font.coerceAtMost(2f)
+            val availableWidth = (width - padding * 2f).coerceAtLeast(24f)
+            val availableHeight = (height - padding * 2f - headerDp - detailsDp - 30f).coerceAtLeast(24f)
+            val layout = annualCalendarLayout(availableWidth, availableHeight, font, widgetYearWeeks(today.year))
+            val showCalendar = year != null && availableHeight >= 28f
+            views.setViewVisibility(R.id.widget_heatmap, if (showCalendar) View.VISIBLE else View.GONE)
+            if (showCalendar) {
+                views.setImageViewBitmap(R.id.widget_heatmap,
+                    annualCalendar(context, year!!, today,
+                        colors.primary.toArgb(), colors.outlineVariant.toArgb(), colors.onSurfaceVariant.toArgb(), layout))
+            }
+            val dayText = year?.let { y ->
+                "${y.year} · ${localizedPracticeTime(y.total)} · ${L.quantity(R.plurals.days_count, y.practicedDays)}"
+            }.orEmpty()
+            views.setContentDescription(R.id.widget_root, L.s(R.string.widget_accessibility,
+                "${L.s(R.string.widget_year_title)} ${year?.year ?: "—"}. $dayText", dayText, status))
         } else {
             val showHeatmap = snapshot != null && height >= 60f && width >= 120f
             val expanded = weeklyWidgetLayout(width, height, font) == WeeklyWidgetLayout.WIDE
@@ -211,6 +293,80 @@ object WidgetRenderer {
                     .getDisplayName(TextStyle.SHORT_STANDALONE, L.locale), widthDp / 7f)
                 canvas.drawText(label, x, height - paint.fontMetrics.bottom, paint)
             }
+        }
+        return bitmap
+    }
+
+    /**
+     * Draws the annual grid inside [layout]. The bitmap is exactly the space the grid uses, so the
+     * ImageView never has to stretch cells; square cells stay square at every widget size.
+     */
+    private fun annualCalendar(
+        context: Context, year: WidgetYear, today: LocalDate,
+        accent: Int, baseline: Int, labelColor: Int, layout: AnnualCalendarLayout,
+    ): Bitmap {
+        val density = context.resources.displayMetrics.density
+        val fontScale = context.resources.configuration.fontScale.coerceAtMost(2f)
+        val width = (layout.usedWidth * density).toInt().coerceAtLeast(1)
+        val height = (layout.usedHeight * density).toInt().coerceAtLeast(1)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.typeface = ResourcesCompat.getFont(context, R.font.inter)
+        val gap = layout.gap * density
+        val cellWidth = layout.cellWidth * density
+        val cellHeight = layout.cellHeight * density
+        val left = layout.weekdayLabelWidth * density
+        val topMonth = layout.monthLabelHeight * density
+        val weeks = widgetYearWeeks(year.year)
+        val firstMonday = widgetMonday(LocalDate.of(year.year, 1, 1))
+        val max = year.days.maxOrNull()?.coerceAtLeast(1L) ?: 1L
+        // Month labels, drawn once per month at the week containing its first day, only where the
+        // neighbour labels would not collide.
+        if (layout.showMonthLabels) {
+            paint.textSize = (10f * fontScale * density).coerceAtLeast(8f * density)
+            paint.textAlign = Paint.Align.LEFT
+            paint.color = labelColor
+            var lastLabelX = -1000f
+            for (month in 1..12) {
+                val date = LocalDate.of(year.year, month, 1)
+                val col = java.time.temporal.ChronoUnit.DAYS.between(firstMonday, date).toInt() / 7
+                val x = left + col * (cellWidth + gap)
+                val minimumSpacing = (2.4f * paint.textSize) + 4f * density
+                if (x - lastLabelX >= minimumSpacing) {
+                    val label = date.month.getDisplayName(java.time.format.TextStyle.SHORT, L.locale)
+                    canvas.drawText(label, x, topMonth - 2f * density, paint)
+                    lastLabelX = x
+                }
+            }
+        }
+        // Weekday labels on the left for Mon/Wed/Fri, centred on their rows.
+        if (layout.showWeekdayLabels) {
+            paint.textSize = (9f * fontScale * density).coerceAtLeast(8f * density)
+            paint.textAlign = Paint.Align.CENTER
+            paint.color = labelColor
+            val fm = paint.fontMetrics
+            listOf(0 to java.time.DayOfWeek.MONDAY, 2 to java.time.DayOfWeek.WEDNESDAY, 4 to java.time.DayOfWeek.FRIDAY).forEach { (row, dow) ->
+                val label = dow.getDisplayName(java.time.format.TextStyle.SHORT_STANDALONE, L.locale)
+                val x = left / 2f
+                val y = topMonth + row * (cellHeight + gap) + cellHeight / 2f - (fm.ascent + fm.descent) / 2f
+                canvas.drawText(label.take(2), x, y, paint)
+            }
+        }
+        // Day cells, week columns from Monday of the week containing 1 January.
+        for (dayOfYear in 1..year.days.size) {
+            val date = LocalDate.ofYearDay(year.year, dayOfYear)
+            val offsetDays = java.time.temporal.ChronoUnit.DAYS.between(firstMonday, date).toInt()
+            val col = offsetDays / 7
+            val row = offsetDays % 7
+            if (col < 0 || col >= weeks) continue
+            val x = left + col * (cellWidth + gap)
+            val y = topMonth + row * (cellHeight + gap)
+            val value = year.days[dayOfYear - 1]
+            val fraction = widgetIntensityBucket(value, max) / 4f
+            paint.color = if (date.isAfter(today)) baseline else blend(baseline, accent, fraction)
+            val radius = minOf(2f * density, cellWidth / 3f, cellHeight / 3f)
+            canvas.drawRoundRect(x, y, x + cellWidth, y + cellHeight, radius, radius, paint)
         }
         return bitmap
     }

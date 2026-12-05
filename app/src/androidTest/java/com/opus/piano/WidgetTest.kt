@@ -32,6 +32,7 @@ class WidgetTest {
     private val app get() = context.applicationContext as OpusApplication
     private fun snapshot() = WidgetSnapshot(System.currentTimeMillis(), ZoneId.systemDefault().id,
         WidgetWeek(widgetMonday(LocalDate.now()), List(7) { (it + 1) * 60_000L }, 7),
+        WidgetYear(LocalDate.now().year, List(java.time.Year.of(LocalDate.now().year).length()) { 0L }, 0),
         WidgetPractice("draft", "Original Dvořák title", false), "Light", "Editorial", "Gold", "Soft")
     private fun cache(test: (WidgetSnapshotStore, SharedPreferences) -> Unit) {
         val name = "widget-test-${UUID.randomUUID()}"

@@ -106,6 +106,112 @@ fun widgetPractice(live: PracticeState?, durable: PracticeState?, unreadable: Bo
 fun widgetCurrentMonday(snapshotMonday: LocalDate, today: LocalDate): LocalDate? =
     snapshotMonday.takeIf { widgetMonday(today) == it }
 
+data class WidgetYear(
+    val year: Int,
+    val days: List<Long>,
+    val sessions: Int = 0,
+) {
+    init {
+        require(year in 1..9999)
+        require(days.size == java.time.Year.of(year).length()) { "A calendar year has ${java.time.Year.of(year).length()} days" }
+        require(days.all { it >= 0 } && sessions >= 0)
+    }
+    val total: Long get() = days.fold(0L, Math::addExact)
+    val practicedDays: Int get() = days.count { it > 0 }
+    fun on(date: LocalDate): Long = if (date.year == year) days[date.dayOfYear - 1] else 0L
+}
+
+/** Aggregate real practice and manual activity across one complete calendar year. */
+fun widgetYear(
+    sessions: List<PracticeSession>,
+    today: LocalDate,
+    zone: ZoneId,
+    manualEntries: List<ManualActivityEntry> = emptyList(),
+): WidgetYear {
+    val year = today.year
+    val days = MutableList(java.time.Year.of(year).length()) { 0L }
+    var count = 0
+    sessions.forEach { session ->
+        if (!AchievementEngine.valid(session)) return@forEach
+        val day = AchievementEngine.recordedDay(session, zone)
+        if (day.year == year && day <= today) {
+            val offset = day.dayOfYear - 1
+            days[offset] = Math.addExact(days[offset], session.durationMillis)
+            count++
+        }
+    }
+    manualEntries.forEach { entry ->
+        val day = runCatching { LocalDate.parse(entry.activityDay) }.getOrNull() ?: return@forEach
+        if (day.year == year && day <= today) {
+            val offset = day.dayOfYear - 1
+            days[offset] = Math.addExact(days[offset], entry.durationMillis)
+            count++
+        }
+    }
+    return WidgetYear(year, days, count)
+}
+
+/** Number of Monday-to-Sunday weeks needed to cover a calendar year. */
+fun widgetYearWeeks(year: Int): Int {
+    val first = widgetMonday(LocalDate.of(year, 1, 1))
+    val last = widgetMonday(LocalDate.of(year, 12, 31)).plusDays(6)
+    return (java.time.temporal.ChronoUnit.DAYS.between(first, last) / 7 + 1).toInt()
+}
+
+/**
+ * Geometry for the annual contribution grid (one column per Monday-to-Sunday week, seven rows).
+ *
+ * Cells are always square, so no launcher size can stretch them into tall rectangles; the cell
+ * size is the largest square grid that fits the width and height left after the optional month
+ * and weekday labels. Every value is in dp.
+ */
+data class AnnualCalendarLayout(
+    val cellWidth: Float,
+    val cellHeight: Float,
+    val gap: Float,
+    val weekdayLabelWidth: Float,
+    val monthLabelHeight: Float,
+    val showWeekdayLabels: Boolean,
+    val showMonthLabels: Boolean,
+    val weeks: Int,
+) {
+    val usedWidth: Float get() = weekdayLabelWidth + weeks * cellWidth + (weeks - 1) * gap
+    val usedHeight: Float get() = monthLabelHeight + 7f * cellHeight + 6f * gap
+    val squareCells: Boolean get() = cellWidth == cellHeight
+}
+
+fun annualCalendarLayout(widthDp: Float, heightDp: Float, fontScale: Float, weeks: Int = 53): AnnualCalendarLayout {
+    require(widthDp > 0f && heightDp > 0f && fontScale > 0f && weeks in 1..60)
+    val font = fontScale.coerceIn(1f, 2f)
+    // Labels are only drawn when there is room for them to stay legible.
+    val showMonthLabels = widthDp >= 180f && heightDp >= 56f
+    val showWeekdayLabels = showMonthLabels && widthDp >= 200f && heightDp >= 84f
+    val weekdayLabelWidth = if (showWeekdayLabels) 18f * font else 0f
+    val monthLabelHeight = if (showMonthLabels) 12f * font else 0f
+    val gridWidth = (widthDp - weekdayLabelWidth).coerceAtLeast(1f)
+    val gridHeight = (heightDp - monthLabelHeight).coerceAtLeast(1f)
+    val pitch = minOf(gridWidth / weeks, gridHeight / 7f)
+    val gap = (pitch * 0.18f).coerceIn(1f, 3f)
+    val cell = minOf(
+        (gridWidth - gap * (weeks - 1)) / weeks,
+        (gridHeight - gap * 6f) / 7f,
+    ).coerceAtLeast(1f)
+    return AnnualCalendarLayout(
+        cellWidth = cell,
+        cellHeight = cell,
+        gap = gap,
+        weekdayLabelWidth = weekdayLabelWidth,
+        monthLabelHeight = monthLabelHeight,
+        showWeekdayLabels = showWeekdayLabels,
+        showMonthLabels = showMonthLabels,
+        weeks = weeks,
+    )
+}
+
+/** The annual widget only presents a year that is still the actual current year. */
+fun widgetCurrentYear(year: WidgetYear?, today: LocalDate): WidgetYear? =
+    year?.takeIf { it.year == today.year }
+
 fun widgetSnapshotStale(generatedAt: Long, now: Long, monday: LocalDate, today: LocalDate, zone: String, currentZone: ZoneId): Boolean =
     generatedAt <= 0 || generatedAt > now || now - generatedAt > 6 * 60 * 60 * 1000L ||
         monday != widgetMonday(today) || zone != currentZone.id
