@@ -1,8 +1,9 @@
 # Gould 0.18 — curated top-100 composer catalogue
 
-Status: implemented and verified on host for owner review. No commit, tag, release or
-publication was performed. Version numbers, signing configuration, personal `opus.db` and
-backups were not touched.
+Status: implemented, verified on host and integrated into `main` through PR #60
+(merge commit `3132496`, regular merge, no squash) on 2026-12-05. No tag, GitHub release
+or publication was performed. Version numbers, signing configuration, personal `opus.db`
+and backups were not touched.
 
 ## 1. What changed
 

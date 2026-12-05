@@ -103,3 +103,25 @@ longer describe the current tree. The rebuilt, re-pinned artifact for owner revi
 
 The earlier build remains valid evidence for the code it was built from; it is not the
 current artifact.
+
+## Current artifact and integration (2026-12-05)
+
+The build recorded above was superseded by a final rebuild of the same source after the
+last catalogue UI edits. The artifact currently on this host is:
+
+- `app/build/outputs/apk/release/app-release.apk`, 39,346,816 bytes
+- SHA-256 `4e322baefc3d91d117e582b8d4b6499e30f051bba00ab7547bfbcd54846e92a6`
+- `versionName 0.18.0`, `versionCode 18`, V2 cert SHA-256 `53eface4…d59e`
+- `scripts/check_curated_apk.py` PASS against it (single catalogue entry, pin-derived
+  payload and seed digests, provider revision `20261205-012900`)
+
+It stays local: `.gould-018-*` and `app/build/` are gitignored release evidence and no
+APK is tracked in the repository.
+
+The source behind it was integrated into `main` through PR #60
+(`release/gould-0.18.0-integration`, merge commit `3132496`, regular merge — no squash,
+no rebase, no force-push). Verification executed for that integration: `verify-fast.sh`
+FAST PASS, `:app:testDebugUnitTest` re-run 413 tests / 0 failures, `:app:lintDebug`
+BUILD SUCCESSFUL (63 warnings, 0 errors), `check_curated_catalogue.py` and
+`check_curated_composers.py` PASS, CI `host-quality` and `Build iOS app (unsigned)` green.
+No tag or GitHub release was published.
