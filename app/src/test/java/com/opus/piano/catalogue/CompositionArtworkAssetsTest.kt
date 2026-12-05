@@ -91,7 +91,7 @@ class CompositionArtworkAssetsTest {
     companion object {
         private val ASSETS = File("src/main/assets/catalogue")
         private val MANIFEST = File(ASSETS, "artwork/manifest.json")
-        private val BUNDLE = File(ASSETS, "musicbrainz-core-20261114/catalogue.dbz")
+        private val BUNDLE = File(ASSETS, "musicbrainz-core-20261205/catalogue.dbz")
         private val DATABASE = File("build/tmp/gould-artwork/catalogue.db")
         private val UUID_PATTERN =
             Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")

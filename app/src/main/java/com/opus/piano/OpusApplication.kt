@@ -60,7 +60,7 @@ class OpusApplication : Application(), ContainerOwner {
     private val bundledCatalogueLock = kotlinx.coroutines.sync.Mutex()
     private suspend fun installBundledCatalogue() = bundledCatalogueLock.withLock {
         val manifest = com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_discovery") {
-            assets.open("catalogue/musicbrainz-core-20261114/manifest.json").bufferedReader().use { it.readText() }
+            assets.open("catalogue/musicbrainz-core-20261205/manifest.json").bufferedReader().use { it.readText() }
         }
         val staged = java.io.File(cacheDir, "musicbrainz-core-catalogue.db")
         // A previous decompression that was killed mid-copy leaves up to a full-size file in
@@ -74,7 +74,7 @@ class OpusApplication : Application(), ContainerOwner {
         check(catalogueStorage.admitsInstall(expectedBytes, copies=2)) { "insufficient free space to install the bundled MusicBrainz catalogue safely" }
         try {
             com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_decompress") {
-                assets.open("catalogue/musicbrainz-core-20261114/catalogue.dbz").buffered(1024 * 1024).use { compressed ->
+                assets.open("catalogue/musicbrainz-core-20261205/catalogue.dbz").buffered(1024 * 1024).use { compressed ->
                     java.util.zip.GZIPInputStream(compressed, 1024 * 1024).buffered(1024 * 1024).use { input ->
                         staged.outputStream().buffered(1024 * 1024).use { output -> input.copyTo(output, 1024 * 1024) }
                     }

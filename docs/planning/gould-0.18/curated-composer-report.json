@@ -1,0 +1,2146 @@
+{
+  "formatVersion": 1,
+  "generatedAt": "2026-12-05T01:29:00Z",
+  "source": {
+    "provider": "MusicBrainz",
+    "snapshotId": "20261205-012900",
+    "url": "https://musicbrainz.org/ws/2",
+    "datasetSha256": "ff4c7f761ca27e644b17c451f8c80044abb95c709080e10b7c012b71cf73125a",
+    "license": "CC0-1.0"
+  },
+  "composers": [
+    {
+      "name": "Aaron Copland",
+      "period": "Modernism and 20th Century",
+      "mbid": "aad3af83-5b59-4b86-a569-1a8409149b09",
+      "musicBrainzName": "Aaron Copland",
+      "wikidata": "Q192185",
+      "lifeSpan": {
+        "begin": "1900-11-14",
+        "end": "1990-12-02"
+      },
+      "area": "United States",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Aaron Copland"
+      },
+      "importedWorks": 401,
+      "worksInMusicBrainz": 438,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Alexander Glazunov",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "5a0988a4-695c-4bff-bc68-4f312427495e",
+      "musicBrainzName": "Александр Константинович Глазунов",
+      "wikidata": "Q25872",
+      "lifeSpan": {
+        "begin": "1865-08-10",
+        "end": "1936-03-21"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian composer, 1865–1936",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Alexander Glazunov"
+      },
+      "importedWorks": 469,
+      "worksInMusicBrainz": 490,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Alexander Scriabin",
+      "period": "Romantic",
+      "mbid": "a4eba7b5-aceb-4acf-b297-3c0a3cd42757",
+      "musicBrainzName": "Александр Николаевич Скрябин",
+      "wikidata": "Q185647",
+      "lifeSpan": {
+        "begin": "1872-01-06",
+        "end": "1915-04-27"
+      },
+      "area": "Russia",
+      "disambiguation": "pianist and composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Alexander Scriabin"
+      },
+      "importedWorks": 398,
+      "worksInMusicBrainz": 404,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Alexandre Desplat",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "391846f7-f09f-470c-b188-c16b3a2022e4",
+      "musicBrainzName": "Alexandre Desplat",
+      "wikidata": "Q313362",
+      "lifeSpan": {
+        "begin": "1961-08-23",
+        "end": null
+      },
+      "area": "France",
+      "disambiguation": "French score composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Alexandre Desplat"
+      },
+      "importedWorks": 1464,
+      "worksInMusicBrainz": 1496,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Alfred Schnittke",
+      "period": "Modernism and 20th Century",
+      "mbid": "2382cbc9-dd4e-4fc8-a92e-5391f70bd3b2",
+      "musicBrainzName": "Альфред Гарриевич Шнитке",
+      "wikidata": "Q158078",
+      "lifeSpan": {
+        "begin": "1934-11-24",
+        "end": "1998-08-03"
+      },
+      "area": "Soviet Union",
+      "disambiguation": "Russian composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Alfred Schnittke"
+      },
+      "importedWorks": 509,
+      "worksInMusicBrainz": 532,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Amy Beach",
+      "period": "Modernism and 20th Century",
+      "mbid": "2b7d0667-95d0-4004-930a-dcac2338a631",
+      "musicBrainzName": "Amy Beach",
+      "wikidata": "Q235699",
+      "lifeSpan": {
+        "begin": "1867-09-05",
+        "end": "1944-12-27"
+      },
+      "area": "United States",
+      "disambiguation": "American composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Amy Beach"
+      },
+      "importedWorks": 231,
+      "worksInMusicBrainz": 242,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Antonio Diabelli",
+      "period": "Classical",
+      "mbid": "6adee352-9049-45ac-87c5-abaaa2697555",
+      "musicBrainzName": "Anton Diabelli",
+      "wikidata": "Q160061",
+      "lifeSpan": {
+        "begin": "1781-09-06",
+        "end": "1858-04-07"
+      },
+      "area": "Austria",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Antonio Diabelli"
+      },
+      "importedWorks": 86,
+      "worksInMusicBrainz": 86,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Antonio Soler",
+      "period": "Baroque",
+      "mbid": "bc94f2e1-e6e8-4fce-a767-8c98e910fa3a",
+      "musicBrainzName": "Padre Antonio Soler",
+      "wikidata": "Q314799",
+      "lifeSpan": {
+        "begin": "1729-12-03",
+        "end": "1783-12-20"
+      },
+      "area": "Spain",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Antonio Soler"
+      },
+      "importedWorks": 303,
+      "worksInMusicBrainz": 304,
+      "portrait": false,
+      "portraitNote": "Wikidata item has no P18 image"
+    },
+    {
+      "name": "Antonín Dvořák",
+      "period": "Romantic",
+      "mbid": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+      "musicBrainzName": "Antonín Dvořák",
+      "wikidata": "Q7298",
+      "lifeSpan": {
+        "begin": "1841-09-08",
+        "end": "1904-05-01"
+      },
+      "area": "Czechia",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Antonín Dvořák"
+      },
+      "importedWorks": 991,
+      "worksInMusicBrainz": 1077,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Aram Khachaturian",
+      "period": "Modernism and 20th Century",
+      "mbid": "fa25cd1f-beeb-4718-b4bb-d3da4f53539f",
+      "musicBrainzName": "Արամ Խաչատրյան",
+      "wikidata": "Q152293",
+      "lifeSpan": {
+        "begin": "1903-06-06",
+        "end": "1978-05-01"
+      },
+      "area": "Soviet Union",
+      "disambiguation": "Soviet-Armenian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Aram Khachaturian"
+      },
+      "importedWorks": 444,
+      "worksInMusicBrainz": 457,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Bedřich Smetana",
+      "period": "Romantic",
+      "mbid": "6eb5695e-cf7b-4b94-b441-a09901127ef9",
+      "musicBrainzName": "Bedřich Smetana",
+      "wikidata": "Q48173",
+      "lifeSpan": {
+        "begin": "1824-03-02",
+        "end": "1884-05-12"
+      },
+      "area": "Czechia",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Bedřich Smetana"
+      },
+      "importedWorks": 259,
+      "worksInMusicBrainz": 280,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Béla Bartók",
+      "period": "Modernism and 20th Century",
+      "mbid": "fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988",
+      "musicBrainzName": "Bartók Béla",
+      "wikidata": "Q83326",
+      "lifeSpan": {
+        "begin": "1881-03-25",
+        "end": "1945-09-26"
+      },
+      "area": "Hungary",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Bela Bartok"
+      },
+      "importedWorks": 1113,
+      "worksInMusicBrainz": 1165,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Camille Saint-Saëns",
+      "period": "Romantic",
+      "mbid": "4137c070-15b2-4d00-a9f0-3517d02a9ba8",
+      "musicBrainzName": "Camille Saint‐Saëns",
+      "wikidata": "Q150445",
+      "lifeSpan": {
+        "begin": "1835-10-09",
+        "end": "1921-12-16"
+      },
+      "area": "France",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Camille Saint‐Saëns"
+      },
+      "importedWorks": 942,
+      "worksInMusicBrainz": 1056,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Carl Czerny",
+      "period": "Classical",
+      "mbid": "fb1c27b3-a54c-4c23-b554-9e989a955b39",
+      "musicBrainzName": "Carl Czerny",
+      "wikidata": "Q215333",
+      "lifeSpan": {
+        "begin": "1791-02-21",
+        "end": "1857-07-15"
+      },
+      "area": "Austria",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Carl Czerny"
+      },
+      "importedWorks": 680,
+      "worksInMusicBrainz": 681,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Carl Philipp Emanuel Bach",
+      "period": "Baroque",
+      "mbid": "f6486fc7-90ef-48ad-8ca3-905af1354afe",
+      "musicBrainzName": "Carl Philipp Emanuel Bach",
+      "wikidata": "Q76428",
+      "lifeSpan": {
+        "begin": "1714-03-08",
+        "end": "1788-12-14"
+      },
+      "area": "Germany",
+      "disambiguation": "German classical composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Carl Philipp Emanuel Bach"
+      },
+      "importedWorks": 2088,
+      "worksInMusicBrainz": 2115,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Charles Ives",
+      "period": "Modernism and 20th Century",
+      "mbid": "eb87b85e-857d-4c11-8aa9-4c55f3b54880",
+      "musicBrainzName": "Charles Ives",
+      "wikidata": "Q309648",
+      "lifeSpan": {
+        "begin": "1874-10-20",
+        "end": "1954-05-19"
+      },
+      "area": "United States",
+      "disambiguation": "American composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Charles Ives"
+      },
+      "importedWorks": 431,
+      "worksInMusicBrainz": 439,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Charles-Valentin Alkan",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "62000bf9-9919-4dfb-9929-15f013fca57b",
+      "musicBrainzName": "Charles‐Valentin Alkan",
+      "wikidata": "Q217068",
+      "lifeSpan": {
+        "begin": "1813-11-30",
+        "end": "1888-03-29"
+      },
+      "area": "France",
+      "disambiguation": "French pianist and composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Charles‐Valentin Alkan"
+      },
+      "importedWorks": 363,
+      "worksInMusicBrainz": 366,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Clara Schumann",
+      "period": "Romantic",
+      "mbid": "36df8e64-6ec6-4342-9045-e962ab9effb3",
+      "musicBrainzName": "Clara Schumann",
+      "wikidata": "Q132232",
+      "lifeSpan": {
+        "begin": "1819-09-13",
+        "end": "1896-05-20"
+      },
+      "area": "Germany",
+      "disambiguation": "German pianist and composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Clara Schumann"
+      },
+      "importedWorks": 153,
+      "worksInMusicBrainz": 167,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Claude Debussy",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "be50643c-0377-4968-b48c-47e06b2e2a3b",
+      "musicBrainzName": "Claude Debussy",
+      "wikidata": "Q4700",
+      "lifeSpan": {
+        "begin": "1862-08-22",
+        "end": "1918-03-25"
+      },
+      "area": "France",
+      "disambiguation": "French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Claude Debussy"
+      },
+      "importedWorks": 765,
+      "worksInMusicBrainz": 985,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "César Franck",
+      "period": "Romantic",
+      "mbid": "69802473-e361-4e15-bbd8-53fe83cd1587",
+      "musicBrainzName": "César Franck",
+      "wikidata": "Q50187",
+      "lifeSpan": {
+        "begin": "1822-12-10",
+        "end": "1890-11-08"
+      },
+      "area": "France",
+      "disambiguation": "Belgian‐born French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "César Franck"
+      },
+      "importedWorks": 515,
+      "worksInMusicBrainz": 557,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Dieterich Buxtehude",
+      "period": "Baroque",
+      "mbid": "f106fb52-0b54-4135-bdfd-9ccfd7e320cb",
+      "musicBrainzName": "Dieterich Buxtehude",
+      "wikidata": "Q153637",
+      "lifeSpan": {
+        "begin": "1637",
+        "end": "1707-05-09"
+      },
+      "area": "Germany",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Dieterich Buxtehude"
+      },
+      "importedWorks": 852,
+      "worksInMusicBrainz": 857,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Dmitri Kabalevsky",
+      "period": "Modernism and 20th Century",
+      "mbid": "96c39679-7de4-48d1-a9ea-d8840296bb73",
+      "musicBrainzName": "Дмитрий Борисович Кабалевский",
+      "wikidata": "Q153776",
+      "lifeSpan": {
+        "begin": "1904-12-30",
+        "end": "1987-02-14"
+      },
+      "area": "Soviet Union",
+      "disambiguation": "Soviet composer/teacher",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Dmitri Kabalevsky"
+      },
+      "importedWorks": 273,
+      "worksInMusicBrainz": 294,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Dmitri Shostakovich",
+      "period": "Modernism and 20th Century",
+      "mbid": "519dd32e-8f30-4380-8826-7aa99169e1bb",
+      "musicBrainzName": "Дмитрий Дмитриевич Шостакович",
+      "wikidata": "Q80135",
+      "lifeSpan": {
+        "begin": "1906-09-25",
+        "end": "1975-08-09"
+      },
+      "area": "Russia",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Dmitri Shostakovich"
+      },
+      "importedWorks": 1352,
+      "worksInMusicBrainz": 1533,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Domenico Scarlatti",
+      "period": "Baroque",
+      "mbid": "95c7a1d1-5cfd-41d5-99f9-0611262de8e1",
+      "musicBrainzName": "Domenico Scarlatti",
+      "wikidata": "Q167837",
+      "lifeSpan": {
+        "begin": "1685-10-26",
+        "end": "1757-07-23"
+      },
+      "area": "Italy",
+      "disambiguation": "Italian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Domenico Scarlatti"
+      },
+      "importedWorks": 726,
+      "worksInMusicBrainz": 744,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Duke Ellington",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "3af06bc4-68ad-4cae-bb7a-7eeeb45e411f",
+      "musicBrainzName": "Duke Ellington",
+      "wikidata": "Q4030",
+      "lifeSpan": {
+        "begin": "1899-04-29",
+        "end": "1974-05-24"
+      },
+      "area": "United States",
+      "disambiguation": "US composer, pianist & jazz bandleader",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Duke Ellington"
+      },
+      "importedWorks": 473,
+      "worksInMusicBrainz": 501,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Dustin O'Halloran",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "40c9866d-ae1b-4445-9542-bcc4d5ab9d9e",
+      "musicBrainzName": "Dustin O’Halloran",
+      "wikidata": "Q770687",
+      "lifeSpan": {
+        "begin": "1971-09-08",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Dustin O’Halloran"
+      },
+      "importedWorks": 22,
+      "worksInMusicBrainz": 26,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Edvard Grieg",
+      "period": "Romantic",
+      "mbid": "013c8e5b-d72a-4cd3-8dee-6c64d6125823",
+      "musicBrainzName": "Edvard Grieg",
+      "wikidata": "Q80621",
+      "lifeSpan": {
+        "begin": "1843-06-15",
+        "end": "1907-09-04"
+      },
+      "area": "Norway",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Edvard Grieg"
+      },
+      "importedWorks": 1027,
+      "worksInMusicBrainz": 1150,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Enrique Granados",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "e378c6b3-7d74-48b5-ab04-9aac0df7562c",
+      "musicBrainzName": "Enrique Granados",
+      "wikidata": "Q294225",
+      "lifeSpan": {
+        "begin": "1867-07-27",
+        "end": "1916-03-24"
+      },
+      "area": "Spain",
+      "disambiguation": "Spanish and Catalan composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Enrique Granados"
+      },
+      "importedWorks": 341,
+      "worksInMusicBrainz": 403,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Erik Satie",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "e1d521ea-5b97-4981-987c-ba988b2a87d7",
+      "musicBrainzName": "Erik Satie",
+      "wikidata": "Q187192",
+      "lifeSpan": {
+        "begin": "1866-05-17",
+        "end": "1925-07-01"
+      },
+      "area": "France",
+      "disambiguation": "French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Erik Satie"
+      },
+      "importedWorks": 575,
+      "worksInMusicBrainz": 691,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Eubie Blake",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "bdbed61b-6a7e-41b2-b9ba-2c42c65128a9",
+      "musicBrainzName": "Eubie Blake",
+      "wikidata": "Q919632",
+      "lifeSpan": {
+        "begin": "1887-02-07",
+        "end": "1983-02-12"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Eubie Blake"
+      },
+      "importedWorks": 28,
+      "worksInMusicBrainz": 28,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Fabrizio Paterlini",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "066160ce-d1fe-4e93-a446-2f72f15a580b",
+      "musicBrainzName": "Fabrizio Paterlini",
+      "wikidata": "Q4502740",
+      "lifeSpan": {
+        "begin": "1973-02-22",
+        "end": null
+      },
+      "area": "Italy",
+      "disambiguation": "Italian composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Fabrizio Paterlini"
+      },
+      "importedWorks": 15,
+      "worksInMusicBrainz": 15,
+      "portrait": false,
+      "portraitNote": "Wikidata item has no P18 image"
+    },
+    {
+      "name": "Fanny Mendelssohn",
+      "period": "Romantic",
+      "mbid": "cfb00fff-8895-484a-b459-f050d70abe2c",
+      "musicBrainzName": "Fanny Mendelssohn",
+      "wikidata": "Q57286",
+      "lifeSpan": {
+        "begin": "1805-11-14",
+        "end": "1847-05-14"
+      },
+      "area": "Germany",
+      "disambiguation": "German composer, a.k.a. Fanny Hensel",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Fanny Mendelssohn"
+      },
+      "importedWorks": 204,
+      "worksInMusicBrainz": 224,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Fats Waller",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "569fc5bf-bcb6-4bc5-9a00-bd0d258e34f1",
+      "musicBrainzName": "Fats Waller",
+      "wikidata": "Q310476",
+      "lifeSpan": {
+        "begin": "1904-05-21",
+        "end": "1943-12-15"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Fats Waller"
+      },
+      "importedWorks": 70,
+      "worksInMusicBrainz": 73,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Federico Albanese",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "ec046e44-a52d-41bc-b83a-9ec4ade74e06",
+      "musicBrainzName": "Federico Albanese",
+      "wikidata": "Q17417815",
+      "lifeSpan": {
+        "begin": "1982",
+        "end": null
+      },
+      "area": "Germany",
+      "disambiguation": "Italian composer, pianist and producer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Federico Albanese"
+      },
+      "importedWorks": 1,
+      "worksInMusicBrainz": 1,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Federico Mompou",
+      "period": "Modernism and 20th Century",
+      "mbid": "dfdae2ad-92b8-4409-9b62-3f7aca5b0606",
+      "musicBrainzName": "Frederic Mompou",
+      "wikidata": "Q457178",
+      "lifeSpan": {
+        "begin": "1893-04-16",
+        "end": "1987-06-30"
+      },
+      "area": "Spain",
+      "disambiguation": "composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Federico Mompou"
+      },
+      "importedWorks": 193,
+      "worksInMusicBrainz": 237,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Felix Mendelssohn",
+      "period": "Romantic",
+      "mbid": "0e85eb79-1c05-44ba-827c-7b259a3d941a",
+      "musicBrainzName": "Felix Mendelssohn",
+      "wikidata": "Q46096",
+      "lifeSpan": {
+        "begin": "1809-02-03",
+        "end": "1847-11-04"
+      },
+      "area": "Germany",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Felix Mendelssohn"
+      },
+      "importedWorks": 1289,
+      "worksInMusicBrainz": 1436,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Ferruccio Busoni",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "cab67e98-340d-424e-baf1-b127902c200b",
+      "musicBrainzName": "Ferruccio Busoni",
+      "wikidata": "Q219551",
+      "lifeSpan": {
+        "begin": "1866-04-01",
+        "end": "1924-07-27"
+      },
+      "area": "Italy",
+      "disambiguation": "Italian composer, pianist, conductor, editor, writer, and teacher",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Ferruccio Busoni"
+      },
+      "importedWorks": 502,
+      "worksInMusicBrainz": 507,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Florence Price",
+      "period": "Modernism and 20th Century",
+      "mbid": "b8f27069-283c-4a2d-979a-7ee9e0b49c75",
+      "musicBrainzName": "Florence Price",
+      "wikidata": "Q520522",
+      "lifeSpan": {
+        "begin": "1887-04-09",
+        "end": "1953-06-03"
+      },
+      "area": "United States",
+      "disambiguation": "American composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Florence Price"
+      },
+      "importedWorks": 220,
+      "worksInMusicBrainz": 240,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Francis Poulenc",
+      "period": "Modernism and 20th Century",
+      "mbid": "5e1ef22b-310a-46ad-885b-4897b8c9c85a",
+      "musicBrainzName": "Francis Poulenc",
+      "wikidata": "Q191408",
+      "lifeSpan": {
+        "begin": "1899-01-07",
+        "end": "1963-01-30"
+      },
+      "area": "France",
+      "disambiguation": "French composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Francis Poulenc"
+      },
+      "importedWorks": 767,
+      "worksInMusicBrainz": 827,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Franz Liszt",
+      "period": "Romantic",
+      "mbid": "2cd475bb-1abd-40c4-9904-6d4b691c752c",
+      "musicBrainzName": "Franz Liszt",
+      "wikidata": "Q41309",
+      "lifeSpan": {
+        "begin": "1811-10-22",
+        "end": "1886-07-31"
+      },
+      "area": "Hungary",
+      "disambiguation": "Hungarian composer, pianist and conductor",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Franz Liszt"
+      },
+      "importedWorks": 1677,
+      "worksInMusicBrainz": 1735,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Franz Schubert",
+      "period": "Classical",
+      "mbid": "f91e3a88-24ee-4563-8963-fab73d2765ed",
+      "musicBrainzName": "Franz Schubert",
+      "wikidata": "Q7312",
+      "lifeSpan": {
+        "begin": "1797-01-31",
+        "end": "1828-11-19"
+      },
+      "area": "Austria",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Franz Schubert"
+      },
+      "importedWorks": 2511,
+      "worksInMusicBrainz": 2823,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "François Couperin",
+      "period": "Baroque",
+      "mbid": "86523090-6085-42c1-80b7-772f1bc80472",
+      "musicBrainzName": "François Couperin",
+      "wikidata": "Q50186",
+      "lifeSpan": {
+        "begin": "1668-11-10",
+        "end": "1733-09-11"
+      },
+      "area": "France",
+      "disambiguation": "French composer of the Baroque era",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "François Couperin"
+      },
+      "importedWorks": 679,
+      "worksInMusicBrainz": 681,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Frédéric Chopin",
+      "period": "Romantic",
+      "mbid": "09ff1fe8-d61c-4b98-bb82-18487c74d7b7",
+      "musicBrainzName": "Fryderyk Chopin",
+      "wikidata": "Q1268",
+      "lifeSpan": {
+        "begin": "1810-02-22",
+        "end": "1849-10-17"
+      },
+      "area": "Poland",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Frederic Chopin"
+      },
+      "importedWorks": 564,
+      "worksInMusicBrainz": 695,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Gabriel Fauré",
+      "period": "Romantic",
+      "mbid": "fa19a8b6-e7f4-40d4-af15-7a7c41ac7d8f",
+      "musicBrainzName": "Gabriel Fauré",
+      "wikidata": "Q104919",
+      "lifeSpan": {
+        "begin": "1845-05-12",
+        "end": "1924-11-04"
+      },
+      "area": "France",
+      "disambiguation": "French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Gabriel Fauré"
+      },
+      "importedWorks": 437,
+      "worksInMusicBrainz": 583,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Georg Philipp Telemann",
+      "period": "Baroque",
+      "mbid": "8f831f50-e409-47c3-8598-71a61bc8cfb3",
+      "musicBrainzName": "Georg Philipp Telemann",
+      "wikidata": "Q75854",
+      "lifeSpan": {
+        "begin": "1681-03-14",
+        "end": "1767-06-25"
+      },
+      "area": "Germany",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Georg Philipp Telemann"
+      },
+      "importedWorks": 5198,
+      "worksInMusicBrainz": 5224,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "George Frideric Handel",
+      "period": "Baroque",
+      "mbid": "27870d47-bb98-42d1-bf2b-c7e972e6befc",
+      "musicBrainzName": "George Frideric Handel",
+      "wikidata": "Q7302",
+      "lifeSpan": {
+        "begin": "1685-02-23",
+        "end": "1759-04-14"
+      },
+      "area": "United Kingdom",
+      "disambiguation": "German‐British baroque composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "George Frideric Handel"
+      },
+      "importedWorks": 5247,
+      "worksInMusicBrainz": 5365,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "George Gershwin",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "65744963-191a-44ef-a3c7-b693a808a158",
+      "musicBrainzName": "George Gershwin",
+      "wikidata": "Q123829",
+      "lifeSpan": {
+        "begin": "1898-09-26",
+        "end": "1937-07-11"
+      },
+      "area": "United States",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "George Gershwin"
+      },
+      "importedWorks": 466,
+      "worksInMusicBrainz": 595,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "George Winston",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "a6b93c3c-88bc-431c-a46c-155dee9371aa",
+      "musicBrainzName": "George Winston",
+      "wikidata": "Q432302",
+      "lifeSpan": {
+        "begin": "1949-12-26",
+        "end": "2023-06-04"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "George Winston"
+      },
+      "importedWorks": 36,
+      "worksInMusicBrainz": 36,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "György Ligeti",
+      "period": "Modernism and 20th Century",
+      "mbid": "da5e774b-026a-4117-82a4-11d246c05a8b",
+      "musicBrainzName": "György Ligeti",
+      "wikidata": "Q154331",
+      "lifeSpan": {
+        "begin": "1923-05-28",
+        "end": "2006-06-12"
+      },
+      "area": "Hungary",
+      "disambiguation": "Austrian-Hungarian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "György Ligeti"
+      },
+      "importedWorks": 364,
+      "worksInMusicBrainz": 381,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Hania Rani",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "59be490d-21e4-44d4-8cf2-939c8fbca25f",
+      "musicBrainzName": "Hania Rani",
+      "wikidata": "Q65169465",
+      "lifeSpan": {
+        "begin": "1990-09-05",
+        "end": null
+      },
+      "area": "Poland",
+      "disambiguation": "Polish pianist, composer and singer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Hania Rani"
+      },
+      "importedWorks": 41,
+      "worksInMusicBrainz": 41,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Hans Zimmer",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+      "musicBrainzName": "Hans Zimmer",
+      "wikidata": "Q76364",
+      "lifeSpan": {
+        "begin": "1957-09-12",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "German score composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Hans Zimmer"
+      },
+      "importedWorks": 2246,
+      "worksInMusicBrainz": 2397,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Heitor Villa-Lobos",
+      "period": "Modernism and 20th Century",
+      "mbid": "a8dbf22f-9788-4cf6-a0df-c9244384f295",
+      "musicBrainzName": "Heitor Villa‐Lobos",
+      "wikidata": "Q203514",
+      "lifeSpan": {
+        "begin": "1887-03-05",
+        "end": "1959-11-17"
+      },
+      "area": "Brazil",
+      "disambiguation": "Brazilian composer, conductor, cellist and classical guitarist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Heitor Villa‐Lobos"
+      },
+      "importedWorks": 899,
+      "worksInMusicBrainz": 942,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Henry Purcell",
+      "period": "Baroque",
+      "mbid": "ddea5540-2c7d-4266-8507-b367c2635d35",
+      "musicBrainzName": "Henry Purcell",
+      "wikidata": "Q9695",
+      "lifeSpan": {
+        "begin": "1659-09-10",
+        "end": "1695-11-21"
+      },
+      "area": "United Kingdom",
+      "disambiguation": "Baroque composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Henry Purcell"
+      },
+      "importedWorks": 1488,
+      "worksInMusicBrainz": 1517,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Igor Stravinsky",
+      "period": "Modernism and 20th Century",
+      "mbid": "c278de2c-9696-4fdf-a919-0781cd945e2c",
+      "musicBrainzName": "Игорь Фёдорович Стравинский",
+      "wikidata": "Q7314",
+      "lifeSpan": {
+        "begin": "1882-06-17",
+        "end": "1971-04-06"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Igor Stravinsky"
+      },
+      "importedWorks": 992,
+      "worksInMusicBrainz": 1099,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Isaac Albéniz",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "0a46cf2a-61bd-447d-b8fd-a2b32eb20282",
+      "musicBrainzName": "Isaac Albéniz",
+      "wikidata": "Q185812",
+      "lifeSpan": {
+        "begin": "1860-05-29",
+        "end": "1909-05-18"
+      },
+      "area": "Spain",
+      "disambiguation": "Spanish composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Isaac Albéniz"
+      },
+      "importedWorks": 285,
+      "worksInMusicBrainz": 395,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "James Scott",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "13074585-c892-4e07-966d-471efa553e75",
+      "musicBrainzName": "James Scott",
+      "wikidata": "Q1383575",
+      "lifeSpan": {
+        "begin": "1886-02-12",
+        "end": "1938-08-30"
+      },
+      "area": "United States",
+      "disambiguation": "ragtime composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "James Scott"
+      },
+      "importedWorks": 38,
+      "worksInMusicBrainz": 38,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Jan Ladislav Dussek",
+      "period": "Classical",
+      "mbid": "489c293d-c9bc-4e6a-83d7-660984370cbf",
+      "musicBrainzName": "Jan Ladislav Dusík",
+      "wikidata": "Q357172",
+      "lifeSpan": {
+        "begin": "1760-02-12",
+        "end": "1812-03-20"
+      },
+      "area": "Czechia",
+      "disambiguation": "aka Dussek",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Jan Ladislav Dussek"
+      },
+      "importedWorks": 243,
+      "worksInMusicBrainz": 243,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Jean-Philippe Rameau",
+      "period": "Baroque",
+      "mbid": "b29a3b55-785c-4072-9daf-0153cac864b6",
+      "musicBrainzName": "Jean‐Philippe Rameau",
+      "wikidata": "Q1145",
+      "lifeSpan": {
+        "begin": "1683-09-25",
+        "end": "1764-09-12"
+      },
+      "area": "France",
+      "disambiguation": "French composer of the Baroque era",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Jean‐Philippe Rameau"
+      },
+      "importedWorks": 1270,
+      "worksInMusicBrainz": 1293,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Jelly Roll Morton",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "3d094919-071f-4070-95dc-e1f350e4a5f3",
+      "musicBrainzName": "Jelly Roll Morton",
+      "wikidata": "Q317128",
+      "lifeSpan": {
+        "begin": "1885-10-20",
+        "end": "1941-07-10"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Jelly Roll Morton"
+      },
+      "importedWorks": 84,
+      "worksInMusicBrainz": 86,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Joe Hisaishi",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "44c64a30-1d58-49c5-b314-6e02fba49526",
+      "musicBrainzName": "久石譲",
+      "wikidata": "Q275900",
+      "lifeSpan": {
+        "begin": "1950-12-06",
+        "end": null
+      },
+      "area": "Japan",
+      "disambiguation": "composer & musical director",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Joe Hisaishi"
+      },
+      "importedWorks": 510,
+      "worksInMusicBrainz": 785,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Joep Beving",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "26eaac94-68f0-482c-9479-931190092457",
+      "musicBrainzName": "Joep Beving",
+      "wikidata": "Q29317677",
+      "lifeSpan": {
+        "begin": "1976-01-09",
+        "end": null
+      },
+      "area": "Netherlands",
+      "disambiguation": "pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Joep Beving"
+      },
+      "importedWorks": 30,
+      "worksInMusicBrainz": 31,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Johann Nepomuk Hummel",
+      "period": "Classical",
+      "mbid": "f7ef501b-2bc0-4083-ac52-3518255883a2",
+      "musicBrainzName": "Johann Nepomuk Hummel",
+      "wikidata": "Q151953",
+      "lifeSpan": {
+        "begin": "1778-11-14",
+        "end": "1837-10-17"
+      },
+      "area": "Austria",
+      "disambiguation": "Austrian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Johann Nepomuk Hummel"
+      },
+      "importedWorks": 412,
+      "worksInMusicBrainz": 420,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Johann Sebastian Bach",
+      "period": "Baroque",
+      "mbid": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+      "musicBrainzName": "Johann Sebastian Bach",
+      "wikidata": "Q1339",
+      "lifeSpan": {
+        "begin": "1685-03-21",
+        "end": "1750-07-28"
+      },
+      "area": "Germany",
+      "disambiguation": "German Baroque period composer & musician",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Johann Sebastian Bach"
+      },
+      "importedWorks": 6319,
+      "worksInMusicBrainz": 7941,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Johannes Brahms",
+      "period": "Romantic",
+      "mbid": "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+      "musicBrainzName": "Johannes Brahms",
+      "wikidata": "Q7294",
+      "lifeSpan": {
+        "begin": "1833-05-07",
+        "end": "1897-04-03"
+      },
+      "area": "Germany",
+      "disambiguation": "German composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Johannes Brahms"
+      },
+      "importedWorks": 1645,
+      "worksInMusicBrainz": 1981,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "John Williams",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "53b106e7-0cc6-42cc-ac95-ed8d30a3a98e",
+      "musicBrainzName": "John Williams",
+      "wikidata": "Q131285",
+      "lifeSpan": {
+        "begin": "1932-02-08",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "American score composer and conductor",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "John Williams"
+      },
+      "importedWorks": 2420,
+      "worksInMusicBrainz": 2617,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Joseph Haydn",
+      "period": "Classical",
+      "mbid": "c130b0fb-5dce-449d-9f40-1437f889f7fe",
+      "musicBrainzName": "Joseph Haydn",
+      "wikidata": "Q7349",
+      "lifeSpan": {
+        "begin": "1732-03-31",
+        "end": "1809-05-31"
+      },
+      "area": "Austria",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Joseph Haydn"
+      },
+      "importedWorks": 3790,
+      "worksInMusicBrainz": 3879,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Joseph Lamb",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "cf418975-0ac2-4158-8404-ec5594816847",
+      "musicBrainzName": "Joseph F. Lamb",
+      "wikidata": "Q1066908",
+      "lifeSpan": {
+        "begin": "1887-12-06",
+        "end": "1960-09-03"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Joseph Lamb"
+      },
+      "importedWorks": 16,
+      "worksInMusicBrainz": 16,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Leopold Godowsky",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "f5b8d14c-3adb-4cd3-aa97-140a557c7302",
+      "musicBrainzName": "Leopold Godowsky",
+      "wikidata": "Q434328",
+      "lifeSpan": {
+        "begin": "1870-02-13",
+        "end": "1938-11-21"
+      },
+      "area": "Poland",
+      "disambiguation": "pianist and composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Leopold Godowsky"
+      },
+      "importedWorks": 235,
+      "worksInMusicBrainz": 245,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Leopold Koželuh",
+      "period": "Classical",
+      "mbid": "b2c93742-b037-4316-9eb4-0e2a9ceb3408",
+      "musicBrainzName": "Leopold Koželuh",
+      "wikidata": "Q693843",
+      "lifeSpan": {
+        "begin": "1747-06-26",
+        "end": "1818-05-07"
+      },
+      "area": "Czechia",
+      "disambiguation": "Czech composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Leopold Koželuh"
+      },
+      "importedWorks": 405,
+      "worksInMusicBrainz": 406,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Lili Boulanger",
+      "period": "Modernism and 20th Century",
+      "mbid": "ef8694eb-09d9-4695-8eee-1c2717564a37",
+      "musicBrainzName": "Lili Boulanger",
+      "wikidata": "Q230412",
+      "lifeSpan": {
+        "begin": "1893-08-21",
+        "end": "1918-03-15"
+      },
+      "area": "France",
+      "disambiguation": "French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Lili Boulanger"
+      },
+      "importedWorks": 50,
+      "worksInMusicBrainz": 64,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Ludovico Einaudi",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "fa34b363-79df-434f-a5b8-be4e6898543f",
+      "musicBrainzName": "Ludovico Einaudi",
+      "wikidata": "Q83182",
+      "lifeSpan": {
+        "begin": "1955-11-23",
+        "end": null
+      },
+      "area": "Italy",
+      "disambiguation": "Italian composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Ludovico Einaudi"
+      },
+      "importedWorks": 169,
+      "worksInMusicBrainz": 185,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Ludwig van Beethoven",
+      "period": "Classical",
+      "mbid": "1f9df192-a621-4f54-8850-2c5373b7eac9",
+      "musicBrainzName": "Ludwig van Beethoven",
+      "wikidata": "Q255",
+      "lifeSpan": {
+        "begin": "1770-12-17",
+        "end": "1827-03-26"
+      },
+      "area": "Germany",
+      "disambiguation": "German composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Ludwig van Beethoven"
+      },
+      "importedWorks": 2493,
+      "worksInMusicBrainz": 2984,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Manuel de Falla",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "17268036-f51c-427c-a8a2-241fac69d39f",
+      "musicBrainzName": "Manuel de Falla",
+      "wikidata": "Q193283",
+      "lifeSpan": {
+        "begin": "1876-11-23",
+        "end": "1946-11-14"
+      },
+      "area": "Spain",
+      "disambiguation": "Spanish composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Manuel de Falla"
+      },
+      "importedWorks": 238,
+      "worksInMusicBrainz": 292,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Maurice Ravel",
+      "period": "Impressionism and Turn of the Century",
+      "mbid": "6fdd3b3e-1ea6-4da9-8d6f-8f8de01c133a",
+      "musicBrainzName": "Maurice Ravel",
+      "wikidata": "Q1178",
+      "lifeSpan": {
+        "begin": "1875-03-07",
+        "end": "1937-12-28"
+      },
+      "area": "France",
+      "disambiguation": "French composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Maurice Ravel"
+      },
+      "importedWorks": 409,
+      "worksInMusicBrainz": 606,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Max Richter",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "509f20b2-5df3-4aec-9bbc-002131fb3f99",
+      "musicBrainzName": "Max Richter",
+      "wikidata": "Q714325",
+      "lifeSpan": {
+        "begin": "1966-03-22",
+        "end": null
+      },
+      "area": "United Kingdom",
+      "disambiguation": "German pianist and score composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Max Richter"
+      },
+      "importedWorks": 670,
+      "worksInMusicBrainz": 680,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Michael Nyman",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "c3161cf7-cab1-4409-9b1f-876561dd7716",
+      "musicBrainzName": "Michael Nyman",
+      "wikidata": "Q313639",
+      "lifeSpan": {
+        "begin": "1944-03-23",
+        "end": null
+      },
+      "area": "United Kingdom",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Michael Nyman"
+      },
+      "importedWorks": 543,
+      "worksInMusicBrainz": 566,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Mily Balakirev",
+      "period": "Romantic",
+      "mbid": "482dc0a4-0c39-40dc-9d6d-ca250a5ef833",
+      "musicBrainzName": "Милий Алексеевич Балакирев",
+      "wikidata": "Q185040",
+      "lifeSpan": {
+        "begin": "1837-01-02",
+        "end": "1910-05-29"
+      },
+      "area": "Russia",
+      "disambiguation": "composer, pianist, conductor",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Mily Balakirev"
+      },
+      "importedWorks": 137,
+      "worksInMusicBrainz": 142,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Modest Mussorgsky",
+      "period": "Romantic",
+      "mbid": "c1380b12-3909-47d8-a5fd-d20e76123310",
+      "musicBrainzName": "Модест Петрович Мусоргский",
+      "wikidata": "Q132682",
+      "lifeSpan": {
+        "begin": "1839-03-21",
+        "end": "1881-03-28"
+      },
+      "area": "Russia",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Modest Mussorgsky"
+      },
+      "importedWorks": 431,
+      "worksInMusicBrainz": 616,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Muzio Clementi",
+      "period": "Classical",
+      "mbid": "25f46ed2-ac8a-4428-ad09-5a3fa5162086",
+      "musicBrainzName": "Muzio Clementi",
+      "wikidata": "Q193673",
+      "lifeSpan": {
+        "begin": "1752-01-24",
+        "end": "1832-03-10"
+      },
+      "area": "England",
+      "disambiguation": "composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Muzio Clementi"
+      },
+      "importedWorks": 427,
+      "worksInMusicBrainz": 427,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Nikolai Kapustin",
+      "period": "Modernism and 20th Century",
+      "mbid": "642d73bc-cb3f-496e-94c0-70ae5a90cfb6",
+      "musicBrainzName": "Николaй Кaпустин",
+      "wikidata": "Q704175",
+      "lifeSpan": {
+        "begin": "1937-11-22",
+        "end": "2020-07-02"
+      },
+      "area": "Ukraine",
+      "disambiguation": "Ukrainian-Russian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Nikolai Kapustin"
+      },
+      "importedWorks": 301,
+      "worksInMusicBrainz": 320,
+      "portrait": false,
+      "portraitNote": "Wikidata item has no P18 image"
+    },
+    {
+      "name": "Nikolai Medtner",
+      "period": "Romantic",
+      "mbid": "8c806f4e-850e-4bdc-bc80-82d86dd3227d",
+      "musicBrainzName": "Николай Карлович Метнер",
+      "wikidata": "Q365574",
+      "lifeSpan": {
+        "begin": "1880-01-05",
+        "end": "1951-11-13"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Nikolai Medtner"
+      },
+      "importedWorks": 364,
+      "worksInMusicBrainz": 368,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Nils Frahm",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "d03a54bc-6e07-4c04-a8d4-7fbf2bd07a01",
+      "musicBrainzName": "Nils Frahm",
+      "wikidata": "Q1493073",
+      "lifeSpan": {
+        "begin": "1982-09-20",
+        "end": null
+      },
+      "area": "Germany",
+      "disambiguation": "German pianist and score composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Nils Frahm"
+      },
+      "importedWorks": 56,
+      "worksInMusicBrainz": 65,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Olivier Messiaen",
+      "period": "Modernism and 20th Century",
+      "mbid": "c6e5c5f4-984e-432a-87b8-b6afa288bca1",
+      "musicBrainzName": "Olivier Messiaen",
+      "wikidata": "Q151593",
+      "lifeSpan": {
+        "begin": "1908-12-10",
+        "end": "1992-04-27"
+      },
+      "area": "France",
+      "disambiguation": "composer and organist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Olivier Messiaen"
+      },
+      "importedWorks": 358,
+      "worksInMusicBrainz": 361,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Philip Glass",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "5ae54dee-4dba-49c0-802a-a3b3b3adfe9b",
+      "musicBrainzName": "Philip Glass",
+      "wikidata": "Q189729",
+      "lifeSpan": {
+        "begin": "1937-01-31",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "US composer & pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Philip Glass"
+      },
+      "importedWorks": 1327,
+      "worksInMusicBrainz": 1380,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Pyotr Ilyich Tchaikovsky",
+      "period": "Romantic",
+      "mbid": "9ddd7abc-9e1b-471d-8031-583bc6bc8be9",
+      "musicBrainzName": "Пётр Ильич Чайковский",
+      "wikidata": "Q7315",
+      "lifeSpan": {
+        "begin": "1840-05-07",
+        "end": "1893-11-06"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian romantic composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Pyotr Ilyich Tchaikovsky"
+      },
+      "importedWorks": 1497,
+      "worksInMusicBrainz": 1695,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Robert Schumann",
+      "period": "Romantic",
+      "mbid": "3cd3882c-00f8-4362-a0c2-ad89ed248533",
+      "musicBrainzName": "Robert Schumann",
+      "wikidata": "Q7351",
+      "lifeSpan": {
+        "begin": "1810-06-08",
+        "end": "1856-07-29"
+      },
+      "area": "Germany",
+      "disambiguation": "German classical composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Robert Schumann"
+      },
+      "importedWorks": 1497,
+      "worksInMusicBrainz": 1801,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Ryuichi Sakamoto",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "a7f7df4a-77d8-4f12-8acd-5c60c93f4de8",
+      "musicBrainzName": "坂本龍一",
+      "wikidata": "Q345494",
+      "lifeSpan": {
+        "begin": "1952-01-17",
+        "end": "2023-03-28"
+      },
+      "area": "Japan",
+      "disambiguation": "Japanese composer, pianist, singer, songwriter",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Ryûichi Sakamoto"
+      },
+      "importedWorks": 464,
+      "worksInMusicBrainz": 506,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Samuel Barber",
+      "period": "Modernism and 20th Century",
+      "mbid": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+      "musicBrainzName": "Samuel Barber",
+      "wikidata": "Q216870",
+      "lifeSpan": {
+        "begin": "1910-03-09",
+        "end": "1981-01-23"
+      },
+      "area": "United States",
+      "disambiguation": "American composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Samuel Barber"
+      },
+      "importedWorks": 228,
+      "worksInMusicBrainz": 250,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Scott Joplin",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "aec8a328-d2e8-4780-b2ea-318c7f8d6f75",
+      "musicBrainzName": "Scott Joplin",
+      "wikidata": "Q191499",
+      "lifeSpan": {
+        "begin": "1868-11-24",
+        "end": "1917-04-01"
+      },
+      "area": "United States",
+      "disambiguation": "composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Scott Joplin"
+      },
+      "importedWorks": 102,
+      "worksInMusicBrainz": 118,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Sergei Bortkiewicz",
+      "period": "Romantic",
+      "mbid": "436bc3c4-c66b-4bf2-bed0-8d826e86baed",
+      "musicBrainzName": "Сергей Борткевич",
+      "wikidata": "Q742149",
+      "lifeSpan": {
+        "begin": "1877-02-28",
+        "end": "1952-10-25"
+      },
+      "area": "Ukraine",
+      "disambiguation": "Ukrainian-Austrian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Sergei Bortkiewicz"
+      },
+      "importedWorks": 280,
+      "worksInMusicBrainz": 280,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Sergei Prokofiev",
+      "period": "Modernism and 20th Century",
+      "mbid": "0e43fe9d-c472-4b62-be9e-55f971a023e1",
+      "musicBrainzName": "Сергей Сергеевич Прокофьев",
+      "wikidata": "Q49481",
+      "lifeSpan": {
+        "begin": "1891-04-27",
+        "end": "1953-03-05"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Sergei Prokofiev"
+      },
+      "importedWorks": 1247,
+      "worksInMusicBrainz": 1390,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Sergei Rachmaninoff",
+      "period": "Romantic",
+      "mbid": "44b16e44-da77-4580-b851-0d765904573e",
+      "musicBrainzName": "Сергей Васильевич Рахманинов",
+      "wikidata": "Q131861",
+      "lifeSpan": {
+        "begin": "1873-04-01",
+        "end": "1943-03-28"
+      },
+      "area": "Russia",
+      "disambiguation": "Russian composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Sergei Rachmaninoff"
+      },
+      "importedWorks": 597,
+      "worksInMusicBrainz": 895,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Thomas Newman",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "348f3a5f-5112-4d72-b33b-11c60b4f9af2",
+      "musicBrainzName": "Thomas Newman",
+      "wikidata": "Q319996",
+      "lifeSpan": {
+        "begin": "1955-10-20",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "American score composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Thomas Newman"
+      },
+      "importedWorks": 1438,
+      "worksInMusicBrainz": 1463,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "William Bolcom",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "a74a8341-2e42-4914-a0b5-26f63b9ee58b",
+      "musicBrainzName": "William Bolcom",
+      "wikidata": "Q710714",
+      "lifeSpan": {
+        "begin": "1938-05-26",
+        "end": null
+      },
+      "area": "United States",
+      "disambiguation": "American composer and pianist",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "William Bolcom"
+      },
+      "importedWorks": 304,
+      "worksInMusicBrainz": 306,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Witold Lutosławski",
+      "period": "Modernism and 20th Century",
+      "mbid": "af4c43d3-c0e0-421e-ac64-000329af0435",
+      "musicBrainzName": "Witold Lutosławski",
+      "wikidata": "Q156472",
+      "lifeSpan": {
+        "begin": "1913-01-25",
+        "end": "1994-02-07"
+      },
+      "area": "Poland",
+      "disambiguation": "Polish composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Witold Lutosławski"
+      },
+      "importedWorks": 239,
+      "worksInMusicBrainz": 255,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart",
+      "period": "Classical",
+      "mbid": "b972f589-fb0e-474e-b64a-803b0364fa75",
+      "musicBrainzName": "Wolfgang Amadeus Mozart",
+      "wikidata": "Q254",
+      "lifeSpan": {
+        "begin": "1756-01-27",
+        "end": "1791-12-05"
+      },
+      "area": "Austria",
+      "disambiguation": "classical composer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Wolfgang Amadeus Mozart"
+      },
+      "importedWorks": 4667,
+      "worksInMusicBrainz": 5231,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Yann Tiersen",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "12d432a3-feb0-49b1-a107-d20751880764",
+      "musicBrainzName": "Yann Tiersen",
+      "wikidata": "Q157256",
+      "lifeSpan": {
+        "begin": "1970-06-23",
+        "end": null
+      },
+      "area": "France",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Yann Tiersen"
+      },
+      "importedWorks": 159,
+      "worksInMusicBrainz": 165,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Yiruma",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "841db5c8-7072-4b89-9bdb-0a0bd0e9d357",
+      "musicBrainzName": "Yiruma",
+      "wikidata": "Q299395",
+      "lifeSpan": {
+        "begin": "1978-02-15",
+        "end": null
+      },
+      "area": "South Korea",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Yiruma"
+      },
+      "importedWorks": 65,
+      "worksInMusicBrainz": 74,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Zez Confrey",
+      "period": "Ragtime, Jazz and American Music",
+      "mbid": "29fa57fe-26de-4249-9e85-5d41f760b252",
+      "musicBrainzName": "Zez Confrey",
+      "wikidata": "Q2263974",
+      "lifeSpan": {
+        "begin": "1895-04-03",
+        "end": "1971-11-22"
+      },
+      "area": "United States",
+      "disambiguation": "",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Zez Confrey"
+      },
+      "importedWorks": 43,
+      "worksInMusicBrainz": 43,
+      "portrait": true,
+      "portraitNote": null
+    },
+    {
+      "name": "Ólafur Arnalds",
+      "period": "Contemporary and Neoclassical",
+      "mbid": "6655955b-1c1e-4bcb-84e4-81bcd9efab30",
+      "musicBrainzName": "Ólafur Arnalds",
+      "wikidata": "Q292972",
+      "lifeSpan": {
+        "begin": "1986-11-03",
+        "end": null
+      },
+      "area": "Iceland",
+      "disambiguation": "Icelandic multi‐instrumentalist and producer",
+      "identityEvidence": {
+        "method": "reviewed-mbid",
+        "matched": "Ólafur Arnalds"
+      },
+      "importedWorks": 67,
+      "worksInMusicBrainz": 80,
+      "portrait": true,
+      "portraitNote": null
+    }
+  ],
+  "totals": {
+    "composers": 100,
+    "works": 82896,
+    "credits": 82949,
+    "droppedDuplicateWorks": 7763,
+    "droppedNonLatinWorks": 510,
+    "portraits": 97
+  },
+  "database": {
+    "bytes": 82952192,
+    "sha256": "91cf521af31c7df281e4e68960e8eb597c1fa1038c08e297286bc1bbe4692378"
+  },
+  "portraits": {
+    "bundled": 97,
+    "coverage": "97/100",
+    "missing": [
+      {
+        "name": "Antonio Soler",
+        "mbid": "bc94f2e1-e6e8-4fce-a767-8c98e910fa3a",
+        "reason": "Wikidata item has no P18 image"
+      },
+      {
+        "name": "Fabrizio Paterlini",
+        "mbid": "066160ce-d1fe-4e93-a446-2f72f15a580b",
+        "reason": "Wikidata item has no P18 image"
+      },
+      {
+        "name": "Nikolai Kapustin",
+        "mbid": "642d73bc-cb3f-496e-94c0-70ae5a90cfb6",
+        "reason": "Wikidata item has no P18 image"
+      }
+    ]
+  }
+}

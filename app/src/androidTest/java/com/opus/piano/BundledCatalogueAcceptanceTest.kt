@@ -70,9 +70,9 @@ class BundledCatalogueAcceptanceTest {
             val privateIdentityKey = personal.personalCatalogueDao().anchors("piece", privatePiece.toString()).single().identityKey
             val privateIdentity = requireNotNull(personal.personalCatalogueDao().identity(privateIdentityKey))
 
-            val manifest = context.assets.open("catalogue/musicbrainz-core-20261114/manifest.json")
+            val manifest = context.assets.open("catalogue/musicbrainz-core-20261205/manifest.json")
                 .bufferedReader().use { it.readText() }
-            context.assets.open("catalogue/musicbrainz-core-20261114/catalogue.dbz").use { input ->
+            context.assets.open("catalogue/musicbrainz-core-20261205/catalogue.dbz").use { input ->
                 GZIPInputStream(input, 1024 * 1024).buffered(1024 * 1024).use { compressed ->
                     staged.outputStream().buffered(1024 * 1024).use { compressed.copyTo(it, 1024 * 1024) }
                 }

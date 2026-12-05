@@ -41,6 +41,7 @@ jobs:
           python3 scripts/check_admin_retirement.py
           python3 scripts/check_publication_workflows.py
           python3 scripts/check_curated_catalogue.py
+          python3 scripts/check_curated_composers.py
           python3 -m unittest discover -s scripts -p 'test_publication_workflows.py'
           python3 -m unittest discover -s scripts -p 'test_upgrade_table_expectations.py'
           python3 -m unittest discover -s scripts -p 'test_emulator_network_assertion.py'

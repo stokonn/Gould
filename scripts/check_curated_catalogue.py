@@ -29,8 +29,10 @@ PIN_PURPOSE = ("Reviewed shipped catalogue. Bump only together with a reviewed r
                "runtime index/trigger or a changed Room identity hash must fail this pin, never be re-pinned silently.")
 REQUIRED = {"Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Frédéric Chopin",
             "Franz Liszt", "Claude Debussy", "Antonín Dvořák", "Bedřich Smetana"}
-# Snapshot provenance recorded in the bundle's `sources` rows (MusicBrainz full-export archive).
-ARCHIVE_SHA256 = "da4f1afcbca8ca54eb6362ae45173543f079e8491d097a376d060551d1a03335"
+# Snapshot provenance recorded in the bundle's `sources` rows and `catalogue_state`. A curated
+# rebuild legitimately changes this digest, so it is compared with the bundle's own recorded
+# value instead of an old archive literal; the pin still locks the reviewed bundle bytes.
+ARCHIVE_STATE_KEY = "musicbrainz_core_sha256"
 
 
 def schema_path(version) -> Path:
@@ -204,7 +206,9 @@ def _check_database(database: Path, selection, manifest, compressed: Path | None
         provenance = db.execute("SELECT recordId,payloadSha256 FROM sources").fetchall()
         assert provenance, "bundle carries no MusicBrainz source provenance"
         assert {row[0] for row in provenance} == {manifest["providerRevision"]}, provenance
-        assert all(row[1] == ARCHIVE_SHA256 for row in provenance), provenance
+        recorded = dict(db.execute("SELECT `key`,value FROM catalogue_state"))
+        assert len({row[1] for row in provenance}) == 1, provenance
+        assert provenance[0][1] == recorded.get(ARCHIVE_STATE_KEY), (provenance, recorded.get(ARCHIVE_STATE_KEY))
         assert db.execute("SELECT count(*) FROM external_identities WHERE provider<>'musicbrainz'").fetchone()[0] == 0
         assert db.execute("SELECT count(*) FROM documents").fetchone()[0] == 0
         assert db.execute("SELECT count(*) FROM media").fetchone()[0] == 0
@@ -284,7 +288,7 @@ def check_rebuild(source: Path, selection: Path, pin_path: Path = PIN_PATH):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("app/src/main/assets/catalogue/musicbrainz-core-20261114"))
+    parser.add_argument("--root", type=Path, default=Path("app/src/main/assets/catalogue/musicbrainz-core-20261205"))
     parser.add_argument("--database", type=Path)
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--manifest", type=Path)

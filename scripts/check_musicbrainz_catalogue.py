@@ -115,7 +115,7 @@ if __name__ == "__main__":
         result = check(root, database)
     else:
         from check_curated_catalogue import check as check_curated
-        root = args.root or Path("app/src/main/assets/catalogue/musicbrainz-core-20261114")
+        root = args.root or Path("app/src/main/assets/catalogue/musicbrainz-core-20261205")
         result = check_curated(args.database, root.parent / "classical-composers.json",
                                root / "manifest.json", root / "catalogue.dbz")
     print(json.dumps(result, indent=2, ensure_ascii=False))
