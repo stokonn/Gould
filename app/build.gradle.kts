@@ -1,6 +1,8 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    // Kotlin compilation comes from AGP 9 built-in Kotlin (gradle.properties no
+    // longer sets android.builtInKotlin=false); only the Compose compiler plugin
+    // and KSP remain as separate Kotlin-related plugins.
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
