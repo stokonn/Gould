@@ -172,7 +172,7 @@ enum JournalType {
 
 enum JournalFontRole {
     case displaySmall, displayMedium, titleLarge, titleMedium, titleSmall
-    case bodyMedium, bodySmall, labelSmall, footnote, caption, caption2, callout, title2, title3
+    case bodyMedium, bodySmall, labelLarge, labelMedium, labelSmall, footnote, caption, caption2, callout, title2, title3
 }
 
 private struct JournalTypographyKey: EnvironmentKey {
@@ -204,6 +204,8 @@ private struct JournalFontModifier: ViewModifier {
         case .titleSmall: editorial ? JournalFont.sans(15, weight: .medium, relativeTo: .subheadline) : .subheadline
         case .bodyMedium: editorial ? JournalFont.sans(14, relativeTo: .footnote) : .callout
         case .bodySmall, .footnote: editorial ? JournalFont.sans(12, relativeTo: .caption) : .footnote
+        case .labelLarge: editorial ? JournalFont.sans(14, weight: .medium, relativeTo: .footnote) : .footnote
+        case .labelMedium: editorial ? JournalFont.sans(12, weight: .medium, relativeTo: .caption) : .caption
         case .labelSmall, .caption2: editorial ? JournalFont.sans(11, weight: .medium, relativeTo: .caption2) : .caption2
         case .caption: editorial ? JournalFont.sans(12, relativeTo: .caption) : .caption
         case .callout: editorial ? JournalFont.sans(15, relativeTo: .callout) : .callout
