@@ -162,7 +162,7 @@ import kotlinx.coroutines.launch
 @Composable private fun ArtistHeroHeader(composer: CatalogComposer, favorite: Boolean, toggle: () -> Unit) {
     val portraits = androidx.compose.ui.platform.LocalContext.current.appContainer.bundledPortraits
     val bitmap by produceState<android.graphics.Bitmap?>(null, composer.id) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { portraits.bitmap(composer.id) }
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { portraits.bitmap(composer.id, 1440) }
     }
     val hasImage = bitmap != null
     // Stage 7A (owner): the artist name/dates/favorite column must never overlap the
@@ -181,10 +181,13 @@ import kotlinx.coroutines.launch
                 }
                 Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .45f to Color(0x33000000), 1f to Color(0xC0000000))))
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(JournalSpace.tiny)) {
-                    Text(composer.name, style = MaterialTheme.typography.headlineLarge, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    // Name bottom-left over the portrait with its star immediately beside it.
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(JournalSpace.small)) {
+                        Text(composer.name, Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        ComposerFavoriteButton(composer, favorite, { _, _ -> toggle() }, tint = Color.White, container = Color(0x4D000000))
+                    }
                     val roles = listOf(L.fixed(composer.epoch), composer.years).filter { it.isNotBlank() }.joinToString(" · ")
                     if (roles.isNotBlank()) Text(roles, style = MaterialTheme.typography.bodyMedium, color = Color(0xE6FFFFFF), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    ComposerFavoriteButton(composer, favorite) { _, _ -> toggle() }
                 }
             }
         }
@@ -192,10 +195,12 @@ import kotlinx.coroutines.launch
         Surface(Modifier.fillMaxWidth().heightIn(min = 140.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(JournalSpace.medium), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(JournalSpace.tiny)) {
-                    Text(composer.name, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(JournalSpace.small)) {
+                        Text(composer.name, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        ComposerFavoriteButton(composer, favorite, toggle = { _, _ -> toggle() })
+                    }
                     val roles = listOf(L.fixed(composer.epoch), composer.years).filter { it.isNotBlank() }.joinToString(" · ")
                     if (roles.isNotBlank()) Text(roles, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    ComposerFavoriteButton(composer, favorite) { _, _ -> toggle() }
                 }
                 Icon(Icons.Outlined.PersonOutline, L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.size(96.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = .45f))
             }

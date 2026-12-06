@@ -37,6 +37,8 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
     artistName: String?,
     modifier: Modifier = Modifier.size(width = 44.dp, height = 54.dp),
     placeholderDescription: String? = null,
+    /** Inside another clickable card the portrait must not capture the tap for its credits. */
+    creditsOnClick: Boolean = true,
 ) {
     val app = LocalContext.current.appContainer
     var entry by remember(artistId) { mutableStateOf<BundledPortraits.Entry?>(null) }
@@ -51,11 +53,13 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
         }
     }
     var details by remember(artistId) { mutableStateOf(false) }
-    Surface(onClick = { if (entry != null) details = true }, modifier = modifier, shape = ComposerImageCorner,
-        color = MaterialTheme.colorScheme.surfaceVariant) {
+    val content: @Composable () -> Unit = {
         if (bitmap != null) Image(bitmap!!.asImageBitmap(), artistName, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         else Icon(Icons.Outlined.PersonOutline, placeholderDescription ?: L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.padding(8.dp))
     }
+    if (creditsOnClick) Surface(onClick = { if (entry != null) details = true }, modifier = modifier, shape = ComposerImageCorner,
+        color = MaterialTheme.colorScheme.surfaceVariant) { content() }
+    else Surface(modifier = modifier, shape = ComposerImageCorner, color = MaterialTheme.colorScheme.surfaceVariant) { content() }
     if (details) PortraitCreditsDialog(artistName, null, entry) { details = false }
 }
 
@@ -66,7 +70,9 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
  * corrupt image falls back to a neutral person icon instead of a circular avatar or broken image.
  */
 @Composable internal fun ComposerPortrait(composer: CatalogComposer?, modifier: Modifier = Modifier.size(width=44.dp,height=54.dp),
-    fallbackIcon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Outlined.PersonOutline, placeholderDescription: String? = null) {
+    fallbackIcon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Outlined.PersonOutline, placeholderDescription: String? = null,
+    /** Inside another clickable card the portrait must not capture the tap for its credits. */
+    creditsOnClick: Boolean = true) {
     val app=LocalContext.current.appContainer
     val consent by app.media.cellular.collectAsState()
     var credit by remember(composer?.id) { mutableStateOf<com.opus.piano.data.Portrait?>(null) }
@@ -89,10 +95,12 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
         }
     }
     var details by remember { mutableStateOf(false) }
-    Surface(onClick={if(bundled!=null || credit!=null) details=true},modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) {
+    val content: @Composable () -> Unit = {
         if(bitmap!=null) Image(bitmap!!.asImageBitmap(),composer?.name,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize())
         else Icon(fallbackIcon, placeholderDescription ?: L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.padding(8.dp))
     }
+    if(creditsOnClick) Surface(onClick={if(bundled!=null || credit!=null) details=true},modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) { content() }
+    else Surface(modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) { content() }
     if(details) PortraitCreditsDialog(composer?.name.orEmpty(), credit, bundled) { details=false }
 }
 

@@ -8,6 +8,7 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.text.style.TextAlign
@@ -177,12 +178,12 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
                 composable(Routes.REPERTOIRE) {
-                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")})
+                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},composerPage={nav.navigate("discover/entity/$it")},profile=profile)
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
                 composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }
-                composable(Routes.DISCOVER) { DiscoverScreen({ nav.navigate("discover/entity/$it") }, { nav.navigate("piece/$it") }, { nav.navigate("catalog/work/$it") }, library) }
-                composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}) }
+                composable(Routes.DISCOVER) { DiscoverScreen({ nav.navigate("discover/entity/$it") }, { nav.navigate("piece/$it") }, { nav.navigate("catalog/work/$it") }, library, composerPage={nav.navigate("discover/entity/$it")}) }
+                composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}, profile=profile) }
                 composable(Routes.CATALOG) { CatalogScreen(catalog, library, { nav.popBackStack() }, { nav.navigate(composerRoute(it)) }, { nav.navigate("catalog/work/$it") }, { nav.navigate("piece/$it") },profile=profile) }
                 composable(Routes.CATALOG_COMPOSER) { route -> ComposerScreen(route.arguments?.getString("id").orEmpty(), catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/work/$it") },identity=profile) }
                 composable(Routes.CATALOG_WORK) { route ->
@@ -248,11 +249,21 @@ private enum class Destination(val label: String, val icon: ImageVector) {
 @Composable internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     JournalCard(modifier,content=content)
 }
-/** Shared compact text layout for Home, repertoire and catalogue rows. */
-@Composable internal fun PieceRowContent(title: String, composer: String, metadata: String = "", modifier: Modifier = Modifier) {
+/**
+ * Shared compact text layout for Home, repertoire and catalogue rows.
+ *
+ * When [composerId] and [openComposer] are both supplied the composer name becomes its own link:
+ * it navigates by the stored catalogue identity and never opens the surrounding card. Rows that
+ * only display a name keep the plain, non-interactive text.
+ */
+@Composable internal fun PieceRowContent(title: String, composer: String, metadata: String = "", modifier: Modifier = Modifier,
+    composerId: String? = null, openComposer: ((String) -> Unit)? = null) {
+    val composerLink = composerId?.takeIf { it.isNotBlank() }?.let { id -> openComposer?.let { open -> id to open } }
     Column(modifier, verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
         Text(title,style=MaterialTheme.typography.titleMedium,maxLines=3,overflow=TextOverflow.Ellipsis)
-        if (composer.isNotBlank()) Text(composer,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if (composer.isNotBlank() && composerLink != null) Text(composer,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary,
+            modifier=Modifier.clickable(role=Role.Button,onClickLabel=L.s(R.string.composer_open_profile,composer)){composerLink.second(composerLink.first)})
+        else if (composer.isNotBlank()) Text(composer,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
         if (metadata.isNotBlank()) Text(metadata,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

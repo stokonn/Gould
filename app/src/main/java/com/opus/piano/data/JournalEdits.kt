@@ -19,10 +19,16 @@ data class FavoriteComposer(@PrimaryKey val composerId:String,val addedAt:Long)
     @Insert(onConflict=OnConflictStrategy.IGNORE) suspend fun insertFavorite(value:FavoriteComposer)
     @Query("DELETE FROM favorite_composers WHERE composerId=:id") suspend fun removeFavorite(id:String)
 }
-class JournalEdits(private val db:OpusDatabase) {
-    suspend fun favorite(id:String,selected:Boolean)=db.withTransaction {
-        requireNotNull(db.catalogDao().composer(id))
-        if(selected) db.journalEditsDao().insertFavorite(FavoriteComposer(id,System.currentTimeMillis())) else db.journalEditsDao().removeFavorite(id)
+class JournalEdits(private val db:OpusDatabase,
+    /** Canonical catalogue identity check for composers that predate the legacy catalogue table. */
+    private val catalogueComposerExists:suspend (String)->Boolean = {false}) {
+    suspend fun favorite(id:String,selected:Boolean) {
+        // One canonical id per composer: the legacy row and the bundled catalogue artist share it.
+        require(id.isNotBlank() && id.length<=128)
+        require(catalogueComposerExists(id) || db.catalogDao().composer(id)!=null)
+        db.withTransaction {
+            if(selected) db.journalEditsDao().insertFavorite(FavoriteComposer(id,System.currentTimeMillis())) else db.journalEditsDao().removeFavorite(id)
+        }
     }
     suspend fun addPiece(sessionId:Long,pieceId:Long)=db.withTransaction {
         val session=requireNotNull(db.practiceDao().session(sessionId))

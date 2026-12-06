@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.R
 import com.opus.piano.i18n.L
 import com.opus.piano.data.catalogue.*
@@ -64,7 +65,9 @@ private sealed interface DiscoverSearchUpdate {
     data class Landing(val page:CatalogueSearchPage):DiscoverSearchUpdate
     data class Results(val search:DiscoverSearch):DiscoverSearchUpdate
 }
-@Composable internal fun DiscoverScreen(open:(String)->Unit,openPiece:(Long)->Unit,openCatalogWork:(String)->Unit,library:LibraryState,repository:DiscoverRepository?=null,embedded:Boolean=false,modifier:Modifier=Modifier) {
+@Composable internal fun DiscoverScreen(open:(String)->Unit,openPiece:(Long)->Unit,openCatalogWork:(String)->Unit,library:LibraryState,repository:DiscoverRepository?=null,embedded:Boolean=false,modifier:Modifier=Modifier,
+    /** Opens a catalogue composer profile by canonical id from a composition row's name. */
+    composerPage:((String)->Unit)?=null) {
     val app=LocalContext.current.appContainer
     val discover=repository ?: app.discover
     // Raw catalogue queries are transient; exclude them from persisted saved state.
@@ -253,6 +256,22 @@ private sealed interface DiscoverSearchUpdate {
                     Text(L.s(R.string.discover),style=MaterialTheme.typography.headlineLarge,modifier=Modifier.semantics {heading()})
                     Text(L.s(R.string.discover_explore),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                // Unified Filter & Sort control lives at the very top, in the upper-right corner,
+                // alongside the catalogue header (privacy affordance stays at the far right).
+                CatalogueFilterRow(
+                    periods=availableFilters.periods,
+                    selectedPeriods=selectedPeriods,
+                    artists=availableFilters.artists,
+                    artistGroups=availableFilters.artistGroups,
+                    selectedArtists=selectedArtists,
+                    types=availableFilters.workTypes,
+                    selectedTypes=selectedTypes,
+                    sortMode=sortMode,
+                    onSort={sortMode=it},
+                    onPeriods={selectedPeriods=it},
+                    onArtists={selectedArtists=it},
+                    onTypes={selectedTypes=it}
+                ){searchEpoch=searchLifecycle.invalidate();active=true}
                 Box {
                     IconButton(onClick={privacyInfo=true},modifier=Modifier.semantics {contentDescription=L.s(R.string.stage7a_privacy_info)}) {
                         Icon(Icons.Outlined.Lock,L.s(R.string.stage7a_privacy_info),tint=MaterialTheme.colorScheme.primary)
@@ -280,23 +299,6 @@ private sealed interface DiscoverSearchUpdate {
         if(active && !catalogOnline) {
             Text(L.s(R.string.stage7a_online_off_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        // Filtering and sorting live in one compact strip at the upper-right of the catalogue,
-        // separate from the primary category navigation below. The strip wraps on narrow windows
-        // instead of clipping or scrolling sideways.
-        CatalogueFilterRow(
-            periods=availableFilters.periods,
-            selectedPeriods=selectedPeriods,
-            artists=availableFilters.artists,
-            artistGroups=availableFilters.artistGroups,
-            selectedArtists=selectedArtists,
-            types=availableFilters.workTypes,
-            selectedTypes=selectedTypes,
-            sortMode=sortMode,
-            onSort={sortMode=it},
-            onPeriods={selectedPeriods=it},
-            onArtists={selectedArtists=it},
-            onTypes={selectedTypes=it}
-        ){searchEpoch=searchLifecycle.invalidate();active=true}
         // Primary navigation: All / Works / Artists are three separate categories in one
         // horizontal row of equal segments. They are never a dropdown and never stacked, and the
         // equal segments stay visible and usable at narrow widths and large font scales.
@@ -344,7 +346,7 @@ private sealed interface DiscoverSearchUpdate {
         // Curated mode keeps the query layer's order (curated composers, then relevance/title);
         // the title modes re-sort only the rows already loaded.
         val displayed=if(sortMode=="curated") rows else catalogueDisplayOrder(rows,sortMode=="za")
-        items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id]){open(entity.id)}}
+        items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id],openComposer=composerPage){open(entity.id)}}
         if(active && catalogOnline && query.trim().length>=2) {
             if(loading)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
             if(sourceFailure)item {
@@ -442,7 +444,7 @@ private sealed interface DiscoverSearchUpdate {
     onPeriods:(List<String>)->Unit,onArtists:(List<String>)->Unit,onTypes:(List<String>)->Unit,
     onChanged:()->Unit
 ) {
-    FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp,Alignment.End),
+    FlowRow(Modifier, horizontalArrangement=Arrangement.spacedBy(6.dp,Alignment.End),
         verticalArrangement=Arrangement.spacedBy(6.dp),itemVerticalAlignment=Alignment.CenterVertically) {
         val sortOptions=listOf("curated" to R.string.artist_sort_curated,
             "az" to R.string.artist_sort_title_az,"za" to R.string.artist_sort_title_za)
@@ -582,7 +584,12 @@ private class OfflineRow(val title:String,val composer:String,val meta:String,va
     }
 }
 private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Icons.Outlined.MusicNote;"artists","artist"->Icons.Outlined.Person;"albums","album","release"->Icons.Outlined.Album;"collection"->Icons.Outlined.List;else->Icons.Outlined.LibraryMusic}
-@Composable internal fun CatalogueRow(entity:CatalogueEntity,workType:String?=null,info:CatalogueRowInfo?=null,onClick:()->Unit) {
+/**
+ * One catalogue result row. The row opens its own entity; when [openComposer] is supplied, each
+ * credited composer name inside the row is a separate link that opens that composer's profile by
+ * canonical id. Names without a resolved id stay plain text, so nothing guesses identity.
+ */
+@Composable internal fun CatalogueRow(entity:CatalogueEntity,workType:String?=null,info:CatalogueRowInfo?=null,openComposer:((String)->Unit)?=null,onClick:()->Unit) {
     Surface(onClick=onClick,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             if(entity.kind=="artist") BundledComposerAvatar(entity.id)
@@ -595,7 +602,14 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
             else Icon(categoryIcon(entity.kind),null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(20.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Text(shownTitle(entity.kind,entity.title),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
-                if(!info?.composers.isNullOrEmpty())Text(info!!.composers.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
+                val names=info?.composers.orEmpty()
+                val ids=info?.composerIds.orEmpty()
+                if(openComposer!=null && names.isNotEmpty() && ids.size==names.size) FlowRow {
+                    names.forEachIndexed { index,name->
+                        Text(name+(if(index<names.lastIndex) ", " else ""),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,
+                            modifier=Modifier.clickable(role=Role.Button,onClickLabel=L.s(R.string.composer_open_profile,name)){openComposer(ids[index])})
+                    }
+                } else if(names.isNotEmpty())Text(names.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
                 val type=when(info?.artistType){"composer"->L.s(R.string.discover_composer);"person"->L.s(R.string.discover_person);"group"->L.s(R.string.discover_group);else->kindLabel(workType ?: entity.kind)}
                 // Source/provider labels stay in the detail's provenance section; the result row
                 // shows only the entity type so discovery reads as music, not as a data feed.
@@ -605,8 +619,11 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
         }
     }
 }
-@Composable internal fun DiscoverDetailScreen(id:String,back:()->Unit,open:(String)->Unit,openPiece:(Long)->Unit) {
+@Composable internal fun DiscoverDetailScreen(id:String,back:()->Unit,open:(String)->Unit,openPiece:(Long)->Unit,profile:ProfileViewModel?=null) {
     val app=LocalContext.current.appContainer
+    // Favorite composers are the same persisted favorites used by the catalogue and the library.
+    val favoriteState=profile?.favoriteComposers?.collectAsStateWithLifecycle(emptyList())
+    val favoriteComposers=favoriteState?.value.orEmpty()
     val scope=rememberCoroutineScope();val uri=LocalUriHandler.current
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
     var supplementSources by remember {mutableStateOf(emptyList<SearchSource>())}
@@ -673,6 +690,12 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
         }
         if(loaded && data==null && candidate==null)item {Text(L.s(R.string.discover_missing))}
         if(data!=null) {
+            if(data.entity.kind=="artist") item {
+                val artistId=data.entity.id
+                val favorite=favoriteComposers.any {it.composerId==artistId}
+                ComposerProfileHero(artistId,presentation?.title ?: data.entity.title,subtitle=null,favorite=favorite,
+                    onToggleFavorite=profile?.let {p->{p.favoriteComposer(artistId,!favorite)}})
+            }
             item {
                 Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
                     // The work's own artwork, resolved by the work's catalogue id. No composer
@@ -686,7 +709,8 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                         // Without real artwork the slot stays a small, honest placeholder.
                         placeholderHeight=96.dp,
                     )
-                    Text(shownTitle(data.entity.kind,presentation?.title ?: data.entity.title),style=MaterialTheme.typography.headlineMedium,modifier=Modifier.semantics {heading()})
+                    // An artist's name is already the hero headline above; other kinds keep a title.
+                    if(data.entity.kind!="artist") Text(shownTitle(data.entity.kind,presentation?.title ?: data.entity.title),style=MaterialTheme.typography.headlineMedium,modifier=Modifier.semantics {heading()})
                     // A MusicBrainz artist credited as the composer of a work is a composer even
                     // though the provider only types it as a person; the credit edge is evidence.
                     val creditedComposer=data.entity.kind=="artist" && data.relationships.any {it.first.type=="credit" && it.first.role=="composer" && it.first.toId==data.entity.id}

@@ -35,14 +35,26 @@ class BundledPortraits(private val assets: AssetManager) {
     fun entry(composerId: String): Entry? = entries[composerId]
 
     /** Decode a bundled avatar after verifying its recorded SHA-256. Null means placeholder. */
-    fun bitmap(composerId: String): Bitmap? {
-        decoded.get(composerId)?.let { return it }
+    fun bitmap(composerId: String, maxSide: Int = 256): Bitmap? {
+        val cacheKey = "$composerId@$maxSide"
+        decoded.get(cacheKey)?.let { return it }
         val entry = entries[composerId] ?: return null
         return try {
             val bytes = assets.open("catalogue/" + entry.assetPath).use { it.readBytes() }
             if (sha256(bytes) != entry.sha256) return null
-            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-            decoded.put(composerId, bitmap)
+            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+            val scale = maxOf(options.outWidth, options.outHeight).toFloat().let { if (it <= maxSide) 1f else it / maxSide }
+            val inSampleSize = scale.toInt().coerceAtLeast(1).let { size ->
+                var s = 1
+                while (s * 2 <= size) s *= 2
+                s
+            }
+            val decodeOpts = BitmapFactory.Options().apply {
+                this.inSampleSize = inSampleSize
+            }
+            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts) ?: return null
+            decoded.put(cacheKey, bitmap)
             bitmap
         } catch (_: Exception) {
             null

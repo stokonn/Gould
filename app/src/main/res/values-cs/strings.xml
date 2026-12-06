@@ -707,6 +707,9 @@
     <string name="ui010_pin">Připnout %1$s do repertoáru</string>
     <string name="ui010_unpin">Odepnout %1$s z repertoáru</string>
     <string name="ui010_favorite_composers">Oblíbení skladatelé</string>
+    <string name="composer_favorite_add">Přidat %1$s mezi oblíbené skladatele</string>
+    <string name="composer_favorite_remove">Odebrat %1$s z oblíbených skladatelů</string>
+    <string name="composer_open_profile">Otevřít profil skladatele %1$s</string>
     <string name="ui010_edit_session">Upravit cvičení</string>
     <string name="ui010_edit_failed">Změnu se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="ui010_untimed">Přidáno po cvičení · čas není přiřazen</string>

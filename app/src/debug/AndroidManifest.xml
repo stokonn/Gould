@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug-only test host: an empty activity the instrumented Compose tests can populate.
+             It is not part of any release build and holds no application state. -->
+        <activity android:name=".ComposeTestHostActivity" android:exported="false" />
+    </application>
+</manifest>

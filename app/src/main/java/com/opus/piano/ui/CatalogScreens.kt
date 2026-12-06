@@ -114,7 +114,7 @@ internal fun alreadyAdded(work: CatalogWork, composer: CatalogComposer?, pieces:
         if (results.works.isNotEmpty()) item { SectionTitle(L.s(R.string.msg_works_bb38)) }
         items(results.works.take(limit), key = { "work:${it.id}" }) { work ->
             WorkCard(work, composers[work.composerId], alreadyAdded(work, composers[work.composerId], library.pieces), work.id in adding,
-                { workPage(work.id) }, { composers[work.composerId]?.let { model.add(work, it) } })
+                { workPage(work.id) }, { composers[work.composerId]?.let { model.add(work, it) } }, composerPage = composerPage)
         }
         if (!state.loading && results.composers.isEmpty() && results.works.isEmpty() && repertoire.isEmpty()) item {
             Panel {
@@ -129,13 +129,19 @@ internal fun alreadyAdded(work: CatalogWork, composer: CatalogComposer?, pieces:
     }
 }
 
-@Composable internal fun WorkCard(work: CatalogWork, composer: CatalogComposer?, added: Boolean, adding: Boolean, open: () -> Unit, add: () -> Unit) {
+/**
+ * Composition card: the card itself opens the composition; the composer's name inside it is a
+ * separate target that opens that composer's profile by canonical catalogue id. A work with no
+ * resolvable composer keeps a plain, non-interactive name line.
+ */
+@Composable internal fun WorkCard(work: CatalogWork, composer: CatalogComposer?, added: Boolean, adding: Boolean, open: () -> Unit, add: () -> Unit,
+    composerPage: ((String) -> Unit)? = null) {
     Surface(onClick = open, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             CompositionArtwork(work.id, composer?.id, Modifier.size(width = 64.dp, height = 48.dp), description = work.title)
             PieceRowContent(work.title,composer?.name.orEmpty(),
                 listOf(work.catalogLabel.takeUnless { catalogText(work.title).contains(catalogText(it)) }.orEmpty(),L.fixed(work.genre),if(added) L.s(R.string.msg_in_repertoire_b185) else "").filter { it.isNotBlank() }.joinToString(" · "),
-                Modifier.weight(1f))
+                Modifier.weight(1f), composerId = composer?.id, openComposer = composerPage)
             IconButton(onClick = add, enabled = !added && !adding && composer != null) {
                 if (adding) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 else androidx.compose.animation.AnimatedContent(added, label = "Repertoire addition") { isAdded -> Icon(if (isAdded) Icons.Outlined.Check else Icons.Outlined.Add, if (added) L.s(R.string.msg_already_in_repertoire_eac8) else L.s(R.string.msg_add_work_title_to_repertoire_326f, (work.title)), tint = if (isAdded) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary) }

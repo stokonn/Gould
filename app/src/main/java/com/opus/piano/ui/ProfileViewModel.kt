@@ -21,11 +21,15 @@ import java.io.ByteArrayOutputStream
 
 class ProfileViewModel(app: Application, private val savedState: SavedStateHandle,
     private val draftDirectory: java.io.File = java.io.File(app.filesDir, "profile-drafts")) : AndroidViewModel(app) {
-    private val db = app.appContainer.database
-    private val identity = app.appContainer.identity
+    private val container = app.appContainer
+    private val db = container.database
+    private val identity = container.identity
     val googleAccount = identity.account
     val favoriteComposers=db.journalEditsDao().favorites().stateIn(viewModelScope,SharingStarted.Eagerly,emptyList())
-    fun favoriteComposer(id:String,selected:Boolean) {viewModelScope.launch {try {JournalEdits(db).favorite(id,selected)} catch(c:CancellationException) {throw c} catch(_:Exception) {notice.value=L.s(R.string.ui010_favorite_failed)}}}
+    // Bundled-catalogue artists are identified by their canonical catalogue id, so a favourite is
+    // accepted when either the legacy catalogue row or the local catalogue entity exists.
+    private val edits=JournalEdits(db) {id->runCatching {container.discover.detail(id) is com.opus.piano.data.catalogue.CatalogueAccess.Available}.getOrDefault(false)}
+    fun favoriteComposer(id:String,selected:Boolean) {viewModelScope.launch {try {edits.favorite(id,selected)} catch(c:CancellationException) {throw c} catch(_:Exception) {notice.value=L.s(R.string.ui010_favorite_failed)}}}
     fun favoriteArtist(value:String)=edit {it.copy(favoriteArtist=value.trim().take(120))}
     fun googleSignIn(context: android.content.Context) {
         if (busy.value) return

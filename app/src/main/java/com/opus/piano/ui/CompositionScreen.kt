@@ -1,5 +1,6 @@
 package com.opus.piano.ui
 
+import com.opus.piano.appContainer
 import com.opus.piano.i18n.L
 import com.opus.piano.R
 import androidx.compose.foundation.clickable
@@ -27,7 +28,18 @@ import com.opus.piano.data.*
     val page by catalogModel.work.collectAsStateWithLifecycle()
     val adding by catalogModel.adding.collectAsStateWithLifecycle()
     val personal = library.pieces.firstOrNull { if (pieceId != null) it.id == pieceId else it.catalogWorkId == workId }
-    val sourceId = workId ?: personal?.catalogWorkId
+    // A saved 0.18 piece stores its catalogue link in the identity evidence, not in the legacy
+    // catalogWorkId column; resolve it so the composition's own artwork can be shown.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val linkedWorkId by produceState<String?>(null, pieceId, workId) {
+        value = if (pieceId != null && workId == null) {
+            val catalogue = context.appContainer.catalogueRepertoire
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { catalogue.catalogueWorkIds(listOf(pieceId))[pieceId] }.getOrNull()
+            }
+        } else null
+    }
+    val sourceId = workId ?: personal?.catalogWorkId ?: linkedWorkId
     val work = snapshot.works.firstOrNull { it.id == sourceId }
     // Identity-based lookup: two composers may share a display name, so only the work's stored
     // composer reference decides which composer screen opens.
@@ -60,9 +72,8 @@ import com.opus.piano.data.*
             } }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(JournalSpace.medium)) {
-                    // Work Profile (Stage 7A, owner): music/work-specific fallback artwork;
-                    // real licensed portraits still come from the same portrait pipeline.
-                    ComposerPortrait(composer, Modifier.width(96.dp).height(116.dp), fallbackIcon = Icons.Outlined.MusicNote, placeholderDescription = L.s(R.string.stage7a_work_art_unavailable))
+                    // No second image tile: the composition's own artwork already heads the page,
+                    // and a composer portrait is never presented as this composition's cover.
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         if (composerName.isNotBlank()) Text(composerName,

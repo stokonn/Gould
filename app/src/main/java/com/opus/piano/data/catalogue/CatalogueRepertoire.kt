@@ -30,6 +30,25 @@ class CatalogueRepertoire(private val personal:OpusDatabase) {
         }}
         null
     }
+    /**
+     * Read-only piece → catalogue work id map, taken from the same versioned link evidence that
+     * [existingPiece] already trusts. Used only to show a saved composition's own licensed artwork;
+     * it never renames, re-links or mutates anything and ignores pieces without a stored link.
+     */
+    suspend fun catalogueWorkIds(pieceIds:List<Long>):Map<Long,String> = withContext(Dispatchers.IO) {
+        if(pieceIds.isEmpty())return@withContext emptyMap()
+        val placeholders=pieceIds.joinToString(","){"?"}
+        val links=HashMap<Long,String>()
+        personal.openHelper.readableDatabase.query(
+            "SELECT a.ownerId,i.evidence FROM personal_catalogue_anchors a JOIN personal_catalogue_identities i ON i.identityKey=a.identityKey WHERE a.ownerType='piece' AND a.role='work' AND i.evidence LIKE ? AND a.ownerId IN ($placeholders)",
+            arrayOf("%catalogue-link-v1:%",*pieceIds.map {it.toString()}.toTypedArray())
+        ).use {c->while(c.moveToNext()) {
+            val saved=runCatching {JSONObject(c.getString(1).substringAfter("catalogue-link-v1:"))}.getOrNull() ?: continue
+            val workId=saved.optString("catalogueId").takeIf {it.isNotBlank()} ?: continue
+            c.getString(0).toLongOrNull()?.let {links[it]=workId}
+        }}
+        links
+    }
     suspend fun add(detail:DiscoverDetail,parts:List<DiscoverDetail> = emptyList(),separateEntries:Boolean=false):List<Added> = withContext(Dispatchers.IO) {
         require(detail.entity.kind in setOf("work","arrangement"))
         require(parts.size<=100 && parts.map {it.entity.id}.distinct().size==parts.size)

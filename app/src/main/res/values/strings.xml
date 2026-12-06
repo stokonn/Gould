@@ -703,6 +703,9 @@
     <string name="ui010_pin">Pin %1$s to Repertoire</string>
     <string name="ui010_unpin">Unpin %1$s from Repertoire</string>
     <string name="ui010_favorite_composers">Favorite composers</string>
+    <string name="composer_favorite_add">Add %1$s to favorite composers</string>
+    <string name="composer_favorite_remove">Remove %1$s from favorite composers</string>
+    <string name="composer_open_profile">Open the profile of %1$s</string>
     <string name="ui010_edit_session">Edit practice session</string>
     <string name="ui010_edit_failed">The change could not be saved. Please retry.</string>
     <string name="ui010_untimed">Added after practice · time not allocated</string>
