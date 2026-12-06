@@ -4,6 +4,7 @@ import UIKit
 
 struct SettingsView: View {
     @EnvironmentObject private var store: ActivityStore
+    @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var appearance: AppAppearance
     @EnvironmentObject private var reminders: ReminderSettings
     @Environment(\.journal) private var colors
@@ -79,7 +80,11 @@ struct SettingsView: View {
                 set: { if !$0 { pendingBackup = nil } }
             )) {
                 Button(tr("settings.importBackup"), role: .destructive) {
-                    if let pendingBackup { _ = store.restoreBackup(pendingBackup) }
+                    if let pendingBackup {
+                        let parts = GouldBackup.split(pendingBackup)
+                        if let activity = parts.activity { _ = store.restoreBackup(activity) }
+                        if let libraryData = parts.library { _ = library.restoreBackup(libraryData) }
+                    }
                     pendingBackup = nil
                 }
                 Button(tr("common.cancel"), role: .cancel) { pendingBackup = nil }
@@ -101,6 +106,8 @@ struct SettingsView: View {
 
     private var appearanceSection: some View {
         Section(tr("settings.appearance")) {
+            TextField(tr("settings.displayName"), text: $appearance.displayName)
+                .textInputAutocapitalization(.words)
             Picker(tr("settings.theme"), selection: $appearance.theme) {
                 Text(tr("settings.followSystem")).tag("System")
                 Text(tr("settings.light")).tag("Light")
@@ -131,9 +138,15 @@ struct SettingsView: View {
         Section(tr("settings.data")) {
             LabeledContent(tr("settings.localEntries")) { Text("\(store.workouts.count)").monospacedDigit() }
             LabeledContent(tr("settings.localGoals")) { Text("\(store.goals.count)").monospacedDigit() }
+            LabeledContent(tr("settings.repertoirePieces")) { Text("\(library.pieces.count)").monospacedDigit() }
+            LabeledContent(tr("settings.favoriteComposers")) { Text("\(library.favorites.count)").monospacedDigit() }
             LabeledContent(tr("settings.ownedCosmetics")) { Text("\(store.ownedCosmetics.count)").monospacedDigit() }
             Button(tr("settings.exportBackup")) {
-                guard let data = store.backupData() else { store.lastError = tr("activity.loadFailed"); return }
+                guard let activityData = store.backupData(),
+                      let data = GouldBackup.merged(activity: activityData, library: library.backupData()) else {
+                    store.lastError = tr("activity.loadFailed")
+                    return
+                }
                 exportDocument = ActivityFileDocument(data: data)
                 showBackupExporter = true
             }
@@ -205,5 +218,9 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView().environmentObject(ActivityStore()).environmentObject(AppAppearance.shared).environmentObject(ReminderSettings.shared)
+    SettingsView()
+        .environmentObject(ActivityStore())
+        .environmentObject(LibraryStore(filename: UUID().uuidString + ".json"))
+        .environmentObject(AppAppearance.shared)
+        .environmentObject(ReminderSettings.shared)
 }

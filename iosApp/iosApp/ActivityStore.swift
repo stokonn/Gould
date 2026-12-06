@@ -48,17 +48,30 @@ struct StoredWorkout: Codable, Identifiable, Equatable {
     let sourceRaw: String
     let startedAtMillis: Int64?
     let completedAtMillis: Int64?
+    /// Repertoire piece this session was played for (iOS `LibraryPiece.id`).
+    /// Optional, so backups written before repertoire linking still decode.
+    let pieceId: String?
+    let pieceTitle: String?
 
     init(epochDay: Int64, durationMillis: Int64, sourceId: String, sourceRaw: String,
-         startedAtMillis: Int64? = nil, completedAtMillis: Int64? = nil) {
+         startedAtMillis: Int64? = nil, completedAtMillis: Int64? = nil,
+         pieceId: String? = nil, pieceTitle: String? = nil) {
         self.epochDay = epochDay
         self.durationMillis = durationMillis
         self.sourceId = sourceId
         self.sourceRaw = sourceRaw
         self.startedAtMillis = startedAtMillis
         self.completedAtMillis = completedAtMillis
+        self.pieceId = pieceId
+        self.pieceTitle = pieceTitle
     }
     var id: String { sourceId }
+}
+
+struct DailyMinutes: Identifiable, Equatable {
+    let epochDay: Int64
+    let minutes: Int64
+    var id: Int64 { epochDay }
 }
 
 struct StoredGoal: Codable, Equatable {
@@ -100,6 +113,8 @@ struct StoredPracticeDraft: Codable, Equatable {
     let startedAtMillis: Int64
     var elapsedMillis: Int64
     var isRunning: Bool
+    var pieceId: String? = nil
+    var pieceTitle: String? = nil
 }
 
 private struct StorePayload: Codable {
@@ -159,6 +174,9 @@ final class ActivityStore: ObservableObject {
     @Published private(set) var ownedCosmetics: [StoredCosmeticOwnership] = []
     @Published private(set) var loadout: [StoredCosmeticLoadout] = []
     @Published private(set) var practiceDraft: StoredPracticeDraft?
+    /// Repertoire piece chosen for the next session. Runtime only: a target only
+    /// becomes durable once the session draft itself is persisted.
+    @Published private(set) var selectedPiece: (id: String, title: String)?
     @Published var lastError: String?
 
     private let fileURL: URL
@@ -175,7 +193,8 @@ final class ActivityStore: ObservableObject {
         if !unreadableExistingFile {
             if let draft = practiceDraft, draft.isRunning {
                 let paused = StoredPracticeDraft(token: draft.token, startedAtMillis: draft.startedAtMillis,
-                                                 elapsedMillis: draft.elapsedMillis, isRunning: false)
+                                                 elapsedMillis: draft.elapsedMillis, isRunning: false,
+                                                 pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
                 practiceDraft = paused
                 do { try persist(payload(practiceDraft: .some(paused))) }
                 catch { lastError = tr("activity.saveFailed") }
@@ -271,14 +290,34 @@ final class ActivityStore: ObservableObject {
         return ActivityDomainKt.saturatingAdd(left: draft.elapsedMillis, right: live)
     }
 
+    /// Chooses the repertoire piece for the next session. Never replaces a session
+    /// that is already in progress, so a pending draft is never silently lost.
+    @discardableResult
+    func selectPracticePiece(id: String, title: String) -> Bool {
+        guard practiceDraft == nil else {
+            lastError = tr("practice.pendingSession")
+            return false
+        }
+        selectedPiece = (id, title)
+        lastError = nil
+        return true
+    }
+
+    func clearSelectedPiece() {
+        selectedPiece = nil
+    }
+
     func startPractice(now: Date = Date()) {
         guard practiceDraft == nil else { return }
+        let target = selectedPiece
         let draft = StoredPracticeDraft(token: UUID().uuidString, startedAtMillis: Int64(now.timeIntervalSince1970 * 1_000),
-                                        elapsedMillis: 0, isRunning: true)
+                                        elapsedMillis: 0, isRunning: true,
+                                        pieceId: target?.id, pieceTitle: target?.title)
         do {
             try persist(payload(practiceDraft: .some(draft)))
             practiceDraft = draft
             practiceSegmentStartedAt = ProcessInfo.processInfo.systemUptime
+            selectedPiece = nil
             lastError = nil
         } catch { lastError = tr("activity.saveFailed") }
     }
@@ -286,7 +325,8 @@ final class ActivityStore: ObservableObject {
     func resumePractice() {
         guard let draft = practiceDraft, !draft.isRunning else { return }
         let running = StoredPracticeDraft(token: draft.token, startedAtMillis: draft.startedAtMillis,
-                                          elapsedMillis: draft.elapsedMillis, isRunning: true)
+                                          elapsedMillis: draft.elapsedMillis, isRunning: true,
+                                          pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
         do {
             try persist(payload(practiceDraft: .some(running)))
             practiceDraft = running
@@ -298,7 +338,8 @@ final class ActivityStore: ObservableObject {
     func pausePractice() {
         guard let draft = practiceDraft, draft.isRunning else { return }
         let paused = StoredPracticeDraft(token: draft.token, startedAtMillis: draft.startedAtMillis,
-                                         elapsedMillis: practiceElapsedMillis, isRunning: false)
+                                         elapsedMillis: practiceElapsedMillis, isRunning: false,
+                                         pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
         do {
             try persist(payload(practiceDraft: .some(paused)))
             practiceDraft = paused
@@ -313,7 +354,7 @@ final class ActivityStore: ObservableObject {
         let live = Int64(max(0, now - (practiceSegmentStartedAt ?? now)) * 1_000)
         let checkpoint = StoredPracticeDraft(token: draft.token, startedAtMillis: draft.startedAtMillis,
                                              elapsedMillis: ActivityDomainKt.saturatingAdd(left: draft.elapsedMillis, right: live),
-                                             isRunning: true)
+                                             isRunning: true, pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
         do {
             try persist(payload(practiceDraft: .some(checkpoint)))
             practiceDraft = checkpoint
@@ -330,7 +371,8 @@ final class ActivityStore: ObservableObject {
         let workout = StoredWorkout(epochDay: EpochDay.of(now), durationMillis: duration,
                                     sourceId: "practice:" + draft.token, sourceRaw: "PRACTICE_SESSION",
                                     startedAtMillis: draft.startedAtMillis,
-                                    completedAtMillis: Int64(now.timeIntervalSince1970 * 1_000))
+                                    completedAtMillis: Int64(now.timeIntervalSince1970 * 1_000),
+                                    pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
         guard !workouts.contains(where: { $0.sourceId == workout.sourceId }) else {
             lastError = tr("activity.loadFailed")
             return false
@@ -386,7 +428,8 @@ final class ActivityStore: ObservableObject {
         restored.firstUseDay = restored.firstUseDay ?? EpochDay.of(Date())
         if let draft = restored.practiceDraft, draft.isRunning {
             restored.practiceDraft = StoredPracticeDraft(token: draft.token, startedAtMillis: draft.startedAtMillis,
-                                                         elapsedMillis: draft.elapsedMillis, isRunning: false)
+                                                         elapsedMillis: draft.elapsedMillis, isRunning: false,
+                                                         pieceId: draft.pieceId, pieceTitle: draft.pieceTitle)
         }
         do {
             let encoded = try JSONEncoder().encode(restored)
@@ -449,6 +492,8 @@ final class ActivityStore: ObservableObject {
         }), Set(payload.loadout.map(\.category)).count == payload.loadout.count else { return false }
         if let draft = payload.practiceDraft {
             guard !draft.token.isEmpty && draft.token.count <= 256 && draft.startedAtMillis > 0 && draft.elapsedMillis >= 0
+                && (draft.pieceId == nil || !(draft.pieceId ?? "").isEmpty)
+                && (draft.pieceTitle == nil || !(draft.pieceTitle ?? "").isEmpty)
                 && payload.workouts.allSatisfy({ $0.sourceId != "practice:" + draft.token }) else { return false }
         }
         return true
@@ -668,6 +713,46 @@ final class ActivityStore: ObservableObject {
     /// Manual entries are limited to today and the previous two calendar days.
     func allowedManualDays(now: Date = Date()) -> [Int64] {
         ActivityDomainKt.manualActivityDates(today: EpochDay.of(now)).map { $0.int64Value }
+    }
+
+    // MARK: Repertoire statistics
+
+    func minutes(on day: Int64) -> Int64 {
+        workouts.filter { $0.epochDay == day }.reduce(Int64(0)) { $0 + $1.durationMillis } / 60_000
+    }
+
+    func todayMinutes(now: Date = Date()) -> Int64 {
+        minutes(on: EpochDay.of(now))
+    }
+
+    func dailyMinutes(lastDays days: Int, now: Date = Date()) -> [DailyMinutes] {
+        let today = EpochDay.of(now)
+        return (0..<max(1, days)).reversed().map { offset in
+            let day = today - Int64(offset)
+            return DailyMinutes(epochDay: day, minutes: minutes(on: day))
+        }
+    }
+
+    func practice(forPieceId pieceId: String) -> (sessions: Int, minutes: Int64, lastCompletedAtMillis: Int64?) {
+        let matches = workouts.filter { $0.pieceId == pieceId }
+        let total = matches.reduce(Int64(0)) { $0 + $1.durationMillis }
+        return (matches.count, total / 60_000, matches.compactMap(\.completedAtMillis).max())
+    }
+
+    func sessions(forPieceId pieceId: String) -> [StoredWorkout] {
+        workouts
+            .filter { $0.pieceId == pieceId }
+            .sorted { ($0.epochDay, $0.sourceId) > ($1.epochDay, $1.sourceId) }
+    }
+
+    func lastPracticeByPiece() -> [String: Int64] {
+        var result: [String: Int64] = [:]
+        for workout in workouts {
+            guard let pieceId = workout.pieceId else { continue }
+            let stamp = workout.completedAtMillis ?? (workout.epochDay * 86_400_000)
+            if stamp > (result[pieceId] ?? 0) { result[pieceId] = stamp }
+        }
+        return result
     }
 
     // MARK: Mutations (validated before touching Kotlin `require` checks)

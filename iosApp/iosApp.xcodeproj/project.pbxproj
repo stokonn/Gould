@@ -9,7 +9,16 @@
 /* Begin PBXFileReference section */
 		A10000000000000000000004 /* Gould.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gould.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000016 /* GouldTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GouldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000020 /* portraits */ = {isa = PBXFileReference; lastKnownFileType = folder; name = portraits; path = ../app/src/main/assets/catalogue/portraits; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000021 /* artwork */ = {isa = PBXFileReference; lastKnownFileType = folder; name = artwork; path = ../app/src/main/assets/catalogue/artwork; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000022 /* classical-composers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "classical-composers.json"; path = ../app/src/main/assets/catalogue/classical-composers.json; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000023 /* portraits in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000020 /* portraits */; };
+		A10000000000000000000024 /* artwork in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000021 /* artwork */; };
+		A10000000000000000000025 /* classical-composers.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000022 /* classical-composers.json */; };
+/* End PBXBuildFile section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000005 /* iosApp */ = {
@@ -47,8 +56,19 @@
 			children = (
 				A10000000000000000000005 /* iosApp */,
 				A10000000000000000000011 /* iosAppTests */,
+				A10000000000000000000026 /* Shared Catalogue */,
 				A10000000000000000000003 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000026 /* Shared Catalogue */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000020 /* portraits */,
+				A10000000000000000000021 /* artwork */,
+				A10000000000000000000022 /* classical-composers.json */,
+			);
+			name = "Shared Catalogue";
 			sourceTree = "<group>";
 		};
 		A10000000000000000000003 /* Products */ = {
@@ -68,6 +88,7 @@
 			buildConfigurationList = A1000000000000000000000C /* Build configuration list for PBXNativeTarget "Gould" */;
 			buildPhases = (
 				A1000000000000000000000A /* Compile Kotlin Framework */,
+				A10000000000000000000027 /* Decompress Catalogue */,
 				A10000000000000000000007 /* Sources */,
 				A10000000000000000000008 /* Frameworks */,
 				A10000000000000000000009 /* Resources */,
@@ -152,6 +173,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000023 /* portraits in Resources */,
+				A10000000000000000000024 /* artwork in Resources */,
+				A10000000000000000000025 /* classical-composers.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,6 +207,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :activity-domain:embedAndSignAppleFrameworkForXcode\n";
+		};
+		A10000000000000000000027 /* Decompress Catalogue */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 0;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Decompress Catalogue";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nSRC=\"$SRCROOT/../app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/catalogue.db\"\nif [ -f \"$DEST\" ] && [ \"$DEST\" -nt \"$SRC\" ]; then\n  exit 0\nfi\nmkdir -p \"$(dirname \"$DEST\")\"\ngunzip -c \"$SRC\" > \"$DEST\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

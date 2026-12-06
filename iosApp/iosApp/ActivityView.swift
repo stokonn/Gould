@@ -6,6 +6,7 @@ import ActivityDomain
 /// framework through `ActivityStore`; this file only renders and edits.
 struct ActivityView: View {
     @EnvironmentObject private var store: ActivityStore
+    @EnvironmentObject private var library: LibraryStore
     @Environment(\.journal) private var journal
     @Environment(\.scenePhase) private var scenePhase
     @State private var showGoalEditor = false
@@ -127,6 +128,11 @@ struct ActivityView: View {
                 .journalFont(.bodySmall)
                 .foregroundStyle(.secondary)
             if let draft = store.practiceDraft {
+                if let pieceTitle = draft.pieceTitle {
+                    Label(pieceTitle, systemImage: "music.note")
+                        .journalFont(.titleSmall)
+                        .foregroundStyle(journal.primary)
+                }
                 Text(durationText(store.practiceElapsedMillis))
                     .journalFont(.displaySmall).fontWeight(.semibold)
                     .monospacedDigit()
@@ -146,8 +152,35 @@ struct ActivityView: View {
                 }
                 if !draft.isRunning { Text(tr("practice.interruptedDraft")).journalFont(.caption).foregroundStyle(.secondary) }
             } else {
-                Button(tr("practice.start")) { store.startPractice() }
-                    .buttonStyle(.borderedProminent)
+                if let selected = store.selectedPiece {
+                    HStack {
+                        Label(selected.title, systemImage: "music.note")
+                            .journalFont(.titleSmall)
+                            .foregroundStyle(journal.primary)
+                        Spacer()
+                        Button(tr("practice.clearPiece")) { store.clearSelectedPiece() }
+                            .journalFont(.labelSmall)
+                    }
+                }
+                HStack(spacing: JournalSpace.small) {
+                    Button(tr("practice.start")) { store.startPractice() }
+                        .buttonStyle(.borderedProminent)
+                    Menu {
+                        if library.pieces.isEmpty {
+                            Text(tr("practice.noPieces"))
+                        } else {
+                            ForEach(library.pieces) { piece in
+                                Button(piece.title) {
+                                    store.selectPracticePiece(id: piece.id, title: piece.title)
+                                }
+                            }
+                        }
+                    } label: {
+                        Label(tr("practice.choosePiece"), systemImage: "music.note.list")
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -471,8 +504,16 @@ struct ActivityView: View {
             } else {
                 ForEach(visible) { entry in
                     HStack {
-                        Text(formattedDate(EpochDay.date(entry.epochDay)))
-                            .journalFont(.titleSmall)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(formattedDate(EpochDay.date(entry.epochDay)))
+                                .journalFont(.titleSmall)
+                            if let pieceTitle = entry.pieceTitle {
+                                Text(pieceTitle)
+                                    .journalFont(.bodySmall)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
+                        }
                         Spacer()
                         Text("\(entry.durationMillis / 60_000) " + tr("activity.minutesUnit"))
                             .journalFont(.titleSmall)
@@ -576,5 +617,7 @@ struct CosmeticCollectionView: View {
 }
 
 #Preview {
-    ActivityView().environmentObject(ActivityStore())
+    ActivityView()
+        .environmentObject(ActivityStore())
+        .environmentObject(LibraryStore(filename: UUID().uuidString + ".json"))
 }

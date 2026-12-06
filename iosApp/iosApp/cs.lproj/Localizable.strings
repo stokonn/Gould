@@ -146,3 +146,173 @@
 "profile.cosmeticNote" = "Vybavené doplňky se zobrazují zde. Barvy grafu a teplotní mapy jsou také vidět v Aktivitě.";
 "profile.frame" = "Rámeček: %@";
 "profile.background" = "Pozadí: %@";
+
+/* Domů */
+"tab.home" = "Domů";
+"tab.library" = "Knihovna";
+"home.morning" = "Dobré ráno";
+"home.afternoon" = "Dobré odpoledne";
+"home.evening" = "Dobrý večer";
+"home.pianist" = "Pianista";
+"home.support" = "Tiché místo pro vaše cvičení.";
+"home.readQuote" = "Přečíst denní citát";
+"home.quoteTitle" = "Denní citát";
+"home.todayPractice" = "Dnešní cvičení";
+"home.weeklyStreak" = "Týdenní série";
+"home.editGoal" = "Týdenní cíl";
+"home.startPractice" = "Cvičit";
+"home.weeklyActivity" = "Posledních sedm dní";
+"home.noPracticeWeek" = "Tento týden zatím není zaznamenáno žádné cvičení.";
+"home.yourRepertoire" = "Váš repertoár";
+"home.seeAll" = "Zobrazit vše";
+"quote.attribution" = "Robert Schumann · Rady mladým hudebníkům (1860), český překlad Goldberg podle H. H. Piersona";
+"quote.0" = "Hrajte přesně v rytmu!";
+"quote.1" = "Osvojte si včas základní principy harmonie.";
+"quote.2" = "Můžete hrát příliš pomalu nebo příliš rychle; obojí je chyba.";
+"quote.3" = "Snažte se hrát snadné skladby dobře a s elegancí; je to lepší než hrát obtížné skladby špatně.";
+"quote.4" = "Často zpívejte ve sborech, zejména střední hlasy; pomůže vám to stát se opravdovým hudebníkem.";
+"quote.5" = "Neopomíjejte návštěvy dobrých oper.";
+"quote.6" = "Vysoce si važte starého, ale zajímejte se srdečně také o nové.";
+"quote.7" = "Dívejte se hluboko do života a studujte jej stejně pilně jako ostatní umění a vědy.";
+"quote.8" = "Pílí a vytrvalostí budete stoupat stále výš.";
+"quote.9" = "Bez nadšení nelze v umění dosáhnout ničeho velkého.";
+
+/* Katalog */
+"catalogue.loading" = "Otevírání vestavěného katalogu…";
+"catalogue.error.title" = "Katalog se nepodařilo otevřít";
+"catalogue.error.unavailable" = "Vestavěný katalog v této sestavě chybí.";
+"catalogue.retry" = "Zkusit znovu";
+"catalogue.searchPlaceholder" = "Hledat skladby nebo skladatele";
+"catalogue.clearSearch" = "Vymazat hledání";
+"catalogue.allComposers" = "Skladatelé v kurátorovaném katalogu";
+"catalogue.searchHint" = "Hledání ignoruje diakritiku. Výsledky pocházejí z offline katalogu MusicBrainz.";
+"catalogue.showAllComposers" = "Zobrazit všechny skladatele";
+"catalogue.searching" = "Hledání…";
+"catalogue.minimumQuery" = "Zadejte alespoň dva znaky.";
+"catalogue.composers" = "Skladatelé";
+"catalogue.works" = "Skladby";
+"catalogue.noMatches" = "Žádná odpovídající hudba";
+"catalogue.noMatchesHint" = "Zkuste jiný název, skladatele nebo katalogové číslo.";
+"catalogue.favoriteComposers" = "Oblíbení skladatelé";
+"catalogue.pinComposer" = "Připnout %@ mezi oblíbené";
+"catalogue.unpinComposer" = "Odebrat %@ z oblíbených";
+"catalogue.addToRepertoire" = "Přidat %@ do repertoáru";
+"catalogue.inRepertoire" = "%@ už je ve vašem repertoáru";
+"catalogue.addedToRepertoire" = "Přidáno do vašeho repertoáru.";
+"catalogue.alreadyInRepertoire" = "Už je ve vašem repertoáru.";
+"catalogue.minutesFormat" = "%lld min";
+"catalogue.sessionsCount" = "%lld cvičení";
+"catalogue.commonsSource" = "Zdroj na Wikimedia Commons";
+
+/* Knihovna */
+"library.loadFailed" = "Uložená data repertoáru se nepodařilo načíst a zůstala nedotčena.";
+"library.saveFailed" = "Repertoár se nepodařilo uložit. Stávající data jsou stále dostupná.";
+"library.alreadyAdded" = "Tato skladba už je ve vašem repertoáru.";
+"library.titleRequired" = "Název a skladatel jsou povinné.";
+"library.sectionLabel" = "Sekce knihovny";
+"library.section.repertoire" = "Můj repertoár";
+"library.section.catalogue" = "Katalog";
+"library.sort" = "Seřadit repertoár";
+"library.sort.alphabetical" = "Abecedně";
+"library.sort.composer" = "Podle skladatele";
+"library.sort.recentlyAdded" = "Nedávno přidané";
+"library.sort.recentlyPracticed" = "Nedávno cvičené";
+"library.addPiece" = "Přidat skladbu";
+"library.emptyTitle" = "Váš repertoár je prázdný";
+"library.emptyMessage" = "Procházejte katalog a přidejte skladbu, nebo si vytvořte vlastní záznam.";
+"library.browseCatalogue" = "Procházet katalog";
+"library.deleteTitle" = "Smazat tuto skladbu?";
+"library.delete" = "Smazat";
+"library.deleteMessage" = "Záznam v repertoáru se odstraní. Dokončená historie cvičení zůstane v Aktivitě.";
+"library.edit" = "Upravit";
+"library.pieceUnavailable" = "Skladba není dostupná";
+"library.pieceUnavailableMessage" = "Tento záznam repertoáru už v tomto zařízení neexistuje.";
+"library.pieceTitle" = "Skladba";
+"library.pieceActions" = "Akce se skladbou";
+"library.editorDetails" = "Skladba";
+"library.titleLabel" = "Název";
+"library.composerLabel" = "Skladatel";
+"library.editorProgress" = "Pokrok";
+"library.statusLabel" = "Fáze učení";
+"library.difficultyLabel" = "Obtížnost";
+"library.notesLabel" = "Poznámky";
+"library.metadataLabel" = "Hudební metadata (nepovinné)";
+"library.instrumentLabel" = "Nástroj";
+"library.genreLabel" = "Žánr";
+"library.eraLabel" = "Hudební období";
+"library.newPiece" = "Nová skladba";
+"library.editPiece" = "Upravit skladbu";
+"library.learningStage" = "Fáze učení";
+"library.difficultyFormat" = "Obtížnost: %@";
+"library.practicedTime" = "Odcvičeno";
+"library.sessions" = "Cvičení";
+"library.pendingSessionTitle" = "Cvičení už probíhá";
+
+/* Fáze učení a obtížnost */
+"status.planned" = "Plánováno";
+"status.learning" = "Učím se";
+"status.polishing" = "Dolaďuji";
+"status.ready" = "Připraveno";
+"difficulty.beginner" = "Začátečník";
+"difficulty.intermediate" = "Středně pokročilý";
+"difficulty.advanced" = "Pokročilý";
+
+/* Skladatel */
+"composer.title" = "Skladatel";
+"composer.tabPicker" = "Sekce skladatele";
+"composer.tab.overview" = "Přehled";
+"composer.tab.works" = "Skladby";
+"composer.tab.about" = "Životopis";
+"composer.sortLabel" = "Seřadit skladby";
+"composer.sort.az" = "Název A–Z";
+"composer.sort.za" = "Název Z–A";
+"composer.unavailableTitle" = "Skladatel není dostupný";
+"composer.unavailableMessage" = "Tento skladatel není součástí vestavěného katalogu.";
+"composer.cataloguedWorks" = "Katalogizované skladby";
+"composer.inRepertoire" = "V repertoáru";
+"composer.mastered" = "Připraveno";
+"composer.lifeInMusic" = "Život v hudbě";
+"composer.biographyUnavailable" = "S offline katalogem není uložen žádný ověřený životopis. Ověřené údaje najdete u skladatele na MusicBrainz.";
+"composer.fromYourRepertoire" = "Z vašeho repertoáru";
+"composer.worksPreview" = "Skladby";
+"composer.exploreAllWorks" = "Prozkoumat všech %lld skladeb";
+"composer.findWork" = "Najít skladbu";
+"composer.noWorksMatch" = "Tomuto hledání neodpovídají žádné skladby.";
+"composer.showMoreWorks" = "Zobrazit dalších %lld";
+"composer.historicalDetails" = "Historické údaje";
+"composer.period" = "Období";
+"composer.born" = "Narozen";
+"composer.died" = "Zemřel";
+"composer.sources" = "Zdroje a licence";
+"composer.catalogueNote" = "Identita skladatele, data a skladby pocházejí z vestavěného katalogu MusicBrainz (CC0).";
+"composer.musicBrainz" = "Otevřít na MusicBrainz";
+"composer.notSupplied" = "Neuvedeno";
+
+/* Skladba */
+"composition.title" = "Skladba";
+"composition.unavailableTitle" = "Skladba není dostupná";
+"composition.unavailableMessage" = "Tato skladba nemá v tomto zařízení uložené informace.";
+"composition.selectInPractice" = "Vybrat ke cvičení";
+"composition.openRepertoireEntry" = "Otevřít záznam repertoáru";
+"composition.duplicateNote" = "Některé skladby mají stejný název — před přidáním zkontrolujte skladatele.";
+"composition.myPractice" = "Moje cvičení";
+"composition.history" = "Historie cvičení";
+"composition.sessionSource" = "Uložené cvičení";
+"composition.openComposer" = "Otevřít skladatele";
+
+/* Výběr ke cvičení */
+"practice.pendingSession" = "Před výběrem jiné skladby dokončete probíhající cvičení.";
+"practice.clearPiece" = "Zrušit";
+"practice.choosePiece" = "Vybrat skladbu";
+"practice.noPieces" = "V repertoáru zatím nejsou žádné skladby";
+
+/* Profil */
+"profile.repertoire" = "Repertoár";
+"profile.favoriteComposers" = "Oblíbení skladatelé";
+"profile.openLibrary" = "Otevřít knihovnu";
+"profile.repertoirePreview" = "Nedávno cvičené";
+
+/* Nastavení */
+"settings.displayName" = "Zobrazované jméno";
+"settings.repertoirePieces" = "Skladby v repertoáru";
+"settings.favoriteComposers" = "Oblíbení skladatelé";

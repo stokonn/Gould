@@ -146,3 +146,173 @@
 "profile.cosmeticNote" = "Your equipped cosmetics appear here. Graph and heatmap accents also appear on Activity.";
 "profile.frame" = "Frame: %@";
 "profile.background" = "Background: %@";
+
+/* Home */
+"tab.home" = "Home";
+"tab.library" = "Library";
+"home.morning" = "Good morning";
+"home.afternoon" = "Good afternoon";
+"home.evening" = "Good evening";
+"home.pianist" = "Pianist";
+"home.support" = "A quiet place for your practice.";
+"home.readQuote" = "Read the daily quotation";
+"home.quoteTitle" = "Daily quotation";
+"home.todayPractice" = "Today's practice";
+"home.weeklyStreak" = "Weekly streak";
+"home.editGoal" = "Weekly goal";
+"home.startPractice" = "Practice";
+"home.weeklyActivity" = "Last seven days";
+"home.noPracticeWeek" = "No practice recorded this week yet.";
+"home.yourRepertoire" = "Your repertoire";
+"home.seeAll" = "See all";
+"quote.attribution" = "Robert Schumann · Advice to Young Musicians (1860), trans. H. H. Pierson";
+"quote.0" = "Play strictly in time!";
+"quote.1" = "Learn betimes the fundamental principles of Harmony.";
+"quote.2" = "You may play too slow or too fast; both are faults.";
+"quote.3" = "Endeavour to play easy pieces well and with elegance; that is better than to play difficult pieces badly.";
+"quote.4" = "Frequently sing in choruses, especially the middle parts, this will help to make you a real musician.";
+"quote.5" = "Do not neglect to attend good Operas.";
+"quote.6" = "Highly esteem the Old, but take also a warm interest in the New.";
+"quote.7" = "Look deeply into life, and study it as diligently as the other arts and sciences.";
+"quote.8" = "By means of industry and perseverance you will rise higher and higher.";
+"quote.9" = "Without enthusiasm nothing great can be effected in art.";
+
+/* Catalogue */
+"catalogue.loading" = "Opening the bundled catalogue…";
+"catalogue.error.title" = "The catalogue could not be opened";
+"catalogue.error.unavailable" = "The bundled catalogue is missing from this build.";
+"catalogue.retry" = "Try again";
+"catalogue.searchPlaceholder" = "Search works or composers";
+"catalogue.clearSearch" = "Clear search";
+"catalogue.allComposers" = "Composers in the curated catalogue";
+"catalogue.searchHint" = "Search ignores accents. Results come from the offline MusicBrainz catalogue.";
+"catalogue.showAllComposers" = "Show all composers";
+"catalogue.searching" = "Searching…";
+"catalogue.minimumQuery" = "Type at least two characters.";
+"catalogue.composers" = "Composers";
+"catalogue.works" = "Works";
+"catalogue.noMatches" = "No matching music";
+"catalogue.noMatchesHint" = "Try a different title, composer or catalogue number.";
+"catalogue.favoriteComposers" = "Favourite composers";
+"catalogue.pinComposer" = "Pin %@ to favourites";
+"catalogue.unpinComposer" = "Remove %@ from favourites";
+"catalogue.addToRepertoire" = "Add %@ to repertoire";
+"catalogue.inRepertoire" = "%@ is already in your repertoire";
+"catalogue.addedToRepertoire" = "Added to your repertoire.";
+"catalogue.alreadyInRepertoire" = "Already in your repertoire.";
+"catalogue.minutesFormat" = "%lld min";
+"catalogue.sessionsCount" = "%lld sessions";
+"catalogue.commonsSource" = "Source on Wikimedia Commons";
+
+/* Library */
+"library.loadFailed" = "Saved repertoire data could not be read and was left untouched.";
+"library.saveFailed" = "Your repertoire could not be saved. Existing data is still available.";
+"library.alreadyAdded" = "This work is already in your repertoire.";
+"library.titleRequired" = "A title and composer are required.";
+"library.sectionLabel" = "Library section";
+"library.section.repertoire" = "My repertoire";
+"library.section.catalogue" = "Catalogue";
+"library.sort" = "Sort repertoire";
+"library.sort.alphabetical" = "Alphabetical";
+"library.sort.composer" = "Composer";
+"library.sort.recentlyAdded" = "Recently added";
+"library.sort.recentlyPracticed" = "Recently practiced";
+"library.addPiece" = "Add a piece";
+"library.emptyTitle" = "Your repertoire is empty";
+"library.emptyMessage" = "Browse the catalogue and add a work, or create your own entry.";
+"library.browseCatalogue" = "Browse the catalogue";
+"library.deleteTitle" = "Delete this piece?";
+"library.delete" = "Delete";
+"library.deleteMessage" = "The repertoire entry is removed. Completed practice history stays in Activity.";
+"library.edit" = "Edit";
+"library.pieceUnavailable" = "Piece unavailable";
+"library.pieceUnavailableMessage" = "This repertoire entry no longer exists on this device.";
+"library.pieceTitle" = "Piece";
+"library.pieceActions" = "Piece actions";
+"library.editorDetails" = "Work";
+"library.titleLabel" = "Title";
+"library.composerLabel" = "Composer";
+"library.editorProgress" = "Progress";
+"library.statusLabel" = "Learning stage";
+"library.difficultyLabel" = "Difficulty";
+"library.notesLabel" = "Notes";
+"library.metadataLabel" = "Musical metadata (optional)";
+"library.instrumentLabel" = "Instrument";
+"library.genreLabel" = "Genre";
+"library.eraLabel" = "Musical era";
+"library.newPiece" = "New piece";
+"library.editPiece" = "Edit piece";
+"library.learningStage" = "Learning stage";
+"library.difficultyFormat" = "Difficulty: %@";
+"library.practicedTime" = "Practiced";
+"library.sessions" = "Sessions";
+"library.pendingSessionTitle" = "A practice session is already in progress";
+
+/* Learning status and difficulty */
+"status.planned" = "Planned";
+"status.learning" = "Learning";
+"status.polishing" = "Polishing";
+"status.ready" = "Ready";
+"difficulty.beginner" = "Beginner";
+"difficulty.intermediate" = "Intermediate";
+"difficulty.advanced" = "Advanced";
+
+/* Composer */
+"composer.title" = "Composer";
+"composer.tabPicker" = "Composer section";
+"composer.tab.overview" = "Overview";
+"composer.tab.works" = "Works";
+"composer.tab.about" = "Biography";
+"composer.sortLabel" = "Sort works";
+"composer.sort.az" = "Title A–Z";
+"composer.sort.za" = "Title Z–A";
+"composer.unavailableTitle" = "Composer unavailable";
+"composer.unavailableMessage" = "This composer is not part of the bundled catalogue.";
+"composer.cataloguedWorks" = "Catalogued works";
+"composer.inRepertoire" = "In repertoire";
+"composer.mastered" = "Ready";
+"composer.lifeInMusic" = "A life in music";
+"composer.biographyUnavailable" = "No verified biography is bundled with the offline catalogue. Open the composer on MusicBrainz for sourced details.";
+"composer.fromYourRepertoire" = "From your repertoire";
+"composer.worksPreview" = "Works";
+"composer.exploreAllWorks" = "Explore all %lld works";
+"composer.findWork" = "Find a composition";
+"composer.noWorksMatch" = "No works match this search.";
+"composer.showMoreWorks" = "Show %lld more";
+"composer.historicalDetails" = "Historical details";
+"composer.period" = "Period";
+"composer.born" = "Born";
+"composer.died" = "Died";
+"composer.sources" = "Sources & credits";
+"composer.catalogueNote" = "Composer identity, dates and works come from the bundled MusicBrainz catalogue (CC0).";
+"composer.musicBrainz" = "Open on MusicBrainz";
+"composer.notSupplied" = "Not supplied";
+
+/* Composition */
+"composition.title" = "Composition";
+"composition.unavailableTitle" = "Composition unavailable";
+"composition.unavailableMessage" = "This work has no saved information on this device.";
+"composition.selectInPractice" = "Select in practice";
+"composition.openRepertoireEntry" = "Open repertoire entry";
+"composition.duplicateNote" = "Some works share a title — check the composer before adding.";
+"composition.myPractice" = "My practice";
+"composition.history" = "Practice history";
+"composition.sessionSource" = "Saved practice session";
+"composition.openComposer" = "Open composer";
+
+/* Practice selection */
+"practice.pendingSession" = "Finish the current practice session before selecting another piece.";
+"practice.clearPiece" = "Clear";
+"practice.choosePiece" = "Choose piece";
+"practice.noPieces" = "No pieces in your repertoire yet";
+
+/* Profile */
+"profile.repertoire" = "Repertoire";
+"profile.favoriteComposers" = "Favourite composers";
+"profile.openLibrary" = "Open library";
+"profile.repertoirePreview" = "Recently practiced";
+
+/* Settings additions */
+"settings.displayName" = "Display name";
+"settings.repertoirePieces" = "Repertoire pieces";
+"settings.favoriteComposers" = "Favourite composers";

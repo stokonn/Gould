@@ -16,6 +16,8 @@ final class AppAppearance: ObservableObject {
     @Published var cards: String { didSet { defaults.set(cards, forKey: Keys.cards) } }
     /// "" = follow system, otherwise "cs" / "en" (Android `PortablePreferences.locale`).
     @Published var localeOverride: String { didSet { defaults.set(localeOverride, forKey: Keys.locale) } }
+    /// Display name used by the Home greeting (Android `ProfileSettings.username`).
+    @Published var displayName: String { didSet { defaults.set(displayName, forKey: Keys.displayName) } }
 
     private let defaults = UserDefaults.standard
 
@@ -25,6 +27,7 @@ final class AppAppearance: ObservableObject {
         static let accent = "appearance.accent"
         static let cards = "appearance.cards"
         static let locale = "appearance.locale"
+        static let displayName = "profile.displayName"
     }
 
     static let themes = ["System", "Light", "Dark"]
@@ -41,6 +44,7 @@ final class AppAppearance: ObservableObject {
         cards = Self.cards.contains(d.string(forKey: Keys.cards) ?? "") ? (d.string(forKey: Keys.cards) ?? "") : "Soft"
         let locale = d.string(forKey: Keys.locale) ?? ""
         localeOverride = ["", "cs", "en"].contains(locale) ? locale : ""
+        displayName = (d.string(forKey: Keys.displayName) ?? "").prefix(60).description
     }
 
     private static func registerFonts() {
@@ -72,5 +76,6 @@ final class AppAppearance: ObservableObject {
         typography = "Editorial"
         accent = "Gold"
         cards = "Soft"
+        displayName = ""
     }
 }

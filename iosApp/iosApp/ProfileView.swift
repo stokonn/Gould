@@ -3,6 +3,9 @@ import ActivityDomain
 
 struct ProfileView: View {
     @EnvironmentObject private var store: ActivityStore
+    @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var catalogue: CatalogueStore
+    @EnvironmentObject private var router: AppRouter
     @Environment(\.journal) private var journal
     @State private var showCollection = false
 
@@ -21,6 +24,44 @@ struct ProfileView: View {
                         metric("\(store.allTimeMinutes)", tr("activity.totalMinutes"))
                         metric("\(store.dailyStreak())", tr("activity.dailyStreak"))
                     }
+                    HStack(spacing: JournalSpace.small) {
+                        metric("\(library.pieces.count)", tr("profile.repertoire"))
+                        metric("\(library.favorites.count)", tr("profile.favoriteComposers"))
+                        metric("\(store.weeklyStreak().currentStreak)", tr("activity.currentWeeklyStreak"))
+                    }
+                    Button(tr("profile.openLibrary")) { router.showLibrary() }
+                        .buttonStyle(.borderedProminent)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                    if !library.pieces.isEmpty {
+                        VStack(alignment: .leading, spacing: JournalSpace.small) {
+                            Text(tr("profile.repertoirePreview"))
+                                .journalFont(.titleMedium)
+                            ForEach(Array(library.sortedPieces(.recentlyPracticed,
+                                                               lastPracticed: store.lastPracticeByPiece()).prefix(3))) { piece in
+                                NavigationLink(value: LibraryRoute.piece(piece.id)) {
+                                    HStack {
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(piece.title)
+                                                .journalFont(.titleSmall)
+                                                .foregroundStyle(journal.onSurface)
+                                                .lineLimit(2)
+                                                .multilineTextAlignment(.leading)
+                                            Text(piece.composer)
+                                                .journalFont(.bodySmall)
+                                                .foregroundStyle(journal.onSurfaceVariant)
+                                        }
+                                        Spacer(minLength: 0)
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption)
+                                            .foregroundStyle(journal.onSurfaceVariant)
+                                    }
+                                    .frame(minHeight: 44)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .journalCard()
+                    }
                     Text(tr("profile.cosmeticNote"))
                         .journalFont(.bodyMedium)
                         .foregroundStyle(journal.onSurfaceVariant)
@@ -28,6 +69,9 @@ struct ProfileView: View {
                 .padding()
             }
             .navigationTitle(tr("tab.profile"))
+            .navigationDestination(for: LibraryRoute.self) { route in
+                LibraryDestinationView(route: route)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showCollection = true } label: {
@@ -38,6 +82,7 @@ struct ProfileView: View {
             }
             .sheet(isPresented: $showCollection) { CosmeticCollectionView() }
         }
+        .task { await catalogue.loadIfNeeded() }
     }
 
     private var profileCard: some View {
@@ -94,5 +139,9 @@ private func cosmeticName(_ cosmetic: ActivityCosmetic) -> String {
 }
 
 #Preview {
-    ProfileView().environmentObject(ActivityStore())
+    ProfileView()
+        .environmentObject(ActivityStore())
+        .environmentObject(LibraryStore(filename: UUID().uuidString + ".json"))
+        .environmentObject(CatalogueStore())
+        .environmentObject(AppRouter())
 }
