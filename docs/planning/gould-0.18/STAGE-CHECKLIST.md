@@ -394,6 +394,15 @@ cost and the two decisions left to the owner (bundle SQLite statistics; artwork 
   (no Swift toolchain), instrumentation execution, and on-device install/upgrade of the signed
   artifact by the owner.
 
+### Composition artwork — current counts (2026-12-08)
+
+The counts in this section date from 2026-12-04. The artwork manifest has since been expanded by
+the coverage workstream below; the current totals are **75 assets mapped to 76 canonical works**
+(coverage 76/82,890 = 0.0917%) as recorded in
+[COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) and
+[artwork-coverage-report.json](artwork-coverage-report.json). Everything else in this section
+(mapping rules, optimisation, tests, scaling, the emulator rendering gap) still applies.
+
 ### Composition artwork — verification gap (reported, not waived)
 
 The artwork manifest and assets are verified structurally (above), and the same `CompositionArtwork`
@@ -494,5 +503,76 @@ verification that followed.
 acceptance (agent device access is prohibited); a minutes-gated goal driven through the UI
 (new minutes goals only take effect the following Monday — covered by domain/repository tests
 and `ActivityRepositoryTest` instead).
+
+## Composition artwork coverage + catalogue quality audit — 2026-12-08 (Workstreams B & C)
+
+**Purpose.** (B) expand verified, work-specific composition artwork toward the 75%-of-valid-canonical-works
+target, without ever padding coverage with portraits, placeholders or unrelated art; (C) audit the
+canonical catalogue for duplicates/placeholders and apply only high-confidence safe cleanup.
+
+**Scope.** Catalogue source data (`build/curated-018/dataset.json`, bundled
+`musicbrainz-core-20261205/{catalogue.dbz,manifest.json}`), artwork assets + manifest, provenance
+docs, and their scripts (`fetch_composition_artwork.py`, `build_curated_bundle.py`,
+`audit_canonical_catalogue.py`, `check_curated_catalogue.py`, `verify-fast.sh`,
+`quality.yml`). No Compose/UI/theme, app-id, version or signing changes; personal `opus.db`,
+backups, repertoire/favorites/history/user compositions untouched.
+
+### Workstream C — catalogue quality audit and cleanup
+
+- [x] Structured audit script `scripts/audit_canonical_catalogue.py` producing
+  KEEP/MERGE/EXCLUDE decisions with evidence and High/Medium/Low confidence; report at
+  `docs/planning/gould-0.18/catalogue-quality-audit.json`.
+- [x] High-confidence exclusions applied only: **6 MusicBrainz placeholder works** excluded
+  (`scripts/catalogue-exclusions.json`); bundle rebuilt offline from the cached snapshot
+  (`--snapshot 20261205-012900 --retrieved-at 2026-12-05T01:29:00Z`) and re-pinned
+  (`curated-catalogue-pin.json`). Entities 82,996 → **82,890 canonical works** (bundle 82,890).
+- [x] Medium/low candidates **not** auto-applied: 22 medium + 13 low kept for review; 2 MERGE
+  groups kept as review items; the Bartók *Allegro barbaro* pair kept as legitimate duplicates;
+  the 444 "catch-all for arrangements" works never excluded.
+- [x] `audit_canonical_catalogue.py --check` gate added to `scripts/verify-fast.sh` and
+  `.github/workflows/quality.yml`.
+
+### Workstream B — composition artwork coverage
+
+- [x] `fetch_composition_artwork.py` extended: live PD verification through the Commons
+  `extmetadata`, portrait guards, required provenance fields (work id, asset, source URL, title,
+  creator, licence, attribution, SHA-256, notes), coverage reporting, `--add` flow, and
+  backfill of the missing provenance fields on the legacy entries.
+- [x] **58 new verified assets** added across six hand-reviewed search passes (~400 candidate
+  files listed): manifest now **75 assets / 76 canonical works**, `--report` → `ok: true`,
+  0 problems. Every accepted image is a public-domain document of the *exact* work (first-edition
+  title page/cover, autograph manuscript, or score page); every candidate was checked by hand
+  against its Commons file page, and `--add` re-verifies licence, author and portrait guards live
+  before download. WebP (quality 72, ≤1024 px, metadata stripped); no verified asset downgraded;
+  the legacy manifest entries were backfilled with their missing provenance fields.
+- [x] Coverage **18/82,890 = 0.0217% → 76/82,890 = 0.0917%**. The 75% target (62,168 works) is
+  **not attainable**: the catalogue is dominated by still-in-copyright twentieth-century works and
+  Commons holds no work-specific image for most pieces. Gap reported honestly (62,092 works) in
+  [artwork-coverage-report.json](artwork-coverage-report.json); no coverage was faked.
+- [x] Full provenance chain re-verified end-to-end: **76/76 shipped assets match a fresh
+  download + re-encode of their recorded Commons file, 0 failed**.
+- [x] Regression tests added: `scripts/test_audit_canonical_catalogue.py` +
+  `scripts/test_composition_artwork.py` — **25 tests, all pass**, wired into `quality.yml`;
+  `verify-fast.sh` detail string now includes `canonical-audit`.
+- [x] Docs: [COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) rewritten with
+  all 75 asset rows (stale 96,424-work baseline corrected to 82,890) and the selection/rejection
+  rules; this checklist and the coverage report updated.
+
+**Verification (executed 2026-12-08).**
+
+- `scripts/verify-fast.sh` — **FAST PASS 23 s**, audit line written to
+  `docs/planning/gould-0.18/verification-audit.jsonl`, `@99ca9f0-dirty` (all changes uncommitted,
+  as required).
+- `audit_canonical_catalogue.py --check` — PASS: 0 high / 22 medium / 13 low candidates.
+- `fetch_composition_artwork.py --report` — `ok: true`, 0 problems, 76 works / 75 assets,
+  coverage 0.0917%.
+- Provenance chain script — **76 verified / 0 failed**.
+- Python regression tests — **25/25 pass**.
+
+**Not executed.** Instrumentation/emulator rendering of the new scans (no working Android target
+on this host — see the verification gap above; the owner's device check remains the visual
+acceptance step), physical-device acceptance (prohibited for agents), iOS build. **No commit,
+push, merge, tag or publish was performed** — all changes remain uncommitted in the worktree
+branch `gould-0.18/composition-artwork-catalogue-cleanup`.
 
 created by stokonn with love <3
