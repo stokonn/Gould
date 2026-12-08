@@ -1,6 +1,18 @@
 {
  "assetVersion": 1,
  "works": {
+  "06213b1a-2f3b-3414-8249-76851159f4d9": {
+   "asset": "artwork/06213b1a-2f3b-3414-8249-76851159f4d9.webp",
+   "author": "Frédéric Chopin",
+   "bytes": 62564,
+   "credit": "Bolero in A minor, op. 19 — Chopin, first German edition title page (Leipzig: Peters, 1834)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "d6d706249c31f446ee5cbfdc2c79aa47e56647b1aa3346a5dbaabd8e0af9d379",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_%E2%80%93_Bolero_Op._19_%28First_German_Edition%2C_Title_Page%29.png",
+   "width": 854
+  },
   "11e7e520-f430-306c-90b8-183cbf3cc761": {
    "asset": "artwork/11e7e520-f430-306c-90b8-183cbf3cc761.webp",
    "author": "Ludwig van Beethoven",
@@ -12,6 +24,18 @@
    "sha256": "6905df91bd8ea2d49563f28b5ef760046c1cbcbb8a59bc51bca3dd44aaa537fa",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_Piano_Sonata_14_-_title_page_1802.jpg",
    "width": 1024
+  },
+  "1cc7ad76-726a-35af-921e-301d673cf0e8": {
+   "asset": "artwork/1cc7ad76-726a-35af-921e-301d673cf0e8.webp",
+   "author": "Wolfgang Amadeus Mozart",
+   "bytes": 38738,
+   "credit": "Piano Concerto no. 26 in D major, K. 537 'Coronation' — Mozart, first edition title page (Offenbach: Johann André, 1794)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "2f3bd968e9f89f8b607e1751ef1f80dba6288ec809ab021ada54719e331e90c3",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mozart_-_Piano_Concerto_No._26_K._537_-_title_page_of_the_first_edition,_Bibliotheca_Mozartiana.jpg",
+   "width": 800
   },
   "1e14127f-0686-3b29-b56f-501044d019b3": {
    "asset": "artwork/1e14127f-0686-3b29-b56f-501044d019b3.webp",
@@ -25,6 +49,18 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nocturne_in_E_flat_major,_Op._9,_No._2_-_first_bars.png",
    "width": 1024
   },
+  "43ad4521-d89a-3eb0-b474-ece7a28dd242": {
+   "asset": "artwork/43ad4521-d89a-3eb0-b474-ece7a28dd242.webp",
+   "author": "Frédéric Chopin",
+   "bytes": 53792,
+   "credit": "Ballade no. 4 in F minor, op. 52 — Chopin, autograph manuscript, first page (1842)",
+   "height": 773,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "27d64be88e7c1082c6aebba930935a304d974e26771e6cb553dd2638c70ba727",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballade-Op-52-No-4-Chopin.jpeg",
+   "width": 1024
+  },
   "44933da0-ec90-3545-9b1b-7cb7812889bf": {
    "asset": "artwork/44933da0-ec90-3545-9b1b-7cb7812889bf.webp",
    "author": "Johann Sebastian Bach",
@@ -36,6 +72,54 @@
    "sha256": "0fef11d8b3eeb36f576c8e7e3e68272aa91b643e09b8337dfb9cb856e407489e",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bach-wtc1-prelude1-ms.jpg",
    "width": 648
+  },
+  "4ecb3381-bc65-3892-860e-ba240239f18e": {
+   "asset": "artwork/4ecb3381-bc65-3892-860e-ba240239f18e.webp",
+   "author": "Claude Debussy",
+   "bytes": 74550,
+   "credit": "Images, Livre 2: Cloches à travers les feuilles — Debussy, autograph manuscript, first page (1907)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "5af66207375b14bc377eb81fff47e1368a73e0f153be0f620f51c243592e0ee3",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cloches_%C3%A0_travers_les_feuilles_de_Debussy.jpg",
+   "width": 754
+  },
+  "5c5a1180-3d87-4ad7-be49-9a7f1efc527c": {
+   "asset": "artwork/5c5a1180-3d87-4ad7-be49-9a7f1efc527c.webp",
+   "author": "Robert Schumann",
+   "bytes": 148252,
+   "credit": "Waldszenen, op. 82 — Schumann, first edition cover (Leipzig: Bartholf Senff, 1851)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "0bb4e1b26691c04d3ef0d85bf835e3bd6c4e4a0c44b5f2a9abb4827b6a837971",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schumann,_Waldscenen,_First_edition.png",
+   "width": 845
+  },
+  "806d7cad-4c1e-3605-b3e6-82068c5bb033": {
+   "asset": "artwork/806d7cad-4c1e-3605-b3e6-82068c5bb033.webp",
+   "author": "Frédéric Chopin",
+   "bytes": 41428,
+   "credit": "Tarantelle in A-flat major, op. 43 — Chopin, first French edition, opening page (1841)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "d4c612904e0514c5f06fb04b72170ad73e2e9788c421737238cd31772f4ca6bd",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_%E2%80%93_Tarantelle_Op._43_%28First_French_Edition%29.jpg",
+   "width": 791
+  },
+  "820e42e0-a3ea-4d23-981b-16e20ccd87e9": {
+   "asset": "artwork/820e42e0-a3ea-4d23-981b-16e20ccd87e9.webp",
+   "author": "Sergei Rachmaninoff",
+   "bytes": 64506,
+   "credit": "10 Preludes, op. 23 — Rachmaninoff, first edition cover (Moscow: A. Gutheil, 1904)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "7c31d7ae6e8601d8aff258305e8d758e2b6909d77ea2dc6dbe38045c2d5700fb",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rachmaninoff,_Preludes_Op_23,_First_edition.png",
+   "width": 761
   },
   "8d331505-4d88-39ae-81c7-bec5da77af96": {
    "asset": "artwork/199790bc-a069-36ea-ace3-400dff7a2fc1.webp",
@@ -61,6 +145,18 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_WoO_59_Erstausgabe.png",
    "width": 572
   },
+  "b1fc68bd-e444-40d7-b019-5623cce498dd": {
+   "asset": "artwork/b1fc68bd-e444-40d7-b019-5623cce498dd.webp",
+   "author": "Sergei Rachmaninoff",
+   "bytes": 118550,
+   "credit": "13 Preludes, op. 32 — Rachmaninoff, first edition cover (Edition A. Gutheil, 1911)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "196ce1ceb86c10cffed00c77b4168e6e588ec47760b9fca7d0dd68fd6fc3ec5e",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rachmaninoff,_Preludes_Op_32,_First_edition.png",
+   "width": 737
+  },
   "c62b3c0e-fa80-3755-a675-ffd555cbd546": {
    "asset": "artwork/014afbad-24bf-4607-931b-8330587b7bfe.webp",
    "author": "Erik Satie",
@@ -84,6 +180,42 @@
    "sha256": "6905df91bd8ea2d49563f28b5ef760046c1cbcbb8a59bc51bca3dd44aaa537fa",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_Piano_Sonata_14_-_title_page_1802.jpg",
    "width": 1024
+  },
+  "db6b904f-b5ee-4e3c-a172-5aab4aa526e0": {
+   "asset": "artwork/db6b904f-b5ee-4e3c-a172-5aab4aa526e0.webp",
+   "author": "Claude Debussy",
+   "bytes": 59134,
+   "credit": "Petite Suite, L. 65: I. En bateau — Debussy, autograph manuscript for piano four hands (1888–89)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "693203ee725a2ba4c5c88a8e12f3497bd547c10b42c2103db1c57b700c53c9f7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petite_suite_de_Debussy_(1).jpg",
+   "width": 773
+  },
+  "edb74458-f902-4c9a-82f0-a808aa5cf0f1": {
+   "asset": "artwork/edb74458-f902-4c9a-82f0-a808aa5cf0f1.webp",
+   "author": "Frédéric Chopin",
+   "bytes": 25782,
+   "credit": "Allegro de concert in A major, op. 46 — Chopin, first French edition title page (Paris: Schlesinger, 1841)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "6a04604ef5bcb7005b5e0342d9246a1b30815e79f800b65300589b4346f66d00",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_%E2%80%93_Allegro_de_Concert_Op._46_%28First_French_Edition%2C_Title_Page%29.png",
+   "width": 784
+  },
+  "f37059d7-7725-4a49-9c11-39354eac6d81": {
+   "asset": "artwork/f37059d7-7725-4a49-9c11-39354eac6d81.webp",
+   "author": "Frédéric Chopin",
+   "bytes": 28960,
+   "credit": "Sonata for Piano no. 1 in C minor, op. 4 — Chopin, first edition title page (Vienna: Haslinger, 1851)",
+   "height": 1024,
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "sha256": "2034dac3d4ce5295f7c079db530ee8355e4b158d9d4ae2a9f18e2df1f3372777",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_%E2%80%93_Sonata_Op._4_%28First_Edition%2C_Title_Page%29.jpg",
+   "width": 791
   }
  }
 }

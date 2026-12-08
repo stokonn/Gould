@@ -209,30 +209,48 @@ class ActivityRepositoryTest {
         repo.changeGoals(1, 30, day("2026-11-16"), zone)
         val perfectMonday = day("2026-11-23")
         addPerfectWeek(db, perfectMonday, "one-perfect-week")
-        repo.refresh(perfectMonday, zone, now=2)
-        assertTrue("The active week is not yet eligible", db.activityDao().grants().isEmpty())
-        assertNull(repo.pendingReward.first())
-        assertNull(repo.claimedReward.first())
-
-        repo.refresh(day("2026-11-30"), zone, now=3)
+        // Immediate unlock: meeting the goal inside the open week grants at once, not next Monday.
+        // "Today" is the Wednesday that the fixture's three sessions reach: future-dated manual
+        // entries are never counted, so refreshing on the Monday would only see one 20-minute day.
+        val goalMetToday = day("2026-11-25")
+        repo.refresh(goalMetToday, zone, now=2)
         val grant=db.activityDao().grants().single()
         assertEquals("COSMETIC",grant.result)
         assertEquals("2026-11-23", grant.weekMonday)
         assertTrue(db.activityDao().allOwnedCosmetics().isEmpty())
         assertEquals(grant.cosmeticId, repo.pendingReward.first()?.cosmeticId)
-        repo.refresh(day("2026-11-30"),zone,now=4)
+        repo.refresh(goalMetToday,zone,now=3)
         assertEquals(1,db.activityDao().grants().size)
         assertFalse(db.activityDao().owns(checkNotNull(grant.cosmeticId)))
-        assertTrue(repo.claimReward(grant.weekMonday, now=5))
+        assertTrue(repo.claimReward(grant.weekMonday, now=4))
         assertTrue(db.activityDao().owns(checkNotNull(grant.cosmeticId)))
         assertNull(repo.pendingReward.first())
         assertEquals(grant.weekMonday, repo.claimedReward.first()?.weekMonday)
-        assertFalse(repo.claimReward(grant.weekMonday, now=6))
-        assertEquals(5L, db.activityDao().grant(grant.weekMonday)?.acknowledgedAt)
+        assertFalse(repo.claimReward(grant.weekMonday, now=5))
+        assertEquals(4L, db.activityDao().grant(grant.weekMonday)?.acknowledgedAt)
+        // Advancing into the next week neither re-grants nor revokes ownership.
+        repo.refresh(day("2026-11-30"),zone,now=6)
+        assertEquals(1,db.activityDao().grants().size)
         db.activityDao().deleteManualEntry("one-perfect-week-0")
         repo.refresh(day("2026-11-30"),zone,now=7)
         assertEquals(1,db.activityDao().allOwnedCosmetics().size)
         assertEquals(grant.cosmeticId,db.activityDao().allOwnedCosmetics().single().cosmeticId)
+    } }
+
+    @Test fun upcomingRewardPreviewMatchesTheCosmeticLaterGranted() = runBlocking { withRepository { db, repo ->
+        repo.refresh(day("2026-11-16"), zone, now=1)
+        repo.changeGoals(2, null, day("2026-11-16"), zone)
+        val monday = "2026-11-23"
+        repo.refresh(day(monday), zone, now=2)
+        // Nothing granted before the goal is met, but the preview is already concrete.
+        assertTrue(db.activityDao().grants().isEmpty())
+        val preview = requireNotNull(repo.upcomingReward(monday))
+        addPerfectWeek(db, day(monday), "preview-grant")
+        // Refresh on the day the fixture's sessions reach; future-dated entries never count.
+        repo.refresh(day("2026-11-25"), zone, now=3)
+        assertEquals(preview.id, db.activityDao().grants().single().cosmeticId)
+        // Once granted, the week has no future reward to preview.
+        assertNull(repo.upcomingReward(monday))
     } }
 
     @Test fun fourCompletedPerfectWeeksRecoverRewardsExactlyOnceAcrossDatabaseReload() = runBlocking {

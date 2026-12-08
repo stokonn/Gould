@@ -38,3 +38,9 @@ fun learningProgress(status: LearningStatus): Float = when (status) {
     LearningStatus.POLISHING -> .67f
     LearningStatus.READY -> 1f
 }
+
+/**
+ * 1-based stage number among the four learning stages, used for the "Stage 2 of 4 · Polishing"
+ * label. Derived from the enum order so a future stage cannot silently desynchronize the UI.
+ */
+fun learningStage(status: LearningStatus): Int = LearningStatus.entries.indexOf(status) + 1

@@ -1,7 +1,9 @@
 package com.opus.piano.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.*
@@ -35,14 +37,80 @@ import androidx.compose.ui.unit.dp
 }
 
 /** One button system across all destinations, including dialogs and secondary pages. */
-@Composable internal fun JournalPrimaryButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=ButtonDefaults.buttonColors(),contentPadding:PaddingValues=ButtonDefaults.ContentPadding,content:@Composable RowScope.()->Unit) {
+/** Primary actions always use the semantic action accent, never the editorial accent. */
+@Composable internal fun JournalPrimaryButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=defaultActionButtonColors(),contentPadding:PaddingValues=ButtonDefaults.ContentPadding,content:@Composable RowScope.()->Unit) {
     Button(onClick,modifier.heightIn(min=48.dp),enabled,shape=androidx.compose.foundation.shape.RoundedCornerShape(14.dp),colors=colors,contentPadding=contentPadding,content=content)
+}
+@Composable internal fun defaultActionButtonColors(): ButtonColors {
+    val semantic = LocalJournalSemantics.current
+    return ButtonDefaults.buttonColors(containerColor = semantic.action, contentColor = semantic.onAction)
 }
 @Composable internal fun JournalSecondaryButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=ButtonDefaults.outlinedButtonColors(),contentPadding:PaddingValues=ButtonDefaults.ContentPadding,content:@Composable RowScope.()->Unit) {
     OutlinedButton(onClick,modifier.heightIn(min=48.dp),enabled,shape=androidx.compose.foundation.shape.RoundedCornerShape(14.dp),colors=colors,contentPadding=contentPadding,content=content)
 }
 @Composable internal fun JournalTextButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=ButtonDefaults.textButtonColors(),contentPadding:PaddingValues=ButtonDefaults.TextButtonContentPadding,content:@Composable RowScope.()->Unit) {
     TextButton(onClick,modifier.heightIn(min=48.dp),enabled,shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),colors=colors,contentPadding=contentPadding,content=content)
+}
+
+/**
+ * Very subtle five-line staff motif. Decorative only: it never encodes data, so it can sit behind
+ * a hero without changing the meaning of anything drawn on top.
+ */
+@Composable internal fun StaffLines(modifier: Modifier, color: androidx.compose.ui.graphics.Color, alpha: Float = 0.07f) {
+    Canvas(modifier) {
+        repeat(5) { index ->
+            val y = size.height * (index + 1) / 6f
+            drawLine(color.copy(alpha = alpha), androidx.compose.ui.geometry.Offset(0f, y),
+                androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = 1.dp.toPx())
+        }
+    }
+}
+
+/**
+ * The one dominant card of a screen: more padding, a semantic accent edge and the staff motif.
+ * Everything else on the screen should be a plain [JournalCard] or a [JournalSubtleCard].
+ */
+@Composable internal fun JournalHeroCard(
+    modifier: Modifier = Modifier,
+    accent: androidx.compose.ui.graphics.Color = LocalJournalSemantics.current.action,
+    padding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 20.dp),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, accent.copy(alpha = .35f)), tonalElevation = 0.dp) {
+        Box {
+            StaffLines(Modifier.matchParentSize(), accent)
+            Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        }
+    }
+}
+
+/** Supporting card: no border, a quieter container, so secondary information recedes. */
+@Composable internal fun JournalSubtleCard(
+    modifier: Modifier = Modifier,
+    padding: PaddingValues = PaddingValues(14.dp),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp) {
+        Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+    }
+}
+
+/** Calm numerals: sans family, tabular figures, no decorative serif inside cards. */
+@Composable internal fun JournalNumberText(
+    value: String,
+    modifier: Modifier = Modifier,
+    style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.titleLarge,
+    color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface,
+    textAlign: androidx.compose.ui.text.style.TextAlign? = null,
+    maxLines: Int = 1,
+) {
+    Text(value, modifier, style = style.copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily,
+        fontFeatureSettings = "tnum", fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
+        color = color, maxLines = maxLines, textAlign = textAlign ?: androidx.compose.ui.text.style.TextAlign.Start,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
 }
 
 /** The reference panel treatment, derived entirely from active theme/card preferences. */

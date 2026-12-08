@@ -8,6 +8,7 @@ import com.opus.piano.activity.domain.WeeklyGoal
 import com.opus.piano.data.ActivityRewardGrant
 import com.opus.piano.data.ActivitySnapshot
 import com.opus.piano.ui.ActivityUiState
+import com.opus.piano.ui.rewardWeekKey
 import com.opus.piano.ui.WeeklyCosmeticRewardState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -24,6 +25,20 @@ class WeeklyCosmeticRewardStateTest {
     private val monday = LocalDate.parse("2026-11-09")
     private val wednesday = monday.plusDays(2)
     private val grant = ActivityRewardGrant(monday.toString(), "cosmetic.test", "COSMETIC", 10L)
+
+    /**
+     * Regression: the Activity screen previewed "Golden Treble" for a week whose grant was
+     * "Rose Lines". Week.monday is an epoch day, so the raw value was used as the seed instead of
+     * the ISO Monday that grants are keyed by — the preview named a cosmetic it could never grant.
+     */
+    @Test fun rewardWeekKeyMatchesTheMondayGrantsAreKeyedBy() {
+        assertEquals("2026-11-09", rewardWeekKey(monday.toEpochDay()))
+        assertEquals(
+            com.opus.piano.activity.domain.ActivityRewards.select(monday.toString(), com.opus.piano.activity.domain.ActivityCosmetics.all)?.id,
+            com.opus.piano.activity.domain.ActivityRewards.select(rewardWeekKey(monday.toEpochDay()), com.opus.piano.activity.domain.ActivityCosmetics.all)?.id,
+        )
+        assertTrue(rewardWeekKey(monday.toEpochDay()) != monday.toEpochDay().toString())
+    }
 
     private fun snapshot(weekMonday: LocalDate = monday, beta: Boolean = false) = ActivitySnapshot(
         firstUseDay = weekMonday,

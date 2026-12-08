@@ -140,13 +140,17 @@ import com.opus.piano.service.SmartPracticeService
         }
         JournalCard {
             Column(Modifier.fillMaxWidth().padding(vertical=16.dp),horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        // The composition being practised is the card's context; the timer below is the action.
+        val activePart=timer.parts.getOrNull(timer.active)
+        Text(L.s(R.string.studio_selected_composition),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         JournalTextButton(onClick={sessionName=timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) };renameSession=true}) {
-            Text(timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) },style=MaterialTheme.typography.headlineMedium)
+            Text(activePart?.displayTitle?.takeIf{it.isNotBlank()} ?: timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) },style=MaterialTheme.typography.headlineMedium)
             Icon(Icons.Outlined.ExpandMore,L.s(R.string.studio_rename_session))
         }
+        if(activePart?.pieceId==null) Text(L.s(R.string.studio_free_practice_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text(duration(timer.elapsed),style=MaterialTheme.typography.displayLarge,fontFamily=MaterialTheme.typography.bodyLarge.fontFamily)
-        Text(L.s(R.string.msg_credited_practice_elapsed_duration_timer_wal_0c94, (duration(timer.wallElapsed))),style=MaterialTheme.typography.bodyMedium)
-        if(timer.mode!="Manual") Text(L.s(R.string.msg_detected_active_duration_timer_detectedactiv_764f, (duration(timer.detectedActive))))
+        // One secondary metric at most: wall-elapsed duplicated the timer and is gone.
+        if(timer.mode!="Manual") Text(L.s(R.string.msg_detected_active_duration_timer_detectedactiv_764f, (duration(timer.detectedActive))),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         ActivityIndicator(if(smart && issue.isNotEmpty()) issue else if(timer.running && timer.smart && timer.status!="Automatically paused") timer.signal else timer.status,timer.running && timer.smart,motion)
         if (recordingState.phase == com.opus.piano.audio.RecordingController.Phase.Recording) {
             val recordingInk=MaterialTheme.colorScheme.error
@@ -167,10 +171,15 @@ import com.opus.piano.service.SmartPracticeService
         }
             }
         }
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=androidx.compose.ui.Alignment.Top) {
+            // Every tool is labelled; an icon alone cannot explain what opens.
             @Composable fun Tool(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, selected: Boolean, click: () -> Unit) {
-                IconButton(onClick=click,modifier=Modifier.size(56.dp).semantics { contentDescription=label; this.selected=selected }) {
-                    Icon(icon,label,tint=if(selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally,modifier=Modifier.widthIn(min=72.dp)) {
+                    IconButton(onClick=click,modifier=Modifier.size(56.dp).semantics { contentDescription=label; this.selected=selected }) {
+                        Icon(icon,null,tint=if(selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center,
+                        color=if(selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Tool(Icons.Outlined.MusicNote,L.s(R.string.studio_metronome),metronomeExpanded) { metronomeExpanded=!metronomeExpanded }
@@ -241,12 +250,18 @@ import com.opus.piano.service.SmartPracticeService
     val muted=MaterialTheme.colorScheme.onSurfaceVariant
     val playing=active && status=="Playing detected"
     val level by androidx.compose.animation.core.animateFloatAsState(if(playing) 1f else 0f,androidx.compose.animation.core.tween(if(motion) 180 else 0),label="Detection state")
-    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-        repeat(5) { index -> androidx.compose.foundation.Canvas(Modifier.width(4.dp).height(28.dp)) {
-            val h=(.2f+level*(if(index==2) .8f else .5f))*size.height
-            drawRoundRect(color=if(active) ink else muted,topLeft=androidx.compose.ui.geometry.Offset(0f,(size.height-h)/2),size=androidx.compose.ui.geometry.Size(size.width,h),cornerRadius=androidx.compose.ui.geometry.CornerRadius(4f))
-        } }
-        Text(L.fixed(statusLabel(status)),Modifier.padding(start=8.dp),style=MaterialTheme.typography.bodyMedium)
+    // A single dot plus a plain-language label replaces five decorative equaliser bars.
+    val dot=when {
+        !active -> muted
+        status=="Playing detected" -> LocalJournalSemantics.current.success
+        status=="Automatically paused" -> LocalJournalSemantics.current.streak
+        else -> ink
+    }
+    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.Canvas(Modifier.size(10.dp)) {
+            drawCircle(color=dot.copy(alpha=.35f+.65f*level))
+        }
+        Text(L.fixed(statusLabel(status)),style=MaterialTheme.typography.bodyMedium,color=if(active) MaterialTheme.colorScheme.onSurface else muted)
     }
 }
 internal fun statusLabel(status:String)=when(status) { "PermissionDenied"->"Microphone permission denied";"Unavailable"->"Microphone unavailable";"DetectionError"->"Detection error";"Automatically paused"->"Silence · automatically paused";else->status }

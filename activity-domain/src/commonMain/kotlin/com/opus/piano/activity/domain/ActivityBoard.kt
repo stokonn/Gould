@@ -1,5 +1,26 @@
 package com.opus.piano.activity.domain
 
+/**
+ * Practice intensity of one calendar day, derived only from recorded minutes.
+ *
+ * Levels are relative to the busiest day in the displayed period, so a quiet year still shows
+ * meaningful contrast instead of a single flat colour. A day that has recorded activity but
+ * rounds down to zero whole minutes is never shown as "no activity".
+ */
+enum class Intensity { NONE, LOW, MEDIUM, HIGH }
+
+fun intensityLevel(minutes: Long, peakMinutes: Long, workouts: Int): Intensity {
+    if (minutes <= 0L && workouts <= 0) return Intensity.NONE
+    val peak = peakMinutes.coerceAtLeast(1L)
+    if (minutes <= 0L) return Intensity.LOW
+    val share = minutes.toDouble() / peak.toDouble()
+    return when {
+        share <= 0.25 -> Intensity.LOW
+        share <= 0.60 -> Intensity.MEDIUM
+        else -> Intensity.HIGH
+    }
+}
+
 /** One cell of the year board: a real calendar date rendered as a single grid slot.
  *  [inYear] marks cells belonging to other years (kept for continuous weekday
  *  alignment, rendered without content), [future] marks dates after [today]. */

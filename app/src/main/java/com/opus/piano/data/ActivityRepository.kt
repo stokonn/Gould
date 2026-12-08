@@ -174,6 +174,24 @@ class ActivityRepository(
         result
     }
 
+    /**
+     * The cosmetic the current (or given) week will grant once its goal is reached, or null when
+     * the week already carries a grant or the collection is complete.
+     *
+     * This is a preview only: it mirrors [grantReward]'s reserved set and deterministic
+     * [ActivityRewards.select] call so the locked card can name the real reward. Nothing is
+     * persisted here, and a preview never creates a grant.
+     */
+    suspend fun upcomingReward(weekMonday: String): ActivityCosmetic? = withContext(Dispatchers.IO) {
+        val dao = db.activityDao()
+        if (dao.grant(weekMonday) != null) return@withContext null
+        val reserved = buildSet {
+            dao.allOwnedCosmetics().forEach { add(it.cosmeticId) }
+            dao.grants().mapNotNullTo(this) { it.cosmeticId }
+        }
+        ActivityRewards.select(weekMonday, ActivityCosmetics.all.filterNot { it.id in reserved })
+    }
+
     suspend fun changeLoadout(category: String, cosmeticId: String?) {
         require(category in setOf("AVATAR", "FRAME", "BACKGROUND", "HEATMAP", "GRAPH"))
         if (cosmeticId == null) db.activityDao().clearLoadout(category)
@@ -211,12 +229,11 @@ class ActivityRepository(
             val beta = record?.beta ?: (monday == monday(firstUse) && firstUse.dayOfWeek != DayOfWeek.MONDAY)
             val week = Week(monday.toEpochDay(), record?.zoneId ?: "UTC", beta)
             val goal = activeGoal(goals, week.monday)
-            // Cosmetics follow weekly goals independently of Streak eligibility.
-            // A fulfilled active Beta Week can grant immediately; regular weeks
-            // still grant only after closing. Streak evaluation separately
-            // treats Beta as neutral in weekSuccess/evaluateHistory.
-            val closedWeek = monday < currentMonday
-            if (ActivityRewards.eligible(closedWeek, week.beta, week, goal, workouts)) grantReward(monday, now)
+            // Cosmetics unlock as soon as their week's goal is met, including the still-open
+            // current week, so the final qualifying practice event makes the reward claimable
+            // without waiting for Monday. Streak evaluation still treats Beta as neutral in
+            // weekSuccess/evaluateHistory; reward timing no longer depends on either.
+            if (ActivityRewards.goalReached(week, goal, workouts)) grantReward(monday, now)
             monday = monday.plusWeeks(1)
         }
     }

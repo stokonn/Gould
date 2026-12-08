@@ -125,3 +125,24 @@ FAST PASS, `:app:testDebugUnitTest` re-run 413 tests / 0 failures, `:app:lintDeb
 BUILD SUCCESSFUL (63 warnings, 0 errors), `check_curated_catalogue.py` and
 `check_curated_composers.py` PASS, CI `host-quality` and `Build iOS app (unsigned)` green.
 No tag or GitHub release was published.
+
+## UX redesign QA build (2026-12-08)
+
+Rebuilt after the owner-approved 0.18 UX fixes and the five defects found in visual QA
+(`VISUAL-QA.md`, screenshots in `visual-qa-final/`).
+
+- `build/release-artifacts/Gould-0.18.0-release.apk` (copy of
+  `app/build/outputs/apk/release/app-release.apk`), 50,829,286 bytes
+- SHA-256 `eb8678e9cf99373d51d0ea2e19777f55612126192a8de7cd44da2f7b2c884a05`
+- `com.opus.piano`, `versionName 0.18.0`, `versionCode 18`, `minSdk 30`, `targetSdk 37`
+- Not debuggable; R8 shrink enabled with `app/build/outputs/mapping/release/mapping.txt`
+- V2 signing verified, certificate SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`
+  (the trusted identity), produced by `docs/releases/goldberg-0.11-stable-signing.init.gradle`
+  with `-PgoldbergStable=true`
+- Installed and launched on the disposable API 36 emulator; an in-place `-r` reinstall kept
+  `firstInstallTime` and all rows intact
+
+Executed checks for this build: `verify-fast.sh` FAST PASS, `verify-integration.sh`
+INTEGRATION PASS, 414 app JVM tests, 63 domain tests, lint 0 errors / 65 warnings, 21 affected
+instrumentation tests on the emulator, localization and UI-literal gates. The 38 remaining
+connected-suite failures are pre-existing on `HEAD` (see the stage checklist).

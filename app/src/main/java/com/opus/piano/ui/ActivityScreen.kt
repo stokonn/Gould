@@ -60,6 +60,7 @@ import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun ActivityScreen(model: ActivityViewModel, customize: () -> Unit) {
     val state by model.state.collectAsStateWithLifecycle()
     val today by produceState(LocalDate.now(java.time.ZoneId.systemDefault())) {
@@ -105,26 +106,43 @@ import java.util.Locale
                 Text(L.s(R.string.activity_sessions_goal), style = MaterialTheme.typography.titleLarge)
                 summary?.let { summary ->
                     val minutesTarget = summary.goal.minutes
-                    Text(L.s(R.string.activity_goal_minimum), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val remainingSessions = (summary.goal.sessions - summary.totals.sessions).coerceAtLeast(0)
+                    val remainingMinutes = minutesTarget?.let { (it - summary.totals.minutes).coerceAtLeast(0) }
+                    val met = goalMet(summary.totals, summary.goal)
+                    // One authoritative explanation of what "complete" means, matching goalMet().
+                    Text(L.s(if (minutesTarget == null) R.string.activity_goal_rule_sessions else R.string.activity_goal_rule_both),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(L.quantityFormat(R.plurals.activity_sessions_progress, summary.goal.sessions, summary.totals.sessions, summary.goal.sessions), style = MaterialTheme.typography.titleMedium)
-                    LinearProgressIndicator(progress = { (summary.totals.sessions.toFloat() / summary.goal.sessions).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(), color = graphAccent ?: MaterialTheme.colorScheme.primary)
+                    LinearProgressIndicator(progress = { (summary.totals.sessions.toFloat() / summary.goal.sessions).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(),
+                        color = if (met) LocalJournalSemantics.current.success else graphAccent ?: MaterialTheme.colorScheme.primary)
                     Text(if (minutesTarget == null) L.quantity(R.plurals.minutes_count, summary.totals.minutes) else L.quantityFormat(R.plurals.activity_minutes_progress, minutesTarget, summary.totals.minutes, minutesTarget), style = MaterialTheme.typography.titleMedium)
-                    minutesTarget?.let { target -> LinearProgressIndicator(progress = { (summary.totals.minutes.toFloat() / target).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(), color = graphAccent ?: MaterialTheme.colorScheme.secondary) }
-                    if (goalMet(summary.totals, summary.goal)) Text(L.s(R.string.activity_goal_met), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                    else Text(L.quantityFormat(R.plurals.activity_goal_waiting, summary.goal.sessions, summary.goal.sessions), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    minutesTarget?.let { target -> LinearProgressIndicator(progress = { (summary.totals.minutes.toFloat() / target).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(),
+                        color = if (met) LocalJournalSemantics.current.success else graphAccent ?: MaterialTheme.colorScheme.secondary) }
+                    if (met) Text(L.s(R.string.activity_goal_met), style = MaterialTheme.typography.labelMedium, color = LocalJournalSemantics.current.success)
+                    else {
+                        if (remainingSessions > 0) Text(L.quantity(R.plurals.activity_goal_waiting, remainingSessions),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (remainingMinutes != null && remainingMinutes > 0) Text(L.quantity(R.plurals.activity_minutes_waiting, remainingMinutes),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
                 when (val reward = rewardUiState) {
                     WeeklyCosmeticRewardState.Loading -> Unit
                     WeeklyCosmeticRewardState.Locked -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(Icons.Outlined.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        // Name the actual next reward so a locked week is never an anonymous lock icon.
+                        val upcoming = state.upcomingReward
+                        if (upcoming != null) CosmeticPreview(upcoming, Modifier.size(44.dp))
+                        else Icon(Icons.Outlined.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(L.s(R.string.activity_reward_locked), style = MaterialTheme.typography.titleSmall)
+                            if (upcoming != null) Text(cosmeticName(upcoming), style = MaterialTheme.typography.bodyMedium)
                             Text(L.s(R.string.activity_reward_locked_description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                        if (upcoming != null) Text(rarityLabel(upcoming.rarity), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
                     is WeeklyCosmeticRewardState.Claim -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(L.s(R.string.activity_reward_available), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                            Text(L.s(R.string.activity_reward_available), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.action)
                             Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { cosmetic ->
                                 Text(cosmeticName(cosmetic), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -137,9 +155,9 @@ import java.util.Locale
                         }
                     }
                     is WeeklyCosmeticRewardState.Claimed -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(Icons.Outlined.CheckCircle, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
+                        Icon(Icons.Outlined.CheckCircle, null, tint = LocalJournalSemantics.current.success, modifier = Modifier.size(32.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(L.s(R.string.activity_reward_claimed), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                            Text(L.s(R.string.activity_reward_claimed), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.success)
                             reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Text(cosmeticName(it), style = MaterialTheme.typography.bodySmall) }
                             Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -161,6 +179,13 @@ import java.util.Locale
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (summary.week.beta) Text(L.s(R.string.activity_beta_week), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 WeekOverview(summary)
+                Text(L.s(R.string.activity_freezes_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // Day states belong to the current-week strip; the year heatmap now encodes minutes.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ActivityLegend(DayKind.TRAINING, L.s(R.string.activity_training))
+                    ActivityLegend(DayKind.DAY_OFF, L.s(R.string.activity_day_off))
+                    ActivityLegend(DayKind.MISS, L.s(R.string.activity_miss))
+                }
             }
 
             Panel {
@@ -171,10 +196,12 @@ import java.util.Locale
                 }
                 val heatmapAccent = state.loadout.firstOrNull { it.category == "HEATMAP" }?.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Color(it.color.toInt()) }
                 YearHeatmap(state.year, state.yearDays, today, heatmapAccent) { selectedDay = it }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    ActivityLegend(DayKind.TRAINING, L.s(R.string.activity_training))
-                    ActivityLegend(DayKind.DAY_OFF, L.s(R.string.activity_day_off))
-                    ActivityLegend(DayKind.MISS, L.s(R.string.activity_miss))
+                Text(L.s(R.string.activity_heatmap_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    IntensityLegend(com.opus.piano.activity.domain.Intensity.NONE, L.s(R.string.activity_intensity_none), heatmapAccent)
+                    IntensityLegend(com.opus.piano.activity.domain.Intensity.LOW, L.s(R.string.activity_intensity_low), heatmapAccent)
+                    IntensityLegend(com.opus.piano.activity.domain.Intensity.MEDIUM, L.s(R.string.activity_intensity_medium), heatmapAccent)
+                    IntensityLegend(com.opus.piano.activity.domain.Intensity.HIGH, L.s(R.string.activity_intensity_high), heatmapAccent)
                 }
             }
 
@@ -264,7 +291,8 @@ import java.util.Locale
             confirmButton = { JournalTextButton(onClick = { selectedDay = null }) { Text(L.s(R.string.activity_cancel)) } })
     }
     if (selectedStat >= 0) {
-        val summary = state.snapshot
+        // Same stale-week guard as the visible cards: never open a finished week's detail.
+        val summary = state.currentWeekSnapshot(today)
         if (summary != null) {
             val detail = listOf(
                 L.s(R.string.activity_total_workouts) to NumberFormatActivity.format(summary.allTimeWorkouts.toLong()),
@@ -300,16 +328,21 @@ import java.util.Locale
 
 @Composable private fun WeekOverview(summary: ActivitySnapshot) {
     val monday = LocalDate.ofEpochDay(summary.week.monday)
-    val today = LocalDate.now()
     val dayMap = summary.days.associateBy { it.epochDay }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         (0L..6L).forEach { offset ->
             val date = monday.plusDays(offset)
             val day = dayMap[date.toEpochDay()]
-            val color = day?.kind?.let(::activityColor) ?: MaterialTheme.colorScheme.surfaceVariant
+            val color = when (day?.kind) {
+                DayKind.TRAINING -> LocalJournalSemantics.current.successContainer
+                DayKind.DAY_OFF -> LocalJournalSemantics.current.streakContainer
+                DayKind.MISS -> MaterialTheme.colorScheme.errorContainer
+                null -> MaterialTheme.colorScheme.surfaceVariant
+            }
+            val ink = if (day != null) readableOn(color) else MaterialTheme.colorScheme.onSurfaceVariant
             Column(Modifier.weight(1f).semantics { contentDescription = "${date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", L.locale))}, ${day?.kind?.let(::kindLabel).orEmpty()}" }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(8.dp)).background(color), contentAlignment = Alignment.Center) {
-                    Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.labelMedium, color = if (day != null) Color.White else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.labelMedium, color = ink)
                 }
                 Text(date.format(DateTimeFormatter.ofPattern("EEEEE", L.locale)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -317,56 +350,73 @@ import java.util.Locale
     }
 }
 
+/**
+ * Year history as a minutes-intensity grid.
+ *
+ * Colour now answers "how much did I practise that day?" with four levels relative to the busiest
+ * day of the displayed year. Day state (Training/Day Off/Miss) stays available to accessibility
+ * services and in the current-week strip above. Cells are 46 dp inside a 48 dp slot so they are
+ * comfortable to tap, and the day-of-month digits are gone: the date is in the description.
+ */
 @Composable private fun YearHeatmap(year: Int, days: List<DayActivity>, today: LocalDate, accent: Color?, onDay: (DayActivity) -> Unit) {
     val board = remember(year, today, days) { activityBoard(year, today.toEpochDay(), days) }
+    val peak = remember(days, year) {
+        days.filter { LocalDate.ofEpochDay(it.epochDay).year == year }.maxOfOrNull { it.minutes } ?: 0L
+    }
     val scroll = rememberScrollState()
     val density = LocalDensity.current
+    val slot = 48.dp
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(Modifier.width(24.dp).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.width(24.dp).padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             (0..6).forEach { dayIndex ->
                 val labelDate = LocalDate.ofEpochDay(board.first().monday + dayIndex.toLong())
                 Text(labelDate.format(DateTimeFormatter.ofPattern("EEEEE", L.locale)),
-                    Modifier.height(32.dp).wrapContentHeight(Alignment.CenterVertically),
+                    Modifier.height(slot - 2.dp).wrapContentHeight(Alignment.CenterVertically),
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         BoxWithConstraints(Modifier.weight(1f)) {
             LaunchedEffect(year, today, maxWidth, board.size) {
-                val visibleWeeks = (maxWidth.value / 34f).toInt().coerceAtLeast(1)
+                val visibleWeeks = (maxWidth.value / slot.value).toInt().coerceAtLeast(1)
                 val latestWeek = if (year == today.year) {
                     board.indexOfLast { week -> week.cells.any { it.inYear && !it.future } }.coerceAtLeast(0)
                 } else 0
                 val leadingWeek = (latestWeek - visibleWeeks + 1).coerceAtLeast(0)
-                scroll.scrollTo(with(density) { (34.dp * leadingWeek.toFloat()).roundToPx() })
+                scroll.scrollTo(with(density) { (slot * leadingWeek.toFloat()).roundToPx() })
             }
             Row(Modifier.fillMaxWidth().horizontalScroll(scroll).semantics {
                 contentDescription = L.s(R.string.activity_heatmap_accessibility, year)
-            }, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            }, horizontalArrangement = Arrangement.spacedBy(0.dp)) {
                 board.forEach { week ->
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Box(Modifier.height(16.dp).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+                    Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                        Box(Modifier.height(20.dp).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
                             week.monthLabel?.let { month ->
                                 Text(java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.SHORT, L.locale),
-                                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(start = 4.dp))
                             }
                         }
                         week.cells.forEach { cell ->
                             val date = LocalDate.ofEpochDay(cell.epochDay)
                             val activity = cell.activity
                             val visible = cell.inYear && !cell.future && activity != null
-                            Box(Modifier.size(32.dp).semantics(mergeDescendants = true) {
-                                if (visible) contentDescription = "${formatDate(date)}, ${activity!!.kind.let(::kindLabel)}, ${L.quantity(R.plurals.activity_workout_count, activity.workouts)}, ${L.quantity(R.plurals.minutes_count, activity.minutes)}"
-                            }.then(if (visible) Modifier.clickable(role = Role.Button) { onDay(activity!!) } else Modifier), contentAlignment = Alignment.Center) {
+                            val level = activity?.let {
+                                com.opus.piano.activity.domain.intensityLevel(it.minutes, peak, it.workouts)
+                            }
+                            Box(Modifier.size(slot).semantics(mergeDescendants = true) {
+                                if (visible) contentDescription = "${formatDate(date)}, ${activity!!.kind.let(::kindLabel)}, " +
+                                    "${L.quantity(R.plurals.activity_workout_count, activity.workouts)}, " +
+                                    "${L.quantity(R.plurals.minutes_count, activity.minutes)}, ${intensityLabel(level!!)}"
+                            }.then(if (visible) Modifier.clickable(role = Role.Button) { onDay(activity!!) } else Modifier),
+                                contentAlignment = Alignment.Center) {
                                 if (cell.inYear) {
-                                    val background = if (cell.future) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .25f)
-                                        else if (activity == null) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .45f)
-                                        else activityColor(activity.kind)
-                                    Box(Modifier.size(30.dp).clip(RoundedCornerShape(4.dp)).background(background)
-                                        .then(if (activity != null && accent != null) Modifier.border(BorderStroke(1.dp, accent), RoundedCornerShape(3.dp)) else Modifier),
-                                        contentAlignment = Alignment.Center) {
-                                        if (!cell.future) Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.labelSmall,
-                                            color = if (activity == null) MaterialTheme.colorScheme.onSurfaceVariant else Color.White)
+                                    val background = when {
+                                        cell.future -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .20f)
+                                        level == null -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .38f)
+                                        else -> intensityColor(level, accent)
                                     }
+                                    Box(Modifier.size(slot - 4.dp).clip(RoundedCornerShape(6.dp)).background(background)
+                                        .then(if (activity != null && accent != null) Modifier.border(BorderStroke(1.dp, accent), RoundedCornerShape(5.dp)) else Modifier))
                                 }
                             }
                         }
@@ -379,10 +429,43 @@ import java.util.Locale
 
 @Composable private fun ActivityLegend(kind: DayKind, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.semantics { contentDescription = label }) {
-        Box(Modifier.size(11.dp).clip(RoundedCornerShape(3.dp)).background(activityColor(kind)))
+        Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(activityContainer(kind)))
         Text(label, style = MaterialTheme.typography.labelSmall)
     }
 }
+
+@Composable private fun IntensityLegend(level: com.opus.piano.activity.domain.Intensity, label: String, accent: Color?) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.semantics { contentDescription = label }) {
+        Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(intensityColor(level, accent)))
+        Text(label, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable private fun intensityColor(level: com.opus.piano.activity.domain.Intensity, accent: Color?): Color {
+    val base = accent ?: MaterialTheme.colorScheme.primary
+    return when (level) {
+        com.opus.piano.activity.domain.Intensity.NONE -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .38f)
+        com.opus.piano.activity.domain.Intensity.LOW -> base.copy(alpha = .30f)
+        com.opus.piano.activity.domain.Intensity.MEDIUM -> base.copy(alpha = .62f)
+        com.opus.piano.activity.domain.Intensity.HIGH -> base.copy(alpha = .95f)
+    }
+}
+
+private fun intensityLabel(level: com.opus.piano.activity.domain.Intensity): String = L.s(when (level) {
+    com.opus.piano.activity.domain.Intensity.NONE -> R.string.activity_intensity_none
+    com.opus.piano.activity.domain.Intensity.LOW -> R.string.activity_intensity_low
+    com.opus.piano.activity.domain.Intensity.MEDIUM -> R.string.activity_intensity_medium
+    com.opus.piano.activity.domain.Intensity.HIGH -> R.string.activity_intensity_high
+})
+
+/** Day state as a filled container: green = completed practice, amber = continuity, red = missed. */
+@Composable private fun activityContainer(kind: DayKind): Color = when (kind) {
+    DayKind.TRAINING -> LocalJournalSemantics.current.successContainer
+    DayKind.DAY_OFF -> LocalJournalSemantics.current.streakContainer
+    DayKind.MISS -> MaterialTheme.colorScheme.errorContainer
+}
+
+
 
 @Composable internal fun GoalEditor(snapshot: ActivitySnapshot?, history: List<ActivityWeeklyGoal>, model: ActivityViewModel, onDismiss: () -> Unit) {
     val current = snapshot ?: return
@@ -548,9 +631,14 @@ import java.util.Locale
                     Text(L.s(R.string.activity_reward_unlocking), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (complete && claimed) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                    // Stacked, not side by side: "Open cosmetic collection" + "Close" in one row
+                    // squeezed the primary label into two lines ("Clo se") at this dialog width.
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        JournalPrimaryButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                            Text(L.s(R.string.activity_reward_close), maxLines = 1)
+                        }
                         JournalTextButton(onClick = onCollection) { Text(L.s(R.string.activity_view_collection)) }
-                        JournalPrimaryButton(onClick = onDismiss) { Text(L.s(R.string.activity_reward_close)) }
                     }
                 } else if (complete) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {

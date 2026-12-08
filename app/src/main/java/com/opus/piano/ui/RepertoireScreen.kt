@@ -4,8 +4,10 @@ import com.opus.piano.appContainer
 
 import com.opus.piano.i18n.L
 import com.opus.piano.R
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -16,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -108,8 +112,34 @@ import com.opus.piano.data.catalogue.DiscoverRepository
                             }
                         }
                     }
-                    Text("${L.fixed(piece.status.label)}${practiceTotals[piece.id]?.let { " · ${L.quantity(R.plurals.minutes_count,it/60000)}" }.orEmpty()}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    LinearProgressIndicator(progress = { learningProgress(piece.status) }, modifier = Modifier.fillMaxWidth().height(2.dp), trackColor = MaterialTheme.colorScheme.primary.copy(alpha = .1f))
+                    // Progress is a named stage out of four, not an unexplained percentage bar.
+                    val stage = learningStage(piece.status)
+                    val stages = LearningStatus.entries.size
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            L.s(R.string.library_stage_progress, stage, stages, L.fixed(piece.status.label)),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
+                        practiceTotals[piece.id]?.let {
+                            Text(L.quantity(R.plurals.minutes_count, it / 60000), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().semantics {
+                            contentDescription = L.s(R.string.library_stage_progress, stage, stages, L.fixed(piece.status.label))
+                        },
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        repeat(stages) { index ->
+                            Box(
+                                Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(
+                                    if (index < stage) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = .15f),
+                                ),
+                            )
+                        }
+                    }
                 }
             }
         }

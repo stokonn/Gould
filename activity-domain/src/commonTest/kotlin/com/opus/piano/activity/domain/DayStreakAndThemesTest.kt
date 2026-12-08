@@ -148,6 +148,70 @@ class DayStreakAndThemesTest {
         assertEquals(2, currentActivityStreak(rows, monday + 6))
     }
 
+    // --- Streak freezes are bounded, never unlimited ---------------------------------------
+
+    @Test fun freezesProtectAFailedWeekOnlyWhileABalanceRemains() {
+        // One freeze protects exactly one missed week; the next missed week resets the run.
+        val protected = closeWeek(FreezeState(balance = 1, currentStreak = 4, longestStreak = 4), success = false).first
+        assertEquals(0, protected.balance)
+        assertEquals(4, protected.currentStreak)
+        val broken = closeWeek(protected, success = false).first
+        assertEquals(0, broken.currentStreak)
+        assertEquals(0, broken.balance)
+    }
+
+    @Test fun repeatedFailuresCanNeverHoldAStreakForever() {
+        var state = FreezeState(balance = 3, currentStreak = 12, longestStreak = 12)
+        var protectedWeeks = 0
+        repeat(10) {
+            val (next, consumed) = closeWeek(state, success = false)
+            if (consumed) protectedWeeks++
+            state = next
+        }
+        // At most the earned balance (3) can be spent, then the streak must reset.
+        assertEquals(3, protectedWeeks)
+        assertEquals(0, state.currentStreak)
+        assertEquals(0, state.balance)
+    }
+
+    @Test fun freezeBalanceIsCappedAndEarnedOnceEveryFourSuccessfulWeeks() {
+        var state = FreezeState(balance = 3, currentStreak = 0)
+        repeat(12) { state = closeWeek(state, success = true).first }
+        assertEquals(3, state.balance, "A full balance never grows past three")
+        assertEquals(12, state.currentStreak)
+
+        var earning = FreezeState(balance = 0, currentStreak = 0)
+        repeat(3) { earning = closeWeek(earning, success = true).first }
+        assertEquals(0, earning.balance)
+        assertEquals(3, earning.successfulWeeksTowardFreeze)
+        earning = closeWeek(earning, success = true).first
+        assertEquals(1, earning.balance)
+        assertEquals(0, earning.successfulWeeksTowardFreeze)
+    }
+
+    @Test fun aProtectedWeekEarnsNoFreezeProgressAndABetaWeekChangesNothing() {
+        val protected = closeWeek(FreezeState(balance = 1, successfulWeeksTowardFreeze = 2), success = false).first
+        assertEquals(0, protected.successfulWeeksTowardFreeze)
+        val betaState = FreezeState(balance = 2, currentStreak = 5, longestStreak = 5, successfulWeeksTowardFreeze = 3)
+        val beta = closeWeek(betaState, success = false, beta = true).first
+        assertEquals(betaState, beta)
+    }
+
+    @Test fun dayStreakEqualsSessionDaysPlusQualifyingRestDays() {
+        // Three practice days and three Day Off days in a completed 3-session week.
+        val workouts = listOf(work(monday), work(monday + 1), work(monday + 2))
+        val streak = dayStreak(sunday, workouts, listOf(goal(3)))
+        val activeDays = workouts.map { it.epochDay }.distinct().size
+        assertEquals(6, streak)
+        assertTrue(streak > activeDays, "Qualifying rest days legitimately exceed the session count")
+    }
+
+    @Test fun dayStreakNeverCreditsDaysBeforeTheFirstRecordedActivity() {
+        val workouts = listOf(work(monday + 3), work(monday + 4))
+        assertEquals(2, dayStreak(monday + 4, workouts, listOf(goal(3))))
+        assertEquals(0, dayStreak(monday + 4, emptyList(), listOf(goal(3))))
+    }
+
     // --- Theme unlock thresholds -----------------------------------------------------------
 
     @Test fun goldIsAlwaysAvailableAndThresholdsAreExact() {

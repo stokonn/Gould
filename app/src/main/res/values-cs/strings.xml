@@ -190,7 +190,6 @@
   <string name="msg_could_not_remove_this_interpretation_please_0553">Interpretaci nelze odstranit. Zkuste to znovu.</string>
   <string name="msg_could_not_save_piece_please_try_again_1474">Skladbu nelze uložit. Zkuste to znovu.</string>
   <string name="msg_credited_duration_session_durationmillis_ses_1cd0">Započteno %1$s · %2$s</string>
-  <string name="msg_credited_practice_elapsed_duration_timer_wal_0c94">Započtené cvičení · celkem %1$s</string>
   <string name="msg_csv_exported_5f14">CSV bylo exportováno.</string>
   <string name="msg_current_avatar_8634">Aktuální avatar</string>
   <string name="msg_current_recorded_progress_0454">Aktuálně zaznamenaný postup</string>
@@ -201,7 +200,7 @@
   <string name="msg_delete_piece_1c9a">Smazat skladbu?</string>
   <string name="msg_density_f916">Hustota</string>
   <string name="msg_detected_active_duration_timer_detectedactiv_5cb7">Rozpoznané hraní %1$s · %2$s</string>
-  <string name="msg_detected_active_duration_timer_detectedactiv_764f">Rozpoznané hraní %1$s</string>
+  <string name="msg_detected_active_duration_timer_detectedactiv_764f">Aktivní hraní %1$s</string>
   <string name="msg_died_profile_death_ifblank_null_composer_dea_e1b2">Úmrtí · %1$s</string>
   <string name="msg_difficulty_7945">Obtížnost</string>
   <string name="msg_discard_36ff">Zahodit</string>
@@ -338,7 +337,7 @@
   <string name="msg_permanently_earned_4658">TRVALE ZÍSKÁNO</string>
   <string name="msg_permission_is_requested_only_when_needed_mic_95eb">O oprávnění žádáme jen podle potřeby. Mikrofon se zpracovává místně i při zamčení. Zvolený poskytovatel dokumentů může zálohy či exporty odesílat. Katalogové služby dostávají vyhledávací dotazy, nikdy zvuk ani poznámky.</string>
   <string name="msg_piece_notes_for_this_session_3a65">Poznámky ke skladbě v tomto cvičení</string>
-  <string name="msg_pieces_in_this_session_6dbf">SKLADBY V TOMTO CVIČENÍ</string>
+  <string name="msg_pieces_in_this_session_6dbf">Skladby v tomto cvičení</string>
   <string name="msg_portrait_displayed_as_an_editorial_crop_cdaf">Portrét je zobrazen s redakčním ořezem.</string>
   <string name="msg_portrait_source_wikimedia_commons_a86c">Zdroj portrétu · Wikimedia Commons</string>
   <string name="msg_portrait_unavailable_6f4e">Portrét není dostupný</string>
@@ -631,14 +630,6 @@
 <string name="today_practice">Dnešní cvičení</string>
 <string name="daily_quote">Myšlenka na dnešek</string>
 <string name="quote_attribution">Robert Schumann · Rady mladým hudebníkům (1860), český překlad Goldberg podle H. H. Piersona</string>
-<string name="home_week_summary">Tento týden · %1$s · %2$d min · %3$s</string>
-<string name="home_last_week_summary">Minulý týden · %1$s · %2$d min · %3$s</string>
-<plurals name="home_active_days">
-  <item quantity="one">%d aktivní den</item>
-  <item quantity="few">%d aktivní dny</item>
-  <item quantity="other">%d aktivních dní</item>
-  <item quantity="many">%d aktivních dní</item>
-</plurals>
 <string name="select_in_practice">Vybrat ve Cvičení</string>
 <string name="favorite_artist">Oblíbený skladatel</string>
 <string name="favorite_piece">Oblíbená skladba</string>
@@ -1083,16 +1074,16 @@
     <string name="activity_show_all">Zobrazit všechny ruční aktivity</string>
     <string name="activity_show_recent">Zobrazit poslední ruční aktivity</string>
     <string name="activity_collection">Sbírka kosmetických doplňků</string>
-    <string name="activity_owned">Vlastněné</string>
+    <string name="activity_owned">Vlastníte</string>
     <string name="activity_locked">Zamčené</string>
-    <string name="activity_equipped">Použito</string>
+    <string name="activity_equipped">Aktivní</string>
     <string name="activity_cosmetic_selected">Vybráno</string>
     <string name="activity_apply_cosmetic">Použít</string>
     <string name="activity_view_collection">Otevřít sbírku kosmetiky</string>
     <string name="activity_edit_goal">Upravit týdenní cíl</string>
     <string name="activity_reward_available">Kosmetická odměna je připravena</string>
-    <string name="activity_reward_locked">Odměna je zamčená</string>
-    <string name="activity_reward_locked_description">Kosmetickou odměnu za tento týden získáte splněním týdenního cíle cvičení a případného cíle minut.</string>
+    <string name="activity_reward_locked">Odměna zatím není odemčená</string>
+    <string name="activity_reward_locked_description">Splňte tento týden cíl – počet cvičení i případný cíl minut – a odměna se odemkne hned.</string>
     <string name="activity_reward_claimed">Odměna vyzvednuta</string>
     <string name="activity_reward_week">Za týden od %1$s</string>
     <string name="activity_claim_reward">Získat</string>
@@ -1103,16 +1094,17 @@
     <string name="activity_reward_try_again">Zkusit znovu</string>
     <string name="activity_reward_close">Zavřít</string>
     <string name="activity_beta_week">Zkušební týden · série začne příští pondělí</string>
-    <string name="activity_freezes">Zmrazení série: %1$d/3</string>
-    <string name="activity_goal_met">Týdenní cíl cvičení splněn</string>
+    <string name="activity_freezes">Ochrany série: %1$d/3</string>
+    <string name="activity_goal_met">Týdenní cíl splněn</string>
     <plurals name="activity_goal_waiting">
-        <item quantity="one">Pro pokračování série tento týden dokončete %1$d cvičení.</item>
-        <item quantity="few">Pro pokračování série tento týden dokončete %1$d cvičení.</item>
-        <item quantity="many">Pro pokračování série tento týden dokončete %1$d cvičení.</item>
-        <item quantity="other">Pro pokračování série tento týden dokončete %1$d cvičení.</item>
+        <item quantity="one">Ještě %1$d cvičení tento týden</item>
+        <item quantity="few">Ještě %1$d cvičení tento týden</item>
+        <item quantity="many">Ještě %1$d cvičení tento týden</item>
+        <item quantity="other">Ještě %1$d cvičení tento týden</item>
     </plurals>
     <plurals name="activity_workout_count"><item quantity="one">%1$d cvičení</item><item quantity="few">%1$d cvičení</item><item quantity="many">%1$d cvičení</item><item quantity="other">%1$d cvičení</item></plurals>
     <plurals name="activity_week_streak"><item quantity="one">%1$d týden</item><item quantity="few">%1$d týdny</item><item quantity="many">%1$d týdnů</item><item quantity="other">%1$d týdnů</item></plurals>
+    <plurals name="activity_week_streak_in_row"><item quantity="one">%1$d týden v řadě</item><item quantity="few">%1$d týdny v řadě</item><item quantity="many">%1$d týdnů v řadě</item><item quantity="other">%1$d týdnů v řadě</item></plurals>
     <string name="activity_heatmap_accessibility">Přehled aktivity za rok %1$d; vyberte den pro zobrazení cvičení a minut.</string>
     <string name="activity_goal_changes_next_monday">Změny začnou platit příští pondělí; tento týden zůstává současný cíl.</string>
     <plurals name="activity_sessions_goal_value">
@@ -1124,7 +1116,7 @@
     <string name="activity_duration_invalid">Zadejte délku od 1 do 1 440 minut.</string>
     <string name="activity_date_past_only">Vyberte dnešek, včerejšek nebo den před ním.</string>
     <string name="activity_collection_unlock_description">Splněním týdenního cíle cvičení a případného cíle minut získáte kosmetický doplněk. Vlastněné předměty zůstávají ve sbírce.</string>
-    <string name="activity_cosmetic_unlock_requirement">Získáte splněním dokonalého týdenního cíle.</string>
+    <string name="activity_cosmetic_unlock_requirement">Odemknete splněním týdenního cíle.</string>
     <string name="activity_rarity_common">Obyčejná</string>
     <string name="activity_rarity_rare">Vzácná</string>
     <string name="activity_rarity_epic">Epická</string>
@@ -1159,4 +1151,46 @@
   <string name="draft_archive_description">Exportujte kopii uložených návrhů pro případ potřeby.</string>
   <string name="draft_archive_export">Exportovat návrhy</string>
   <string name="draft_archive_export_failed">Návrhy se nepodařilo exportovat. Uložené návrhy zůstaly beze změny.</string>
+<string name="home_continue_eyebrow">Pokračovat ve cvičení</string>
+    <string name="home_continue_action">Cvičit teď</string>
+    <string name="home_last_practiced">Naposledy cvičeno %1$s · celkem %2$s</string>
+    <string name="home_continue_empty_title">Zatím jste nic necvičili</string>
+    <string name="home_continue_empty_body">Vyberte skladbu ze svého repertoáru a příští návštěva začne právě tady.</string>
+    <string name="home_browse_repertoire">Vybrat skladbu</string>
+    <string name="home_view_activity">Otevřít aktivitu</string>
+    <string name="activity_goal_rule_sessions">Týden je splněn, jakmile dosáhnete cíle cvičení.</string>
+    <string name="activity_goal_rule_both">Týden je splněn, jakmile dosáhnete cíle cvičení i cíle minut.</string>
+    <string name="activity_freezes_hint">Ochrana pokryje jeden zameškaný týden. Jednu získáte za každé čtyři splněné týdny, nejvýše tři.</string>
+    <string name="activity_heatmap_subtitle">Tmavší pole znamenají více minut cvičení v daný den.</string>
+    <string name="activity_intensity_none">Žádná aktivita</string>
+    <string name="activity_intensity_low">Nízká</string>
+    <string name="activity_intensity_medium">Střední</string>
+    <string name="activity_intensity_high">Vysoká</string>
+    <string name="library_stage_progress">Fáze %1$d z %2$d · %3$s</string>
+    <string name="composer_metadata">%1$s · %2$s · %3$s</string>
+    <string name="composer_years">%1$s–%2$s</string>
+    <string name="studio_selected_composition">Vybraná skladba</string>
+    <string name="studio_free_practice_hint">Vyberte skladbu, na kterou se v tomto cvičení zaměříte.</string>
+    <string name="profile_week_line">%1$s · %2$d min · %3$s</string>
+    <string name="profile_last_week_line">Minulý týden · %1$s · %2$d min · %3$s</string>
+    <string name="era_modernism_20c">Modernismus a 20. století</string>
+    <string name="era_contemporary_neoclassical">Současnost a neoklasicismus</string>
+    <string name="era_ragtime_jazz_american">Ragtime, jazz a americká hudba</string>
+    <string name="era_impressionism_turn_of_century">Impresionismus a přelom století</string>
+    <string name="composer_role_composer">Skladatel</string>
+    <plurals name="activity_minutes_waiting">
+        <item quantity="one">Ještě %1$d minuta tento týden</item>
+        <item quantity="few">Ještě %1$d minuty tento týden</item>
+        <item quantity="many">Ještě %1$d minuty tento týden</item>
+        <item quantity="other">Ještě %1$d minut tento týden</item>
+    </plurals>
+    <string name="profile_total_practice">Celkem cvičeno</string>
+    <string name="profile_repertoire_pieces">Skladby v repertoáru</string>
+    <string name="profile_practice_sessions">Cvičení</string>
+    <plurals name="profile_active_days">
+        <item quantity="one">%1$d aktivní den</item>
+        <item quantity="few">%1$d aktivní dny</item>
+        <item quantity="many">%1$d aktivního dne</item>
+        <item quantity="other">%1$d aktivních dnů</item>
+    </plurals>
 </resources>

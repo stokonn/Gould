@@ -128,8 +128,13 @@ class CatalogueRepository(
         val types=mutableMapOf<String,String>();val providers=mutableMapOf<String,MutableSet<String>>()
         val composers=mutableMapOf<String,MutableSet<String>>()
         val composerIds=mutableMapOf<String,MutableSet<String>>()
-        db.openHelper.readableDatabase.query("SELECT e.id,a.artistType FROM artists a JOIN entities e ON e.entityKey=a.entityKey WHERE e.id IN ($placeholders)",args).use {c->
-            while(c.moveToNext())types[c.getString(0)]=c.getString(1)
+        val births=mutableMapOf<String,String>();val deaths=mutableMapOf<String,String>()
+        db.openHelper.readableDatabase.query("SELECT e.id,a.artistType,a.birth,a.death FROM artists a JOIN entities e ON e.entityKey=a.entityKey WHERE e.id IN ($placeholders)",args).use {c->
+            while(c.moveToNext()) {
+                val id=c.getString(0);types[id]=c.getString(1)
+                if(!c.isNull(2))births[id]=c.getString(2)
+                if(!c.isNull(3))deaths[id]=c.getString(3)
+            }
         }
         db.openHelper.readableDatabase.query("SELECT e.id,ei.provider,ei.providerKind FROM external_identities ei JOIN entities e ON e.entityKey=ei.entityKey WHERE ei.reviewState='reviewed' AND e.id IN ($placeholders) ORDER BY ei.provider",args).use {c->
             while(c.moveToNext()) {
@@ -144,7 +149,8 @@ class CatalogueRepository(
                 composerIds.getOrPut(c.getString(0)){linkedSetOf()}.add(c.getString(2))
             }
         }
-        return ids.associateWith {CatalogueRowInfo(types[it],composers[it]?.toList().orEmpty(),providers[it]?.toList().orEmpty(),composerIds[it]?.toList().orEmpty())}
+        // Era comes from the curated bundled selection, never inferred from life dates.
+        return ids.associateWith {CatalogueRowInfo(types[it],composers[it]?.toList().orEmpty(),providers[it]?.toList().orEmpty(),composerIds[it]?.toList().orEmpty(),periods.byComposer[it],births[it],deaths[it])}
     }
     internal suspend fun aliasPrefix(prefix:String)=dao.tokenPrefix(prefix,prefix+"\uffff")
     /** Curated period labels, independent of the MusicBrainz core snapshot (which stores no epoch). */

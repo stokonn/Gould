@@ -18,7 +18,12 @@ class CataloguePeriods(
         val EMPTY = CataloguePeriods()
 
         /** Chronological display order; unknown values keep their first-seen order at the end. */
-        private val order = listOf("Medieval", "Renaissance", "Baroque", "Classical", "Romantic", "Impressionist", "Modern")
+        private val order = listOf(
+            "Medieval", "Renaissance", "Baroque", "Classical", "Romantic",
+            "Impressionism and Turn of the Century", "Impressionist",
+            "Modernism and 20th Century", "Modern",
+            "Contemporary and Neoclassical", "Ragtime, Jazz and American Music",
+        )
 
         fun parse(json: String): CataloguePeriods {
             val rows = JSONArray(json)

@@ -171,7 +171,23 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 enterTransition = { fadeIn(tween(if (motionScale == 0f) 0 else 220)) }, exitTransition = { fadeOut(tween(if (motionScale == 0f) 0 else 150)) }) {
                 composable(Routes.OVERVIEW) {
                     val settings by profile.settings.collectAsStateWithLifecycle()
-                    BalancedHome(library, settings.username, { nav.navigate("piece/$it") }, { nav.navigate("history") }, {nav.navigate(SETTINGS_ROUTE)}, activity)
+                    BalancedHome(
+                        library = library,
+                        name = settings.username,
+                        startPractice = { piece ->
+                            // Same one-entry practice path the composition screen uses: select unless
+                            // a session is already open, then land on Studio.
+                            model.practice.command {
+                                if (state.value.token.isEmpty()) select(piece)
+                                else notice.value = L.s(R.string.pending_session)
+                            }
+                            nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
+                        },
+                        history = { nav.navigate(Routes.HISTORY) },
+                        settings = { nav.navigate(SETTINGS_ROUTE) },
+                        browseRepertoire = { nav.selectTopLevel(Routes.REPERTOIRE) },
+                        activity = activity,
+                    )
                 }
                 composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }) { nav.popBackStack() } }
                 composable(Routes.PROFILE) {

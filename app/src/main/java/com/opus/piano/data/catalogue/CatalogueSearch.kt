@@ -77,6 +77,11 @@ data class CatalogueRowInfo(
     val providers:List<String> = emptyList(),
     /** Canonical composer entity IDs in the same order as [composers]; never display names. */
     val composerIds:List<String> = emptyList(),
+    /** Curated musical era for a bundled artist, e.g. "Baroque"; null when not curated. */
+    val period:String? = null,
+    /** ISO life dates already stored on the artist row; rendered as years only. */
+    val birth:String? = null,
+    val death:String? = null,
 )
 /**
  * The database primitives the search pipeline needs, and nothing else. Production binds this to

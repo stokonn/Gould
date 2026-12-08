@@ -3,6 +3,7 @@ package com.opus.piano.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.opus.piano.data.*
+import com.opus.piano.activity.domain.ActivityCosmetic
 import com.opus.piano.activity.domain.DayActivity
 import com.opus.piano.activity.domain.weekRolloverRequired
 import com.opus.piano.R
@@ -32,6 +33,8 @@ data class ActivityUiState(
     val pendingReward: ActivityRewardGrant? = null,
     val claimedReward: ActivityRewardGrant? = null,
     val rewardStateLoaded: Boolean = false,
+    /** Deterministic preview of the cosmetic this week's reward will grant; null once granted. */
+    val upcomingReward: ActivityCosmetic? = null,
 ) {
     /**
      * The one week the Activity screen is allowed to present: the actual Monday of [today].
@@ -66,6 +69,12 @@ data class ActivityUiState(
         }
     }
 }
+
+/**
+ * The week key every reward lookup is keyed by: [com.opus.piano.activity.domain.Week.monday] is an
+ * epoch day, while grants (and the deterministic preview) use the ISO date of that Monday.
+ */
+internal fun rewardWeekKey(mondayEpochDay: Long): String = LocalDate.ofEpochDay(mondayEpochDay).toString()
 
 sealed interface WeeklyCosmeticRewardState {
     data object Loading : WeeklyCosmeticRewardState
@@ -122,13 +131,19 @@ class ActivityViewModel(private val repository: ActivityRepository) : ViewModel(
         // A summary for a finished week is not a "current week" summary; never keep it (even if
         // this refresh fails) because every surface would then present the wrong week.
         val staleWeek = previous.snapshot?.week?.monday != _state.value.currentWeekMonday().toEpochDay()
-        _state.value = previous.copy(loading = true, error = null, snapshot = if (staleWeek) null else previous.snapshot)
+        _state.value = previous.copy(loading = true, error = null, snapshot = if (staleWeek) null else previous.snapshot,
+            upcomingReward = if (staleWeek) null else previous.upcomingReward)
         try {
             val today = LocalDate.now()
             val zone = ZoneId.systemDefault()
             val summary = repository.refresh(today, zone)
             val dates = repository.yearActivity(_state.value.year, today, zone)
-            _state.value = _state.value.copy(loading = false, snapshot = summary, yearDays = dates, error = null)
+            // A locked reward names the exact cosmetic it will grant, resolved with the same
+            // reserved set and deterministic selection as grantReward (preview never persists).
+            // Week.monday is an epoch day, and grants are keyed by the ISO date, so passing the
+            // raw Long string seeded the preview with a different key and named the wrong cosmetic.
+            val upcoming = repository.upcomingReward(rewardWeekKey(summary.week.monday))
+            _state.value = _state.value.copy(loading = false, snapshot = summary, yearDays = dates, error = null, upcomingReward = upcoming)
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { _state.value = _state.value.copy(loading = false, error = L.s(R.string.activity_load_failed)) }
         }
@@ -144,7 +159,7 @@ class ActivityViewModel(private val repository: ActivityRepository) : ViewModel(
             // The finished week's summary can no longer describe "this week". Drop it before the
             // refresh so a slow or failing refresh cannot leave the old week on screen, and keep
             // the day/year history that is not week-scoped.
-            _state.value = _state.value.copy(snapshot = null, loading = true)
+            _state.value = _state.value.copy(snapshot = null, loading = true, upcomingReward = null)
             refresh()
         }
     }

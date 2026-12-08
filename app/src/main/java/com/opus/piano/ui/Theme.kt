@@ -5,6 +5,7 @@ import com.opus.piano.R
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -18,6 +19,50 @@ val Gold = Color(0xFFB28B54)
 val Ivory = Color(0xFFF0E8DE)
 object JournalSpace { val tiny=4.dp; val small=8.dp; val medium=16.dp; val page=20.dp; val large=28.dp; val touch=48.dp }
 val LocalAppearance = androidx.compose.runtime.staticCompositionLocalOf { com.opus.piano.preferences.Appearance() }
+
+/**
+ * Fixed semantic accents shared by every screen. They are deliberately separate from
+ * [androidx.compose.material3.ColorScheme.primary]: primary still carries the editorial gold
+ * (or the owner-selected accent), while these roles always mean the same thing:
+ *
+ * - [success] — a completed goal, a fulfilled condition, a saved state;
+ * - [streak] — continuity (streaks, freezes, weekly continuity);
+ * - [action] — primary actions and the currently selected important emphasis.
+ *
+ * Each pair is legible in its own theme, so no screen has to pick colours by hand.
+ */
+data class JournalSemantics(
+    val success: Color,
+    val successContainer: Color,
+    val onSuccess: Color,
+    val streak: Color,
+    val streakContainer: Color,
+    val action: Color,
+    val onAction: Color,
+    val actionContainer: Color,
+    val onActionContainer: Color,
+)
+
+internal val JournalDarkSemantics = JournalSemantics(
+    success = Color(0xFF7FC79B), successContainer = Color(0xFF1B3527), onSuccess = Color(0xFF08130D),
+    streak = Color(0xFFE2A757), streakContainer = Color(0xFF35291A),
+    action = Color(0xFFE68CA6), onAction = Color(0xFF2B1019),
+    actionContainer = Color(0xFF3B1E2A), onActionContainer = Color(0xFFF8DDE6),
+)
+internal val JournalLightSemantics = JournalSemantics(
+    success = Color(0xFF2E6B46), successContainer = Color(0xFFDCEADF), onSuccess = Color.White,
+    streak = Color(0xFF8A5A16), streakContainer = Color(0xFFF3E4C9),
+    action = Color(0xFF9E3A55), onAction = Color.White,
+    actionContainer = Color(0xFFF6DCE4), onActionContainer = Color(0xFF48141F),
+)
+val LocalJournalSemantics = androidx.compose.runtime.staticCompositionLocalOf { JournalDarkSemantics }
+
+/**
+ * The foreground that stays legible on an arbitrary filled surface (day tiles, chips). Uses the
+ * actual luminance of the fill instead of assuming that a semantic container is always dark.
+ */
+fun readableOn(background: Color): Color =
+    if (background.luminance() < 0.42f) Color(0xFFF7F3EC) else Color(0xFF1F1B17)
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 private fun variableFamily(resource:Int)=FontFamily(*listOf(FontWeight.Normal,FontWeight.Medium,FontWeight.SemiBold,FontWeight.Bold).map { weight ->
     Font(resource,weight,variationSettings=FontVariation.Settings(FontVariation.weight(weight.weight)))
@@ -45,7 +90,10 @@ private fun journalTypography(system: Boolean): Typography {
 }
 @Composable fun OpusTheme(theme: String = "System", typography: String = "Editorial", appearance: com.opus.piano.preferences.Appearance = com.opus.piano.preferences.Appearance(), content: @Composable () -> Unit) {
     val dark=theme=="Dark" || (theme=="System" && androidx.compose.foundation.isSystemInDarkTheme())
-    androidx.compose.runtime.CompositionLocalProvider(LocalAppearance provides appearance) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalAppearance provides appearance,
+        LocalJournalSemantics provides if (dark) JournalDarkSemantics else JournalLightSemantics,
+    ) {
         MaterialTheme(colorScheme=journalColors(dark, appearance),
             typography=androidx.compose.runtime.remember(typography) { journalTypography(typography=="System") },
             shapes=Shapes(small=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),medium=androidx.compose.foundation.shape.RoundedCornerShape(if(appearance.cards=="Open") 0.dp else 14.dp),large=androidx.compose.foundation.shape.RoundedCornerShape(20.dp)),content=content)

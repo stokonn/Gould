@@ -42,6 +42,21 @@ class ActivityBoardAndWeeklyStatisticsTest {
         assertEquals(15, civilFromEpochDay(cell.epochDay).day)
     }
 
+    @Test fun intensityUsesPracticeMinutesRelativeToTheBusiestDay() {
+        // Nothing recorded -> no activity.
+        assertEquals(Intensity.NONE, intensityLevel(0, 0, 0))
+        // A recorded day that rounds down to zero whole minutes is still activity.
+        assertEquals(Intensity.LOW, intensityLevel(0, 120, 1))
+        // Relative levels: <=25% low, <=60% medium, above high.
+        assertEquals(Intensity.LOW, intensityLevel(30, 120, 1))
+        assertEquals(Intensity.MEDIUM, intensityLevel(31, 120, 2))
+        assertEquals(Intensity.MEDIUM, intensityLevel(72, 120, 2))
+        assertEquals(Intensity.HIGH, intensityLevel(73, 120, 2))
+        assertEquals(Intensity.HIGH, intensityLevel(120, 120, 2))
+        // A sole active day is the busiest day; the peak is clamped so this never divides by zero.
+        assertEquals(Intensity.HIGH, intensityLevel(1, 0, 1))
+    }
+
     @Test fun weeklyStatisticsCurrentAndPreviousWeeks() {
         val monday = 20_000L // arbitrary Monday-ish not required; use mondayOf
         val today = mondayOf(20_000L) + 3 // Wednesday

@@ -583,6 +583,11 @@ private class OfflineRow(val title:String,val composer:String,val meta:String,va
         }
     }
 }
+private fun composerYears(birth:String?,death:String?):String? {
+    val born=birth?.take(4)?.takeIf { it.length==4 && it.all(Char::isDigit) } ?: return null
+    val died=death?.take(4)?.takeIf { it.length==4 && it.all(Char::isDigit) }
+    return if(died!=null)L.s(R.string.composer_years,born,died) else born
+}
 private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Icons.Outlined.MusicNote;"artists","artist"->Icons.Outlined.Person;"albums","album","release"->Icons.Outlined.Album;"collection"->Icons.Outlined.List;else->Icons.Outlined.LibraryMusic}
 /**
  * One catalogue result row. The row opens its own entity; when [openComposer] is supplied, each
@@ -610,10 +615,21 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                             modifier=Modifier.clickable(role=Role.Button,onClickLabel=L.s(R.string.composer_open_profile,name)){openComposer(ids[index])})
                     }
                 } else if(names.isNotEmpty())Text(names.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
-                val type=when(info?.artistType){"composer"->L.s(R.string.discover_composer);"person"->L.s(R.string.discover_person);"group"->L.s(R.string.discover_group);else->kindLabel(workType ?: entity.kind)}
+                // Composer rows read "Composer · Baroque · 1685–1750" from stored catalogue data:
+                // role, curated era and the artist's own life years. No nationality is invented.
+                val period=info?.period?.takeIf{it.isNotBlank()}
+                val years=composerYears(info?.birth,info?.death)
+                val type=when {
+                    period!=null || info?.artistType=="composer"->L.s(R.string.composer_role_composer)
+                    info?.artistType=="person"->L.s(R.string.discover_person)
+                    info?.artistType=="group"->L.s(R.string.discover_group)
+                    else->kindLabel(workType ?: entity.kind)
+                }
+                val metadata=listOfNotNull(type,period?.let(L::fixed),years)
+                val metaText=if(metadata.size==3)L.s(R.string.composer_metadata,metadata[0],metadata[1],metadata[2]) else metadata.joinToString(" · ")
                 // Source/provider labels stay in the detail's provenance section; the result row
-                // shows only the entity type so discovery reads as music, not as a data feed.
-                Text(type,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
+                // shows only entity metadata so discovery reads as music, not as a data feed.
+                Text(metaText,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
             }
             Icon(Icons.Outlined.ChevronRight,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
         }

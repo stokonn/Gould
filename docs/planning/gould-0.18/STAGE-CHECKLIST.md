@@ -446,4 +446,53 @@ portrait manifest and images, acquisition/build/check scripts, bundled-catalogue
 new portraits/search; instrumentation has no disposable target here and the owner's phone was
 not accessed. Historical personal data was untouched (no personal database or backup opened).
 
+## 0.18.0 UX redesign and QA — 2026-12-08
+
+**Scope.** The owner-specified UX fixes and visual identity work across Home, Activity,
+Library, Studio and Profile, the shared KMP activity domain, plus composition artwork and the
+verification that followed.
+
+- [x] Rewards unlock immediately when the weekly goal is met, in the still-open week
+  (`ActivityRewards.goalReached`; `eligible` kept as a source-compatible iOS shim).
+- [x] Home: Continue-practicing hero with direct practice navigation, empty state, explicit
+  streak units, one weekly summary, Settings reachable from Home.
+- [x] Activity: single goal-rule sentence, EN/CS plurals, minutes-based heatmap intensity,
+  48 dp targets, locked-reward preview, distinct unlocked/claimed states.
+- [x] Library: real composition artwork with a neutral placeholder (never a composer portrait),
+  `Stage n of 4 · label` progress, `Composer · era · years` metadata.
+- [x] Studio: labelled tool columns, selected composition, single status indicator.
+- [x] Profile: badges above two secondary statistics, localized labels and default name.
+- [x] 11 additional public-domain composition artwork assets with hash-pinned provenance.
+- [x] Five defects found in visual QA and fixed (preview/grant week key, hero artwork
+  resolution, unlabelled weekly streak, Studio label casing, claim-dialog button wrap).
+
+**Verification (executed).**
+
+- `scripts/verify-fast.sh` — **FAST PASS** (20 s); `scripts/verify-integration.sh` —
+  **INTEGRATION PASS** (120 s).
+- `:app:testDebugUnitTest` — **414 tests, 0 failures**; `:activity-domain:jvmTest` —
+  **63 tests, 0 failures**; `:app:lintDebug` — **0 errors, 65 warnings**;
+  `:app:assembleDebug` / `:app:assembleDebugAndroidTest` — BUILD SUCCESSFUL.
+- `check_localization.py` (1,140 resources), `check_ui_literals.py` (5 audited literals),
+  migrations, backup fixtures, history paging and both curated-catalogue checks — PASS.
+- Disposable emulator instrumentation (`gould018-verify`, API 36, `ro.kernel.qemu=1`):
+  affected classes `ActivityRepositoryTest`, `ActivityGoalEditorUiTest`, `AppLanguageTest` —
+  **21 tests, 0 failures**. Full connected suite — **321 tests, 38 failures, 13 skipped**;
+  the identical failures reproduce on a pristine `HEAD` worktree (**320 / 39 / 13**, all in
+  the Stage 3/4 catalogue and Studio backup suites), so no failure is introduced here and one
+  previously failing test now passes.
+- Reward end-to-end on the real UI: locked preview → immediate unlock at 3/3 without waiting
+  for Monday → claim → persisted after restart → no second claim; preview and grant name the
+  same cosmetic. See `VISUAL-QA.md` and `visual-qa-final/`.
+- Signed release APK rebuilt with the publication init script:
+  `build/release-artifacts/Gould-0.18.0-release.apk`, 50,829,286 bytes, SHA-256
+  `eb8678e9cf99373d51d0ea2e19777f55612126192a8de7cd44da2f7b2c884a05`, `com.opus.piano`,
+  `0.18.0`/18, not debuggable, R8 mapping present, V2 cert `53eface4…d59e`; it installs,
+  launches and preserves data on an in-place `-r` update.
+
+**Not executed.** iOS build/tests (no macOS host, outside this task); owner physical-device
+acceptance (agent device access is prohibited); a minutes-gated goal driven through the UI
+(new minutes goals only take effect the following Monday — covered by domain/repository tests
+and `ActivityRepositoryTest` instead).
+
 created by stokonn with love <3

@@ -48,8 +48,14 @@ class AppLanguageTest {
         val en=resources("en")
         val cs=resources("cs")
         assertEquals("2/5 sessions",en.getQuantityString(R.plurals.activity_sessions_progress,5,2,5))
-        assertEquals("Complete 1 session this week to continue your streak.",
+        // The goal rule is stated once in activity_goal_rule_sessions; the remaining amount stays
+        // short so the two lines never contradict each other.
+        assertEquals("1 more session this week",
             en.getQuantityString(R.plurals.activity_goal_waiting,1,1))
+        assertEquals("A week is complete once you reach the session goal.",
+            en.getString(R.string.activity_goal_rule_sessions))
+        assertEquals("Ještě 1 cvičení tento týden",
+            cs.getQuantityString(R.plurals.activity_goal_waiting,1,1))
         assertEquals("2/5 cvičení",cs.getQuantityString(R.plurals.activity_sessions_progress,5,2,5))
         assertEquals("2/5 minut",cs.getQuantityString(R.plurals.activity_minutes_progress,5,2,5))
     }

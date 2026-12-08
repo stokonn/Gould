@@ -48,7 +48,8 @@ internal fun JournalNavigationBar(
                 val selected = item.route == selectedRoute
                 val requester = remember { FocusRequester() }
                 var hasFocus by remember { mutableStateOf(false) }
-                val tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                // Selection is the one "important emphasis" on the shell, so it uses the action accent.
+                val tint = if (selected) LocalJournalSemantics.current.action else MaterialTheme.colorScheme.onSurfaceVariant
                 Column(
                     Modifier.weight(1f).fillMaxHeight().heightIn(min = 80.dp)
                         .focusRequester(requester).onFocusChanged { hasFocus = it.isFocused }

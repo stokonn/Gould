@@ -85,26 +85,39 @@ import java.time.*
                     IconButton(onClick=profile::beginProfileEdit,modifier=Modifier.align(Alignment.BottomEnd).size(48.dp)) {Surface(shape=CircleShape,color=MaterialTheme.colorScheme.surfaceVariant) {Icon(Icons.Outlined.Edit,L.s(R.string.msg_edit_profile_cd28),Modifier.size(32.dp).padding(7.dp))}}
                 }
                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    Text(settings.username,style=MaterialTheme.typography.headlineLarge,maxLines=3,overflow=TextOverflow.Ellipsis)
+                    // The untouched default is a stored placeholder, not a name the user chose:
+                    // render the localized fallback so Czech never shows "Musician".
+                    Text(settings.username.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist),style=MaterialTheme.typography.headlineLarge,maxLines=3,overflow=TextOverflow.Ellipsis)
                     Text(settings.biography.ifBlank {L.s(R.string.ui010_add_bio)},Modifier.fillMaxWidth().clickable(onClick=profile::beginProfileEdit),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Start,color=MaterialTheme.colorScheme.onSurfaceVariant)
                     if(googleAccount==null) JournalTextButton(enabled=!busy,onClick={profile.googleSignIn(context)},contentPadding=PaddingValues(0.dp)) {Text(L.s(R.string.google_sign_in),style=MaterialTheme.typography.labelMedium)}
                 }
             }
-            val combined = cosmeticState.snapshot
-            val metrics=mapOf("time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.fixed("Total practice")),"pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.fixed("Repertoire pieces")),"sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.fixed("Practice sessions")),"streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.fixed("Weekly streak")),"daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.fixed("Daily streak")))
-            // "This week" is only shown for the actual current week; a finished week's summary
-            // would otherwise be labelled as this week.
-            cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
-                JournalCard {
-                    Text(L.fixed("This week"), style = MaterialTheme.typography.titleSmall)
-                    Text(L.fixed("${weekly.sessions} sessions · ${weekly.minutes} min · ${weekly.activeDays} active days"), style = MaterialTheme.typography.bodyMedium)
-                    Text(L.fixed("Last week: ${weekly.previousSessions} sessions · ${weekly.previousMinutes} min · ${weekly.previousActiveDays} active days"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+        }
+        // Badges are identity, so they sit above the secondary statistics instead of below.
+        Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment=Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {CompactSection(L.s(R.string.msg_badge_showcase_6868))}
+                IconButton(onClick={showcaseEdit=true}) {Icon(Icons.Outlined.Add,L.s(R.string.msg_badge_showcase_6868))}
             }
+            if(showcased.isEmpty()) Text(L.s(R.string.showcase_collection_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(12.dp)) {showcased.forEach {badge->
+                Surface(onClick={badgeDetail(badge.definition.id)},modifier=Modifier.size(84.dp).semantics {contentDescription=badge.definition.localizedName+" · "+localDateTime(badge.unlockedAt ?: 0)},shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {MedalArtwork(badge,Modifier.padding(5.dp))}
+            }}
+        }
+        JournalCard {
+            val combined = cosmeticState.snapshot
+            val metrics=mapOf(
+                "time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.s(R.string.profile_total_practice)),
+                "pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.s(R.string.profile_repertoire_pieces)),
+                "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.s(R.string.profile_practice_sessions)),
+                "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.activity_current_streak)),
+                "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.activity_daily_streak)),
+            )
+            // Only two secondary statistics: the rest live in Activity or Settings.
             BoxWithConstraints {
                 val columns=if(maxWidth<260.dp || fontScale>=1.8f) 1 else 2
                 Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    StatisticLayout.normalize(settings.statistics.split(',')).chunked(columns).forEach {row->
+                    StatisticLayout.normalize(settings.statistics.split(',')).take(2).chunked(columns).forEach {row->
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {row.forEach {id->
                             Surface(Modifier.weight(1f).fillMaxHeight().heightIn(min=76.dp),shape=MaterialTheme.shapes.small,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))) {
                                 Column(Modifier.fillMaxHeight().padding(horizontal=6.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
@@ -115,6 +128,15 @@ import java.time.*
                         }}
                     }
                 }
+            }
+        }
+        // "This week" is only shown for the actual current week; a finished week's summary
+        // would otherwise be labelled as this week. Counts use real plurals, not glue text.
+        cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
+            JournalCard {
+                Text(L.s(R.string.label_this_week), style = MaterialTheme.typography.titleSmall)
+                Text(weekSummary(weekly.sessions, weekly.minutes, weekly.activeDays), style = MaterialTheme.typography.bodyMedium)
+                Text(L.s(R.string.profile_last_week_line, L.quantity(R.plurals.sessions_count, weekly.previousSessions), weekly.previousMinutes, L.quantity(R.plurals.profile_active_days, weekly.previousActiveDays)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
@@ -132,16 +154,6 @@ import java.time.*
                 if(settings.favoritePiece.isNotBlank()) Text(L.s(R.string.favorite_piece)+" · "+settings.favoritePiece,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(settings.favoriteEra.isNotBlank()) Text(L.s(R.string.favorite_era)+" · "+settings.favoriteEra,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        }
-        Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment=Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) {CompactSection(L.s(R.string.msg_badge_showcase_6868))}
-                IconButton(onClick={showcaseEdit=true}) {Icon(Icons.Outlined.Add,L.s(R.string.msg_badge_showcase_6868))}
-            }
-            if(showcased.isEmpty()) Text(L.s(R.string.showcase_collection_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(12.dp)) {showcased.forEach {badge->
-                Surface(onClick={badgeDetail(badge.definition.id)},modifier=Modifier.size(84.dp).semantics {contentDescription=badge.definition.localizedName+" · "+localDateTime(badge.unlockedAt ?: 0)},shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {MedalArtwork(badge,Modifier.padding(5.dp))}
-            }}
         }
     }
     if(showcaseEdit) ShowcaseEditor(settings,badges,busy,profile) {showcaseEdit=false}
@@ -196,3 +208,11 @@ import java.time.*
         }
     }, confirmButton = { JournalTextButton(onClick = dismiss) { Text(L.s(R.string.msg_done_e9b4)) } })
 }
+
+/** "3 sessions · 45 min · 4 active days" with real EN/CS plurals instead of glued English. */
+private fun weekSummary(sessions: Int, minutes: Long, activeDays: Int): String = L.s(
+    R.string.profile_week_line,
+    L.quantity(R.plurals.sessions_count, sessions),
+    minutes,
+    L.quantity(R.plurals.profile_active_days, activeDays),
+)

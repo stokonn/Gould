@@ -194,6 +194,13 @@ object L {
         "20th Century" -> s(R.string.era_twentieth_century)
         "Contemporary" -> s(R.string.era_contemporary)
         "Impressionist" -> s(R.string.era_impressionist)
+        // Curated catalogue period labels (classical-composers.json) are catalogue data; these
+        // display labels keep them consistent with the other era names in every locale.
+        "Modernism and 20th Century" -> s(R.string.era_modernism_20c)
+        "Contemporary and Neoclassical" -> s(R.string.era_contemporary_neoclassical)
+        "Ragtime, Jazz and American Music" -> s(R.string.era_ragtime_jazz_american)
+        "Impressionism and Turn of the Century" -> s(R.string.era_impressionism_turn_of_century)
+        "Composer" -> s(R.string.composer_role_composer)
         "Chamber" -> s(R.string.genre_chamber)
         "Keyboard" -> s(R.string.genre_keyboard)
         "Orchestral" -> s(R.string.genre_orchestral)

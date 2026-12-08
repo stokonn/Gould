@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.opus.piano.data.ActivityRepository
+import com.opus.piano.data.ActivityWeeklyGoal
 import com.opus.piano.data.ManualActivityEntry
 import com.opus.piano.data.OpusDatabase
 import com.opus.piano.ui.ActivityScreen
@@ -66,23 +67,25 @@ class ActivityGoalEditorUiTest {
             val zone = ZoneId.systemDefault()
             val today = LocalDate.now(zone)
             val currentMonday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-            val earnedMonday = currentMonday.minusWeeks(1)
             runBlocking {
-                repository.initialize(earnedMonday, zone, now=1L)
-                repeat(3) { offset ->
-                    val date = earnedMonday.plusDays(offset.toLong())
-                    db.activityDao().addManualEntry(ManualActivityEntry(
-                        "claim-ui-$offset", date.toString(), zone.id, 20 * 60_000L, 10L + offset,
-                    ))
-                }
-                repository.snapshot(today, zone, now=100L)
+                repository.initialize(currentMonday, zone, now=1L)
+                // Rewards unlock inside the still-open week, so the claim offered here belongs to
+                // the current week. A past week's claim intentionally renders as the locked slot
+                // for this week (see WeeklyCosmeticRewardStateTest).
+                db.activityDao().saveGoal(
+                    ActivityWeeklyGoal(currentMonday.toString(), requiredSessions = 1, minutesGoal = null),
+                )
+                db.activityDao().addManualEntry(ManualActivityEntry(
+                    "claim-ui-0", today.toString(), zone.id, 20 * 60_000L, 10L,
+                ))
+                repository.refresh(today, zone, now=100L)
             }
             compose.activity.setContent {
                 OpusTheme("Light") { ActivityScreen(model) {} }
             }
             compose.waitUntil(10_000) { model.state.value.pendingReward != null && model.state.value.rewardStateLoaded }
             val reward = checkNotNull(model.state.value.pendingReward)
-            assertEquals(earnedMonday.toString(), reward.weekMonday)
+            assertEquals(currentMonday.toString(), reward.weekMonday)
             val cosmeticId = checkNotNull(reward.cosmeticId)
             assertFalse(runBlocking { db.activityDao().owns(cosmeticId) })
 

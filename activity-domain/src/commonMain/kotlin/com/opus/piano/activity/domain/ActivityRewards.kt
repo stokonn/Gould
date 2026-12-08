@@ -13,13 +13,23 @@ const val REWARD_RESULT_COLLECTION_COMPLETE = "COLLECTION_COMPLETE"
  */
 object ActivityRewards {
     /**
-     * Cosmetics follow weekly goals independently of Streak eligibility.
-     * A fulfilled active Beta Week can grant immediately; regular weeks still
-     * grant only after closing. Streak evaluation separately treats Beta as
-     * neutral in `weekSuccess`/`evaluateWeeks`.
+     * The one authoritative reward predicate: a week's cosmetic unlocks as soon as that week's
+     * configured goal is met (sessions and, when configured, minutes). It does not wait for the
+     * week to close, so the final qualifying practice event makes the reward claimable.
+     *
+     * [Week.beta] stays neutral for streak evaluation only (`weekSuccess`/`evaluateWeeks`); it has
+     * no effect on reward timing any more.
+     */
+    fun goalReached(week: Week, goal: WeeklyGoal, workouts: List<Workout>): Boolean =
+        perfectWeek(week, goal, workouts)
+
+    /**
+     * Source-compatible entry point used by the iOS projection. [closedWeek] and [beta] are kept
+     * in the signature so existing callers keep compiling; neither gates eligibility any more —
+     * the reward unlocks immediately once the goal is reached.
      */
     fun eligible(closedWeek: Boolean, beta: Boolean, week: Week, goal: WeeklyGoal, workouts: List<Workout>): Boolean =
-        (closedWeek || beta) && perfectWeek(week, goal, workouts)
+        goalReached(week, goal, workouts)
 
     /**
      * Deterministic seeded selection of the next unreserved cosmetic.

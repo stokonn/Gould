@@ -5,7 +5,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = {
-    "BalancedHome.kt": Counter({"— Robert Schumann": 1}),
+    # BalancedHome no longer carries a raw attribution literal; the audited legacy entry was
+    # removed with the 0.18 Home redesign, so this list now enforces zero literals there.
     "CustomizePanel.kt": Counter({"♫": 1}),
     "DiscoverScreen.kt": Counter({"SHA-256: ": 1}),
     "SettingsScreen.kt": Counter({"›": 1, "GitHub": 1, "created by stokonn with love <3": 1}),

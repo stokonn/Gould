@@ -190,7 +190,6 @@
   <string name="msg_could_not_remove_this_interpretation_please_0553">Could not remove this interpretation. Please try again.</string>
   <string name="msg_could_not_save_piece_please_try_again_1474">Could not save piece. Please try again.</string>
   <string name="msg_credited_duration_session_durationmillis_ses_1cd0">Credited %1$s · %2$s</string>
-  <string name="msg_credited_practice_elapsed_duration_timer_wal_0c94">Credited practice · elapsed %1$s</string>
   <string name="msg_csv_exported_5f14">CSV exported.</string>
   <string name="msg_current_avatar_8634">Current avatar</string>
   <string name="msg_current_recorded_progress_0454">Current recorded progress</string>
@@ -201,7 +200,7 @@
   <string name="msg_delete_piece_1c9a">Delete piece?</string>
   <string name="msg_density_f916">Density</string>
   <string name="msg_detected_active_duration_timer_detectedactiv_5cb7">Detected active %1$s · %2$s</string>
-  <string name="msg_detected_active_duration_timer_detectedactiv_764f">Detected active %1$s</string>
+  <string name="msg_detected_active_duration_timer_detectedactiv_764f">Active playing %1$s</string>
   <string name="msg_died_profile_death_ifblank_null_composer_dea_e1b2">Died · %1$s</string>
   <string name="msg_difficulty_7945">Difficulty</string>
   <string name="msg_discard_36ff">Discard</string>
@@ -338,7 +337,7 @@
   <string name="msg_permanently_earned_4658">PERMANENTLY EARNED</string>
   <string name="msg_permission_is_requested_only_when_needed_mic_95eb">Permission is requested only when needed. Microphone processing stays local, including while locked. User-selected document providers may upload backups or exports. Catalogue services receive search requests, never microphone audio or journal notes.</string>
   <string name="msg_piece_notes_for_this_session_3a65">Piece notes for this session</string>
-  <string name="msg_pieces_in_this_session_6dbf">PIECES IN THIS SESSION</string>
+  <string name="msg_pieces_in_this_session_6dbf">Pieces in this session</string>
   <string name="msg_portrait_displayed_as_an_editorial_crop_cdaf">Portrait displayed as an editorial crop.</string>
   <string name="msg_portrait_source_wikimedia_commons_a86c">Portrait source · Wikimedia Commons</string>
   <string name="msg_portrait_unavailable_6f4e">Portrait unavailable</string>
@@ -627,15 +626,8 @@
 <string name="today_practice">Today\'s Practice</string>
 <string name="daily_quote">A thought for today</string>
 <string name="quote_attribution">Robert Schumann · Advice to Young Musicians (1860), trans. H. H. Pierson</string>
-<string name="home_week_summary">This week · %1$s · %2$d min · %3$s</string>
-<string name="home_last_week_summary">Last week · %1$s · %2$d min · %3$s</string>
-<plurals name="home_active_days">
-  <item quantity="one">%d active day</item>
-  <item quantity="few">%d active days</item>
-  <item quantity="other">%d active days</item>
-</plurals>
 <string name="select_in_practice">Select in Practice</string>
-<string name="favorite_artist">Favorite Artist</string>
+<string name="favorite_artist">Favorite composer</string>
 <string name="favorite_piece">Favorite Piece</string>
 <string name="favorite_era">Favorite Era</string>
 <string name="musical_bio">Musical biography</string>
@@ -696,7 +688,7 @@
     <string name="ui010_home_support">A little music, every day.</string>
     <string name="ui010_read_quote">Read the full quotation</string>
     <string name="ui010_weekly_activity">Weekly activity</string>
-    <string name="ui010_select_artist">Choose a favorite artist</string>
+    <string name="ui010_select_artist">Choose a favorite composer</string>
     <string name="ui010_add_bio">Add a few words about your music.</string>
     <string name="ui010_local_no_match">No matching composer in the local catalogue. You can keep your own text.</string>
     <string name="ui010_favorite_failed">Could not save the composer selection. Please retry.</string>
@@ -1050,8 +1042,8 @@
         <item quantity="other">%1$d/%2$d minutes</item>
     </plurals>
     <string name="activity_statistics">Activity statistics</string>
-    <string name="activity_total_workouts">Total workouts</string>
-    <string name="activity_total_minutes">Total exercise minutes</string>
+    <string name="activity_total_workouts">Total sessions</string>
+    <string name="activity_total_minutes">Total practice minutes</string>
     <string name="activity_current_streak">Weekly streak</string>
     <string name="activity_daily_streak">Daily streak</string>
     <string name="activity_longest_streak">Longest streak</string>
@@ -1083,8 +1075,8 @@
     <string name="activity_view_collection">Open cosmetic collection</string>
     <string name="activity_edit_goal">Edit weekly goal</string>
     <string name="activity_reward_available">A cosmetic reward is ready</string>
-    <string name="activity_reward_locked">Reward locked</string>
-    <string name="activity_reward_locked_description">Complete this week’s session goal and any optional minutes goal to earn its cosmetic.</string>
+    <string name="activity_reward_locked">Reward not unlocked yet</string>
+    <string name="activity_reward_locked_description">Complete this week’s goal — sessions and any minutes target — to unlock it right away.</string>
     <string name="activity_reward_claimed">Reward claimed</string>
     <string name="activity_reward_week">For week starting %1$s</string>
     <string name="activity_claim_reward">Claim</string>
@@ -1096,13 +1088,14 @@
     <string name="activity_reward_close">Close</string>
     <string name="activity_beta_week">Beta Week · streak starts next Monday</string>
     <string name="activity_freezes">Streak Freezes: %1$d/3</string>
-    <string name="activity_goal_met">Weekly session goal met</string>
+    <string name="activity_goal_met">Weekly goal complete</string>
     <plurals name="activity_goal_waiting">
-        <item quantity="one">Complete %1$d session this week to continue your streak.</item>
-        <item quantity="other">Complete %1$d sessions this week to continue your streak.</item>
+        <item quantity="one">%1$d more session this week</item>
+        <item quantity="other">%1$d more sessions this week</item>
     </plurals>
     <plurals name="activity_workout_count"><item quantity="one">%1$d workout</item><item quantity="other">%1$d workouts</item></plurals>
     <plurals name="activity_week_streak"><item quantity="one">%1$d week</item><item quantity="other">%1$d weeks</item></plurals>
+    <plurals name="activity_week_streak_in_row"><item quantity="one">%1$d week in a row</item><item quantity="other">%1$d weeks in a row</item></plurals>
     <string name="activity_heatmap_accessibility">Activity heatmap for %1$d; choose a day to see workouts and minutes.</string>
     <string name="activity_goal_changes_next_monday">Changes take effect next Monday; this week keeps its current goal.</string>
     <plurals name="activity_sessions_goal_value">
@@ -1112,7 +1105,7 @@
     <string name="activity_duration_invalid">Enter a duration from 1 to 1,440 minutes.</string>
     <string name="activity_date_past_only">Choose today, yesterday, or two days ago.</string>
     <string name="activity_collection_unlock_description">Complete your weekly practice goal and any enabled minutes goal to earn a cosmetic. Owned items stay in your collection.</string>
-    <string name="activity_cosmetic_unlock_requirement">Earned by completing a perfect weekly goal.</string>
+    <string name="activity_cosmetic_unlock_requirement">Unlocked by completing a weekly goal.</string>
     <string name="activity_rarity_common">Common</string>
     <string name="activity_rarity_rare">Rare</string>
     <string name="activity_rarity_epic">Epic</string>
@@ -1147,4 +1140,42 @@
   <string name="draft_archive_description">Export a copy of saved drafts for safekeeping.</string>
   <string name="draft_archive_export">Export drafts</string>
   <string name="draft_archive_export_failed">Could not export drafts. Your saved drafts are unchanged.</string>
+<string name="home_continue_eyebrow">Continue practicing</string>
+    <string name="home_continue_action">Practice now</string>
+    <string name="home_last_practiced">Last practised %1$s · %2$s in total</string>
+    <string name="home_continue_empty_title">Nothing practised yet</string>
+    <string name="home_continue_empty_body">Choose a composition from your repertoire and your next visit will pick up right here.</string>
+    <string name="home_browse_repertoire">Choose a composition</string>
+    <string name="home_view_activity">Open activity</string>
+    <string name="activity_goal_rule_sessions">A week is complete once you reach the session goal.</string>
+    <string name="activity_goal_rule_both">A week is complete once you reach both the session goal and the minutes goal.</string>
+    <string name="activity_freezes_hint">A freeze protects one missed week. Earn one every four complete weeks, up to three.</string>
+    <string name="activity_heatmap_subtitle">Darker cells mean more practice minutes that day.</string>
+    <string name="activity_intensity_none">No activity</string>
+    <string name="activity_intensity_low">Low</string>
+    <string name="activity_intensity_medium">Medium</string>
+    <string name="activity_intensity_high">High</string>
+    <string name="library_stage_progress">Stage %1$d of %2$d · %3$s</string>
+    <string name="composer_metadata">%1$s · %2$s · %3$s</string>
+    <string name="composer_years">%1$s–%2$s</string>
+    <string name="studio_selected_composition">Selected composition</string>
+    <string name="studio_free_practice_hint">Choose a composition to focus this session.</string>
+    <string name="profile_week_line">%1$s · %2$d min · %3$s</string>
+    <string name="profile_last_week_line">Last week · %1$s · %2$d min · %3$s</string>
+    <string name="era_modernism_20c">Modernism and 20th Century</string>
+    <string name="era_contemporary_neoclassical">Contemporary and Neoclassical</string>
+    <string name="era_ragtime_jazz_american">Ragtime, Jazz and American Music</string>
+    <string name="era_impressionism_turn_of_century">Impressionism and the Turn of the Century</string>
+    <string name="composer_role_composer">Composer</string>
+    <plurals name="activity_minutes_waiting">
+        <item quantity="one">%1$d more minute this week</item>
+        <item quantity="other">%1$d more minutes this week</item>
+    </plurals>
+    <string name="profile_total_practice">Total practice</string>
+    <string name="profile_repertoire_pieces">Repertoire pieces</string>
+    <string name="profile_practice_sessions">Practice sessions</string>
+    <plurals name="profile_active_days">
+        <item quantity="one">%1$d active day</item>
+        <item quantity="other">%1$d active days</item>
+    </plurals>
 </resources>
