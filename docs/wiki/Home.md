@@ -6,6 +6,31 @@ Gould is a local-first Android music practice journal for repertoire, sessions, 
 
 **Download:** [Gould 0.15.0 Pre-release](https://github.com/stokonn/Gould/releases/tag/v0.15.0) · [All releases](https://github.com/stokonn/Gould/releases).
 
+> **Gould 0.18.0 — complete on `main`, not published.** The UX redesign is implemented, verified and committed (`e95050e`), but no tag and no GitHub Release exist for it, so 0.15.0 remains the latest downloadable build.
+
+## Gould 0.18.0 — the UX redesign
+
+Gould 0.18.0 brings the five everyday screens into one consistent visual language and removes the remaining rough edges around practice, repertoire and weekly rewards.
+
+- **Home** opens with a Continue-practicing card for the last piece, including its artwork and a direct **Practice now** action, plus an empty state for a new journal. The streak now states its unit ("0 weeks in a row") and the weekly goal appears once, with the detail owned by Activity.
+- **Activity** shows the week's goal as one sentence, a locked reward preview that names the cosmetic you are working toward, and distinct unlocked and claimed states. A reward unlocks **as soon as the week's goal is met**, without waiting for Monday.
+- **Library** shows each piece's own composition artwork (a neutral placeholder when none is available, never a composer portrait), `Stage 1 of 4 · To learn` progress and `Composer · era · years` metadata.
+- **Studio** labels its tool columns consistently, keeps the selected composition visible above the timer and uses one status indicator.
+- **Profile** puts the badge showcase above two primary statistics, with the week's activity summary beneath it.
+- Plurals, dates and the default profile name are localized in both English and Czech, and the five defects found during visual QA were fixed before release verification.
+
+<p align="center">
+  <img src="images/gould-0.18/home-en-ivory.jpg" width="200" alt="Gould 0.18 Home with the Continue practicing card">
+  <img src="images/gould-0.18/activity-en-ivory.jpg" width="200" alt="Gould 0.18 Activity with a claimable weekly reward">
+  <img src="images/gould-0.18/library-en-ivory.jpg" width="200" alt="Gould 0.18 Library showing stage progress">
+  <img src="images/gould-0.18/studio-en-ivory.jpg" width="200" alt="Gould 0.18 Studio with a selected composition">
+  <img src="images/gould-0.18/profile-en-ivory.jpg" width="200" alt="Gould 0.18 Profile">
+</p>
+
+<p align="center"><em>Home, Activity, Library, Studio and Profile in English (Ivory). Czech and Nocturne captures are in the <a href="User-Guide">User Guide</a>.</em></p>
+
+0.18.0 is versionCode 18 for `com.opus.piano`, keeps the same local database, backups and signing identity, and adds eleven public-domain composition artwork assets with hash-pinned provenance. See the [User Guide](User-Guide) for behaviour, [Changelog & Roadmap](Changelog-and-Roadmap) for the change list and [capture evidence](images/gould-0.18/CAPTURE-EVIDENCE.md) for screenshot provenance. The screenshots are inspected emulator captures with synthetic data; they are not physical-device evidence.
+
 ## Gould 0.15.0
 
 The current pre-release adds a curated offline catalogue (100 composers, 105,032 works and 105,421 composer relationships), opt-in online MusicBrainz search, redesigned Library and Artist pages, guided onboarding and safer community-draft recovery. Activity week completion consistently requires both configured weekly goals.

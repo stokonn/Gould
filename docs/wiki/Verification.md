@@ -1,4 +1,43 @@
-# Gould 0.15.0 — pre-release verification
+# Verification status — Gould
+
+## Gould 0.18.0 — development verification (not published)
+
+Gould 0.18.0 / versionCode 18 for `com.opus.piano` is complete on `main` at `e95050e`,
+but **no tag and no GitHub Release exist**, so there is no published 0.18.0 APK to
+verify. The following is source-bound development evidence from 2026-12-08.
+
+- FAST (`scripts/verify-fast.sh`, 20 s) and INTEGRATION (`scripts/verify-integration.sh`,
+  120 s) tiers passed; app JVM **414 tests, 0 failures** and activity-domain
+  **63 tests, 0 failures**; `lintDebug` **0 errors, 65 warnings**; `assembleDebug` and
+  `assembleDebugAndroidTest` built successfully. Localization (1,140 resources), UI-literal,
+  migration, backup-fixture, history-paging and curated-catalogue checks passed.
+- Instrumentation **was executed** on a disposable API 36 emulator (`gould018-verify`,
+  `ro.kernel.qemu=1`), never on the owner's device: affected classes
+  `ActivityRepositoryTest`, `ActivityGoalEditorUiTest` and `AppLanguageTest` ran
+  **21 tests, 0 failures**. The full connected suite reported 321 passes,
+  38 failures and 13 skips; the same failures reproduce on a pristine `HEAD` worktree
+  (320/39/13) and are pre-existing catalogue and Studio backup fixtures, so this change
+  introduces none of them and fixes one.
+- The weekly reward flow was verified end-to-end through the real UI: locked preview naming
+  the cosmetic → immediate unlock at 3/3 in the open week → claim → persisted after a
+  force-stop and relaunch → no second claim. See
+  [Visual QA and reward verification](../planning/gould-0.18/VISUAL-QA.md).
+- The signed release build `build/release-artifacts/Gould-0.18.0-release.apk` is
+  50,829,286 bytes, SHA-256
+  `eb8678e9cf99373d51d0ea2e19777f55612126192a8de7cd44da2f7b2c884a05`, not debuggable, and
+  carries the trusted certificate `53eface4…d59e`. It installs, launches and preserves
+  data on an in-place `-r` update.
+- **Not executed:** owner physical-device acceptance (the agent must not access the phone),
+  the iOS build (no macOS host) and a minutes-gated goal driven through the UI (new minutes
+  goals take effect the following Monday; covered by domain and repository tests instead).
+
+Screenshots are inspected emulator captures with synthetic data; see the
+[capture evidence](images/gould-0.18/CAPTURE-EVIDENCE.md). They are not physical-device
+or owner-acceptance evidence.
+
+created by stokonn with love <3
+
+## Gould 0.15.0 — pre-release verification
 
 [Gould 0.15.0](https://github.com/stokonn/Gould/releases/tag/v0.15.0) is a
 signed, non-debuggable pre-release for `com.opus.piano` (versionCode 17,

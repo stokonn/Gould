@@ -1,6 +1,30 @@
 # Changelog & Roadmap — Gould
 
-> **Latest release:** [Gould 0.15.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.15.0). This is not Stable.
+> **Latest release:** [Gould 0.15.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.15.0). This is not Stable. Gould 0.18.0 is complete on `main` but has no tag or GitHub Release.
+
+## Gould 0.18.0 — UX redesign (complete on `main`, not published)
+
+Committed as `e95050e` on `main`. Version `0.18.0` / versionCode 18, application ID `com.opus.piano`. No tag and no GitHub Release exist for this version, so it is not downloadable; 0.15.0 remains the latest published build.
+
+- **Home** gains a Continue-practicing hero with the last piece's artwork and a direct **Practice now** action, an empty state for a new journal, an explicitly unit-labelled weekly streak ("0 weeks in a row"), a single weekly-goal summary and Settings reachable from the header.
+- **Activity** presents the week's goal as one sentence with sessions and optional minutes progress, a locked preview that **names** the upcoming cosmetic, immediate unlocking when the goal is met in the still-open week, distinct unlocked and claimed states, minutes-based heatmap intensity and 48 dp touch targets.
+- **Library** shows real composition artwork (with a neutral placeholder, never a composer portrait), a `Stage 1 of 4 · To learn` progress line and `Composer · era · years` metadata.
+- **Studio** uses consistent sentence-case tool labels, keeps the selected composition visible above the timer and reduces the state display to one indicator.
+- **Profile** moves the badge showcase above two chosen statistics and localizes the default profile name; the current-week summary and favourite composer follow.
+- Weekly rewards now unlock **immediately** when the configured goals are met instead of waiting for the week to close, and the preview and the granted reward are keyed by the same ISO week.
+- Eleven additional public-domain composition artwork assets are bundled with hash-pinned provenance.
+- Five defects found in visual QA were fixed: reward preview/grant week key, Home hero artwork resolution, unlabelled weekly streak, Studio label casing and the claim-dialog button wrap.
+
+<p align="center">
+  <img src="images/gould-0.18/home-en-ivory.jpg" width="190" alt="Gould 0.18 Home">
+  <img src="images/gould-0.18/activity-en-ivory.jpg" width="190" alt="Gould 0.18 Activity with a claimable reward">
+  <img src="images/gould-0.18/studio-en-ivory.jpg" width="190" alt="Gould 0.18 Studio">
+  <img src="images/gould-0.18/profile-cs-ivory.jpg" width="190" alt="Gould 0.18 Profile in Czech">
+</p>
+
+Verified on 2026-12-08: FAST and INTEGRATION tiers passed, **414** app JVM tests and **63** activity-domain tests passed with 0 failures, lint reported **0 errors** (65 warnings), the debug and androidTest APKs built, and **21** affected instrumentation tests passed on a disposable API 36 emulator (the full connected suite keeps 38 pre-existing failures that reproduce identically on a pristine `HEAD`). The reward flow was driven end-to-end through the real UI: locked preview → immediate unlock at 3/3 → claim → retained after restart → no second claim. The signed release APK is `Gould-0.18.0-release.apk`, 50,829,286 bytes, SHA-256 `eb8678e9cf99373d51d0ea2e19777f55612126192a8de7cd44da2f7b2c884a05`, not debuggable, with the trusted V2 certificate. Owner physical-device acceptance and the iOS build remain unexecuted.
+
+[Capture evidence](images/gould-0.18/CAPTURE-EVIDENCE.md) · [Visual QA and reward verification](https://github.com/stokonn/Gould/blob/main/docs/planning/gould-0.18/VISUAL-QA.md) · [Release verification](https://github.com/stokonn/Gould/blob/main/docs/planning/gould-0.18/RELEASE-VERIFICATION.md)
 
 ## Gould 0.15.0 — published pre-release
 

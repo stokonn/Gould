@@ -1,3 +1,13 @@
+## Gould 0.18.0 — UX redesign (complete on `main`, not published)
+
+- Redesign the five everyday screens: a Continue-practicing hero on Home, a single-sentence goal rule and named reward states on Activity, composition artwork and stage progress in Library, consistent tool labels in Studio and a badge showcase above the statistics on Profile.
+- Unlock a weekly cosmetic reward as soon as the week's configured goals are met, without waiting for the week to close; the locked preview and the granted reward now share the same ISO week key.
+- Add eleven public-domain composition artwork assets with hash-pinned provenance, and use a neutral placeholder — never a composer portrait — when a work has no artwork.
+- Fix five defects found in visual QA: reward preview/grant mismatch, missing Home hero artwork, an unlabelled weekly streak, Studio label casing and a wrapped claim-dialog button.
+- Targets Android 11 (minSdk 30), versionCode 18 and versionName `0.18.0`; application ID, database, backup format and signing identity are unchanged.
+- Verified on 2026-12-08: FAST and INTEGRATION tiers passed; 414 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors; 21 affected instrumentation tests passed on a disposable API 36 emulator; the reward flow was driven end-to-end through the UI. The signed release APK (`Gould-0.18.0-release.apk`, SHA-256 `eb8678e9cf99373d51d0ea2e19777f55612126192a8de7cd44da2f7b2c884a05`) is not debuggable and uses the trusted certificate. No tag or GitHub Release was published; owner physical-device acceptance and iOS verification remain unexecuted.
+- [Visual QA and screenshots](docs/planning/gould-0.18/VISUAL-QA.md) · [verification](docs/planning/gould-0.18/RELEASE-VERIFICATION.md) · [Wiki capture evidence](docs/wiki/images/gould-0.18/CAPTURE-EVIDENCE.md).
+
 ## Gould 0.15.0 — pre-release
 
 - Bundle a curated offline catalogue from the verified MusicBrainz Core snapshot `20261114-002230`: 100 composers, 105,032 works and 105,421 composer relationships (MusicBrainz Core data is CC0), with provenance and licence boundaries documented in the repository.
