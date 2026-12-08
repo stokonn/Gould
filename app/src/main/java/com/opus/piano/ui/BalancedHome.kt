@@ -40,7 +40,6 @@ import java.time.*
     name: String,
     startPractice: (Piece) -> Unit,
     history: () -> Unit,
-    settings: () -> Unit,
     browseRepertoire: () -> Unit,
     activity: ActivityViewModel,
 ) {
@@ -80,31 +79,19 @@ import java.time.*
     val streakWeeks = snapshot?.currentWeeklyStreak ?: 0
     val currentWeek = activityState.currentWeekSnapshot(today)
     JournalViewport {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(JournalSpace.small)) {
-            Box(Modifier.weight(1f)) {
-                TourAnchor("home") {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(L.s(when (LocalTime.now().hour) {
-                            in 5..11 -> R.string.ui010_morning
-                            in 12..17 -> R.string.ui010_afternoon
-                            else -> R.string.ui010_evening
-                        }), style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(name.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist),
-                            style = MaterialTheme.typography.headlineLarge, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-                        Text(L.s(R.string.ui010_home_support), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-            // Settings stays a first-class affordance on Home, in the established top-right slot.
-            IconButton(onClick = settings, modifier = Modifier.semantics {
-                contentDescription = L.s(R.string.msg_settings_c7f7)
-            }) {
-                Icon(Icons.Outlined.Settings, L.s(R.string.msg_settings_c7f7),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        TourAnchor("home") {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(L.s(when (LocalTime.now().hour) {
+                    in 5..11 -> R.string.ui010_morning
+                    in 12..17 -> R.string.ui010_afternoon
+                    else -> R.string.ui010_evening
+                }), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(name.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist),
+                    style = MaterialTheme.typography.headlineLarge, maxLines = 2,
+                    overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
+                Text(L.s(R.string.ui010_home_support), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 

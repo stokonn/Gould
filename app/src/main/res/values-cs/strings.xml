@@ -880,6 +880,10 @@
     <string name="library_repertoire_empty_title">Váš repertoár je prázdný</string>
     <string name="library_repertoire_empty_body">Skladby přidané z katalogu se zobrazí zde.</string>
     <string name="library_browse_catalogue">Procházet katalog</string>
+    <string name="library_filter_sort">Filtrovat a řadit</string>
+    <string name="library_filter_stage">Fáze učení</string>
+    <string name="library_filter_all">Všechny fáze</string>
+    <string name="library_filter_empty">Tomuto filtru neodpovídají žádné skladby. Zvolte jinou fázi učení.</string>
     <string name="stage7a_essential_works">Zásadní díla</string>
     <string name="stage7a_sources_references">Zdroje a reference</string>
     <string name="stage7a_portrait_of_artist">Portrét umělce %1$s</string>
@@ -1161,7 +1165,8 @@
     <string name="activity_goal_rule_sessions">Týden je splněn, jakmile dosáhnete cíle cvičení.</string>
     <string name="activity_goal_rule_both">Týden je splněn, jakmile dosáhnete cíle cvičení i cíle minut.</string>
     <string name="activity_freezes_hint">Ochrana pokryje jeden zameškaný týden. Jednu získáte za každé čtyři splněné týdny, nejvýše tři.</string>
-    <string name="activity_heatmap_subtitle">Tmavší pole znamenají více minut cvičení v daný den.</string>
+    <string name="activity_heatmap_subtitle">Každé pole ukazuje datum. Tmavší pole znamenají více minut cvičení v daný den; jantarová označují volný den a červená zameškaný den.</string>
+    <string name="activity_heatmap_future">Budoucí den</string>
     <string name="activity_intensity_none">Žádná aktivita</string>
     <string name="activity_intensity_low">Nízká</string>
     <string name="activity_intensity_medium">Střední</string>

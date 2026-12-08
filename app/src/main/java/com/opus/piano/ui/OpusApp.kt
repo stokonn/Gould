@@ -184,7 +184,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                             nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
                         },
                         history = { nav.navigate(Routes.HISTORY) },
-                        settings = { nav.navigate(SETTINGS_ROUTE) },
                         browseRepertoire = { nav.selectTopLevel(Routes.REPERTOIRE) },
                         activity = activity,
                     )

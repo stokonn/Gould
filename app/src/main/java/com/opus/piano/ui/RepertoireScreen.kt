@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -35,6 +36,8 @@ import com.opus.piano.data.catalogue.DiscoverRepository
     var editor by rememberSaveable { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<Piece?>(null) }
     val sort=appearance.sort
+    // One filter value, kept across rotation/dialogs; sorting stays the persisted preference.
+    var stageFilter by rememberSaveable { mutableStateOf<String?>(null) }
     val works = remember(catalog.works) { catalog.works.associateBy { it.id } }
     // Favorite composers are the same persisted favorites used by the catalogue and the profile;
     // portraits and names resolve against the bundled catalogue by canonical artist id.
@@ -55,18 +58,18 @@ import com.opus.piano.data.catalogue.DiscoverRepository
     }
     val lastPractice = state.summary.lastPractice
     val practiceTotals = state.summary.practiceTotals
-    val pieces = remember(state.pieces,sort,lastPractice) { PracticeInsights.sorted(state.pieces,sort,lastPractice) }
-    var sorting by remember { mutableStateOf(false) }
+    val pieces = remember(state.pieces,sort,lastPractice,stageFilter) {
+        PracticeInsights.sorted(state.pieces,sort,lastPractice)
+            .filter { stageFilter == null || it.status.name == stageFilter }
+    }
     Column(Modifier.fillMaxSize()) {
         LibraryHeader(showActions=selectedTab==0) {
-            Box {
-                JournalSecondaryButton(onClick={sorting=true}) { Icon(Icons.Outlined.Sort,null); Text(L.s(R.string.msg_sort_adc4)) }
-                DropdownMenu(sorting,{sorting=false}) {
-                    listOf("Alphabetical","Composer","Recently added","Recently practiced").forEach { option ->
-                        DropdownMenuItem(text={Text(L.fixed(option))},onClick={store.edit {it.copy(sort=option)};sorting=false},leadingIcon={if(sort==option) Icon(Icons.Outlined.Check,null)})
-                    }
-                }
-            }
+            LibraryFilterSort(
+                sort=sort,
+                stage=stageFilter,
+                onSort={option->store.edit {it.copy(sort=option)}},
+                onStage={stageFilter=it},
+            )
         }
         PrimaryTabRow(selectedTabIndex=selectedTab,modifier=Modifier.fillMaxWidth(),
             containerColor=MaterialTheme.colorScheme.background,contentColor=MaterialTheme.colorScheme.primary) {
@@ -83,10 +86,17 @@ import com.opus.piano.data.catalogue.DiscoverRepository
         if (state.loading) item { EditorialSkeleton() }
         if (!state.loading && pieces.isEmpty()) item {
             Panel {
-                Icon(Icons.Outlined.LibraryMusic,null,tint=MaterialTheme.colorScheme.primary)
-                SectionTitle(L.s(R.string.library_repertoire_empty_title))
-                Text(L.s(R.string.library_repertoire_empty_body),color=MaterialTheme.colorScheme.onSurfaceVariant)
-                JournalPrimaryButton(onClick={selectedTab=1}){Text(L.s(R.string.library_browse_catalogue))}
+                if (state.pieces.isEmpty()) {
+                    Icon(Icons.Outlined.LibraryMusic,null,tint=MaterialTheme.colorScheme.primary)
+                    SectionTitle(L.s(R.string.library_repertoire_empty_title))
+                    Text(L.s(R.string.library_repertoire_empty_body),color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    JournalPrimaryButton(onClick={selectedTab=1}){Text(L.s(R.string.library_browse_catalogue))}
+                } else {
+                    // A filtered-out repertoire is not an empty repertoire; say so and keep the
+                    // filter control (not a "browse catalogue" call) as the way back.
+                    SectionTitle(L.s(R.string.library_repertoire_empty_title))
+                    Text(L.s(R.string.library_filter_empty),color=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
         items(pieces, key = { it.id }) { piece ->
@@ -147,6 +157,47 @@ import com.opus.piano.data.catalogue.DiscoverRepository
     }
     if (editor) PieceEditor(state.pieces.firstOrNull { it.id == editingId }, { editor = false }, model::save)
     deleting?.let { p -> AlertDialog(onDismissRequest = { deleting = null }, title = { Text(L.s(R.string.msg_delete_piece_1c9a)) }, text = { Text(L.s(R.string.msg_remove_p_title_your_completed_practice_histo_32b9, (p.title))) }, confirmButton = { JournalTextButton(onClick = { model.delete(p); deleting = null }) { Text(L.s(R.string.msg_delete_f6fd)) } }, dismissButton = { JournalTextButton(onClick = { deleting = null }) { Text(L.s(R.string.msg_keep_piece_c264)) } }) }
+}
+
+/**
+ * The single Filter & Sort affordance of the Library header, in the established upper-right slot.
+ * Sort keeps the four persisted preferences; the filter narrows the saved repertoire by its
+ * practice stage. Both sections stay in one menu so the header never grows a second control.
+ */
+@Composable internal fun LibraryFilterSort(
+    sort: String,
+    stage: String?,
+    onSort: (String) -> Unit,
+    onStage: (String?) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        JournalSecondaryButton(onClick={open=true},modifier=Modifier.testTag("library-filter-sort"),
+            contentPadding=PaddingValues(horizontal=12.dp)) {
+            Icon(Icons.Outlined.FilterList,null,Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(L.s(R.string.library_filter_sort),maxLines=1,style=MaterialTheme.typography.labelLarge)
+        }
+        DropdownMenu(open,{open=false}) {
+            Text(L.s(R.string.msg_sort_adc4),style=MaterialTheme.typography.labelSmall,
+                color=MaterialTheme.colorScheme.primary,
+                modifier=Modifier.padding(start=12.dp,top=6.dp,bottom=2.dp))
+            listOf("Alphabetical","Composer","Recently added","Recently practiced").forEach { option ->
+                DropdownMenuItem(text={Text(L.fixed(option))},onClick={onSort(option);open=false},
+                    leadingIcon={if(sort==option) Icon(Icons.Outlined.Check,null)})
+            }
+            HorizontalDivider(Modifier.padding(vertical=4.dp))
+            Text(L.s(R.string.library_filter_stage),style=MaterialTheme.typography.labelSmall,
+                color=MaterialTheme.colorScheme.primary,
+                modifier=Modifier.padding(start=12.dp,top=6.dp,bottom=2.dp))
+            DropdownMenuItem(text={Text(L.s(R.string.library_filter_all))},onClick={onStage(null);open=false},
+                leadingIcon={if(stage==null) Icon(Icons.Outlined.Check,null)})
+            LearningStatus.entries.forEach { status ->
+                DropdownMenuItem(text={Text(L.fixed(status.label))},onClick={onStage(status.name);open=false},
+                    leadingIcon={if(stage==status.name) Icon(Icons.Outlined.Check,null)})
+            }
+        }
+    }
 }
 
 @Composable internal fun LibraryHeader(showActions:Boolean,actions: @Composable RowScope.() -> Unit = {}) {

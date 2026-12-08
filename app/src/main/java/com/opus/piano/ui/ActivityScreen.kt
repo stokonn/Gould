@@ -202,6 +202,9 @@ import java.util.Locale
                     IntensityLegend(com.opus.piano.activity.domain.Intensity.LOW, L.s(R.string.activity_intensity_low), heatmapAccent)
                     IntensityLegend(com.opus.piano.activity.domain.Intensity.MEDIUM, L.s(R.string.activity_intensity_medium), heatmapAccent)
                     IntensityLegend(com.opus.piano.activity.domain.Intensity.HIGH, L.s(R.string.activity_intensity_high), heatmapAccent)
+                    // The same grid also encodes rest and missed days, so both meanings are named.
+                    ActivityLegend(DayKind.DAY_OFF, L.s(R.string.activity_day_off))
+                    ActivityLegend(DayKind.MISS, L.s(R.string.activity_miss))
                 }
             }
 
@@ -336,7 +339,7 @@ import java.util.Locale
             val color = when (day?.kind) {
                 DayKind.TRAINING -> LocalJournalSemantics.current.successContainer
                 DayKind.DAY_OFF -> LocalJournalSemantics.current.streakContainer
-                DayKind.MISS -> MaterialTheme.colorScheme.errorContainer
+                DayKind.MISS -> LocalJournalSemantics.current.miss
                 null -> MaterialTheme.colorScheme.surfaceVariant
             }
             val ink = if (day != null) readableOn(color) else MaterialTheme.colorScheme.onSurfaceVariant
@@ -351,12 +354,13 @@ import java.util.Locale
 }
 
 /**
- * Year history as a minutes-intensity grid.
+ * Year history as a dated minutes-intensity grid.
  *
- * Colour now answers "how much did I practise that day?" with four levels relative to the busiest
- * day of the displayed year. Day state (Training/Day Off/Miss) stays available to accessibility
- * services and in the current-week strip above. Cells are 46 dp inside a 48 dp slot so they are
- * comfortable to tap, and the day-of-month digits are gone: the date is in the description.
+ * Every in-year cell shows its day-of-month number, so the grid always reads as real dates. The
+ * fill carries the authoritative day state: practiced days use minute intensity in the active
+ * accent, a real Day Off is amber, a genuinely missed day is red, and future or unclassified
+ * dates stay neutral. A cell is never painted red merely because it has no session. Cells are
+ * 46 dp inside a 48 dp slot so they stay comfortable to tap without losing the compact grid.
  */
 @Composable private fun YearHeatmap(year: Int, days: List<DayActivity>, today: LocalDate, accent: Color?, onDay: (DayActivity) -> Unit) {
     val board = remember(year, today, days) { activityBoard(year, today.toEpochDay(), days) }
@@ -365,6 +369,13 @@ import java.util.Locale
     }
     val scroll = rememberScrollState()
     val density = LocalDensity.current
+    // Hoisted theme reads: the cell fill and ink are pure functions of these colours.
+    val background = MaterialTheme.colorScheme.background
+    val surfaceVariant = MaterialTheme.colorScheme.surfaceVariant
+    val restColor = LocalJournalSemantics.current.streakContainer
+    val missedColor = LocalJournalSemantics.current.miss
+    val neutralInk = MaterialTheme.colorScheme.onSurfaceVariant
+    val accentBase = accent ?: MaterialTheme.colorScheme.primary
     val slot = 48.dp
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         Column(Modifier.width(24.dp).padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -399,24 +410,36 @@ import java.util.Locale
                         week.cells.forEach { cell ->
                             val date = LocalDate.ofEpochDay(cell.epochDay)
                             val activity = cell.activity
-                            val visible = cell.inYear && !cell.future && activity != null
+                            val state = com.opus.piano.activity.domain.heatmapDayState(cell)
                             val level = activity?.let {
                                 com.opus.piano.activity.domain.intensityLevel(it.minutes, peak, it.workouts)
                             }
+                            val fill = heatmapCellFill(state, level, accentBase, background, surfaceVariant, restColor, missedColor)
+                            val neutral = state == com.opus.piano.activity.domain.HeatmapDayState.EMPTY ||
+                                state == com.opus.piano.activity.domain.HeatmapDayState.FUTURE
+                            val stateLabel = when (state) {
+                                com.opus.piano.activity.domain.HeatmapDayState.PRACTICED ->
+                                    "${activity!!.kind.let(::kindLabel)}, ${L.quantity(R.plurals.activity_workout_count, activity.workouts)}, " +
+                                        "${L.quantity(R.plurals.minutes_count, activity.minutes)}, ${intensityLabel(level!!)}"
+                                com.opus.piano.activity.domain.HeatmapDayState.REST -> activity!!.kind.let(::kindLabel)
+                                com.opus.piano.activity.domain.HeatmapDayState.MISSED -> activity!!.kind.let(::kindLabel)
+                                com.opus.piano.activity.domain.HeatmapDayState.FUTURE -> L.s(R.string.activity_heatmap_future)
+                                com.opus.piano.activity.domain.HeatmapDayState.EMPTY -> L.s(R.string.activity_intensity_none)
+                            }
+                            val clickable = activity != null && state != com.opus.piano.activity.domain.HeatmapDayState.FUTURE
                             Box(Modifier.size(slot).semantics(mergeDescendants = true) {
-                                if (visible) contentDescription = "${formatDate(date)}, ${activity!!.kind.let(::kindLabel)}, " +
-                                    "${L.quantity(R.plurals.activity_workout_count, activity.workouts)}, " +
-                                    "${L.quantity(R.plurals.minutes_count, activity.minutes)}, ${intensityLabel(level!!)}"
-                            }.then(if (visible) Modifier.clickable(role = Role.Button) { onDay(activity!!) } else Modifier),
+                                if (cell.inYear) contentDescription = "${formatDate(date)}, $stateLabel"
+                            }.then(if (clickable) Modifier.clickable(role = Role.Button) { onDay(activity!!) } else Modifier),
                                 contentAlignment = Alignment.Center) {
                                 if (cell.inYear) {
-                                    val background = when {
-                                        cell.future -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .20f)
-                                        level == null -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .38f)
-                                        else -> intensityColor(level, accent)
+                                    Box(Modifier.size(slot - 4.dp).clip(RoundedCornerShape(6.dp)).background(fill)
+                                        .then(if (state == com.opus.piano.activity.domain.HeatmapDayState.PRACTICED && accent != null)
+                                            Modifier.border(BorderStroke(1.dp, accent), RoundedCornerShape(6.dp)) else Modifier),
+                                        contentAlignment = Alignment.Center) {
+                                        Text(heatmapDayNumber(cell.epochDay).toString(),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = heatmapCellInk(fill, neutral, neutralInk), maxLines = 1)
                                     }
-                                    Box(Modifier.size(slot - 4.dp).clip(RoundedCornerShape(6.dp)).background(background)
-                                        .then(if (activity != null && accent != null) Modifier.border(BorderStroke(1.dp, accent), RoundedCornerShape(5.dp)) else Modifier))
                                 }
                             }
                         }
@@ -443,12 +466,7 @@ import java.util.Locale
 
 @Composable private fun intensityColor(level: com.opus.piano.activity.domain.Intensity, accent: Color?): Color {
     val base = accent ?: MaterialTheme.colorScheme.primary
-    return when (level) {
-        com.opus.piano.activity.domain.Intensity.NONE -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .38f)
-        com.opus.piano.activity.domain.Intensity.LOW -> base.copy(alpha = .30f)
-        com.opus.piano.activity.domain.Intensity.MEDIUM -> base.copy(alpha = .62f)
-        com.opus.piano.activity.domain.Intensity.HIGH -> base.copy(alpha = .95f)
-    }
+    return intensityFill(level, base, MaterialTheme.colorScheme.background)
 }
 
 private fun intensityLabel(level: com.opus.piano.activity.domain.Intensity): String = L.s(when (level) {
@@ -462,7 +480,7 @@ private fun intensityLabel(level: com.opus.piano.activity.domain.Intensity): Str
 @Composable private fun activityContainer(kind: DayKind): Color = when (kind) {
     DayKind.TRAINING -> LocalJournalSemantics.current.successContainer
     DayKind.DAY_OFF -> LocalJournalSemantics.current.streakContainer
-    DayKind.MISS -> MaterialTheme.colorScheme.errorContainer
+    DayKind.MISS -> LocalJournalSemantics.current.miss
 }
 
 

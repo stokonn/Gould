@@ -875,6 +875,10 @@
     <string name="library_repertoire_empty_title">Your repertoire is empty</string>
     <string name="library_repertoire_empty_body">Works you add from the catalogue will appear here.</string>
     <string name="library_browse_catalogue">Browse catalogue</string>
+    <string name="library_filter_sort">Filter &amp; Sort</string>
+    <string name="library_filter_stage">Practice stage</string>
+    <string name="library_filter_all">All stages</string>
+    <string name="library_filter_empty">No pieces match this filter. Choose another practice stage.</string>
     <string name="stage7a_essential_works">Essential works</string>
     <string name="stage7a_sources_references">Sources &amp; references</string>
     <string name="stage7a_portrait_of_artist">Portrait of %1$s</string>
@@ -1150,7 +1154,8 @@
     <string name="activity_goal_rule_sessions">A week is complete once you reach the session goal.</string>
     <string name="activity_goal_rule_both">A week is complete once you reach both the session goal and the minutes goal.</string>
     <string name="activity_freezes_hint">A freeze protects one missed week. Earn one every four complete weeks, up to three.</string>
-    <string name="activity_heatmap_subtitle">Darker cells mean more practice minutes that day.</string>
+    <string name="activity_heatmap_subtitle">Each cell shows its date. Darker cells mean more practice minutes that day; amber marks a Day Off and red a missed day.</string>
+    <string name="activity_heatmap_future">Future day</string>
     <string name="activity_intensity_none">No activity</string>
     <string name="activity_intensity_low">Low</string>
     <string name="activity_intensity_medium">Medium</string>
