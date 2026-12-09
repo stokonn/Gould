@@ -38,17 +38,21 @@ import com.opus.piano.data.catalogue.DiscoverRepository
     val sort=appearance.sort
     // One filter value, kept across rotation/dialogs; sorting stays the persisted preference.
     var stageFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    // The Catalogue tab owns a separate selection: its period/composer/type choices never mix
+    // with the Repertoire sort/practice stage, and survive switching between the two tabs.
+    val catalogueSelection = rememberSaveable(saver = CatalogueFilterSelectionSaver) { CatalogueFilterSelection() }
     val works = remember(catalog.works) { catalog.works.associateBy { it.id } }
     // Favorite composers are the same persisted favorites used by the catalogue and the profile;
     // portraits and names resolve against the bundled catalogue by canonical artist id.
     val favoritesState = profile?.favoriteComposers?.collectAsStateWithLifecycle(emptyList())
     val favoriteComposers = favoritesState?.value.orEmpty()
     val app = androidx.compose.ui.platform.LocalContext.current.appContainer
-    val catalogueArtists by produceState(emptyList<com.opus.piano.data.catalogue.CatalogueEntity>()) {
+    val catalogueFilters by produceState(com.opus.piano.data.catalogue.DiscoverFilters()) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { app.discover.filters().artists }.getOrDefault(emptyList())
+            runCatching { app.discover.filters() }.getOrDefault(com.opus.piano.data.catalogue.DiscoverFilters())
         }
     }
+    val catalogueArtists = catalogueFilters.artists
     // Saved pieces link to their catalogue work through the identity evidence; that id resolves
     // the piece's own artwork without ever falling back to the composer's portrait.
     val linkedWorkIds by produceState(emptyMap<Long,String>(), state.pieces.map { it.id }) {
@@ -63,13 +67,15 @@ import com.opus.piano.data.catalogue.DiscoverRepository
             .filter { stageFilter == null || it.status.name == stageFilter }
     }
     Column(Modifier.fillMaxSize()) {
-        LibraryHeader(showActions=selectedTab==0) {
-            LibraryFilterSort(
+        LibraryHeader(showActions=true) {
+            // Each tab keeps its own upper-right control: Repertoire its combined Filter & Sort,
+            // Catalogue its independent Filter over canonical catalogue metadata.
+            if(selectedTab==0) LibraryFilterSort(
                 sort=sort,
                 stage=stageFilter,
                 onSort={option->store.edit {it.copy(sort=option)}},
                 onStage={stageFilter=it},
-            )
+            ) else CatalogueFilterButton(catalogueFilters, catalogueSelection)
         }
         PrimaryTabRow(selectedTabIndex=selectedTab,modifier=Modifier.fillMaxWidth(),
             containerColor=MaterialTheme.colorScheme.background,contentColor=MaterialTheme.colorScheme.primary) {
@@ -78,7 +84,8 @@ import com.opus.piano.data.catalogue.DiscoverRepository
                     text={Text(label,textAlign=androidx.compose.ui.text.style.TextAlign.Center,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth())})
             }
         }
-        if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage)
+        if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage,
+            embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters)
         else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         if (favoriteComposers.isNotEmpty() && composerPage != null && profile != null) item(key = "favorite-composers") {
             CatalogueFavoriteComposerRow(catalogueArtists, favoriteComposers, composerPage) { id, selected -> profile.favoriteComposer(id, selected) }

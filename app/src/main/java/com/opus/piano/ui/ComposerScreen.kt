@@ -104,7 +104,6 @@ import kotlinx.coroutines.launch
                         // Stage 7A (owner): clearly identify the biography language fallback —
                         // the sourced introduction is English when no Czech text is available.
                         if (L.locale.language != "en" && !profile?.text.isNullOrBlank()) Text(L.s(R.string.stage7a_bio_language_en), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        JournalTextButton(onClick = { tab = 2 }) { Text(L.s(R.string.msg_sources_credits_874b)) }
                     }
                     item { SectionTitle(L.s(R.string.msg_from_your_repertoire_f345)) }
                     if (personal.isEmpty()) item { Text(L.s(R.string.msg_add_a_work_by_composer_name_to_start_your_ow_2f92, (composer.name)), color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -142,7 +141,6 @@ import kotlinx.coroutines.launch
                         Text(L.s(R.string.msg_died_profile_death_ifblank_null_composer_dea_e1b2, (profile?.death?.ifBlank { null } ?: composer.death.take(4).ifBlank { L.fixed("Not supplied") })))
                         profile?.origin?.takeIf { it.isNotBlank() }?.let { Text(L.s(R.string.msg_birthplace_citizenship_it_4edb, (it))) }
                     } }
-                    item { ProfileCredits(profile) }
                     item { CacheCaption(page.fetchedAt); JournalTextButton(onClick = { model.loadComposer(composerId, true) }) { Text(L.s(R.string.msg_refresh_composer_1c6b)) } }
                 }
             }
@@ -223,24 +221,7 @@ import kotlinx.coroutines.launch
 @Composable internal fun SmallStatistic(value: String, label: String) {
     Column(verticalArrangement = Arrangement.spacedBy(JournalSpace.tiny)) { Text(value, style = MaterialTheme.typography.titleMedium.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize, lineHeight = MaterialTheme.typography.titleLarge.lineHeight, fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.primary); Text(L.fixed(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
-@Composable private fun ProfileCredits(profile: ComposerProfile?) {
-    Panel {
-        SectionTitle(L.s(R.string.msg_sources_credits_874b))
-        SourceLink(L.s(R.string.msg_catalogue_metadata_open_opus_public_domain_c841), "https://openopus.org/")
-        if (profile != null) {
-            SourceLink(L.s(R.string.msg_biography_wikipedia_contributors_0d3b), profile.articleUrl)
-            SourceLink(L.s(R.string.msg_article_history_authors_89e1), if (profile.articleUrl.isBlank()) "" else "${profile.articleUrl}?action=history")
-            SourceLink(profile.license, profile.licenseUrl)
-            SourceLink(L.s(R.string.msg_identity_dates_wikidata_cc0_f066), profile.wikidataUrl)
-            if (profile.text.isNotBlank()) Text(L.s(R.string.msg_english_wikipedia_introduction_unchanged_10f1), style = MaterialTheme.typography.bodySmall)
-            profile.portrait?.let { p ->
-                HorizontalDivider()
-                Text(p.artist, style = MaterialTheme.typography.bodySmall)
-                if (p.credit.isNotBlank()) Text(p.credit, style = MaterialTheme.typography.bodySmall)
-                SourceLink(L.s(R.string.msg_portrait_source_wikimedia_commons_a86c), p.sourceUrl)
-                if (p.licenseUrl.isNotBlank()) SourceLink(p.license, p.licenseUrl) else Text(p.license)
-                Text(L.s(R.string.msg_portrait_displayed_as_an_editorial_crop_cdaf), style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
-}
+// The user-facing composer profile deliberately omits a Sources & Credits panel: provenance,
+// source URLs, licences and attribution remain stored in the catalogue, its audit evidence and
+// this repository's artwork/provenance documentation, not in the ordinary profile UI. Portrait
+// attribution stays available through the portrait credit dialog.

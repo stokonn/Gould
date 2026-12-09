@@ -8,8 +8,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +64,12 @@ private sealed interface DiscoverSearchUpdate {
 }
 @Composable internal fun DiscoverScreen(open:(String)->Unit,openPiece:(Long)->Unit,openCatalogWork:(String)->Unit,library:LibraryState,repository:DiscoverRepository?=null,embedded:Boolean=false,modifier:Modifier=Modifier,
     /** Opens a catalogue composer profile by canonical id from a composition row's name. */
-    composerPage:((String)->Unit)?=null) {
+    composerPage:((String)->Unit)?=null,
+    /** Library Catalogue tab: the header owns this selection so it stays independent of the
+     *  Repertoire filter and survives switching tabs. Standalone Discover keeps its own copy. */
+    embeddedSelection:CatalogueFilterSelection?=null,
+    /** Filter values already loaded by the hosting Library header, when it supplies them. */
+    embeddedFilters:DiscoverFilters?=null) {
     val app=LocalContext.current.appContainer
     val discover=repository ?: app.discover
     // Raw catalogue queries are transient; exclude them from persisted saved state.
@@ -83,12 +85,17 @@ private sealed interface DiscoverSearchUpdate {
     // The curated default order is the initial mode; explicit title sorting remains available and
     // the chosen mode survives navigation.
     var sortMode by rememberSaveable {mutableStateOf("curated")}
-    val selectionSaver = listSaver<List<String>, String>(save = { it }, restore = { it })
     // Multi-select filters; selections survive detail navigation and recreation.
-    var selectedArtists by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
-    var selectedPeriods by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
-    var selectedTypes by rememberSaveable(stateSaver = selectionSaver) {mutableStateOf(emptyList<String>())}
+    val ownedSelection = rememberSaveable(saver = CatalogueFilterSelectionSaver) { CatalogueFilterSelection() }
+    val selection = embeddedSelection ?: ownedSelection
+    val selectedArtists = selection.artists
+    val selectedPeriods = selection.periods
+    val selectedTypes = selection.types
     var availableFilters by remember {mutableStateOf(DiscoverFilters())}
+    // A selected catalogue filter is a query in its own right (exactly what the standalone
+    // header's filter does); clearing every filter returns to the unfiltered landing list.
+    val effectiveActive = active || selection.isActive
+    val filters = embeddedFilters ?: availableFilters
     var supportError by remember {mutableStateOf(false)}
     var supportRetry by remember {mutableIntStateOf(0)}
     var paging by remember {mutableStateOf(false)}
@@ -125,7 +132,7 @@ private sealed interface DiscoverSearchUpdate {
     var categorySwitchStartedAt by remember {mutableLongStateOf(0L)}
     val scope=rememberCoroutineScope()
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
-    val searchKey=listOf(query,category,filter.bindingKey(),active.toString(),catalogOnline.toString(),revision.toString(),language)
+    val searchKey=listOf(query,category,filter.bindingKey(),effectiveActive.toString(),catalogOnline.toString(),revision.toString(),language)
     val currentSearchKey by rememberUpdatedState(searchKey)
     val recentTitleStyle=MaterialTheme.typography.titleSmall
     val recentTitleMeasurer=androidx.compose.ui.text.rememberTextMeasurer()
@@ -136,7 +143,7 @@ private sealed interface DiscoverSearchUpdate {
                 constraints=androidx.compose.ui.unit.Constraints(maxWidth=width),maxLines=2,overflow=TextOverflow.Ellipsis).size.height
         }?.toDp() ?: 0.dp
     }
-    LaunchedEffect(query,category,filter.bindingKey(),active,catalogOnline,revision,language) {
+    LaunchedEffect(query,category,filter.bindingKey(),effectiveActive,catalogOnline,revision,language) {
         val sessionId=java.util.UUID.randomUUID().toString()
         val requestKey=searchKey
         val performanceContext=com.opus.piano.data.catalogue.CataloguePerformance.Context(sessionId,"local",category)
@@ -149,7 +156,7 @@ private sealed interface DiscoverSearchUpdate {
                 error=false;catalogueFailed=false;loading=true;rows=emptyList();workTypes=emptyMap();rowInfo=emptyMap()
             },
             execute={emit->
-                if(!active)emit(DiscoverSearchUpdate.Landing(discover.landing(sessionId)))
+                if(!effectiveActive)emit(DiscoverSearchUpdate.Landing(discover.landing(sessionId)))
                 else discover.automaticSearch(query,filter,language,catalogOnline,sessionId).collect {result->
                     emit(DiscoverSearchUpdate.Results(result))
                 }
@@ -202,7 +209,7 @@ private sealed interface DiscoverSearchUpdate {
         val context=com.opus.piano.data.catalogue.CataloguePerformance.Context(performanceSessionId,"support",category)
         supportError=false
         try {
-            availableFilters=discover.filters(context)
+            if(embeddedFilters==null) availableFilters=discover.filters(context)
             val opened=com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("discover_history_load",context=context) {
                 withContext(Dispatchers.IO){app.discoverHistory.entries().mapNotNull {id->(discover.detail(id) as? CatalogueAccess.Available)?.value}}
             }
@@ -259,18 +266,18 @@ private sealed interface DiscoverSearchUpdate {
                 // Unified Filter & Sort control lives at the very top, in the upper-right corner,
                 // alongside the catalogue header (privacy affordance stays at the far right).
                 CatalogueFilterRow(
-                    periods=availableFilters.periods,
+                    periods=filters.periods,
                     selectedPeriods=selectedPeriods,
-                    artists=availableFilters.artists,
-                    artistGroups=availableFilters.artistGroups,
+                    artists=filters.artists,
+                    artistGroups=filters.artistGroups,
                     selectedArtists=selectedArtists,
-                    types=availableFilters.workTypes,
+                    types=filters.workTypes,
                     selectedTypes=selectedTypes,
                     sortMode=sortMode,
                     onSort={sortMode=it},
-                    onPeriods={selectedPeriods=it},
-                    onArtists={selectedArtists=it},
-                    onTypes={selectedTypes=it}
+                    onPeriods={selection.periods=it},
+                    onArtists={selection.artists=it},
+                    onTypes={selection.types=it}
                 ){searchEpoch=searchLifecycle.invalidate();active=true}
                 Box {
                     IconButton(onClick={privacyInfo=true},modifier=Modifier.semantics {contentDescription=L.s(R.string.stage7a_privacy_info)}) {
@@ -296,7 +303,7 @@ private sealed interface DiscoverSearchUpdate {
                 open(entity.id)
             }
         }
-        if(active && !catalogOnline) {
+        if(effectiveActive && !catalogOnline) {
             Text(L.s(R.string.stage7a_online_off_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
         // Primary navigation: All / Works / Artists are three separate categories in one
@@ -310,7 +317,7 @@ private sealed interface DiscoverSearchUpdate {
                     onClick={
                         if(category!=key)categorySwitchStartedAt=com.opus.piano.data.catalogue.CataloguePerformance.start()
                         searchEpoch=searchLifecycle.invalidate();category=key
-                        if(key=="all" && query.isBlank()){selectedArtists=emptyList();selectedPeriods=emptyList();selectedTypes=emptyList();active=false}
+                        if(key=="all" && query.isBlank()){selection.clear();active=false}
                         else active=true
                     },
                     modifier=Modifier.weight(1f).heightIn(min=44.dp)
@@ -342,12 +349,12 @@ private sealed interface DiscoverSearchUpdate {
         // matches shows this.
         // Never claim "no matches" when the search itself failed: an unavailable catalogue,
         // provider or support read is reported above as an error with a retry instead.
-        if(active && rows.isEmpty() && !loading && !error && !supportError)item {Text(L.s(R.string.discover_empty))}
+        if(effectiveActive && rows.isEmpty() && !loading && !error && !supportError)item {Text(L.s(R.string.discover_empty))}
         // Curated mode keeps the query layer's order (curated composers, then relevance/title);
         // the title modes re-sort only the rows already loaded.
         val displayed=if(sortMode=="curated") rows else catalogueDisplayOrder(rows,sortMode=="za")
         items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id],openComposer=composerPage){open(entity.id)}}
-        if(active && catalogOnline && query.trim().length>=2) {
+        if(effectiveActive && catalogOnline && query.trim().length>=2) {
             if(loading)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
             if(sourceFailure)item {
                 val unavailableConnection=sources.any {it.error=="network_policy"}
@@ -375,7 +382,7 @@ private sealed interface DiscoverSearchUpdate {
                 finally {if(searchEpoch==requestedEpoch && currentSearchKey==requestedKey)paging=false}
             }
         }){Text(L.s(R.string.discover_more))}}
-        if(!active && recent.isNotEmpty()) {
+        if(!effectiveActive && recent.isNotEmpty()) {
             item {EditorialSectionHeader(L.s(R.string.stage7a_recently_viewed))}
             item {LazyRow(horizontalArrangement=Arrangement.spacedBy(JournalSpace.tiny),contentPadding=PaddingValues(horizontal=JournalSpace.small)) {
                 items(recent,key={"recent:"+it.id}) {entity->
@@ -383,7 +390,7 @@ private sealed interface DiscoverSearchUpdate {
                 }
             }}
         }
-        if(!embedded && !active && offlineRows.isNotEmpty()) {
+        if(!embedded && !effectiveActive && offlineRows.isNotEmpty()) {
             item {EditorialSectionHeader(L.s(R.string.stage7a_available_offline),L.s(R.string.stage7a_offline_subtitle))}
             items(offlineRows,key={"offline:"+(it.pieceId ?: it.workId)}) {row->
                 OfflineRowCard(row) {if(row.pieceId!=null) openPiece(row.pieceId) else openCatalogWork(row.workId)}
@@ -461,47 +468,82 @@ private sealed interface DiscoverSearchUpdate {
             Modifier.widthIn(min=96.dp).testTag("catalogue-filter"),
                 icon=Icons.Outlined.FilterList,
                 enabled=periods.isNotEmpty() || artists.isNotEmpty() || types.isNotEmpty()) { close->
-                // The menu itself is height-bounded and scrollable; a nested scroll here would
-                // fight it on short screens.
-                Column(Modifier.widthIn(min=240.dp).testTag("catalogue-filter-menu")) {
-                    if(periods.isNotEmpty()) {
-                        FilterSectionHeader(L.s(R.string.discover_filter_period))
-                        FilterClearRow(selectedPeriods.isEmpty()){onPeriods(emptyList());close();onChanged()}
-                        periods.forEach {value->
-                            // Selecting a value applies it and dismisses the popover, as a menu
-                            // selection should; reopening shows the retained selection.
-                            DropdownMenuItem(text={Text(L.fixed(value))},
-                                onClick={onPeriods(toggleSelection(selectedPeriods,value));onChanged();close()},
-                                leadingIcon={Checkbox(checked=value in selectedPeriods,onCheckedChange=null)})
-                        }
-                    }
-                    // Short sections first: Composer carries the full 100-name index, so leaving
-                    // it last keeps Type reachable without scrolling through every composer.
-                    if(types.isNotEmpty()) {
-                        HorizontalDivider(Modifier.padding(vertical=4.dp))
-                        FilterSectionHeader(L.s(R.string.discover_filter_type))
-                        FilterClearRow(selectedTypes.isEmpty()){onTypes(emptyList());close();onChanged()}
-                        types.forEach {value->
-                            DropdownMenuItem(text={Text(kindLabel(value))},
-                                onClick={onTypes(toggleSelection(selectedTypes,value));onChanged();close()},
-                                leadingIcon={Checkbox(checked=value in selectedTypes,onCheckedChange=null)})
-                        }
-                    }
-                    if(artists.isNotEmpty()) {
-                        HorizontalDivider(Modifier.padding(vertical=4.dp))
-                        FilterSectionHeader(L.s(R.string.discover_filter_composer))
-                        FilterClearRow(selectedArtists.isEmpty()){onArtists(emptyList());close();onChanged()}
-                        artists.forEach {artist->
-                            // One label per displayed name; it selects every identity of that name.
-                            val ids=artistGroups[artist.id]?.takeIf {it.isNotEmpty()} ?: listOf(artist.id)
-                            val selected=ids.all {it in selectedArtists}
-                            DropdownMenuItem(text={Text(shownTitle("artist",artist.title),maxLines=1,overflow=TextOverflow.Ellipsis)},
-                                onClick={onArtists(if(selected) selectedArtists.filterNot {it in ids} else (selectedArtists+ids).distinct());onChanged();close()},
-                                leadingIcon={Checkbox(checked=selected,onCheckedChange=null)})
-                        }
-                    }
-                }
+                CatalogueFilterMenu(periods,selectedPeriods,onPeriods,artists,artistGroups,selectedArtists,
+                    onArtists,types,selectedTypes,onTypes,onChanged,close)
             }
+    }
+}
+
+/**
+ * The Filter menu shared by the standalone Discover header and the Library Catalogue tab, so both
+ * surfaces offer exactly the same canonical period/composer/type options.
+ */
+@Composable private fun CatalogueFilterMenu(
+    periods:List<String>,selectedPeriods:List<String>,onPeriods:(List<String>)->Unit,
+    artists:List<CatalogueEntity>,artistGroups:Map<String,List<String>>,selectedArtists:List<String>,
+    onArtists:(List<String>)->Unit,
+    types:List<String>,selectedTypes:List<String>,onTypes:(List<String>)->Unit,
+    onChanged:()->Unit,close:()->Unit
+) {
+    // The menu itself is height-bounded and scrollable; a nested scroll here would fight it on
+    // short screens.
+    Column(Modifier.widthIn(min=240.dp).testTag("catalogue-filter-menu")) {
+        if(periods.isNotEmpty()) {
+            FilterSectionHeader(L.s(R.string.discover_filter_period))
+            FilterClearRow(selectedPeriods.isEmpty()){onPeriods(emptyList());close();onChanged()}
+            periods.forEach {value->
+                // Selecting a value applies it and dismisses the popover, as a menu selection
+                // should; reopening shows the retained selection.
+                DropdownMenuItem(text={Text(L.fixed(value))},
+                    onClick={onPeriods(toggleSelection(selectedPeriods,value));onChanged();close()},
+                    leadingIcon={Checkbox(checked=value in selectedPeriods,onCheckedChange=null)})
+            }
+        }
+        // Short sections first: Composer carries the full 100-name index, so leaving it last
+        // keeps Type reachable without scrolling through every composer.
+        if(types.isNotEmpty()) {
+            HorizontalDivider(Modifier.padding(vertical=4.dp))
+            FilterSectionHeader(L.s(R.string.discover_filter_type))
+            FilterClearRow(selectedTypes.isEmpty()){onTypes(emptyList());close();onChanged()}
+            types.forEach {value->
+                DropdownMenuItem(text={Text(kindLabel(value))},
+                    onClick={onTypes(toggleSelection(selectedTypes,value));onChanged();close()},
+                    leadingIcon={Checkbox(checked=value in selectedTypes,onCheckedChange=null)})
+            }
+        }
+        if(artists.isNotEmpty()) {
+            HorizontalDivider(Modifier.padding(vertical=4.dp))
+            FilterSectionHeader(L.s(R.string.discover_filter_composer))
+            FilterClearRow(selectedArtists.isEmpty()){onArtists(emptyList());close();onChanged()}
+            artists.forEach {artist->
+                // One label per displayed name; it selects every identity of that name.
+                val ids=artistGroups[artist.id]?.takeIf {it.isNotEmpty()} ?: listOf(artist.id)
+                val selected=ids.all {it in selectedArtists}
+                DropdownMenuItem(text={Text(shownTitle("artist",artist.title),maxLines=1,overflow=TextOverflow.Ellipsis)},
+                    onClick={onArtists(if(selected) selectedArtists.filterNot {it in ids} else (selectedArtists+ids).distinct());onChanged();close()},
+                    leadingIcon={Checkbox(checked=selected,onCheckedChange=null)})
+            }
+        }
+    }
+}
+
+/**
+ * The Catalogue tab's own Filter control. It is rendered by the Library header only while the
+ * Catalogue tab is active, reports its own selection count and never shares state with the
+ * Repertoire Filter & Sort control.
+ */
+@Composable internal fun CatalogueFilterButton(filters:DiscoverFilters,selection:CatalogueFilterSelection) {
+    FilterCategory(L.s(R.string.discover_filter),selection.count,
+        Modifier.testTag("library-catalogue-filter"),
+        icon=Icons.Outlined.FilterList,
+        enabled=filters.periods.isNotEmpty() || filters.artists.isNotEmpty() || filters.workTypes.isNotEmpty()) { close->
+        CatalogueFilterMenu(
+            periods=filters.periods,selectedPeriods=selection.periods,onPeriods={selection.periods=it},
+            artists=filters.artists,artistGroups=filters.artistGroups,selectedArtists=selection.artists,
+            onArtists={selection.artists=it},
+            types=filters.workTypes,selectedTypes=selection.types,onTypes={selection.types=it},
+            onChanged={},close=close
+        )
     }
 }
 
@@ -662,22 +704,8 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
     val portrait=portraitSnapshot?.bitmap
     val portraitCredit=portraitSnapshot?.credits
     var creditsExpanded by rememberSaveable(id){mutableStateOf(false)}
-    var advancedExpanded by rememberSaveable(id){mutableStateOf(false)}
     var biographyExpanded by rememberSaveable(id){mutableStateOf(false)}
     var expandedEvidence by rememberSaveable(id){mutableStateOf(listOf<Int>())}
-    var correction by rememberSaveable(id){mutableStateOf(false)}
-    var correctionField by rememberSaveable(id){mutableStateOf("")}
-    var correctionValue by rememberSaveable(id){mutableStateOf("")}
-    var correctionReason by rememberSaveable(id){mutableStateOf("")}
-    var correctionExport by remember {mutableStateOf<String?>(null)}
-    val context=LocalContext.current
-    val exportCorrection=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {destination->
-        val document=correctionExport
-        if(destination!=null && document!=null)scope.launch {
-            try {withContext(Dispatchers.IO){context.contentResolver.openOutputStream(destination)?.use {it.write(document.toByteArray())} ?: error("Output unavailable")};notice=L.s(R.string.discover_correction_saved)}
-            catch(e:CancellationException){throw e}catch(_:Exception){notice=L.s(R.string.discover_error)}
-        }
-    }
     LaunchedEffect(id) {
         detail=(app.discover.detail(id) as? CatalogueAccess.Available)?.value;candidate=if(detail==null)app.discover.candidate(id) else null;loaded=true
         if(detail!=null){existingPiece=app.catalogueRepertoire.existingPiece(detail!!);val canonical=detail!!.entity.id;withContext(Dispatchers.IO){app.discoverHistory.opened(id)};portraitSnapshot=app.cataloguePortraits.snapshot(canonical)}
@@ -739,7 +767,10 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
             }
             val essentials=presentation?.essentials.orEmpty()
             essentials.filter {it.field in setOf("description","subtitle")}.forEach {row->item {Text(row.value,style=MaterialTheme.typography.bodyMedium)}}
+            // The provider's own "Source type: Person" is import bookkeeping, not musical
+            // information, so a composer profile never shows it. The stored assertion is kept.
             val metadata=essentials.filterNot {it.field in setOf("description","subtitle")}
+                .filterNot {data.entity.kind=="artist" && it.field=="type"}
             if(metadata.isNotEmpty())item {EditorialMetadata(metadata.take(3).map {essentialValue(it) to fieldLabel(it.field)})}
 
             if(data.entity.kind=="artist") {
@@ -822,8 +853,10 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                     detail=(app.discover.detail(id) as? CatalogueAccess.Available)?.value}}){Text(L.s(R.string.discover_load_encyclopedia))}
             }
             items(supplementSources,key={"supplement:"+it.provider+":"+it.requestKind.orEmpty()}) {Text(it.provider+" · "+it.requestKind.orEmpty().substringAfter(':')+" · "+sourceLabel(it.state))}
-            item {EditorialDisclosure(L.s(R.string.discover_sources),creditsExpanded,{creditsExpanded=!creditsExpanded})}
-            if(creditsExpanded) {
+            // A composer profile presents music, not its import provenance. Source rows,
+            // licences and attribution stay stored for works and for catalogue auditing.
+            if(data.entity.kind!="artist")item {EditorialDisclosure(L.s(R.string.discover_sources),creditsExpanded,{creditsExpanded=!creditsExpanded})}
+            if(creditsExpanded && data.entity.kind!="artist") {
                 val groups=presentation?.groups.orEmpty()
                 items(groups.indices.toList(),key={"assertion-group:$it"}) {index->
                     val group=groups[index]
@@ -856,21 +889,9 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                     }
                 }
             }
-            item {EditorialDisclosure(L.s(R.string.discover_advanced),advancedExpanded,{advancedExpanded=!advancedExpanded})}
-            if(advancedExpanded) {
-            if(data.identities.any {it.provider=="musicbrainz"})item {
-                TextButton(onClick={scope.launch {supplementSources=listOf(app.discover.refreshMetadata(data));detail=(app.discover.detail(id) as? CatalogueAccess.Available)?.value}}){Text(L.s(R.string.discover_refresh_metadata))}
-            }
-            item {Text(L.s(if(data.identities.any {it.reviewState=="reviewed"})R.string.discover_identity_notice else R.string.discover_candidate),style=MaterialTheme.typography.bodySmall)}
-            item {TextButton({correction=!correction}){Text(L.s(R.string.discover_correction))}}
-            if(correction)item {
-                OutlinedTextField(correctionField,{correctionField=it.take(80)},label={Text(L.s(R.string.discover_correction_field))},modifier=Modifier.fillMaxWidth())
-                OutlinedTextField(correctionValue,{correctionValue=it.take(4096)},label={Text(L.s(R.string.discover_correction_value))},modifier=Modifier.fillMaxWidth())
-                OutlinedTextField(correctionReason,{correctionReason=it.take(4096)},label={Text(L.s(R.string.discover_correction_reason))},modifier=Modifier.fillMaxWidth())
-                Text(L.s(R.string.discover_correction_private),style=MaterialTheme.typography.bodySmall)
-                TextButton(enabled=correctionField.isNotBlank() && correctionValue.isNotBlank() && correctionReason.isNotBlank(),onClick={scope.launch {correctionExport=withContext(Dispatchers.Default){CataloguePresentation.correction(data,correctionField,correctionValue,correctionReason)};exportCorrection.launch("Goldberg-catalogue-correction.json")}}){Text(L.s(R.string.discover_correction_export))}
-            }
-            }
+            // Advanced catalogue tools are maintenance utilities, not ordinary navigation; they
+            // were removed from the product UI. Catalogue validation and audit tooling stay in
+            // scripts/, and no stored source, identity or correction data is deleted.
         }
     }
 }

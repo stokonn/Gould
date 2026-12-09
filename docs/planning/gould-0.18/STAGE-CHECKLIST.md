@@ -575,4 +575,53 @@ acceptance step), physical-device acceptance (prohibited for agents), iOS build.
 push, merge, tag or publish was performed** — all changes remain uncommitted in the worktree
 branch `gould-0.18/composition-artwork-catalogue-cleanup`.
 
+### Interface refinements — composer profile, catalogue tools, independent Catalogue filter
+
+Purpose: finish the owner-reviewed interface polish on top of the merged
+`gould-0.18-ui-fixes` branch (B+C catalogue/artwork merge at `5ec3051`).
+
+- [x] **Composer profile cleanup** — the Discover artist detail no longer shows the internal
+  `Source type: Person` row (the `type` field is excluded from artist essentials) and no longer
+  shows the `Sources & credits` disclosure; `ComposerScreen` likewise drops `ProfileCredits` and
+  its Overview button. Metadata, provenance and the catalogue/tooling records are unchanged.
+- [x] **Advanced Catalogue Tools removed from the UI** — the correction/advanced disclosure block
+  in `DiscoverScreen` (the only user-facing entry point) is deleted. `CataloguePresentation`
+  correction data, strings and audit scripts are retained for review tooling only.
+- [x] **Independent Catalogue filter** — `CatalogueFilterSelection` (with a custom saver) is owned
+  by `RepertoireScreen`, rendered as a header `Filter` button in the Catalogue tab only, and passed
+  into the embedded `DiscoverScreen`; Repertoire keeps its combined `Filter & Sort`. Filter
+  selections count as an active query (`effectiveActive`) so filtering works on blank-query
+  browsing, together with search, category tabs and paging. State is per tab and does not leak.
+- [x] `DiscoverRepository.filters(context)` calls `prepareLocalOnce(context)` so the Catalogue
+  filter is usable immediately after first install instead of staying disabled.
+- [x] Tests: `CatalogueFilterSelectionTest` (5 JVM tests) and `LibraryCatalogueFilterUiTest`
+  (3 instrumentation tests: header visibility per tab, independent state, search + filter, paging).
+
+**Verification (executed 2026-12-09, merged branch `gould-0.18-ui-fixes`).**
+
+- `scripts/verify-fast.sh` — **FAST PASS 25 s** (canonical audit: 82,990 external identities,
+  integrity ok, 0 high / 22 medium / 13 low).
+- `scripts/verify-integration.sh` — **INTEGRATION PASS 103 s**; full JVM suite **436 tests, 0
+  failures**; lint **0 errors / 72 warnings**; instrumentation APK compiled.
+- Instrumentation on a disposable API 36 emulator (`ro.kernel.qemu=1`): `LibraryCatalogueFilterUiTest`
+  **3/3 pass**, `LibraryHomeNavigationUiTest` **3/3 pass**, `Stage7aCatalogueBootstrapTest` **1/1 pass**.
+- **Pre-existing failures, not caused by this work** (reproduced at merge commit `5ec3051` with the
+  refinements stashed): `DatabaseSimplifierUiTest.sharedLibraryRowOpensTheSameCanonicalDetailInBothThemesAndLargeType`
+  ("Missing visible shared catalogue title") and `DiscoverEditorialAcceptanceTest` (asserts an
+  "Advanced catalogue tools" control that the search screen never exposed). Both are left unfixed
+  and reported as pre-existing.
+- Visual QA on the emulator (screenshots in `build/reports/gould-0.18-qa/final/`): Gold, Olive, Rose
+  and Slate, light and dark; Home, Activity heatmap (day numbers, low/medium/high, amber day-off,
+  red miss, neutral future), Library Repertoire `Filter & Sort`, Library Catalogue with the new
+  independent `Filter` menu, composer profile, Studio, Profile and Settings. Gold/Olive/Slate show
+  no unintended pink accents. Two works with new artwork were opened in-app (`Bolero in A minor,
+  op. 19`, `12 New Etudes: Book 2, no. 3. Nocturne`) to check aspect, cropping and correct work.
+- Signed release APK built locally: `app/build/outputs/apk/release/app-release.apk`, 53,963,298
+  bytes, SHA-256 `609f5d32b04ad8fe15139247466ac9fb8405fc22c5981a8751532f9d105ac35c`, certificate
+  SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`, `versionName 0.18.0
+  / versionCode 18`, non-debuggable, R8 mapping written; installed with `adb install -r` over the
+  debug build (same certificate) and launched with practice data, repertoire and heatmap intact.
+- **Not executed.** Owner physical-device acceptance (agents must not touch the owner's phone);
+  no push, merge to `main`, tag, GitHub Release or publication was performed.
+
 created by stokonn with love <3
