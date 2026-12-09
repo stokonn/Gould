@@ -9,7 +9,7 @@
 <p>A thoughtful, local-first piano practice companion for Android.<br />
 Build your repertoire, record your sessions, and see how far you've come.</p>
 
-<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.15.0"><strong>Gould 0.15.0 — latest pre-release</strong></a> · <a href="https://github.com/stokonn/Gould/releases/tag/v0.14.0">Gould 0.14.0</a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
+<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.15.0"><strong>Gould 0.15.0 — latest pre-release</strong></a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
 
 <p>
 <img alt="Android 11+" src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&amp;logoColor=white" />
