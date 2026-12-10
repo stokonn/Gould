@@ -51,7 +51,10 @@ if [[ "${FAST_STATIC:-run}" != "skip" ]]; then
   python3 scripts/check_ui_literals.py || fail
   python3 scripts/check_curated_catalogue.py || fail
   python3 scripts/check_curated_composers.py || fail
-  detail_parts+=("static:localization+migrations+backup+history+ui-literals+curated-catalogue+curated-composers")
+  python3 scripts/audit_canonical_catalogue.py --check || fail
+  python3 scripts/check_gould_bach_catalogue.py || fail
+  python3 scripts/audit_bach_catalogue.py --check || fail
+  detail_parts+=("static:localization+migrations+backup+history+ui-literals+curated-catalogue+curated-composers+canonical-audit+bach-catalogue+bach-audit")
 fi
 
 elapsed=$(($(date +%s) - start))

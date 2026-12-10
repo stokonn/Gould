@@ -184,7 +184,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                             nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
                         },
                         history = { nav.navigate(Routes.HISTORY) },
-                        settings = { nav.navigate(SETTINGS_ROUTE) },
                         browseRepertoire = { nav.selectTopLevel(Routes.REPERTOIRE) },
                         activity = activity,
                     )
@@ -194,12 +193,14 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
                 composable(Routes.REPERTOIRE) {
-                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},composerPage={nav.navigate("discover/entity/$it")},profile=profile)
+                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},composerPage={nav.navigate("discover/entity/$it")},profile=profile,openBachWork={nav.navigate("bach/work/$it")})
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
                 composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }
                 composable(Routes.DISCOVER) { DiscoverScreen({ nav.navigate("discover/entity/$it") }, { nav.navigate("piece/$it") }, { nav.navigate("catalog/work/$it") }, library, composerPage={nav.navigate("discover/entity/$it")}) }
-                composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}, profile=profile) }
+                composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}, profile=profile, openWork={nav.navigate("bach/work/$it")}, openCollection={nav.navigate("bach/collection/$it")}) }
+                composable(Routes.BACH_WORK) { route -> BachWorkScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}) }
+                composable(Routes.BACH_COLLECTION) { route -> BachCollectionScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("bach/work/$it")}) }
                 composable(Routes.CATALOG) { CatalogScreen(catalog, library, { nav.popBackStack() }, { nav.navigate(composerRoute(it)) }, { nav.navigate("catalog/work/$it") }, { nav.navigate("piece/$it") },profile=profile) }
                 composable(Routes.CATALOG_COMPOSER) { route -> ComposerScreen(route.arguments?.getString("id").orEmpty(), catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/work/$it") },identity=profile) }
                 composable(Routes.CATALOG_WORK) { route ->

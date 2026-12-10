@@ -1,0 +1,6056 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-09",
+ "scope": "Bach keyboard works BWV 772–998, excluding organ chorales, cantatas and vocal works",
+ "composer": {
+  "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+  "name": "Johann Sebastian Bach",
+  "birth": "1685-03-31",
+  "death": "1750-07-28",
+  "epoch": "Baroque",
+  "biography": "Johann Sebastian Bach was born in Eisenach in 1685 and died in Leipzig in 1750, where he had served as Thomaskantor since 1723. His keyboard music runs from the teaching pieces of the Klavierbüchlein to the encyclopaedic Well-Tempered Clavier and the Goldberg Variations, and it remains the core of the pianist's Baroque repertoire.",
+  "biographyLanguage": "en",
+  "essentials": [
+   {
+    "label": "Born",
+    "value": "31 March 1685, Eisenach"
+   },
+   {
+    "label": "Died",
+    "value": "28 July 1750, Leipzig"
+   },
+   {
+    "label": "Period",
+    "value": "Baroque"
+   },
+   {
+    "label": "Main areas",
+    "value": "Keyboard, sacred vocal music, organ, chamber and orchestral music"
+   },
+   {
+    "label": "Posts",
+    "value": "Weimar court organist, Köthen Kapellmeister, Leipzig Thomaskantor"
+   }
+  ]
+ },
+ "sets": [
+  {
+   "id": "wtc1",
+   "title": "The Well-Tempered Clavier I",
+   "subtitle": "BWV 846–869",
+   "artworkBwv": "BWV 846",
+   "artworkWorkId": "44933da0-ec90-3545-9b1b-7cb7812889bf"
+  },
+  {
+   "id": "wtc2",
+   "title": "The Well-Tempered Clavier II",
+   "subtitle": "BWV 870–893"
+  },
+  {
+   "id": "english",
+   "title": "English Suites",
+   "subtitle": "BWV 806–811"
+  },
+  {
+   "id": "french",
+   "title": "French Suites",
+   "subtitle": "BWV 812–817"
+  },
+  {
+   "id": "partitas",
+   "title": "Partitas",
+   "subtitle": "BWV 825–830"
+  },
+  {
+   "id": "inventions",
+   "title": "Two-Part Inventions",
+   "subtitle": "BWV 772–786"
+  },
+  {
+   "id": "sinfonias",
+   "title": "Three-Part Sinfonias",
+   "subtitle": "BWV 787–801"
+  },
+  {
+   "id": "goldberg",
+   "title": "Goldberg Variations",
+   "subtitle": "BWV 988",
+   "artworkBwv": "BWV 988",
+   "artworkWorkId": "1d51e560-2a59-4e97-8943-13052b6adc03"
+  },
+  {
+   "id": "clavier-ubung-ii",
+   "title": "Clavier-Übung II",
+   "subtitle": "Italian Concerto · French Overture"
+  },
+  {
+   "id": "chromatic",
+   "title": "Chromatic Fantasia",
+   "subtitle": "BWV 903"
+  },
+  {
+   "id": "duets",
+   "title": "Four Duets",
+   "subtitle": "BWV 802–805"
+  },
+  {
+   "id": "misc-suites",
+   "title": "Suites and suite movements",
+   "subtitle": "BWV 818–845"
+  },
+  {
+   "id": "preludes-fugues",
+   "title": "Preludes, fugues and fantasias",
+   "subtitle": "BWV 894–956"
+  },
+  {
+   "id": "transcriptions",
+   "title": "Concerto transcriptions",
+   "subtitle": "BWV 972–987"
+  },
+  {
+   "id": "variations",
+   "title": "Variations and capriccios",
+   "subtitle": "BWV 989–994"
+  },
+  {
+   "id": "lute",
+   "title": "Lute works",
+   "subtitle": "BWV 995–998"
+  }
+ ],
+ "works": [
+  {
+   "id": "bach-bwv-772",
+   "bwv": "BWV 772",
+   "bwvNumber": 772,
+   "title": "Invention no. 1 in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-773",
+   "bwv": "BWV 773",
+   "bwvNumber": 773,
+   "title": "Invention no. 2 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-774",
+   "bwv": "BWV 774",
+   "bwvNumber": 774,
+   "title": "Invention no. 3 in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-775",
+   "bwv": "BWV 775",
+   "bwvNumber": 775,
+   "title": "Invention no. 4 in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-776",
+   "bwv": "BWV 776",
+   "bwvNumber": 776,
+   "title": "Invention no. 5 in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-777",
+   "bwv": "BWV 777",
+   "bwvNumber": 777,
+   "title": "Invention no. 6 in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-778",
+   "bwv": "BWV 778",
+   "bwvNumber": 778,
+   "title": "Invention no. 7 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-779",
+   "bwv": "BWV 779",
+   "bwvNumber": 779,
+   "title": "Invention no. 8 in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-780",
+   "bwv": "BWV 780",
+   "bwvNumber": 780,
+   "title": "Invention no. 9 in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-781",
+   "bwv": "BWV 781",
+   "bwvNumber": 781,
+   "title": "Invention no. 10 in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-782",
+   "bwv": "BWV 782",
+   "bwvNumber": 782,
+   "title": "Invention no. 11 in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-783",
+   "bwv": "BWV 783",
+   "bwvNumber": 783,
+   "title": "Invention no. 12 in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-784",
+   "bwv": "BWV 784",
+   "bwvNumber": 784,
+   "title": "Invention no. 13 in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-785",
+   "bwv": "BWV 785",
+   "bwvNumber": 785,
+   "title": "Invention no. 14 in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-786",
+   "bwv": "BWV 786",
+   "bwvNumber": 786,
+   "title": "Invention no. 15 in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Invention",
+   "set": "inventions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-787",
+   "bwv": "BWV 787",
+   "bwvNumber": 787,
+   "title": "Sinfonia no. 1 in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-788",
+   "bwv": "BWV 788",
+   "bwvNumber": 788,
+   "title": "Sinfonia no. 2 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-789",
+   "bwv": "BWV 789",
+   "bwvNumber": 789,
+   "title": "Sinfonia no. 3 in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-790",
+   "bwv": "BWV 790",
+   "bwvNumber": 790,
+   "title": "Sinfonia no. 4 in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-791",
+   "bwv": "BWV 791",
+   "bwvNumber": 791,
+   "title": "Sinfonia no. 5 in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-792",
+   "bwv": "BWV 792",
+   "bwvNumber": 792,
+   "title": "Sinfonia no. 6 in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-793",
+   "bwv": "BWV 793",
+   "bwvNumber": 793,
+   "title": "Sinfonia no. 7 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-794",
+   "bwv": "BWV 794",
+   "bwvNumber": 794,
+   "title": "Sinfonia no. 8 in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-795",
+   "bwv": "BWV 795",
+   "bwvNumber": 795,
+   "title": "Sinfonia no. 9 in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-796",
+   "bwv": "BWV 796",
+   "bwvNumber": 796,
+   "title": "Sinfonia no. 10 in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-797",
+   "bwv": "BWV 797",
+   "bwvNumber": 797,
+   "title": "Sinfonia no. 11 in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-798",
+   "bwv": "BWV 798",
+   "bwvNumber": 798,
+   "title": "Sinfonia no. 12 in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-799",
+   "bwv": "BWV 799",
+   "bwvNumber": 799,
+   "title": "Sinfonia no. 13 in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-800",
+   "bwv": "BWV 800",
+   "bwvNumber": 800,
+   "title": "Sinfonia no. 14 in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-801",
+   "bwv": "BWV 801",
+   "bwvNumber": 801,
+   "title": "Sinfonia no. 15 in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Sinfonia",
+   "set": "sinfonias",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-846",
+   "bwv": "BWV 846",
+   "bwvNumber": 846,
+   "title": "Prelude and Fugue in C major",
+   "originalTitle": "Praeludium und Fuga C-Dur",
+   "key": "C major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": "44933da0-ec90-3545-9b1b-7cb7812889bf",
+   "movements": [
+    {
+     "id": "bach-bwv-846-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-846-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-847",
+   "bwv": "BWV 847",
+   "bwvNumber": 847,
+   "title": "Prelude and Fugue in C minor",
+   "originalTitle": "Praeludium und Fuga C-moll",
+   "key": "C minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-847-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-847-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-848",
+   "bwv": "BWV 848",
+   "bwvNumber": 848,
+   "title": "Prelude and Fugue in C-sharp major",
+   "originalTitle": "Praeludium und Fuga C sharp-Dur",
+   "key": "C-sharp major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-848-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-848-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-849",
+   "bwv": "BWV 849",
+   "bwvNumber": 849,
+   "title": "Prelude and Fugue in C-sharp minor",
+   "originalTitle": "Praeludium und Fuga C sharp-moll",
+   "key": "C-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-849-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-849-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-850",
+   "bwv": "BWV 850",
+   "bwvNumber": 850,
+   "title": "Prelude and Fugue in D major",
+   "originalTitle": "Praeludium und Fuga D-Dur",
+   "key": "D major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-850-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-850-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-851",
+   "bwv": "BWV 851",
+   "bwvNumber": 851,
+   "title": "Prelude and Fugue in D minor",
+   "originalTitle": "Praeludium und Fuga D-moll",
+   "key": "D minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-851-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-851-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-852",
+   "bwv": "BWV 852",
+   "bwvNumber": 852,
+   "title": "Prelude and Fugue in E-flat major",
+   "originalTitle": "Praeludium und Fuga E flat-Dur",
+   "key": "E-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-852-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-852-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-853",
+   "bwv": "BWV 853",
+   "bwvNumber": 853,
+   "title": "Prelude and Fugue in E-flat minor",
+   "originalTitle": "Praeludium und Fuga E flat-moll",
+   "key": "E-flat minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-853-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-853-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-854",
+   "bwv": "BWV 854",
+   "bwvNumber": 854,
+   "title": "Prelude and Fugue in E major",
+   "originalTitle": "Praeludium und Fuga E-Dur",
+   "key": "E major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-854-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-854-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-855",
+   "bwv": "BWV 855",
+   "bwvNumber": 855,
+   "title": "Prelude and Fugue in E minor",
+   "originalTitle": "Praeludium und Fuga E-moll",
+   "key": "E minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-855-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-855-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-856",
+   "bwv": "BWV 856",
+   "bwvNumber": 856,
+   "title": "Prelude and Fugue in F major",
+   "originalTitle": "Praeludium und Fuga F-Dur",
+   "key": "F major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-856-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-856-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-857",
+   "bwv": "BWV 857",
+   "bwvNumber": 857,
+   "title": "Prelude and Fugue in F minor",
+   "originalTitle": "Praeludium und Fuga F-moll",
+   "key": "F minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-857-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-857-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-858",
+   "bwv": "BWV 858",
+   "bwvNumber": 858,
+   "title": "Prelude and Fugue in F-sharp major",
+   "originalTitle": "Praeludium und Fuga F sharp-Dur",
+   "key": "F-sharp major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-858-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-858-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-859",
+   "bwv": "BWV 859",
+   "bwvNumber": 859,
+   "title": "Prelude and Fugue in F-sharp minor",
+   "originalTitle": "Praeludium und Fuga F sharp-moll",
+   "key": "F-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-859-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-859-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-860",
+   "bwv": "BWV 860",
+   "bwvNumber": 860,
+   "title": "Prelude and Fugue in G major",
+   "originalTitle": "Praeludium und Fuga G-Dur",
+   "key": "G major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-860-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-860-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-861",
+   "bwv": "BWV 861",
+   "bwvNumber": 861,
+   "title": "Prelude and Fugue in G minor",
+   "originalTitle": "Praeludium und Fuga G-moll",
+   "key": "G minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-861-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-861-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-862",
+   "bwv": "BWV 862",
+   "bwvNumber": 862,
+   "title": "Prelude and Fugue in A-flat major",
+   "originalTitle": "Praeludium und Fuga A flat-Dur",
+   "key": "A-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-862-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-862-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-863",
+   "bwv": "BWV 863",
+   "bwvNumber": 863,
+   "title": "Prelude and Fugue in G-sharp minor",
+   "originalTitle": "Praeludium und Fuga G sharp-moll",
+   "key": "G-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-863-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-863-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-864",
+   "bwv": "BWV 864",
+   "bwvNumber": 864,
+   "title": "Prelude and Fugue in A major",
+   "originalTitle": "Praeludium und Fuga A-Dur",
+   "key": "A major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-864-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-864-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-865",
+   "bwv": "BWV 865",
+   "bwvNumber": 865,
+   "title": "Prelude and Fugue in A minor",
+   "originalTitle": "Praeludium und Fuga A-moll",
+   "key": "A minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-865-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-865-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-866",
+   "bwv": "BWV 866",
+   "bwvNumber": 866,
+   "title": "Prelude and Fugue in B-flat major",
+   "originalTitle": "Praeludium und Fuga B flat-Dur",
+   "key": "B-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-866-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-866-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-867",
+   "bwv": "BWV 867",
+   "bwvNumber": 867,
+   "title": "Prelude and Fugue in B-flat minor",
+   "originalTitle": "Praeludium und Fuga B flat-moll",
+   "key": "B-flat minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-867-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-867-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-868",
+   "bwv": "BWV 868",
+   "bwvNumber": 868,
+   "title": "Prelude and Fugue in B major",
+   "originalTitle": "Praeludium und Fuga B-Dur",
+   "key": "B major",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-868-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-868-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-869",
+   "bwv": "BWV 869",
+   "bwvNumber": 869,
+   "title": "Prelude and Fugue in B minor",
+   "originalTitle": "Praeludium und Fuga B-moll",
+   "key": "B minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc1",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-869-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-869-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-870",
+   "bwv": "BWV 870",
+   "bwvNumber": 870,
+   "title": "Prelude and Fugue in C major",
+   "originalTitle": "Praeludium und Fuga C-Dur",
+   "key": "C major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-870-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-870-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-871",
+   "bwv": "BWV 871",
+   "bwvNumber": 871,
+   "title": "Prelude and Fugue in C minor",
+   "originalTitle": "Praeludium und Fuga C-moll",
+   "key": "C minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-871-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-871-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-872",
+   "bwv": "BWV 872",
+   "bwvNumber": 872,
+   "title": "Prelude and Fugue in C-sharp major",
+   "originalTitle": "Praeludium und Fuga C sharp-Dur",
+   "key": "C-sharp major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-872-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-872-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-873",
+   "bwv": "BWV 873",
+   "bwvNumber": 873,
+   "title": "Prelude and Fugue in C-sharp minor",
+   "originalTitle": "Praeludium und Fuga C sharp-moll",
+   "key": "C-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-873-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-873-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-874",
+   "bwv": "BWV 874",
+   "bwvNumber": 874,
+   "title": "Prelude and Fugue in D major",
+   "originalTitle": "Praeludium und Fuga D-Dur",
+   "key": "D major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-874-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-874-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-875",
+   "bwv": "BWV 875",
+   "bwvNumber": 875,
+   "title": "Prelude and Fugue in D minor",
+   "originalTitle": "Praeludium und Fuga D-moll",
+   "key": "D minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-875-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-875-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-876",
+   "bwv": "BWV 876",
+   "bwvNumber": 876,
+   "title": "Prelude and Fugue in E-flat major",
+   "originalTitle": "Praeludium und Fuga E flat-Dur",
+   "key": "E-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-876-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-876-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-877",
+   "bwv": "BWV 877",
+   "bwvNumber": 877,
+   "title": "Prelude and Fugue in E-flat minor",
+   "originalTitle": "Praeludium und Fuga E flat-moll",
+   "key": "E-flat minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-877-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-877-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-878",
+   "bwv": "BWV 878",
+   "bwvNumber": 878,
+   "title": "Prelude and Fugue in E major",
+   "originalTitle": "Praeludium und Fuga E-Dur",
+   "key": "E major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-878-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-878-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-879",
+   "bwv": "BWV 879",
+   "bwvNumber": 879,
+   "title": "Prelude and Fugue in E minor",
+   "originalTitle": "Praeludium und Fuga E-moll",
+   "key": "E minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-879-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-879-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-880",
+   "bwv": "BWV 880",
+   "bwvNumber": 880,
+   "title": "Prelude and Fugue in F major",
+   "originalTitle": "Praeludium und Fuga F-Dur",
+   "key": "F major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-880-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-880-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-881",
+   "bwv": "BWV 881",
+   "bwvNumber": 881,
+   "title": "Prelude and Fugue in F minor",
+   "originalTitle": "Praeludium und Fuga F-moll",
+   "key": "F minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-881-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-881-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-882",
+   "bwv": "BWV 882",
+   "bwvNumber": 882,
+   "title": "Prelude and Fugue in F-sharp major",
+   "originalTitle": "Praeludium und Fuga F sharp-Dur",
+   "key": "F-sharp major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-882-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-882-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-883",
+   "bwv": "BWV 883",
+   "bwvNumber": 883,
+   "title": "Prelude and Fugue in F-sharp minor",
+   "originalTitle": "Praeludium und Fuga F sharp-moll",
+   "key": "F-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-883-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-883-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-884",
+   "bwv": "BWV 884",
+   "bwvNumber": 884,
+   "title": "Prelude and Fugue in G major",
+   "originalTitle": "Praeludium und Fuga G-Dur",
+   "key": "G major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-884-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-884-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-885",
+   "bwv": "BWV 885",
+   "bwvNumber": 885,
+   "title": "Prelude and Fugue in G minor",
+   "originalTitle": "Praeludium und Fuga G-moll",
+   "key": "G minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-885-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-885-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-886",
+   "bwv": "BWV 886",
+   "bwvNumber": 886,
+   "title": "Prelude and Fugue in A-flat major",
+   "originalTitle": "Praeludium und Fuga A flat-Dur",
+   "key": "A-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-886-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-886-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-887",
+   "bwv": "BWV 887",
+   "bwvNumber": 887,
+   "title": "Prelude and Fugue in G-sharp minor",
+   "originalTitle": "Praeludium und Fuga G sharp-moll",
+   "key": "G-sharp minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-887-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-887-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-888",
+   "bwv": "BWV 888",
+   "bwvNumber": 888,
+   "title": "Prelude and Fugue in A major",
+   "originalTitle": "Praeludium und Fuga A-Dur",
+   "key": "A major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-888-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-888-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-889",
+   "bwv": "BWV 889",
+   "bwvNumber": 889,
+   "title": "Prelude and Fugue in A minor",
+   "originalTitle": "Praeludium und Fuga A-moll",
+   "key": "A minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-889-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-889-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-890",
+   "bwv": "BWV 890",
+   "bwvNumber": 890,
+   "title": "Prelude and Fugue in B-flat major",
+   "originalTitle": "Praeludium und Fuga B flat-Dur",
+   "key": "B-flat major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-890-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-890-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-891",
+   "bwv": "BWV 891",
+   "bwvNumber": 891,
+   "title": "Prelude and Fugue in B-flat minor",
+   "originalTitle": "Praeludium und Fuga B flat-moll",
+   "key": "B-flat minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-891-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-891-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-892",
+   "bwv": "BWV 892",
+   "bwvNumber": 892,
+   "title": "Prelude and Fugue in B major",
+   "originalTitle": "Praeludium und Fuga B-Dur",
+   "key": "B major",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-892-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-892-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-893",
+   "bwv": "BWV 893",
+   "bwvNumber": 893,
+   "title": "Prelude and Fugue in B minor",
+   "originalTitle": "Praeludium und Fuga B-moll",
+   "key": "B minor",
+   "workType": "Prelude and fugue",
+   "set": "wtc2",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-893-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-893-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-806",
+   "bwv": "BWV 806",
+   "bwvNumber": 806,
+   "title": "English Suite no. 1 in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": "dc1b8a78-7287-44e2-a673-1ff60884e902",
+   "movements": [
+    {
+     "id": "bach-bwv-806-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-806-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-806-m3",
+     "position": 3,
+     "title": "Courante I"
+    },
+    {
+     "id": "bach-bwv-806-m4",
+     "position": 4,
+     "title": "Courante II"
+    },
+    {
+     "id": "bach-bwv-806-m5",
+     "position": 5,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-806-m6",
+     "position": 6,
+     "title": "Bourrée I"
+    },
+    {
+     "id": "bach-bwv-806-m7",
+     "position": 7,
+     "title": "Bourrée II"
+    },
+    {
+     "id": "bach-bwv-806-m8",
+     "position": 8,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-807",
+   "bwv": "BWV 807",
+   "bwvNumber": 807,
+   "title": "English Suite no. 2 in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-807-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-807-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-807-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-807-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-807-m5",
+     "position": 5,
+     "title": "Bourrée I"
+    },
+    {
+     "id": "bach-bwv-807-m6",
+     "position": 6,
+     "title": "Bourrée II"
+    },
+    {
+     "id": "bach-bwv-807-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-808",
+   "bwv": "BWV 808",
+   "bwvNumber": 808,
+   "title": "English Suite no. 3 in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-808-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-808-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-808-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-808-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-808-m5",
+     "position": 5,
+     "title": "Gavotte I"
+    },
+    {
+     "id": "bach-bwv-808-m6",
+     "position": 6,
+     "title": "Gavotte II"
+    },
+    {
+     "id": "bach-bwv-808-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-809",
+   "bwv": "BWV 809",
+   "bwvNumber": 809,
+   "title": "English Suite no. 4 in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-809-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-809-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-809-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-809-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-809-m5",
+     "position": 5,
+     "title": "Menuet I"
+    },
+    {
+     "id": "bach-bwv-809-m6",
+     "position": 6,
+     "title": "Menuet II"
+    },
+    {
+     "id": "bach-bwv-809-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-810",
+   "bwv": "BWV 810",
+   "bwvNumber": 810,
+   "title": "English Suite no. 5 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-810-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-810-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-810-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-810-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-810-m5",
+     "position": 5,
+     "title": "Passepied I"
+    },
+    {
+     "id": "bach-bwv-810-m6",
+     "position": 6,
+     "title": "Passepied II"
+    },
+    {
+     "id": "bach-bwv-810-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-811",
+   "bwv": "BWV 811",
+   "bwvNumber": 811,
+   "title": "English Suite no. 6 in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Suite",
+   "set": "english",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-811-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-811-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-811-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-811-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-811-m5",
+     "position": 5,
+     "title": "Bourrée I"
+    },
+    {
+     "id": "bach-bwv-811-m6",
+     "position": 6,
+     "title": "Bourrée II"
+    },
+    {
+     "id": "bach-bwv-811-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-812",
+   "bwv": "BWV 812",
+   "bwvNumber": 812,
+   "title": "French Suite no. 1 in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-812-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-812-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-812-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-812-m4",
+     "position": 4,
+     "title": "Menuet I"
+    },
+    {
+     "id": "bach-bwv-812-m5",
+     "position": 5,
+     "title": "Menuet II"
+    },
+    {
+     "id": "bach-bwv-812-m6",
+     "position": 6,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-813",
+   "bwv": "BWV 813",
+   "bwvNumber": 813,
+   "title": "French Suite no. 2 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-813-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-813-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-813-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-813-m4",
+     "position": 4,
+     "title": "Air"
+    },
+    {
+     "id": "bach-bwv-813-m5",
+     "position": 5,
+     "title": "Menuet I"
+    },
+    {
+     "id": "bach-bwv-813-m6",
+     "position": 6,
+     "title": "Menuet II"
+    },
+    {
+     "id": "bach-bwv-813-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-814",
+   "bwv": "BWV 814",
+   "bwvNumber": 814,
+   "title": "French Suite no. 3 in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-814-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-814-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-814-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-814-m4",
+     "position": 4,
+     "title": "Gavotte"
+    },
+    {
+     "id": "bach-bwv-814-m5",
+     "position": 5,
+     "title": "Polonaise"
+    },
+    {
+     "id": "bach-bwv-814-m6",
+     "position": 6,
+     "title": "Menuet"
+    },
+    {
+     "id": "bach-bwv-814-m7",
+     "position": 7,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-814-m8",
+     "position": 8,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-815",
+   "bwv": "BWV 815",
+   "bwvNumber": 815,
+   "title": "French Suite no. 4 in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-815-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-815-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-815-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-815-m4",
+     "position": 4,
+     "title": "Gavotte"
+    },
+    {
+     "id": "bach-bwv-815-m5",
+     "position": 5,
+     "title": "Air"
+    },
+    {
+     "id": "bach-bwv-815-m6",
+     "position": 6,
+     "title": "Menuet"
+    },
+    {
+     "id": "bach-bwv-815-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-816",
+   "bwv": "BWV 816",
+   "bwvNumber": 816,
+   "title": "French Suite no. 5 in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-816-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-816-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-816-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-816-m4",
+     "position": 4,
+     "title": "Gavotte"
+    },
+    {
+     "id": "bach-bwv-816-m5",
+     "position": 5,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-816-m6",
+     "position": 6,
+     "title": "Loure"
+    },
+    {
+     "id": "bach-bwv-816-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-817",
+   "bwv": "BWV 817",
+   "bwvNumber": 817,
+   "title": "French Suite no. 6 in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Suite",
+   "set": "french",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-817-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-817-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-817-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-817-m4",
+     "position": 4,
+     "title": "Anglaise"
+    },
+    {
+     "id": "bach-bwv-817-m5",
+     "position": 5,
+     "title": "Polonaise"
+    },
+    {
+     "id": "bach-bwv-817-m6",
+     "position": 6,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-817-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-825",
+   "bwv": "BWV 825",
+   "bwvNumber": 825,
+   "title": "Partita no. 1 in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": "3c1d42c1-0cdc-402e-8a0b-771b79c60742",
+   "movements": [
+    {
+     "id": "bach-bwv-825-m1",
+     "position": 1,
+     "title": "Praeludium"
+    },
+    {
+     "id": "bach-bwv-825-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-825-m3",
+     "position": 3,
+     "title": "Corrente"
+    },
+    {
+     "id": "bach-bwv-825-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-825-m5",
+     "position": 5,
+     "title": "Menuet I"
+    },
+    {
+     "id": "bach-bwv-825-m6",
+     "position": 6,
+     "title": "Menuet II"
+    },
+    {
+     "id": "bach-bwv-825-m7",
+     "position": 7,
+     "title": "Giga"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-826",
+   "bwv": "BWV 826",
+   "bwvNumber": 826,
+   "title": "Partita no. 2 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-826-m1",
+     "position": 1,
+     "title": "Sinfonia"
+    },
+    {
+     "id": "bach-bwv-826-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-826-m3",
+     "position": 3,
+     "title": "Corrente"
+    },
+    {
+     "id": "bach-bwv-826-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-826-m5",
+     "position": 5,
+     "title": "Rondeaux"
+    },
+    {
+     "id": "bach-bwv-826-m6",
+     "position": 6,
+     "title": "Capriccio"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-827",
+   "bwv": "BWV 827",
+   "bwvNumber": 827,
+   "title": "Partita no. 3 in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-827-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-827-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-827-m3",
+     "position": 3,
+     "title": "Corrente"
+    },
+    {
+     "id": "bach-bwv-827-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-827-m5",
+     "position": 5,
+     "title": "Burlesca"
+    },
+    {
+     "id": "bach-bwv-827-m6",
+     "position": 6,
+     "title": "Scherzo"
+    },
+    {
+     "id": "bach-bwv-827-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-828",
+   "bwv": "BWV 828",
+   "bwvNumber": 828,
+   "title": "Partita no. 4 in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-828-m1",
+     "position": 1,
+     "title": "Ouverture"
+    },
+    {
+     "id": "bach-bwv-828-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-828-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-828-m4",
+     "position": 4,
+     "title": "Aria"
+    },
+    {
+     "id": "bach-bwv-828-m5",
+     "position": 5,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-828-m6",
+     "position": 6,
+     "title": "Menuet"
+    },
+    {
+     "id": "bach-bwv-828-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-829",
+   "bwv": "BWV 829",
+   "bwvNumber": 829,
+   "title": "Partita no. 5 in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": "10b0f6d8-acc5-46c8-8a5a-96077b790e77",
+   "movements": [
+    {
+     "id": "bach-bwv-829-m1",
+     "position": 1,
+     "title": "Praeambulum"
+    },
+    {
+     "id": "bach-bwv-829-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-829-m3",
+     "position": 3,
+     "title": "Corrente"
+    },
+    {
+     "id": "bach-bwv-829-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-829-m5",
+     "position": 5,
+     "title": "Tempo di Minuetto"
+    },
+    {
+     "id": "bach-bwv-829-m6",
+     "position": 6,
+     "title": "Passepied"
+    },
+    {
+     "id": "bach-bwv-829-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-830",
+   "bwv": "BWV 830",
+   "bwvNumber": 830,
+   "title": "Partita no. 6 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Partita",
+   "set": "partitas",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-830-m1",
+     "position": 1,
+     "title": "Toccata"
+    },
+    {
+     "id": "bach-bwv-830-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-830-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-830-m4",
+     "position": 4,
+     "title": "Air"
+    },
+    {
+     "id": "bach-bwv-830-m5",
+     "position": 5,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-830-m6",
+     "position": 6,
+     "title": "Tempo di Gavotta"
+    },
+    {
+     "id": "bach-bwv-830-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-988",
+   "bwv": "BWV 988",
+   "bwvNumber": 988,
+   "title": "Goldberg Variations",
+   "originalTitle": "Aria mit verschiedenen Veraenderungen vors Clavicimbal mit 2 Manualen",
+   "key": "G major",
+   "workType": "Variations",
+   "set": "goldberg",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": "1d51e560-2a59-4e97-8943-13052b6adc03",
+   "movements": [
+    {
+     "id": "bach-bwv-988-m1",
+     "position": 1,
+     "title": "Aria"
+    },
+    {
+     "id": "bach-bwv-988-m2",
+     "position": 2,
+     "title": "Variatio 1"
+    },
+    {
+     "id": "bach-bwv-988-m3",
+     "position": 3,
+     "title": "Variatio 2"
+    },
+    {
+     "id": "bach-bwv-988-m4",
+     "position": 4,
+     "title": "Variatio 3"
+    },
+    {
+     "id": "bach-bwv-988-m5",
+     "position": 5,
+     "title": "Variatio 4"
+    },
+    {
+     "id": "bach-bwv-988-m6",
+     "position": 6,
+     "title": "Variatio 5"
+    },
+    {
+     "id": "bach-bwv-988-m7",
+     "position": 7,
+     "title": "Variatio 6"
+    },
+    {
+     "id": "bach-bwv-988-m8",
+     "position": 8,
+     "title": "Variatio 7"
+    },
+    {
+     "id": "bach-bwv-988-m9",
+     "position": 9,
+     "title": "Variatio 8"
+    },
+    {
+     "id": "bach-bwv-988-m10",
+     "position": 10,
+     "title": "Variatio 9"
+    },
+    {
+     "id": "bach-bwv-988-m11",
+     "position": 11,
+     "title": "Variatio 10"
+    },
+    {
+     "id": "bach-bwv-988-m12",
+     "position": 12,
+     "title": "Variatio 11"
+    },
+    {
+     "id": "bach-bwv-988-m13",
+     "position": 13,
+     "title": "Variatio 12"
+    },
+    {
+     "id": "bach-bwv-988-m14",
+     "position": 14,
+     "title": "Variatio 13"
+    },
+    {
+     "id": "bach-bwv-988-m15",
+     "position": 15,
+     "title": "Variatio 14"
+    },
+    {
+     "id": "bach-bwv-988-m16",
+     "position": 16,
+     "title": "Variatio 15"
+    },
+    {
+     "id": "bach-bwv-988-m17",
+     "position": 17,
+     "title": "Variatio 16"
+    },
+    {
+     "id": "bach-bwv-988-m18",
+     "position": 18,
+     "title": "Variatio 17"
+    },
+    {
+     "id": "bach-bwv-988-m19",
+     "position": 19,
+     "title": "Variatio 18"
+    },
+    {
+     "id": "bach-bwv-988-m20",
+     "position": 20,
+     "title": "Variatio 19"
+    },
+    {
+     "id": "bach-bwv-988-m21",
+     "position": 21,
+     "title": "Variatio 20"
+    },
+    {
+     "id": "bach-bwv-988-m22",
+     "position": 22,
+     "title": "Variatio 21"
+    },
+    {
+     "id": "bach-bwv-988-m23",
+     "position": 23,
+     "title": "Variatio 22"
+    },
+    {
+     "id": "bach-bwv-988-m24",
+     "position": 24,
+     "title": "Variatio 23"
+    },
+    {
+     "id": "bach-bwv-988-m25",
+     "position": 25,
+     "title": "Variatio 24"
+    },
+    {
+     "id": "bach-bwv-988-m26",
+     "position": 26,
+     "title": "Variatio 25"
+    },
+    {
+     "id": "bach-bwv-988-m27",
+     "position": 27,
+     "title": "Variatio 26"
+    },
+    {
+     "id": "bach-bwv-988-m28",
+     "position": 28,
+     "title": "Variatio 27"
+    },
+    {
+     "id": "bach-bwv-988-m29",
+     "position": 29,
+     "title": "Variatio 28"
+    },
+    {
+     "id": "bach-bwv-988-m30",
+     "position": 30,
+     "title": "Variatio 29"
+    },
+    {
+     "id": "bach-bwv-988-m31",
+     "position": 31,
+     "title": "Variatio 30"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-971",
+   "bwv": "BWV 971",
+   "bwvNumber": 971,
+   "title": "Italian Concerto",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Concerto",
+   "set": "clavier-ubung-ii",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-971-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-971-m2",
+     "position": 2,
+     "title": "II. Andante"
+    },
+    {
+     "id": "bach-bwv-971-m3",
+     "position": 3,
+     "title": "III. Presto"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-831",
+   "bwv": "BWV 831",
+   "bwvNumber": 831,
+   "title": "French Overture",
+   "originalTitle": "Ouverture nach Französischer Art",
+   "key": "B minor",
+   "workType": "Overture",
+   "set": "clavier-ubung-ii",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-831-m1",
+     "position": 1,
+     "title": "Ouverture"
+    },
+    {
+     "id": "bach-bwv-831-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-831-m3",
+     "position": 3,
+     "title": "Gavotte I"
+    },
+    {
+     "id": "bach-bwv-831-m4",
+     "position": 4,
+     "title": "Gavotte II"
+    },
+    {
+     "id": "bach-bwv-831-m5",
+     "position": 5,
+     "title": "Passepied I"
+    },
+    {
+     "id": "bach-bwv-831-m6",
+     "position": 6,
+     "title": "Passepied II"
+    },
+    {
+     "id": "bach-bwv-831-m7",
+     "position": 7,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-831-m8",
+     "position": 8,
+     "title": "Bourrée I"
+    },
+    {
+     "id": "bach-bwv-831-m9",
+     "position": 9,
+     "title": "Bourrée II"
+    },
+    {
+     "id": "bach-bwv-831-m10",
+     "position": 10,
+     "title": "Gigue"
+    },
+    {
+     "id": "bach-bwv-831-m11",
+     "position": 11,
+     "title": "Echo"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-903",
+   "bwv": "BWV 903",
+   "bwvNumber": 903,
+   "title": "Chromatic Fantasia and Fugue",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Fantasia and fugue",
+   "set": "chromatic",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-903-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-903-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-802",
+   "bwv": "BWV 802",
+   "bwvNumber": 802,
+   "title": "Duet no. 1 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Duet",
+   "set": "duets",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-803",
+   "bwv": "BWV 803",
+   "bwvNumber": 803,
+   "title": "Duet no. 2 in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Duet",
+   "set": "duets",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-804",
+   "bwv": "BWV 804",
+   "bwvNumber": 804,
+   "title": "Duet no. 3 in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Duet",
+   "set": "duets",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-805",
+   "bwv": "BWV 805",
+   "bwvNumber": 805,
+   "title": "Duet no. 4 in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Duet",
+   "set": "duets",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-818",
+   "bwv": "BWV 818",
+   "bwvNumber": 818,
+   "title": "Suite in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Suite",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-818-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-818-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-818-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-818-m4",
+     "position": 4,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-819",
+   "bwv": "BWV 819",
+   "bwvNumber": 819,
+   "title": "Suite in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Suite",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-819-m1",
+     "position": 1,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-819-m2",
+     "position": 2,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-819-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-819-m4",
+     "position": 4,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-819-m5",
+     "position": 5,
+     "title": "Menuet"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-820",
+   "bwv": "BWV 820",
+   "bwvNumber": 820,
+   "title": "Overture (Suite) in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Overture",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-820-m1",
+     "position": 1,
+     "title": "Ouverture"
+    },
+    {
+     "id": "bach-bwv-820-m2",
+     "position": 2,
+     "title": "Entrée"
+    },
+    {
+     "id": "bach-bwv-820-m3",
+     "position": 3,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-820-m4",
+     "position": 4,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-822",
+   "bwv": "BWV 822",
+   "bwvNumber": 822,
+   "title": "Suite in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Suite",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-832",
+   "bwv": "BWV 832",
+   "bwvNumber": 832,
+   "title": "Suite in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Suite",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-833",
+   "bwv": "BWV 833",
+   "bwvNumber": 833,
+   "title": "Prelude and Partita in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Prelude and partita",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "attributed",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-834",
+   "bwv": "BWV 834",
+   "bwvNumber": 834,
+   "title": "Allemande in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Allemande",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-841",
+   "bwv": "BWV 841",
+   "bwvNumber": 841,
+   "title": "Minuet in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Minuet",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-842",
+   "bwv": "BWV 842",
+   "bwvNumber": 842,
+   "title": "Minuet in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Minuet",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-843",
+   "bwv": "BWV 843",
+   "bwvNumber": 843,
+   "title": "Minuet in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Minuet",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-844",
+   "bwv": "BWV 844",
+   "bwvNumber": 844,
+   "title": "Scherzo in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Scherzo",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-845",
+   "bwv": "BWV 845",
+   "bwvNumber": 845,
+   "title": "Gigue in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Gigue",
+   "set": "misc-suites",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-894",
+   "bwv": "BWV 894",
+   "bwvNumber": 894,
+   "title": "Prelude and Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-894-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-894-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-895",
+   "bwv": "BWV 895",
+   "bwvNumber": 895,
+   "title": "Prelude and Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-895-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-895-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-896",
+   "bwv": "BWV 896",
+   "bwvNumber": 896,
+   "title": "Prelude and Fugue in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-896-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-896-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-897",
+   "bwv": "BWV 897",
+   "bwvNumber": 897,
+   "title": "Prelude and Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-897-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-897-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-898",
+   "bwv": "BWV 898",
+   "bwvNumber": 898,
+   "title": "Prelude and Fugue in B-flat major on B-A-C-H",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-898-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-898-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-899",
+   "bwv": "BWV 899",
+   "bwvNumber": 899,
+   "title": "Prelude and Fughetta in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-899-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-899-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-900",
+   "bwv": "BWV 900",
+   "bwvNumber": 900,
+   "title": "Prelude and Fughetta in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-900-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-900-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-901",
+   "bwv": "BWV 901",
+   "bwvNumber": 901,
+   "title": "Prelude and Fughetta in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-901-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-901-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-902",
+   "bwv": "BWV 902",
+   "bwvNumber": 902,
+   "title": "Prelude and Fughetta in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-902-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-902-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-904",
+   "bwv": "BWV 904",
+   "bwvNumber": 904,
+   "title": "Fantasia and Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-904-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-904-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-905",
+   "bwv": "BWV 905",
+   "bwvNumber": 905,
+   "title": "Fantasia and Fugue in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-905-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-905-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-906",
+   "bwv": "BWV 906",
+   "bwvNumber": 906,
+   "title": "Fantasia and Fugue in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-906-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-906-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-907",
+   "bwv": "BWV 907",
+   "bwvNumber": 907,
+   "title": "Fantasia and Fughetta in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Fantasia",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-907-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-907-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-908",
+   "bwv": "BWV 908",
+   "bwvNumber": 908,
+   "title": "Fantasia and Fughetta in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Fantasia",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-908-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-908-m2",
+     "position": 2,
+     "title": "Fughetta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-909",
+   "bwv": "BWV 909",
+   "bwvNumber": 909,
+   "title": "Concerto and Fugue in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-909-m1",
+     "position": 1,
+     "title": "Concerto"
+    },
+    {
+     "id": "bach-bwv-909-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-910",
+   "bwv": "BWV 910",
+   "bwvNumber": 910,
+   "title": "Toccata in F-sharp minor",
+   "originalTitle": "",
+   "key": "F-sharp minor",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-911",
+   "bwv": "BWV 911",
+   "bwvNumber": 911,
+   "title": "Toccata in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-912",
+   "bwv": "BWV 912",
+   "bwvNumber": 912,
+   "title": "Toccata in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-913",
+   "bwv": "BWV 913",
+   "bwvNumber": 913,
+   "title": "Toccata in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-914",
+   "bwv": "BWV 914",
+   "bwvNumber": 914,
+   "title": "Toccata in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-915",
+   "bwv": "BWV 915",
+   "bwvNumber": 915,
+   "title": "Toccata in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-916",
+   "bwv": "BWV 916",
+   "bwvNumber": 916,
+   "title": "Toccata in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Toccata",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-917",
+   "bwv": "BWV 917",
+   "bwvNumber": 917,
+   "title": "Fantasia in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Fantasia",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-919",
+   "bwv": "BWV 919",
+   "bwvNumber": 919,
+   "title": "Fantasia in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Fantasia",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-920",
+   "bwv": "BWV 920",
+   "bwvNumber": 920,
+   "title": "Fantasia in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Fantasia",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-921",
+   "bwv": "BWV 921",
+   "bwvNumber": 921,
+   "title": "Prelude in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-922",
+   "bwv": "BWV 922",
+   "bwvNumber": 922,
+   "title": "Prelude (Fantasia) in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-923",
+   "bwv": "BWV 923",
+   "bwvNumber": 923,
+   "title": "Prelude in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-924",
+   "bwv": "BWV 924",
+   "bwvNumber": 924,
+   "title": "Prelude in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-925",
+   "bwv": "BWV 925",
+   "bwvNumber": 925,
+   "title": "Prelude in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-926",
+   "bwv": "BWV 926",
+   "bwvNumber": 926,
+   "title": "Prelude in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-927",
+   "bwv": "BWV 927",
+   "bwvNumber": 927,
+   "title": "Prelude in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-930",
+   "bwv": "BWV 930",
+   "bwvNumber": 930,
+   "title": "Prelude in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-931",
+   "bwv": "BWV 931",
+   "bwvNumber": 931,
+   "title": "Prelude in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-932",
+   "bwv": "BWV 932",
+   "bwvNumber": 932,
+   "title": "Prelude in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-933",
+   "bwv": "BWV 933",
+   "bwvNumber": 933,
+   "title": "Little Prelude in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-934",
+   "bwv": "BWV 934",
+   "bwvNumber": 934,
+   "title": "Little Prelude in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-935",
+   "bwv": "BWV 935",
+   "bwvNumber": 935,
+   "title": "Little Prelude in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-936",
+   "bwv": "BWV 936",
+   "bwvNumber": 936,
+   "title": "Little Prelude in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-937",
+   "bwv": "BWV 937",
+   "bwvNumber": 937,
+   "title": "Little Prelude in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-938",
+   "bwv": "BWV 938",
+   "bwvNumber": 938,
+   "title": "Little Prelude in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-939",
+   "bwv": "BWV 939",
+   "bwvNumber": 939,
+   "title": "Little Prelude in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-940",
+   "bwv": "BWV 940",
+   "bwvNumber": 940,
+   "title": "Little Prelude in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-941",
+   "bwv": "BWV 941",
+   "bwvNumber": 941,
+   "title": "Little Prelude in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-942",
+   "bwv": "BWV 942",
+   "bwvNumber": 942,
+   "title": "Little Prelude in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-943",
+   "bwv": "BWV 943",
+   "bwvNumber": 943,
+   "title": "Little Prelude in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Prelude",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-944",
+   "bwv": "BWV 944",
+   "bwvNumber": 944,
+   "title": "Fantasia and Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-944-m1",
+     "position": 1,
+     "title": "Fantasia"
+    },
+    {
+     "id": "bach-bwv-944-m2",
+     "position": 2,
+     "title": "Fugue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-946",
+   "bwv": "BWV 946",
+   "bwvNumber": 946,
+   "title": "Fugue in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-947",
+   "bwv": "BWV 947",
+   "bwvNumber": 947,
+   "title": "Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-948",
+   "bwv": "BWV 948",
+   "bwvNumber": 948,
+   "title": "Fugue (Fughetta) in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-949",
+   "bwv": "BWV 949",
+   "bwvNumber": 949,
+   "title": "Fugue in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-950",
+   "bwv": "BWV 950",
+   "bwvNumber": 950,
+   "title": "Fugue in A major on a theme by Albinoni",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-951",
+   "bwv": "BWV 951",
+   "bwvNumber": 951,
+   "title": "Fugue in B minor on a theme by Albinoni",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-952",
+   "bwv": "BWV 952",
+   "bwvNumber": 952,
+   "title": "Fugue in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-953",
+   "bwv": "BWV 953",
+   "bwvNumber": 953,
+   "title": "Fugue in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-954",
+   "bwv": "BWV 954",
+   "bwvNumber": 954,
+   "title": "Fugue in B-flat major after Reincken",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-955",
+   "bwv": "BWV 955",
+   "bwvNumber": 955,
+   "title": "Fugue in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-956",
+   "bwv": "BWV 956",
+   "bwvNumber": 956,
+   "title": "Fugue in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Fugue",
+   "set": "preludes-fugues",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-972",
+   "bwv": "BWV 972",
+   "bwvNumber": 972,
+   "title": "Concerto in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi, Op. 3 no. 9 (RV 230)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-972-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-972-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-972-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-973",
+   "bwv": "BWV 973",
+   "bwvNumber": 973,
+   "title": "Concerto in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi, Op. 7 no. 8 (RV 299)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-973-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-973-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-973-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-974",
+   "bwv": "BWV 974",
+   "bwvNumber": 974,
+   "title": "Concerto in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Alessandro Marcello's oboe concerto",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-974-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-974-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-974-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-975",
+   "bwv": "BWV 975",
+   "bwvNumber": 975,
+   "title": "Concerto in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi, Op. 4 no. 6 (RV 316a)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-975-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-975-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-975-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-976",
+   "bwv": "BWV 976",
+   "bwvNumber": 976,
+   "title": "Concerto in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi, Op. 3 no. 12 (RV 265)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-976-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-976-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-976-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-977",
+   "bwv": "BWV 977",
+   "bwvNumber": 977,
+   "title": "Concerto in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "source unknown",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-977-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-977-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-977-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-978",
+   "bwv": "BWV 978",
+   "bwvNumber": 978,
+   "title": "Concerto in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi, Op. 3 no. 3 (RV 310)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-978-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-978-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-978-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-979",
+   "bwv": "BWV 979",
+   "bwvNumber": 979,
+   "title": "Concerto in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi (RV 813)",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-979-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-979-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-979-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-980",
+   "bwv": "BWV 980",
+   "bwvNumber": 980,
+   "title": "Concerto in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Vivaldi's violin concerto RV 381",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-980-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-980-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-980-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-981",
+   "bwv": "BWV 981",
+   "bwvNumber": 981,
+   "title": "Concerto in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "possibly after Benedetto Marcello",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-981-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-981-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-981-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-982",
+   "bwv": "BWV 982",
+   "bwvNumber": 982,
+   "title": "Concerto in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Prince Johann Ernst, Op. 1 no. 1",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-982-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-982-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-982-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-983",
+   "bwv": "BWV 983",
+   "bwvNumber": 983,
+   "title": "Concerto in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "source unknown",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-983-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-983-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-983-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-984",
+   "bwv": "BWV 984",
+   "bwvNumber": 984,
+   "title": "Concerto in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Prince Johann Ernst",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-984-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-984-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-984-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-985",
+   "bwv": "BWV 985",
+   "bwvNumber": 985,
+   "title": "Concerto in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Telemann's violin concerto",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-985-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-985-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-985-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-986",
+   "bwv": "BWV 986",
+   "bwvNumber": 986,
+   "title": "Concerto in G major",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after a concerto attributed to Telemann",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-986-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-986-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-986-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-987",
+   "bwv": "BWV 987",
+   "bwvNumber": 987,
+   "title": "Concerto in D minor",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Concerto transcription",
+   "set": "transcriptions",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "after Prince Johann Ernst, Op. 1 no. 4",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-987-m1",
+     "position": 1,
+     "title": "I. Allegro"
+    },
+    {
+     "id": "bach-bwv-987-m2",
+     "position": 2,
+     "title": "II. Adagio"
+    },
+    {
+     "id": "bach-bwv-987-m3",
+     "position": 3,
+     "title": "III. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-989",
+   "bwv": "BWV 989",
+   "bwvNumber": 989,
+   "title": "Aria variata alla maniera italiana",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Aria and variations",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-989-m1",
+     "position": 1,
+     "title": "Aria"
+    },
+    {
+     "id": "bach-bwv-989-m2",
+     "position": 2,
+     "title": "Variation 1"
+    },
+    {
+     "id": "bach-bwv-989-m3",
+     "position": 3,
+     "title": "Variation 2"
+    },
+    {
+     "id": "bach-bwv-989-m4",
+     "position": 4,
+     "title": "Variation 3"
+    },
+    {
+     "id": "bach-bwv-989-m5",
+     "position": 5,
+     "title": "Variation 4"
+    },
+    {
+     "id": "bach-bwv-989-m6",
+     "position": 6,
+     "title": "Variation 5"
+    },
+    {
+     "id": "bach-bwv-989-m7",
+     "position": 7,
+     "title": "Variation 6"
+    },
+    {
+     "id": "bach-bwv-989-m8",
+     "position": 8,
+     "title": "Variation 7"
+    },
+    {
+     "id": "bach-bwv-989-m9",
+     "position": 9,
+     "title": "Variation 8"
+    },
+    {
+     "id": "bach-bwv-989-m10",
+     "position": 10,
+     "title": "Variation 9"
+    },
+    {
+     "id": "bach-bwv-989-m11",
+     "position": 11,
+     "title": "Variation 10"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-990",
+   "bwv": "BWV 990",
+   "bwvNumber": 990,
+   "title": "Sarabande con Partite",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Sarabande and variations",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "doubtful",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "Loosely adapted from Lully's Bellérophon (1679)",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-991",
+   "bwv": "BWV 991",
+   "bwvNumber": 991,
+   "title": "Air with variations",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Air and variations",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "attributed",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Unfinished fragment from the 1722 Notebook",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-992",
+   "bwv": "BWV 992",
+   "bwvNumber": 992,
+   "title": "Capriccio sopra la lontananza del suo fratello dilettissimo",
+   "originalTitle": "Capriccio sopra la lontananza del suo fratello dilettissimo",
+   "key": "B-flat major",
+   "workType": "Capriccio",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-992-m1",
+     "position": 1,
+     "title": "Arioso"
+    },
+    {
+     "id": "bach-bwv-992-m2",
+     "position": 2,
+     "title": "Andante"
+    },
+    {
+     "id": "bach-bwv-992-m3",
+     "position": 3,
+     "title": "Adagissimo"
+    },
+    {
+     "id": "bach-bwv-992-m4",
+     "position": 4,
+     "title": "Aria di Postiglione"
+    },
+    {
+     "id": "bach-bwv-992-m5",
+     "position": 5,
+     "title": "Fugue all'imitatione di posta"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-993",
+   "bwv": "BWV 993",
+   "bwvNumber": 993,
+   "title": "Capriccio in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Capriccio",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-994",
+   "bwv": "BWV 994",
+   "bwvNumber": 994,
+   "title": "Applicatio in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Applicatio",
+   "set": "variations",
+   "instrumentation": "Keyboard",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "bach-bwv-995",
+   "bwv": "BWV 995",
+   "bwvNumber": 995,
+   "title": "Suite in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Suite",
+   "set": "lute",
+   "instrumentation": "Lute",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "After the Cello Suite no. 5, BWV 1011",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-995-m1",
+     "position": 1,
+     "title": "Prélude"
+    },
+    {
+     "id": "bach-bwv-995-m2",
+     "position": 2,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-995-m3",
+     "position": 3,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-995-m4",
+     "position": 4,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-995-m5",
+     "position": 5,
+     "title": "Gavotte I"
+    },
+    {
+     "id": "bach-bwv-995-m6",
+     "position": 6,
+     "title": "Gavotte II"
+    },
+    {
+     "id": "bach-bwv-995-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-996",
+   "bwv": "BWV 996",
+   "bwvNumber": 996,
+   "title": "Suite in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Suite",
+   "set": "lute",
+   "instrumentation": "Lute",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-996-m1",
+     "position": 1,
+     "title": "Praeludio"
+    },
+    {
+     "id": "bach-bwv-996-m2",
+     "position": 2,
+     "title": "Passaggio"
+    },
+    {
+     "id": "bach-bwv-996-m3",
+     "position": 3,
+     "title": "Allemande"
+    },
+    {
+     "id": "bach-bwv-996-m4",
+     "position": 4,
+     "title": "Courante"
+    },
+    {
+     "id": "bach-bwv-996-m5",
+     "position": 5,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-996-m6",
+     "position": 6,
+     "title": "Bourrée"
+    },
+    {
+     "id": "bach-bwv-996-m7",
+     "position": 7,
+     "title": "Gigue"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-997",
+   "bwv": "BWV 997",
+   "bwvNumber": 997,
+   "title": "Suite in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Suite",
+   "set": "lute",
+   "instrumentation": "Lute",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-997-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-997-m2",
+     "position": 2,
+     "title": "Fuga"
+    },
+    {
+     "id": "bach-bwv-997-m3",
+     "position": 3,
+     "title": "Sarabande"
+    },
+    {
+     "id": "bach-bwv-997-m4",
+     "position": 4,
+     "title": "Gigue"
+    },
+    {
+     "id": "bach-bwv-997-m5",
+     "position": 5,
+     "title": "Double"
+    }
+   ]
+  },
+  {
+   "id": "bach-bwv-998",
+   "bwv": "BWV 998",
+   "bwvNumber": 998,
+   "title": "Prelude, Fugue and Allegro in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Prelude, fugue and allegro",
+   "set": "lute",
+   "instrumentation": "Lute or harpsichord",
+   "confidence": "secure",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "bach-bwv-998-m1",
+     "position": 1,
+     "title": "Prelude"
+    },
+    {
+     "id": "bach-bwv-998-m2",
+     "position": 2,
+     "title": "Fugue"
+    },
+    {
+     "id": "bach-bwv-998-m3",
+     "position": 3,
+     "title": "Allegro"
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "amb-1722",
+   "title": "Notebook 1722",
+   "fullTitle": "Clavier-Büchlein vor Anna Magdalena Bachin, ANNO 1722",
+   "year": 1722,
+   "description": "The first notebook, begun in 1722. Its surviving 25 sheets hold early versions of five French Suites together with a handful of organ and keyboard pieces, most in Johann Sebastian's own hand. Roughly two thirds of the original booklet is lost.",
+   "manuscript": "D-B Mus. ms. Bach P 224, Staatsbibliothek zu Berlin",
+   "image": {
+    "asset": "bach/amb-1722.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anna-magdalena-bach-noteboo.jpg",
+    "license": "Public domain",
+    "attribution": "Title page of the 1722 notebook, Wikimedia Commons"
+   },
+   "entries": [
+    {
+     "title": "French Suite no. 1 in D minor (early version)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 812",
+     "confidence": "secure",
+     "workId": "bach-bwv-812"
+    },
+    {
+     "title": "French Suite no. 2 in C minor (early version)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 813",
+     "confidence": "secure",
+     "workId": "bach-bwv-813"
+    },
+    {
+     "title": "French Suite no. 3 in B minor (early version)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 814",
+     "confidence": "secure",
+     "workId": "bach-bwv-814"
+    },
+    {
+     "title": "French Suite no. 4 in E-flat major",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 815",
+     "confidence": "secure",
+     "workId": "bach-bwv-815"
+    },
+    {
+     "title": "French Suite no. 5 in G major",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 816",
+     "confidence": "secure",
+     "workId": "bach-bwv-816"
+    },
+    {
+     "title": "Fantasia pro organo (unfinished)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 573",
+     "confidence": "secure"
+    },
+    {
+     "title": "Air with variations (unfinished)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 991",
+     "confidence": "attributed",
+     "workId": "bach-bwv-991"
+    },
+    {
+     "title": "Chorale setting \"Jesus, meine Zuversicht\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 728",
+     "confidence": "secure"
+    },
+    {
+     "title": "Minuet in G major",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 841",
+     "confidence": "secure",
+     "workId": "bach-bwv-841"
+    }
+   ]
+  },
+  {
+   "id": "amb-1725",
+   "title": "Notebook 1725",
+   "fullTitle": "Notenbüchlein für Anna Magdalena Bach, 1725",
+   "year": 1725,
+   "description": "The larger second notebook is a family album: Johann Sebastian's own music stands beside pieces by his sons, Christian Petzold, François Couperin, Georg Böhm and Stölzel, and several songs whose composers remain unknown. The entries are listed here in manuscript order, with the attribution given by current research rather than the attributions of the 18th century.",
+   "manuscript": "D-B Mus. ms. Bach P 225, Staatsbibliothek zu Berlin",
+   "image": {
+    "asset": "bach/amb-1725.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anna_Magdalena_Bach%27s_Notebook_1725.jpg",
+    "license": "Public domain",
+    "attribution": "Cover of the 1725 notebook, Wikimedia Commons"
+   },
+   "entries": [
+    {
+     "number": 1,
+     "title": "Partita no. 3 in A minor",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 827",
+     "confidence": "secure",
+     "workId": "bach-bwv-827"
+    },
+    {
+     "number": 2,
+     "title": "Partita no. 6 in E minor",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 830",
+     "confidence": "secure",
+     "workId": "bach-bwv-830"
+    },
+    {
+     "number": 3,
+     "title": "Minuet in F major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 113",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 4,
+     "title": "Minuet in G major",
+     "composer": "Christian Petzold",
+     "bwv": "BWV Anh. 114",
+     "confidence": "attributed"
+    },
+    {
+     "number": 5,
+     "title": "Minuet in G minor",
+     "composer": "Christian Petzold",
+     "bwv": "BWV Anh. 115",
+     "confidence": "attributed"
+    },
+    {
+     "number": 6,
+     "title": "Rondeau in B-flat major (\"Les Bergeries\")",
+     "composer": "François Couperin",
+     "bwv": "BWV Anh. 183",
+     "confidence": "secure"
+    },
+    {
+     "number": 7,
+     "title": "Minuet in G major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 116",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 8,
+     "title": "Polonaise in F major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 117a",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 9,
+     "title": "Minuet in B-flat major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 118",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 10,
+     "title": "Polonaise in G minor",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 119",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 11,
+     "title": "Chorale prelude \"Wer nur den lieben Gott lässt walten\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 691",
+     "confidence": "secure"
+    },
+    {
+     "number": 12,
+     "title": "Chorale \"Gib dich zufrieden und sei stille\" (F major)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 510",
+     "confidence": "secure"
+    },
+    {
+     "number": 13,
+     "title": "Chorale \"Gib dich zufrieden und sei stille\" (G minor)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 511",
+     "confidence": "secure"
+    },
+    {
+     "number": 13,
+     "title": "Chorale \"Gib dich zufrieden und sei stille\" (E minor)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 512",
+     "confidence": "secure"
+    },
+    {
+     "number": 14,
+     "title": "Minuet in A minor",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 120",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 15,
+     "title": "Minuet in C minor",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 121",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 16,
+     "title": "March in D major",
+     "composer": "Carl Philipp Emanuel Bach",
+     "bwv": "BWV Anh. 122",
+     "confidence": "attributed"
+    },
+    {
+     "number": 17,
+     "title": "Polonaise in G minor",
+     "composer": "Carl Philipp Emanuel Bach",
+     "bwv": "BWV Anh. 123",
+     "confidence": "attributed"
+    },
+    {
+     "number": 18,
+     "title": "March in G major",
+     "composer": "Carl Philipp Emanuel Bach",
+     "bwv": "BWV Anh. 124",
+     "confidence": "attributed"
+    },
+    {
+     "number": 19,
+     "title": "Polonaise in G minor",
+     "composer": "Carl Philipp Emanuel Bach",
+     "bwv": "BWV Anh. 125",
+     "confidence": "attributed"
+    },
+    {
+     "number": 20,
+     "title": "Aria \"So oft ich meine Tobackspfeife\" (D minor)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 515",
+     "confidence": "secure"
+    },
+    {
+     "number": 20,
+     "title": "Aria \"So oft ich meine Tobackspfeife\" (G minor)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 515a",
+     "confidence": "secure"
+    },
+    {
+     "number": 21,
+     "title": "Menuet fait par Mons. Böhm",
+     "composer": "Georg Böhm",
+     "bwv": "",
+     "confidence": "attributed"
+    },
+    {
+     "number": 22,
+     "title": "Musette in D major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 126",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 23,
+     "title": "March in E-flat major",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 127",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 24,
+     "title": "Polonaise in D minor",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 128",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 25,
+     "title": "Aria \"Bist du bei mir\"",
+     "composer": "Gottfried Heinrich Stölzel",
+     "bwv": "BWV 508",
+     "confidence": "attributed"
+    },
+    {
+     "number": 26,
+     "title": "Aria from the Goldberg Variations",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 988/1",
+     "confidence": "secure",
+     "workId": "bach-bwv-988"
+    },
+    {
+     "number": 27,
+     "title": "Solo per il cembalo in E-flat major",
+     "composer": "Carl Philipp Emanuel Bach",
+     "bwv": "BWV Anh. 129",
+     "confidence": "attributed"
+    },
+    {
+     "number": 28,
+     "title": "Polonaise in G major",
+     "composer": "Johann Adolph Hasse",
+     "bwv": "BWV Anh. 130",
+     "confidence": "attributed"
+    },
+    {
+     "number": 29,
+     "title": "Prelude in C major (short version)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 846/1",
+     "confidence": "secure",
+     "workId": "bach-bwv-846"
+    },
+    {
+     "number": 30,
+     "title": "French Suite no. 1 in D minor",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 812",
+     "confidence": "secure",
+     "workId": "bach-bwv-812"
+    },
+    {
+     "number": 31,
+     "title": "French Suite no. 2 in C minor (incomplete)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 813",
+     "confidence": "secure",
+     "workId": "bach-bwv-813"
+    },
+    {
+     "number": 32,
+     "title": "Movement in F major",
+     "composer": "Johann Christian Bach",
+     "bwv": "BWV Anh. 131",
+     "confidence": "attributed"
+    },
+    {
+     "number": 33,
+     "title": "Aria \"Warum betrübst du dich\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 516",
+     "confidence": "secure"
+    },
+    {
+     "number": 34,
+     "title": "Recitative \"Ich habe genug\" and aria \"Schlummert ein, ihr matten Augen\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 82/2–3",
+     "confidence": "secure"
+    },
+    {
+     "number": 35,
+     "title": "Chorale \"Schaff's mit mir, Gott\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 514",
+     "confidence": "secure"
+    },
+    {
+     "number": 36,
+     "title": "Minuet in D minor",
+     "composer": "Unknown",
+     "bwv": "BWV Anh. 132",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 37,
+     "title": "Aria \"Willst du dein Herz mir schenken\" (Aria di Giovannini)",
+     "composer": "Unknown",
+     "bwv": "BWV 518",
+     "confidence": "doubtful"
+    },
+    {
+     "number": 38,
+     "title": "Aria \"Schlummert ein, ihr matten Augen\" (unfinished)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 82/3",
+     "confidence": "secure"
+    },
+    {
+     "number": 39,
+     "title": "Chorale \"Dir, dir Jehova, will ich singen\" (choir and solo)",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 299",
+     "confidence": "secure"
+    },
+    {
+     "number": 40,
+     "title": "Song \"Wie wohl ist mir, o Freund der Seelen\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 517",
+     "confidence": "secure"
+    },
+    {
+     "number": 41,
+     "title": "Aria \"Gedenke doch, mein Geist, zurücke\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 509",
+     "confidence": "secure"
+    },
+    {
+     "number": 42,
+     "title": "Chorale \"O Ewigkeit, du Donnerwort\"",
+     "composer": "Johann Sebastian Bach",
+     "bwv": "BWV 513",
+     "confidence": "secure"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Bach-Werke-Verzeichnis (BWV), keyboard works BWV 772–998",
+  "Wikipedia: List of keyboard and lute compositions by Johann Sebastian Bach",
+  "Wikipedia: Notebook for Anna Magdalena Bach",
+  "IMSLP and Bach-Cantatas entries for doubtful, spurious and arranged works"
+ ],
+ "notes": [
+  "Arrangements are marked arrangement=true and name their model; they are never presented as original compositions.",
+  "Doubtful or disputed attributions carry confidence='doubtful' and doubtful=true; the provenance is not hidden.",
+  "Lute works BWV 995–998 are included as a separate group and marked with their instrumentation.",
+  "The notebooks are collections, not works: their entries keep their own composers and link to catalogue works only where the same work exists."
+ ]
+}

@@ -21,15 +21,18 @@ object JournalSpace { val tiny=4.dp; val small=8.dp; val medium=16.dp; val page=
 val LocalAppearance = androidx.compose.runtime.staticCompositionLocalOf { com.opus.piano.preferences.Appearance() }
 
 /**
- * Fixed semantic accents shared by every screen. They are deliberately separate from
- * [androidx.compose.material3.ColorScheme.primary]: primary still carries the editorial gold
- * (or the owner-selected accent), while these roles always mean the same thing:
+ * Semantic accents shared by every screen. They are deliberately separate from
+ * [androidx.compose.material3.ColorScheme.primary]: primary carries the selected accent, while
+ * these roles always mean the same thing:
  *
  * - [success] — a completed goal, a fulfilled condition, a saved state;
  * - [streak] — continuity (streaks, freezes, weekly continuity);
  * - [action] — primary actions and the currently selected important emphasis.
  *
- * Each pair is legible in its own theme, so no screen has to pick colours by hand.
+ * [success] and [streak] are fixed so their meaning survives every theme. [action] follows the
+ * active accent family (Gold, Olive, Rose, Slate): it is theme-dependent UI, so it must never stay
+ * pink when another theme is selected. Each pair is legible in its own mode, so no screen has to
+ * pick colours by hand.
  */
 data class JournalSemantics(
     val success: Color,
@@ -37,24 +40,33 @@ data class JournalSemantics(
     val onSuccess: Color,
     val streak: Color,
     val streakContainer: Color,
+    /** A genuinely missed day/week. Fixed red, never M3's pale pink error container. */
+    val miss: Color,
     val action: Color,
     val onAction: Color,
     val actionContainer: Color,
     val onActionContainer: Color,
 )
 
-internal val JournalDarkSemantics = JournalSemantics(
-    success = Color(0xFF7FC79B), successContainer = Color(0xFF1B3527), onSuccess = Color(0xFF08130D),
-    streak = Color(0xFFE2A757), streakContainer = Color(0xFF35291A),
-    action = Color(0xFFE68CA6), onAction = Color(0xFF2B1019),
-    actionContainer = Color(0xFF3B1E2A), onActionContainer = Color(0xFFF8DDE6),
-)
-internal val JournalLightSemantics = JournalSemantics(
-    success = Color(0xFF2E6B46), successContainer = Color(0xFFDCEADF), onSuccess = Color.White,
-    streak = Color(0xFF8A5A16), streakContainer = Color(0xFFF3E4C9),
-    action = Color(0xFF9E3A55), onAction = Color.White,
-    actionContainer = Color(0xFFF6DCE4), onActionContainer = Color(0xFF48141F),
-)
+/** The action pair always comes from the selected accent family, never from a fixed pink. */
+internal fun journalSemantics(dark: Boolean, appearance: com.opus.piano.preferences.Appearance): JournalSemantics {
+    val accent = accentPalette(dark, appearance.accent)
+    return if (dark) JournalSemantics(
+        success = Color(0xFF7FC79B), successContainer = Color(0xFF1B3527), onSuccess = Color(0xFF08130D),
+        streak = Color(0xFFE2A757), streakContainer = Color(0xFF35291A),
+        miss = ActivityColors.miss,
+        action = accent.primary, onAction = accent.onPrimary,
+        actionContainer = accent.container, onActionContainer = accent.onContainer,
+    ) else JournalSemantics(
+        success = Color(0xFF2E6B46), successContainer = Color(0xFFDCEADF), onSuccess = Color.White,
+        streak = Color(0xFF8A5A16), streakContainer = Color(0xFFF3E4C9),
+        miss = ActivityColors.miss,
+        action = accent.primary, onAction = accent.onPrimary,
+        actionContainer = accent.container, onActionContainer = accent.onContainer,
+    )
+}
+internal val JournalDarkSemantics = journalSemantics(true, com.opus.piano.preferences.Appearance())
+internal val JournalLightSemantics = journalSemantics(false, com.opus.piano.preferences.Appearance())
 val LocalJournalSemantics = androidx.compose.runtime.staticCompositionLocalOf { JournalDarkSemantics }
 
 /**
@@ -92,7 +104,7 @@ private fun journalTypography(system: Boolean): Typography {
     val dark=theme=="Dark" || (theme=="System" && androidx.compose.foundation.isSystemInDarkTheme())
     androidx.compose.runtime.CompositionLocalProvider(
         LocalAppearance provides appearance,
-        LocalJournalSemantics provides if (dark) JournalDarkSemantics else JournalLightSemantics,
+        LocalJournalSemantics provides androidx.compose.runtime.remember(dark, appearance.accent) { journalSemantics(dark, appearance) },
     ) {
         MaterialTheme(colorScheme=journalColors(dark, appearance),
             typography=androidx.compose.runtime.remember(typography) { journalTypography(typography=="System") },

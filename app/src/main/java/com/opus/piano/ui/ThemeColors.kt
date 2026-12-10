@@ -43,16 +43,63 @@ internal val JournalLightPalette = lightColorScheme(
     surfaceContainerHighest = Color(0xFFEAE3D8)
 )
 
-/** Shared semantic palette for Compose and platform RemoteViews; no widget-only accent copies. */
+/**
+ * The complete accent family for one selectable theme.
+ *
+ * Gold, Olive, Rose and Slate each own a primary/container pair per mode. The family is the single
+ * source for every theme-dependent role — primary, secondary, tertiary and their containers — so a
+ * control can never fall back to the Material 3 baseline pink (`tertiary` is #EFB8C8 in the dark
+ * baseline) while the rest of the screen follows the selected theme.
+ */
+internal data class AccentPalette(
+    val primary: Color,
+    val onPrimary: Color,
+    val container: Color,
+    val onContainer: Color,
+)
+
+/** Gold is the editorial default and keeps the original Ivory/Nocturne accent values. */
+internal val GoldDarkAccent = AccentPalette(Color(0xFFE9C58A), Color(0xFF211C15), Color(0xFF393024), Color(0xFFF2E4CF))
+internal val GoldLightAccent = AccentPalette(Color(0xFF825E2C), Color.White, Color(0xFFEFE1CC), Color(0xFF382918))
+
+private val DarkAccents = mapOf(
+    "Gold" to GoldDarkAccent,
+    "Olive" to AccentPalette(Color(0xFFB4BF95), Color(0xFF1B1F14), Color(0xFF333B27), Color(0xFFE4E9D5)),
+    "Rose" to AccentPalette(Color(0xFFD6A3AE), Color(0xFF2B1016), Color(0xFF3E2A31), Color(0xFFF4DDE2)),
+    "Slate" to AccentPalette(Color(0xFFA6BACC), Color(0xFF101A22), Color(0xFF26333E), Color(0xFFDDE7F0)),
+)
+
+private val LightAccents = mapOf(
+    "Gold" to GoldLightAccent,
+    "Olive" to AccentPalette(Color(0xFF516344), Color.White, Color(0xFFE3E8D8), Color(0xFF2D3A23)),
+    "Rose" to AccentPalette(Color(0xFF8C4D5B), Color.White, Color(0xFFF4E0E5), Color(0xFF45151F)),
+    "Slate" to AccentPalette(Color(0xFF466179), Color.White, Color(0xFFDFE7EF), Color(0xFF213241)),
+)
+
+/** Accepts any stored accent name; an unknown value falls back to Gold instead of a new colour. */
+internal fun accentPalette(dark: Boolean, accent: String): AccentPalette =
+    (if (dark) DarkAccents else LightAccents)[accent] ?: if (dark) GoldDarkAccent else GoldLightAccent
+
+/**
+ * Shared semantic palette for Compose and platform RemoteViews; no widget-only accent copies.
+ *
+ * The whole accent family is replaced together: a Gold install keeps its warm brass, Olive gets
+ * olive containers (never the brass or pink ones), and neither inherits M3's untouched tertiary
+ * pink. Surfaces and semantic success/streak colours stay independent of the accent.
+ */
 internal fun journalColors(dark: Boolean, appearance: com.opus.piano.preferences.Appearance): ColorScheme {
     val base = if (dark) JournalDarkPalette else JournalLightPalette
-    val accent = when (appearance.accent) {
-        "Olive" -> if (dark) Color(0xFFB4BF95) else Color(0xFF516344)
-        "Rose" -> if (dark) Color(0xFFD6A3AE) else Color(0xFF8C4D5B)
-        "Slate" -> if (dark) Color(0xFFA6BACC) else Color(0xFF466179)
-        else -> base.primary
-    }
-    return base.copy(primary = accent, secondary = accent, surface = if (appearance.cards == "Open") base.background else base.surface)
+    val accent = accentPalette(dark, appearance.accent)
+    return base.copy(
+        primary = accent.primary, onPrimary = accent.onPrimary,
+        primaryContainer = accent.container, onPrimaryContainer = accent.onContainer,
+        secondary = accent.primary, onSecondary = accent.onPrimary,
+        secondaryContainer = accent.container, onSecondaryContainer = accent.onContainer,
+        tertiary = accent.primary, onTertiary = accent.onPrimary,
+        tertiaryContainer = accent.container, onTertiaryContainer = accent.onContainer,
+        inversePrimary = accent.primary,
+        surface = if (appearance.cards == "Open") base.background else base.surface,
+    )
 }
 
 /**

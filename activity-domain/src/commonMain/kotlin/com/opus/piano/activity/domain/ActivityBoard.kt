@@ -31,6 +31,26 @@ data class ActivityBoardCell(
     val activity: DayActivity?,
 )
 
+/**
+ * What one heatmap cell means, decided only from the authoritative domain state.
+ *
+ * [PRACTICED] must be coloured by recorded minutes, [REST] is a legitimate Day Off, [MISSED] is
+ * a day whose week had already used its Day Off allowance, [FUTURE] has not elapsed yet and
+ * [EMPTY] carries no classification at all (for example time before the first recorded activity).
+ * An empty cell is never guessed to be missed, and a future date is never red.
+ */
+enum class HeatmapDayState { EMPTY, FUTURE, PRACTICED, REST, MISSED }
+
+/** Classifies one board cell for rendering without inventing rest or missed days. */
+fun heatmapDayState(cell: ActivityBoardCell): HeatmapDayState = when {
+    !cell.inYear -> HeatmapDayState.EMPTY
+    cell.future -> HeatmapDayState.FUTURE
+    cell.activity == null -> HeatmapDayState.EMPTY
+    cell.activity.kind == DayKind.TRAINING -> HeatmapDayState.PRACTICED
+    cell.activity.kind == DayKind.DAY_OFF -> HeatmapDayState.REST
+    else -> HeatmapDayState.MISSED
+}
+
 /** A Monday-anchored week column. [monthLabel] is the month (1-12) whose first
  *  in-year day falls inside this week, so labels always sit above their own weeks. */
 data class ActivityBoardWeek(

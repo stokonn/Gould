@@ -1,0 +1,141 @@
+package com.opus.piano
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.opus.piano.data.AchievementStore
+import com.opus.piano.data.LearningStatus
+import com.opus.piano.data.MovementProgress
+import com.opus.piano.data.MovementRepository
+import com.opus.piano.data.OpusDatabase
+import com.opus.piano.data.OpusRepository
+import com.opus.piano.data.catalogue.BachCatalogue
+import com.opus.piano.data.catalogue.WorkProgressSummary
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Movement progress, movement practice links and their relationship to the journal. */
+@RunWith(AndroidJUnit4::class)
+class BachMovementTest {
+    private lateinit var db: OpusDatabase
+    private lateinit var repository: MovementRepository
+
+    @Before fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        db = Room.inMemoryDatabaseBuilder(context, OpusDatabase::class.java).build()
+        repository = MovementRepository(db, OpusRepository(db, AchievementStore(db)))
+    }
+
+    @After fun tearDown() = db.close()
+
+    @Test fun movementStateIsStoredPerMovementAndWork() = runBlocking {
+        repository.setStatus("bach-bwv-988-m2", "bach-bwv-988", LearningStatus.POLISHING)
+        repository.setStatus("bach-bwv-988-m3", "bach-bwv-988", LearningStatus.READY)
+        val rows = repository.progress("bach-bwv-988").first()
+        assertEquals(2, rows.size)
+        assertEquals(LearningStatus.POLISHING, rows.first { it.movementId == "bach-bwv-988-m2" }.status)
+        assertEquals(LearningStatus.READY, rows.first { it.movementId == "bach-bwv-988-m3" }.status)
+        assertEquals(0, repository.progress("bach-bwv-846").first().size)
+    }
+
+    @Test fun practiceSessionIsJournaledAndLinkedToTheMovement() = runBlocking {
+        val id = repository.addSession("bach-bwv-988", "bach-bwv-988-m1", "Goldberg Variations", "Aria", 25 * 60_000L)
+        assertTrue(id > 0)
+        val session = db.dao().allSessions().single { it.id == id }
+        assertEquals(25 * 60_000L, session.durationMillis)
+        assertEquals("Aria", session.sessionTitle)
+        val history = repository.sessions("bach-bwv-988-m1").first()
+        assertEquals(1, history.size)
+        assertEquals(id, history.single().sessionId)
+        assertEquals(0, repository.sessions("bach-bwv-988-m2").first().size)
+    }
+
+    @Test fun deletingASessionRemovesItsMovementLinkButKeepsOtherSessions() = runBlocking {
+        val first = repository.addSession("bach-bwv-988", "bach-bwv-988-m1", "Goldberg Variations", "Aria", 600_000L)
+        repository.addSession("bach-bwv-988", "bach-bwv-988-m2", "Goldberg Variations", "Variatio 1", 600_000L)
+        db.openHelper.writableDatabase.execSQL("DELETE FROM sessions WHERE id=?", arrayOf(first))
+        val history = repository.sessions("bach-bwv-988-m1").first()
+        assertEquals(0, history.size)
+        assertEquals(1, repository.sessions("bach-bwv-988-m2").first().size)
+    }
+
+    @Test fun workProgressAggregatesOnlyMovementStates() {
+        val summary = WorkProgressSummary.of(31, listOf(
+            LearningStatus.READY, LearningStatus.READY, LearningStatus.LEARNING))
+        assertEquals(31, summary.total)
+        assertEquals(2, summary.ready)
+        assertEquals(1, summary.learning)
+        assertEquals(28, summary.planned)
+        assertEquals(3, summary.started)
+    }
+
+    @Test fun curatedCatalogueShipsEveryMovementWithStableIds() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val catalogue = BachCatalogue.load(context)
+        assertEquals(200, catalogue.works.size)
+        assertNotNull(catalogue.work("bach-bwv-988"))
+        val movements = catalogue.work("bach-bwv-988")!!.movements
+        assertEquals(31, movements.size)
+        assertEquals(movements.size, movements.map { it.id }.toSet().size)
+        assertTrue(catalogue.collections.map { it.id } == listOf("amb-1722", "amb-1725"))
+    }
+
+    @Test fun addingTheWholeWorkToRepertoireIsIdempotent() = runBlocking {
+        val first = repository.addWorkToRepertoire("bach-bwv-988", "Goldberg Variations", "Johann Sebastian Bach")
+        val second = repository.addWorkToRepertoire("bach-bwv-988", "Goldberg Variations", "Johann Sebastian Bach")
+        assertEquals(first, second)
+        val pieces = db.dao().allPieces()
+        assertEquals(1, pieces.size)
+        assertEquals("bach-bwv-988", pieces.single().catalogWorkId)
+        assertEquals(first, repository.repertoirePiece("bach-bwv-988"))
+        // No movement is ever a repertoire entry of its own.
+        assertTrue(db.dao().allPieces().none { it.catalogWorkId?.contains("-m") == true })
+    }
+
+    @Test fun movementStatesDriveTheRepertoireEntryState() = runBlocking {
+        repository.addWorkToRepertoire("bach-bwv-988", "Goldberg Variations", "Johann Sebastian Bach")
+        repository.setStatus("bach-bwv-988-m1", "bach-bwv-988", LearningStatus.LEARNING, totalUnits = 31)
+        assertEquals(LearningStatus.LEARNING, db.dao().catalogPiece("bach-bwv-988")!!.status)
+        repository.setStatus("bach-bwv-988-m2", "bach-bwv-988", LearningStatus.READY, totalUnits = 31)
+        assertEquals(LearningStatus.LEARNING, db.dao().catalogPiece("bach-bwv-988")!!.status)
+        val units = BachCatalogue.load(ApplicationProvider.getApplicationContext()).work("bach-bwv-988")!!.movements
+        units.forEach { movement ->
+            repository.setStatus(movement.id, "bach-bwv-988", LearningStatus.READY, totalUnits = units.size)
+        }
+        assertEquals(LearningStatus.READY, db.dao().catalogPiece("bach-bwv-988")!!.status)
+    }
+
+    @Test fun workPracticeTimeSumsTheMovementSessions() = runBlocking {
+        repository.addWorkToRepertoire("bach-bwv-988", "Goldberg Variations", "Johann Sebastian Bach")
+        repository.addSession("bach-bwv-988", "bach-bwv-988-m1", "Goldberg Variations", "Aria", 600_000L)
+        repository.addSession("bach-bwv-988", "bach-bwv-988-m2", "Goldberg Variations", "Variatio 1", 900_000L)
+        val total = repository.workPracticeTotals().first().single { it.workId == "bach-bwv-988" }
+        assertEquals(1_500_000L, total.total)
+        assertNotNull(total.lastCompletedAt)
+    }
+
+    @Test fun singleMovementWorkIsOneRepertoireUnit() = runBlocking {
+        repository.addWorkToRepertoire("bach-bwv-772", "Invention no. 1 in C major", "Johann Sebastian Bach")
+        repository.setStatus("bach-bwv-772-m1", "bach-bwv-772", LearningStatus.POLISHING, totalUnits = 1)
+        val piece = db.dao().catalogPiece("bach-bwv-772")!!
+        assertEquals(LearningStatus.POLISHING, piece.status)
+        assertEquals(1, db.movementDao().statuses("bach-bwv-772").size)
+    }
+
+    @Test fun statusUpdateIsIdempotentPerMovement() = runBlocking {
+        repository.setStatus("m", "w", LearningStatus.LEARNING)
+        repository.setStatus("m", "w", LearningStatus.READY)
+        val rows: List<MovementProgress> = repository.progress("w").first()
+        assertEquals(1, rows.size)
+        assertEquals(LearningStatus.READY, rows.single().status)
+        assertTrue(rows.single().updatedAt > 0)
+    }
+}

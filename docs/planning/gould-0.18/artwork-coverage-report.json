@@ -1,0 +1,180 @@
+{
+  "stage": "gould-0.18",
+  "generated": "2026-12-08",
+  "formula": "verified artwork-covered valid canonical works / all valid canonical works * 100",
+  "totalValidCanonicalWorks": 82890,
+  "baseline": {
+    "coveredWorks": 18,
+    "assets": 17,
+    "coveragePercent": 0.0217,
+    "note": "before this stage; bundle held 82,896 works including 6 MusicBrainz placeholder works later excluded"
+  },
+  "after": {
+    "coveredWorks": 76,
+    "assets": 75,
+    "coveragePercent": 0.0917
+  },
+  "target": {
+    "percent": 75,
+    "worksRequired": 62168,
+    "gapWorks": 62092,
+    "attainable": false,
+    "why": "Public-domain work-specific images do not exist for the vast majority of the catalogue: it is dominated by twentieth-century and still-in-copyright works, and Wikimedia Commons holds no file for most individual pieces. All remaining achievable coverage was taken; padding with portraits, placeholders or unrelated art was explicitly rejected."
+  },
+  "expansion": {
+    "newWorksCovered": 58,
+    "newAssets": 58,
+    "searchPasses": 6,
+    "candidateFilesReviewed": "about 400",
+    "acceptanceRule": "public-domain document of the exact canonical work only: first-edition title page/cover, autograph manuscript, or score page; never a composer portrait, transcription/analysis, unrelated photograph, or non-PD licence",
+    "deliberateRejects": [
+      "Beethoven op. 27 no. 2 / op. 31 no. 2 / op. 101 files offered for the op. 2 sonatas (wrong works)",
+      "1956 dancer photograph offered for Bartok Allegro barbaro",
+      "Mozart folk-tune variants offered for K. 265",
+      "Shakespeare Tempest prints offered for Liszt LW N18 lieder",
+      "Liszt vocal originals (LW N18) offered for Liebesträume S. 541",
+      "modern-copyright targets (Ellington, Copland, Barber, Hisaishi, Sakamoto, Glass, Einaudi, Tiersen, Shostakovich op. 34): no PD material can exist",
+      "CC BY-SA photographs of first editions (licence not PD)"
+    ]
+  },
+  "artworkTargetsReviewSample": {
+    "note": "hand-review sample used for this expansion (top works of curated composers), not the coverage denominator",
+    "targets": 75,
+    "covered": 58,
+    "perComposer": {
+      "Johann Sebastian Bach": {
+        "targets": 4,
+        "covered": 4
+      },
+      "Wolfgang Amadeus Mozart": {
+        "targets": 6,
+        "covered": 6
+      },
+      "Ludwig van Beethoven": {
+        "targets": 8,
+        "covered": 8
+      },
+      "Frédéric Chopin": {
+        "targets": 14,
+        "covered": 14
+      },
+      "Franz Liszt": {
+        "targets": 6,
+        "covered": 5
+      },
+      "Franz Schubert": {
+        "targets": 4,
+        "covered": 3
+      },
+      "Claude Debussy": {
+        "targets": 5,
+        "covered": 5
+      },
+      "Sergei Rachmaninoff": {
+        "targets": 4,
+        "covered": 4
+      },
+      "Edvard Grieg": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Pyotr Ilyich Tchaikovsky": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Maurice Ravel": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Isaac Albéniz": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Enrique Granados": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Sergei Prokofiev": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Dmitri Shostakovich": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Béla Bartók": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Duke Ellington": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Aaron Copland": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Samuel Barber": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Heitor Villa-Lobos": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Joe Hisaishi": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Ryuichi Sakamoto": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Philip Glass": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Ludovico Einaudi": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Yann Tiersen": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Max Richter": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Alexander Scriabin": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Florence Price": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Gabriel Fauré": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Johannes Brahms": {
+        "targets": 1,
+        "covered": 0
+      },
+      "Felix Mendelssohn": {
+        "targets": 1,
+        "covered": 1
+      },
+      "Antonín Dvořák": {
+        "targets": 1,
+        "covered": 0
+      }
+    }
+  },
+  "validation": {
+    "reportRun": "fetch_composition_artwork.py --report -> ok: true, 0 problems",
+    "provenanceChain": "76/76 shipped assets match a fresh download+re-encode of their recorded Commons file; 0 failed",
+    "regressionTests": "25 tests (test_audit_canonical_catalogue.py + test_composition_artwork.py)"
+  }
+}

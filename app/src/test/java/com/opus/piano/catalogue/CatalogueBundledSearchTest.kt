@@ -98,10 +98,12 @@ class CatalogueBundledSearchTest {
     }
 
     @Test fun paginationDoesNotRepeatOrSkipResults() = runBlocking {
-        val first = store.searchPage("goldberg variations", SearchFilter("works"), limit = 10)
+        // A query with well over two pages of distinct bundled works; the superseded Bach
+        // duplicates this used to lean on are no longer part of the shipped catalogue.
+        val first = store.searchPage("sonata", SearchFilter("works"), limit = 10)
         assertEquals(10, first.items.size)
         assertNotNull(first.nextCursor)
-        val second = store.searchPage("goldberg variations", SearchFilter("works"), first.nextCursor, limit = 10)
+        val second = store.searchPage("sonata", SearchFilter("works"), first.nextCursor, limit = 10)
         assertEquals(10, second.items.size)
         assertTrue((first.items.map { it.id } + second.items.map { it.id }).distinct().size == 20)
     }

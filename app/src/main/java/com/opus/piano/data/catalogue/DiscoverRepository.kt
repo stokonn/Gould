@@ -113,6 +113,10 @@ class DiscoverRepository(private val store:LocalCatalogueStore,private val clien
     suspend fun filters():DiscoverFilters = filters(CataloguePerformance.Context())
     internal suspend fun filters(context:CataloguePerformance.Context):DiscoverFilters {
         val startedAt=CataloguePerformance.start()
+        // The picker values live in the catalogue itself: wait for the same one-shot local
+        // preparation a search performs, otherwise a header that mounts before installation
+        // would show an empty (disabled) filter until the next screen.
+        prepareLocalOnce(context)
         val access=store.access(context) {repo->
             val rows=repo.queryEntities(androidx.sqlite.db.SimpleSQLiteQuery(ARTIST_FILTER_SQL))
             val (artists,groups)=groupArtistFilterRows(rows)

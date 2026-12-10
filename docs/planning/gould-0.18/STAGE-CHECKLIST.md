@@ -394,6 +394,15 @@ cost and the two decisions left to the owner (bundle SQLite statistics; artwork 
   (no Swift toolchain), instrumentation execution, and on-device install/upgrade of the signed
   artifact by the owner.
 
+### Composition artwork — current counts (2026-12-08)
+
+The counts in this section date from 2026-12-04. The artwork manifest has since been expanded by
+the coverage workstream below; the current totals are **75 assets mapped to 76 canonical works**
+(coverage 76/82,890 = 0.0917%) as recorded in
+[COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) and
+[artwork-coverage-report.json](artwork-coverage-report.json). Everything else in this section
+(mapping rules, optimisation, tests, scaling, the emulator rendering gap) still applies.
+
 ### Composition artwork — verification gap (reported, not waived)
 
 The artwork manifest and assets are verified structurally (above), and the same `CompositionArtwork`
@@ -494,5 +503,236 @@ verification that followed.
 acceptance (agent device access is prohibited); a minutes-gated goal driven through the UI
 (new minutes goals only take effect the following Monday — covered by domain/repository tests
 and `ActivityRepositoryTest` instead).
+
+## Composition artwork coverage + catalogue quality audit — 2026-12-08 (Workstreams B & C)
+
+**Purpose.** (B) expand verified, work-specific composition artwork toward the 75%-of-valid-canonical-works
+target, without ever padding coverage with portraits, placeholders or unrelated art; (C) audit the
+canonical catalogue for duplicates/placeholders and apply only high-confidence safe cleanup.
+
+**Scope.** Catalogue source data (`build/curated-018/dataset.json`, bundled
+`musicbrainz-core-20261205/{catalogue.dbz,manifest.json}`), artwork assets + manifest, provenance
+docs, and their scripts (`fetch_composition_artwork.py`, `build_curated_bundle.py`,
+`audit_canonical_catalogue.py`, `check_curated_catalogue.py`, `verify-fast.sh`,
+`quality.yml`). No Compose/UI/theme, app-id, version or signing changes; personal `opus.db`,
+backups, repertoire/favorites/history/user compositions untouched.
+
+### Workstream C — catalogue quality audit and cleanup
+
+- [x] Structured audit script `scripts/audit_canonical_catalogue.py` producing
+  KEEP/MERGE/EXCLUDE decisions with evidence and High/Medium/Low confidence; report at
+  `docs/planning/gould-0.18/catalogue-quality-audit.json`.
+- [x] High-confidence exclusions applied only: **6 MusicBrainz placeholder works** excluded
+  (`scripts/catalogue-exclusions.json`); bundle rebuilt offline from the cached snapshot
+  (`--snapshot 20261205-012900 --retrieved-at 2026-12-05T01:29:00Z`) and re-pinned
+  (`curated-catalogue-pin.json`). Entities 82,996 → **82,890 canonical works** (bundle 82,890).
+- [x] Medium/low candidates **not** auto-applied: 22 medium + 13 low kept for review; 2 MERGE
+  groups kept as review items; the Bartók *Allegro barbaro* pair kept as legitimate duplicates;
+  the 444 "catch-all for arrangements" works never excluded.
+- [x] `audit_canonical_catalogue.py --check` gate added to `scripts/verify-fast.sh` and
+  `.github/workflows/quality.yml`.
+
+### Workstream B — composition artwork coverage
+
+- [x] `fetch_composition_artwork.py` extended: live PD verification through the Commons
+  `extmetadata`, portrait guards, required provenance fields (work id, asset, source URL, title,
+  creator, licence, attribution, SHA-256, notes), coverage reporting, `--add` flow, and
+  backfill of the missing provenance fields on the legacy entries.
+- [x] **58 new verified assets** added across six hand-reviewed search passes (~400 candidate
+  files listed): manifest now **75 assets / 76 canonical works**, `--report` → `ok: true`,
+  0 problems. Every accepted image is a public-domain document of the *exact* work (first-edition
+  title page/cover, autograph manuscript, or score page); every candidate was checked by hand
+  against its Commons file page, and `--add` re-verifies licence, author and portrait guards live
+  before download. WebP (quality 72, ≤1024 px, metadata stripped); no verified asset downgraded;
+  the legacy manifest entries were backfilled with their missing provenance fields.
+- [x] Coverage **18/82,890 = 0.0217% → 76/82,890 = 0.0917%**. The 75% target (62,168 works) is
+  **not attainable**: the catalogue is dominated by still-in-copyright twentieth-century works and
+  Commons holds no work-specific image for most pieces. Gap reported honestly (62,092 works) in
+  [artwork-coverage-report.json](artwork-coverage-report.json); no coverage was faked.
+- [x] Full provenance chain re-verified end-to-end: **76/76 shipped assets match a fresh
+  download + re-encode of their recorded Commons file, 0 failed**.
+- [x] Regression tests added: `scripts/test_audit_canonical_catalogue.py` +
+  `scripts/test_composition_artwork.py` — **25 tests, all pass**, wired into `quality.yml`;
+  `verify-fast.sh` detail string now includes `canonical-audit`.
+- [x] Docs: [COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) rewritten with
+  all 75 asset rows (stale 96,424-work baseline corrected to 82,890) and the selection/rejection
+  rules; this checklist and the coverage report updated.
+
+**Verification (executed 2026-12-08).**
+
+- `scripts/verify-fast.sh` — **FAST PASS 23 s**, audit line written to
+  `docs/planning/gould-0.18/verification-audit.jsonl`, `@99ca9f0-dirty` (all changes uncommitted,
+  as required).
+- `audit_canonical_catalogue.py --check` — PASS: 0 high / 22 medium / 13 low candidates.
+- `fetch_composition_artwork.py --report` — `ok: true`, 0 problems, 76 works / 75 assets,
+  coverage 0.0917%.
+- Provenance chain script — **76 verified / 0 failed**.
+- Python regression tests — **25/25 pass**.
+
+**Not executed.** Instrumentation/emulator rendering of the new scans (no working Android target
+on this host — see the verification gap above; the owner's device check remains the visual
+acceptance step), physical-device acceptance (prohibited for agents), iOS build. **No commit,
+push, merge, tag or publish was performed** — all changes remain uncommitted in the worktree
+branch `gould-0.18/composition-artwork-catalogue-cleanup`.
+
+### Interface refinements — composer profile, catalogue tools, independent Catalogue filter
+
+Purpose: finish the owner-reviewed interface polish on top of the merged
+`gould-0.18-ui-fixes` branch (B+C catalogue/artwork merge at `5ec3051`).
+
+- [x] **Composer profile cleanup** — the Discover artist detail no longer shows the internal
+  `Source type: Person` row (the `type` field is excluded from artist essentials) and no longer
+  shows the `Sources & credits` disclosure; `ComposerScreen` likewise drops `ProfileCredits` and
+  its Overview button. Metadata, provenance and the catalogue/tooling records are unchanged.
+- [x] **Advanced Catalogue Tools removed from the UI** — the correction/advanced disclosure block
+  in `DiscoverScreen` (the only user-facing entry point) is deleted. `CataloguePresentation`
+  correction data, strings and audit scripts are retained for review tooling only.
+- [x] **Independent Catalogue filter** — `CatalogueFilterSelection` (with a custom saver) is owned
+  by `RepertoireScreen`, rendered as a header `Filter` button in the Catalogue tab only, and passed
+  into the embedded `DiscoverScreen`; Repertoire keeps its combined `Filter & Sort`. Filter
+  selections count as an active query (`effectiveActive`) so filtering works on blank-query
+  browsing, together with search, category tabs and paging. State is per tab and does not leak.
+- [x] `DiscoverRepository.filters(context)` calls `prepareLocalOnce(context)` so the Catalogue
+  filter is usable immediately after first install instead of staying disabled.
+- [x] Tests: `CatalogueFilterSelectionTest` (5 JVM tests) and `LibraryCatalogueFilterUiTest`
+  (3 instrumentation tests: header visibility per tab, independent state, search + filter, paging).
+
+**Verification (executed 2026-12-09, merged branch `gould-0.18-ui-fixes`).**
+
+- `scripts/verify-fast.sh` — **FAST PASS 25 s** (canonical audit: 82,990 external identities,
+  integrity ok, 0 high / 22 medium / 13 low).
+- `scripts/verify-integration.sh` — **INTEGRATION PASS 103 s**; full JVM suite **436 tests, 0
+  failures**; lint **0 errors / 72 warnings**; instrumentation APK compiled.
+- Instrumentation on a disposable API 36 emulator (`ro.kernel.qemu=1`): `LibraryCatalogueFilterUiTest`
+  **3/3 pass**, `LibraryHomeNavigationUiTest` **3/3 pass**, `Stage7aCatalogueBootstrapTest` **1/1 pass**.
+- **Pre-existing failures, not caused by this work** (reproduced at merge commit `5ec3051` with the
+  refinements stashed): `DatabaseSimplifierUiTest.sharedLibraryRowOpensTheSameCanonicalDetailInBothThemesAndLargeType`
+  ("Missing visible shared catalogue title") and `DiscoverEditorialAcceptanceTest` (asserts an
+  "Advanced catalogue tools" control that the search screen never exposed). Both are left unfixed
+  and reported as pre-existing.
+- Visual QA on the emulator (screenshots in `build/reports/gould-0.18-qa/final/`): Gold, Olive, Rose
+  and Slate, light and dark; Home, Activity heatmap (day numbers, low/medium/high, amber day-off,
+  red miss, neutral future), Library Repertoire `Filter & Sort`, Library Catalogue with the new
+  independent `Filter` menu, composer profile, Studio, Profile and Settings. Gold/Olive/Slate show
+  no unintended pink accents. Two works with new artwork were opened in-app (`Bolero in A minor,
+  op. 19`, `12 New Etudes: Book 2, no. 3. Nocturne`) to check aspect, cropping and correct work.
+- Signed release APK built locally: `app/build/outputs/apk/release/app-release.apk`, 53,963,298
+  bytes, SHA-256 `609f5d32b04ad8fe15139247466ac9fb8405fc22c5981a8751532f9d105ac35c`, certificate
+  SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`, `versionName 0.18.0
+  / versionCode 18`, non-debuggable, R8 mapping written; installed with `adb install -r` over the
+  debug build (same certificate) and launched with practice data, repertoire and heatmap intact.
+- **Not executed.** Owner physical-device acceptance (agents must not touch the owner's phone);
+  no push, merge to `main`, tag, GitHub Release or publication was performed.
+
+## Bach catalogue, composer profiles and work movements — 2026-12-09
+
+Purpose: implement the owner-requested Bach catalogue and composer-profile
+experience, with a reusable Work → Movement hierarchy and per-movement learning
+state, from the references in `docs/bachprofile/`. Details and provenance are in
+[BACH-CATALOGUE.md](BACH-CATALOGUE.md).
+
+- [x] Curated manifest with 200 works, 400 movements, Notebook 1722 and 1725 as
+  separate collections and 53 collection entries; generator, checker and 12 data
+  tests; unique ids/BWV, set coverage, arrangement and doubtful flags validated.
+- [x] Composer profile content below the unchanged Bach header: bio, essentials,
+  collection cards with public-domain scans, two-column work grid.
+- [x] Work detail and movement popup with four user-set states, independent time
+  and history, state counts and grid position preserved on close.
+- [x] Additive Room migration 14 → 15 (`movement_progress`,
+  `movement_session_links`), exported schema 15, backup format 10 with a
+  `movements` section; versions 5–9 still import.
+- [x] English and Czech strings; action state changes and added sessions appear in
+  the journal through the existing repository path.
+- [x] Tests: `BachCatalogueTest` 10/10 JVM, `BachMovementTest` 6/6 instrumentation,
+  `scripts/verify-fast.sh` FAST PASS.
+
+**Verification.** FAST PASS 25 s; instrumentation on one disposable API 36
+emulator (6/6); emulator visual QA of profile, collection, 2- and 31-movement work
+detail, movement popup, state change and added session in light and dark palettes.
+Pre-existing failures reproduced at `f6102f9` are unchanged: four
+`StudioBackupTest` media-archive tests and the v5 journal-hash assertion in
+`Stage3bBackupTest`. Not executed: owner physical-device acceptance.
+
+**Status.** Implementation and local verification complete. Changes remain
+uncommitted on `gould-0.18-ui-fixes`; no push, merge or release was performed.
+
+## Bach catalogue audit — removal of superseded bundled duplicates (2026-12-09)
+
+**Purpose.** The curated Bach catalogue replaced the generic MusicBrainz Bach
+works on the composer profile, but the shipped bundle still listed 6,318 Bach
+works, including a generic duplicate of almost every curated work. Audit the two
+datasets and remove only the superseded duplicates.
+
+**Scope.** `scripts/audit_bach_catalogue.py` (new), `scripts/bach-superseded.json`
+(new reviewed list), `scripts/build_curated_bundle.py`,
+`scripts/audit_canonical_catalogue.py`, `scripts/curated-catalogue-pin.json`,
+the rebuilt `musicbrainz-core-20261205/{catalogue.dbz,manifest.json}`, and
+`BACH-CATALOGUE-AUDIT.md`. No app source, Room schema, migration, backup format
+or user database change.
+
+- [x] Comparison of all 6,318 bundled Bach works with the canonical 200: 899 share
+  a BWV, 5 are artwork sources, 894 are superseded duplicates, 5,419 are
+  out-of-scope works (cantatas, organ, vocal, appendix) and 49 Notebook/appendix
+  works stay.
+- [x] Reviewed removal list with per-record evidence; the builder validates
+  action, confidence, BWV match, artwork protection and dataset presence, and
+  drops the whole normalised-title group so a MusicBrainz sibling cannot return.
+- [x] Bundle rebuilt from the pinned snapshot: 82,890 → 81,996 works, 82,943 →
+  82,049 credits; asset 29,764,550 → 29,407,338 bytes; pin re-recorded.
+- [x] Curated catalogue checked for duplicate ids/BWV/titles/collections/
+  movements and broken or mismatched collection links: none.
+- [x] No Notebook or other-composer work removed; 5 artwork-source rows kept so
+  curated artwork still resolves.
+- [x] User practice history, pieces, sessions, favourites, journal, movement
+  progress and backups untouched (bundle-only change).
+
+**Verification.** `audit_bach_catalogue.py --check` PASS (0 superseded left, 5
+artwork and 49 notebook records retained); `audit_canonical_catalogue.py --check`
+PASS; `check_curated_catalogue.py` PASS against the new pin;
+`check_curated_composers.py` PASS; `check_gould_bach_catalogue.py` PASS and its
+data tests **12/12**; `check_migrations.py` **v1 → v15 PASS** (legacy rows kept,
+new tables empty, Room export matches); `check_backup_fixtures.py` PASS.
+Focused JVM catalogue/database tests (`com.opus.piano.catalogue.*`,
+`com.opus.piano.data.catalogue.*`, `com.opus.piano.Catalogue*`) — **102 tests,
+0 failures** after replacing the pagination test's Goldberg query (its ten
+"results" were the removed duplicates) with `sonata`, which still asserts 20
+distinct results across two pages. `scripts/verify-fast.sh` — **FAST PASS 25 s**,
+full JVM suite green. Not executed: owner physical-device acceptance; no
+APK/emulator run for this data-only change.
+
+**Status.** Local changes only on `gould-0.18-ui-fixes`; no commit, push, merge,
+tag or release.
+
+## Repertoire work integration — 2026-12-10
+
+**Purpose.** Make the canonical Bach Work the Repertoire unit, so a user adds and opens a whole
+work and reaches exactly the same Work detail (artwork, composer, movement grid, states and
+popup) as from the composer profile.
+
+**Scope.** `BachCatalogue.kt`, `Movements.kt`, `BachScreens.kt`, `RepertoireScreen.kt`,
+`OpusApp.kt`, two instrumentation test classes and planning/QA documentation. No Room schema,
+migration, backup format or user data change.
+
+- [x] Add an entire work from the Work screen; show **In repertoire** once saved.
+- [x] Canonical work identity and duplicate guard via the unique `pieces.catalogWorkId` index;
+  repeat adds return the existing entry.
+- [x] Repertoire rows resolve title/composer/BWV/artwork from the curated work and derive the
+  four-state overall state from movements (`overallWorkState`).
+- [x] Movement practice time and recency in the row come from `movement_session_links`.
+- [x] Both entry points navigate to the shared `Routes.BACH_WORK` / `BachWorkScreen`; no second
+  detail screen. Renaming a canonical work entry is disabled; delete remains available.
+- [x] Single-movement works (BWV 772) are one stable practice unit, so they have the same state,
+  detail grid and popup.
+- [x] Existing pieces, sessions, favourites, journal, movement rows and backups preserved.
+
+**Verification.** `verify-fast.sh` **PASS 25 s**; `verify-integration.sh` **PASS 129 s**;
+full JVM suite **448 tests, 0 failures**; instrumentation on the disposable API 36 emulator
+**12/12** (`BachMovementTest` 10, `BachRepertoireUiTest` 2); Bach catalogue audit
+`--check` PASS; migrations v1→v15 and backup fixtures PASS. Visual QA captured Gold, Olive,
+Rose and Slate in light and dark; row and work detail inspected in Gold light/dark plus all
+eight rows. Not executed: owner physical-device acceptance (owner-only).
+
+**Status.** Complete in source on `gould-0.18-ui-fixes`, pending commit/merge and the
+prerelease build described in `REPERTOIRE-WORK-INTEGRATION.md`.
 
 created by stokonn with love <3

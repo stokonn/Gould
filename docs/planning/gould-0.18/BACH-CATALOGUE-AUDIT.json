@@ -1,0 +1,4538 @@
+{
+  "formatVersion": 1,
+  "bundle": "app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz",
+  "canonicalCatalogue": "app/src/main/assets/bach/bach-catalogue.json",
+  "canonicalWorks": 200,
+  "canonicalMovements": 400,
+  "canonicalCollections": [
+    {
+      "id": "amb-1722",
+      "entries": 9
+    },
+    {
+      "id": "amb-1725",
+      "entries": 44
+    }
+  ],
+  "canonicalIntegrity": {
+    "problems": [],
+    "ok": true
+  },
+  "bundleBachWorks": 6318,
+  "superseded": {
+    "count": 894,
+    "records": [
+      {
+        "id": "22e6c3a2-e0c7-40e5-a272-d8e3b58a3272",
+        "title": "16 Konzerte nach verschiedenen Meistern, BWV 972–987",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "6811b12f-e37f-31a1-81b3-5698cf5464ab",
+        "title": "6 kleine Präludien: Präludium C-Dur, BWV 933",
+        "bwv": "BWV 933"
+      },
+      {
+        "id": "f2704054-287f-3402-bc80-812667d9b012",
+        "title": "6 kleine Präludien: Präludium D-Dur, BWV 936",
+        "bwv": "BWV 936"
+      },
+      {
+        "id": "671aeca6-05b4-3a40-823b-0d12b2a2a308",
+        "title": "6 kleine Präludien: Präludium E-Dur, BWV 937",
+        "bwv": "BWV 937"
+      },
+      {
+        "id": "e9fb0b29-e911-355a-b338-b72ac758f9ea",
+        "title": "6 kleine Präludien: Präludium c-Moll, BWV 934",
+        "bwv": "BWV 934"
+      },
+      {
+        "id": "efa95dca-e138-3fc4-b0fe-2c5551ee60ff",
+        "title": "6 kleine Präludien: Präludium d-Moll, BWV 935",
+        "bwv": "BWV 935"
+      },
+      {
+        "id": "481decb3-7c35-3534-85ae-2a723ab35365",
+        "title": "6 kleine Präludien: Präludium e-Moll, BWV 938",
+        "bwv": "BWV 938"
+      },
+      {
+        "id": "6af2b00e-ac22-3093-bf4e-f4275c91905a",
+        "title": "9 kleine Präludien: Präludium A-Moll, BWV 931",
+        "bwv": "BWV 931"
+      },
+      {
+        "id": "9309e7da-a919-3b15-be58-7939a6bde82e",
+        "title": "9 kleine Präludien: Präludium C-Dur, BWV 924",
+        "bwv": "BWV 924"
+      },
+      {
+        "id": "9deecf21-8d3f-3bbd-8f36-6331c9fd6d35",
+        "title": "9 kleine Präludien: Präludium D-Dur, BWV 925",
+        "bwv": "BWV 925"
+      },
+      {
+        "id": "1f1b3f87-0923-3d3d-b6c7-3ca09fb8a179",
+        "title": "9 kleine Präludien: Präludium F-Dur, BWV 927",
+        "bwv": "BWV 927"
+      },
+      {
+        "id": "65902eb6-348b-3d68-8583-1cb5bf676fb6",
+        "title": "9 kleine Präludien: Präludium d-Moll, BWV 926",
+        "bwv": "BWV 926"
+      },
+      {
+        "id": "1c471f5c-5571-4c74-9c4a-ecf341776bf4",
+        "title": "9 kleine Präludien: Präludium e-Moll, BWV 932",
+        "bwv": "BWV 932"
+      },
+      {
+        "id": "c4aba8de-7332-355c-bd75-ebb8b67fe75b",
+        "title": "9 kleine Präludien: Präludium g-Moll, BWV 930",
+        "bwv": "BWV 930"
+      },
+      {
+        "id": "98c0d2c2-c077-4ce4-87f8-70df7059ed77",
+        "title": "Air with Variations in C minor, BWV 991",
+        "bwv": "BWV 991"
+      },
+      {
+        "id": "d0d460cf-a1f7-3bb3-92f8-b3e57daec2e8",
+        "title": "Application C-Dur, BWV 994",
+        "bwv": "BWV 994"
+      },
+      {
+        "id": "45234525-e7d6-342c-80d4-6b8b72e5c36c",
+        "title": "Aria variata, BWV 989",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "18f7dc5e-75f4-376f-b45f-a6f16fa9f6f0",
+        "title": "Aria variata, BWV 989: I. Thema",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "108c22dc-79fd-3fc3-a619-d1753e9d3600",
+        "title": "Aria variata, BWV 989: II. Var. 1 (Largo)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "e2b69e8f-f9dd-31bd-9b52-b3dfc84b88df",
+        "title": "Aria variata, BWV 989: III. Var. 2",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "933f2cd8-fd45-3f39-a6af-5366c5f5c347",
+        "title": "Aria variata, BWV 989: IV. Var. 3",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "e92e0db8-fd25-3cb8-bb23-09a62858a462",
+        "title": "Aria variata, BWV 989: IX. Var. 8 (Allegro)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "384702e8-5454-3710-af91-653c3c96e406",
+        "title": "Aria variata, BWV 989: V. Var. 4 (Allegro)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "3b7c46fc-5672-332d-ba14-3546d4d0af12",
+        "title": "Aria variata, BWV 989: VI. Var 5 (Un poco allegro)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "f642a282-ce74-3cbc-9915-fd10c0c54800",
+        "title": "Aria variata, BWV 989: VII. Var. 6 (Andante)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "2441cd2c-9ae0-3c9e-a9ba-8526c2e71a15",
+        "title": "Aria variata, BWV 989: VIII. Var. 7 (Un poco allegro)",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "db497e75-4c46-31ef-b855-2f36c9530320",
+        "title": "Aria variata, BWV 989: X. Var. 9",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "3c427960-f18c-3155-afe2-e7c610506343",
+        "title": "Aria variata, BWV 989: XI. Var. 10",
+        "bwv": "BWV 989"
+      },
+      {
+        "id": "905bbea3-7b7b-321e-85b8-679d4f0a1661",
+        "title": "Be-Bop Bach (Prelude and Fugue for keyboard no. 2 in C minor (WTC I/2), BWV 847 (BC L81): Prelude) (Canadian Brass)",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "a021ba1b-2ff2-3f6a-ae7d-7af9659b343c",
+        "title": "Capriccio in honorem Johann Christoph Bachii Ohrdufiensis E-Dur, BWV 993",
+        "bwv": "BWV 993"
+      },
+      {
+        "id": "e730f208-b54b-4b68-8265-54ca114c50be",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "7ff013fc-ee01-4c46-b6b0-d362a14fbe9e",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "8e3172de-cd0d-43d0-95a7-4a0ffb063285",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: I. Arioso - Adagio",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "2c9d2249-ab74-49d2-ba99-e52cc1c6da84",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: II. Fugato",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "5732af06-8b58-4a6e-890f-4c3831cd2802",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: III. Adagiosissimo",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "5c68bb6b-6968-4189-935a-3c81dd20ad46",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: IV. Marschmässig",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "16d1a1d1-6cb7-4bd5-bb91-1ac3d50edeea",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: V. Aria di Postiglione",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "4cddf062-83a0-4b72-b9bd-9f6843f14cd1",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992, BV B 34: VI. Fuga",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "a347d0c4-1692-3ca3-ad98-70d7481ddb20",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: I. Arioso - Adagio",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "1cca11aa-3084-3081-927a-779798f17407",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: II. (Andante)",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "60a3ae17-e666-3035-a526-2d06674af366",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: III. Adagiosissimo",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "5ae51eab-7cc9-32b9-a709-3e3cc8302c6c",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: IV. (Andante con Moto)",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "6f00c6df-38ec-36b2-a7cf-dfdd6272c688",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: V. Allegro poco. Aria de il Postiglione",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "74b38a74-ac31-34f7-90ad-f9e31be92950",
+        "title": "Capriccio sopra la lontananza del suo fratello dilettissimo, BWV 992: VI. Fuga al imitatione di Posta",
+        "bwv": "BWV 992"
+      },
+      {
+        "id": "562e77a9-fb12-4dee-a914-f1c9f6c6bb6c",
+        "title": "Chromatische Fantasie und Fuge d-Moll, BWV 903",
+        "bwv": "BWV 903"
+      },
+      {
+        "id": "1476eb3c-2947-3831-a63c-4e6459e22f27",
+        "title": "Chromatische Fantasie und Fuge d-Moll, BWV 903: I. Fantasie",
+        "bwv": "BWV 903"
+      },
+      {
+        "id": "0c59fd5b-0d62-4150-955b-fae8d818e074",
+        "title": "Chromatische Fantasie und Fuge d-Moll, BWV 903: II. Fuge",
+        "bwv": "BWV 903"
+      },
+      {
+        "id": "feb67322-cce9-44d5-9b1f-2e382d50a482",
+        "title": "Concerto Pour Orgue, BWV 972: I. Allegro (Arr. Pour Flutes)",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "4214785c-2c73-4f28-a7f0-c1d38cef886f",
+        "title": "Concerto Pour Orgue, BWV 972: II. Larghetto (Arr. Pour Flutes)",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "ce6551f9-ba12-4e32-ac79-08f0665ae1dc",
+        "title": "Concerto Pour Orgue, BWV 972: III. Allegro (Arr. Pour Flutes)",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "02bfb89e-8877-47c0-a19d-b574bae78198",
+        "title": "Concerto and Fugue in C minor, BWV 909",
+        "bwv": "BWV 909"
+      },
+      {
+        "id": "2f047264-59fa-4b90-9b1d-c148d74f5849",
+        "title": "Concerto in C major, BWV 976: I. [Allegro]",
+        "bwv": "BWV 976"
+      },
+      {
+        "id": "a63ac96d-b52e-42d9-90a8-d25c961a8fa4",
+        "title": "Concerto in C major, BWV 976: II. Largo",
+        "bwv": "BWV 976"
+      },
+      {
+        "id": "a116acec-6ffd-434d-9113-a207ab735156",
+        "title": "Concerto in C major, BWV 976: III. Allegro",
+        "bwv": "BWV 976"
+      },
+      {
+        "id": "d84aaaa2-268e-44b1-ba6d-1a028547dd6e",
+        "title": "Concerto in C minor, BWV 981: I. Adagio",
+        "bwv": "BWV 981"
+      },
+      {
+        "id": "78abc8ff-b75c-4743-851b-ab0d9d32800c",
+        "title": "Concerto in C minor, BWV 981: II. Vivace",
+        "bwv": "BWV 981"
+      },
+      {
+        "id": "ddd0b4ad-895f-47c9-a37f-7d3d4e0c6936",
+        "title": "Concerto in C minor, BWV 981: III. Adagio",
+        "bwv": "BWV 981"
+      },
+      {
+        "id": "356d3df0-e0d2-4348-a2f1-c2b142bb59a0",
+        "title": "Concerto in C minor, BWV 981: IV. Prestissimo",
+        "bwv": "BWV 981"
+      },
+      {
+        "id": "0403615c-3803-3786-aeef-293ceb5e3e67",
+        "title": "Concerto in D minor after Alessandro Marcello, BWV 974: I.",
+        "bwv": "BWV 974"
+      },
+      {
+        "id": "d4a627f8-85fa-4896-8794-ad898673d42d",
+        "title": "Concerto in D minor after Alessandro Marcello, BWV 974: II. Adagio",
+        "bwv": "BWV 974"
+      },
+      {
+        "id": "f959785f-80e8-38a1-9ede-5f2b4aa73c96",
+        "title": "Concerto in D minor after Alessandro Marcello, BWV 974: III. Presto",
+        "bwv": "BWV 974"
+      },
+      {
+        "id": "6ca7ad9a-8e91-4ed8-b968-96d6a5fab195",
+        "title": "Concerto in D-Dur, BWV 972: I. Allegro",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "0580d836-98de-497c-b0b9-43d79a44b43c",
+        "title": "Concerto in D-Dur, BWV 972: II. Adagio",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "d1e30361-8a4f-4f43-abd0-ee982935437e",
+        "title": "Concerto in D-Dur, BWV 972: III. Allegro assai",
+        "bwv": "BWV 972"
+      },
+      {
+        "id": "b53c7515-1565-401f-96ea-3483f6883458",
+        "title": "Concerto in F major, BWV 978: I. Allegro",
+        "bwv": "BWV 978"
+      },
+      {
+        "id": "6ecf5965-f40f-4f0e-be87-606500b854db",
+        "title": "Concerto in F major, BWV 978: II. Largo",
+        "bwv": "BWV 978"
+      },
+      {
+        "id": "afe3e5b2-1f86-477d-89ad-151572cc3bc7",
+        "title": "Concerto in F major, BWV 978: III. Allegro",
+        "bwv": "BWV 978"
+      },
+      {
+        "id": "f420842d-05c7-4fb8-bc3b-cbda190b5f21",
+        "title": "Concerto in G major, BWV 973: I. [Allegro assai]",
+        "bwv": "BWV 973"
+      },
+      {
+        "id": "dbe04b89-4f5e-47b1-81d8-af20bbf0cb4a",
+        "title": "Concerto in G major, BWV 973: II. Largo",
+        "bwv": "BWV 973"
+      },
+      {
+        "id": "9a01fa24-3780-43cc-9103-5f46c9e12763",
+        "title": "Concerto in G major, BWV 973: III. Allegro",
+        "bwv": "BWV 973"
+      },
+      {
+        "id": "57788133-5d55-3b05-a856-dd29ff91d562",
+        "title": "Dixie Bach (Prelude and Fugue for keyboard no. 2 in C minor (WTC I/2), BWV 847 (BC L81): Fugue) (Canadian Brass)",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "d42ad3cc-dceb-3a4c-a0d1-c96e4a5751bc",
+        "title": "Duetto Nr. 1 e-Moll, BWV 802",
+        "bwv": "BWV 802"
+      },
+      {
+        "id": "08d8a451-e76c-3daf-b43b-c90c2dccace5",
+        "title": "Duetto Nr. 2 F-Dur, BWV 803",
+        "bwv": "BWV 803"
+      },
+      {
+        "id": "b7026c7f-57f4-3778-a9fc-ec265bd5b611",
+        "title": "Duetto Nr. 3 G-dur, BWV 804",
+        "bwv": "BWV 804"
+      },
+      {
+        "id": "7e3d3738-3cd8-36ee-a7fa-6d81bcd31798",
+        "title": "Duetto Nr. 4 a-Moll, BWV 805",
+        "bwv": "BWV 805"
+      },
+      {
+        "id": "efe4d687-7173-4553-bf72-ff2e88d69602",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "2591954a-1e63-3264-bd15-445aace67132",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: I. Prélude",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "904478b9-c079-35fe-bdd0-849404e4e23c",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: II. Allemande",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "c54e9412-5c9a-373d-a6a9-b44d96356b0b",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: III. Courante I",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "4ed9eaa4-c831-3120-923b-10bd5be12934",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: IV. Courante II avec deux Doubles",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "d71ea369-11b8-3c4c-b45a-898e74fffc09",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: V. Sarabande",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "7f37920b-a1da-3bf1-b8c5-4589a34af517",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: VI. Bourrée I",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "ad4586c3-f06c-3cb2-b50d-91c43d6356dd",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: VII. Bourrée II - Bourrée I da capo",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "bde40278-5be7-3718-bc6b-69cc0a1f950e",
+        "title": "Englische Suite Nr. 1 A-Dur, BWV 806: VIII. Gigue",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "f780b125-cf72-46c1-af35-a0e57b36af42",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "ccae9f82-b831-3818-b49f-a04d2a82c517",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: I. Prélude",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "bd030e25-2aa5-306f-a907-527d75b6bbc5",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: II. Allemande",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "abed8774-0d02-35bc-82a1-3dfc21f5c136",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: III. Courante",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "4441180b-75f6-3dc5-bdaf-0c361c859b7c",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: IV. Sarabande",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "0814b13f-513c-32ad-becd-de01360adffd",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: V. Bourrée I",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "8f9ef0d4-fb45-39d8-a45b-d29b0bc2ba24",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: VI. Bourrée II - Bourrée I da capo",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "89cb0456-2509-3492-a7e1-4f4d090bf2a4",
+        "title": "Englische Suite Nr. 2 a-Moll, BWV 807: VII. Gigue",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "afd1a98a-43fb-49fe-b716-01612b98297f",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "44707734-69c7-363d-b364-2d72a5a74c2f",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: I. Prélude",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "f7d3453d-585d-3616-8612-41bb2bdf4212",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: II. Allemande",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "5858b915-a3be-3dfd-8d76-d8af591d41cd",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: III. Courante",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "e21c9e87-1e73-3846-a406-ff6ba326d697",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: IV. Sarabande",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "c2b27878-2da3-3400-ac1e-193d94a21d12",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: V. Gavotte I",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "e48a3f23-3b5b-49f1-87d4-2280e60e7c5b",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: VI. Gavotte II ou la Musette - Gavotte I da capo",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "56dea3a5-fa91-3969-b904-47a09fdd057f",
+        "title": "Englische Suite Nr. 3 g-Moll, BWV 808: VII. Gigue",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "eb3a7cf5-a796-4d88-acd3-beac6f43b657",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "ef67ae0b-9b51-378d-92c7-5983fc679b0c",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: I. Prélude",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "54627645-5777-3ded-a5d1-9b906d9af926",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: II. Allemande",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "914ae1df-b136-3ef3-8e2a-9315fd7cc16d",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: III. Courante",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "bbd746fe-5d7d-3811-85e5-5ca8017c7a3e",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: IV. Sarabande",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "1dabf644-3441-38d7-9751-d6bf96399d8e",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: V. Menuet I",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "f3747daa-cf18-3844-9147-81c4588aa9ab",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: VI. Menuett II - Menuett I da capo",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "0b974593-e831-33a1-bf8a-f24a2c14ea3a",
+        "title": "Englische Suite Nr. 4 F-Dur, BWV 809: VII. Gigue",
+        "bwv": "BWV 809"
+      },
+      {
+        "id": "273d8f51-ce4f-4f46-8467-f5213a96a282",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "11378e70-f6b1-366c-9f85-31de40268a56",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: I. Prélude",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "bc221f11-4ca8-3554-ad45-427a2b5430f8",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: II. Allemande",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "e970e5b1-2cc2-334c-b2b7-f971749eea91",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: III. Courante",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "2ce148cd-f24f-4533-a55f-ab5274ab7c3d",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: IV. Sarabande",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "185e49f9-1775-36cd-ab30-0b59525e873c",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: V. Passepied I en Rondeau",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "5692652c-e8c9-3d83-bca2-2f3d4d70d151",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: VI. Passepied II - Passepied I da capo",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "7817f27a-9d2d-33d5-b5e1-a4df47f37d86",
+        "title": "Englische Suite Nr. 5 e-Moll, BWV 810: VII. Gigue",
+        "bwv": "BWV 810"
+      },
+      {
+        "id": "f2c4fbc9-0790-4cba-868d-47752c12e75d",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "304d28bc-88d3-3ffe-8cdc-7877ca15fe22",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: I. Prélude",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "8a9e5b6d-5023-37da-870a-231ffd1e3c8f",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: II. Allemande",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "842c2cd1-40ce-3354-8c34-7859ab5096f8",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: III. Courante",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "c1e35df9-51ff-3bf0-be64-37dd71a526b7",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: IV. Sarabande",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "c03fb7b5-5f24-33e8-9404-e8274cbf1657",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: V. Double",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "0c21328a-9a90-3f5f-a63c-31ceeaa2e69a",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: VI. Gavotte I",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "9f100144-da00-3cbe-8ffe-b7985b6476d9",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: VII. Gavotte II - Gavotte I da capo",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "95a231ba-3a23-3e43-b338-715088c1e143",
+        "title": "Englische Suite Nr. 6 d-Moll, BWV 811: VIII. Gigue",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "eeaadf72-ce0a-482e-a0c1-a779cf8345f8",
+        "title": "English Suite No. 1 in A Major, BWV 806",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "662b732d-6a4b-45e4-a7fb-addc41e4024c",
+        "title": "English Suite No. 1 in A Major, BWV 806: I. Prelude",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "d2eb0c79-8cc6-4884-af35-0b00380e89c4",
+        "title": "English Suite No. 1 in A Major, BWV 806: II. Allemande",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "f7342431-3679-4d90-99cb-d184e28f5605",
+        "title": "English Suite No. 1 in A Major, BWV 806: III. Courante I",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "c481b4a4-aae4-47e1-96c6-e3ffb2c90190",
+        "title": "English Suite No. 1 in A Major, BWV 806: IV. Courante II",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "b7a02331-9462-450e-8253-b4ad6d24732a",
+        "title": "English Suite No. 1 in A Major, BWV 806: IV. Double I",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "ddad1b3b-0de6-4047-b296-9a29e1bd4440",
+        "title": "English Suite No. 1 in A Major, BWV 806: IV. Double II",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "9584fb87-e488-4bb8-9826-c57a7bc2ad85",
+        "title": "English Suite No. 1 in A Major, BWV 806: V. Sarabande",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "50776484-f528-4d81-9e25-c12228cdcdfe",
+        "title": "English Suite No. 1 in A Major, BWV 806: VI. Bourrée I - VII. Bourrée II",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "b54e29ec-44a3-4d86-9a6d-c3d19f04f9ff",
+        "title": "English Suite No. 1 in A Major, BWV 806: VIII. Gigue",
+        "bwv": "BWV 806"
+      },
+      {
+        "id": "49f0be68-0bfc-4766-ad14-a26f3a647c62",
+        "title": "English Suite No. 2 in A Minor, BWV 807",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "eb440350-4146-4786-9c05-c5da9404428d",
+        "title": "English Suite No. 2 in A Minor, BWV 807: I. Prelude",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "4908a906-8d1e-4ca7-825b-3fc244b324e8",
+        "title": "English Suite No. 2 in A Minor, BWV 807: II. Allemande",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "33c44ea0-89c8-42ae-b1d0-797aed342e94",
+        "title": "English Suite No. 2 in A Minor, BWV 807: III. Courante",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "3e11c535-8226-465e-a390-eb063e923aed",
+        "title": "English Suite No. 2 in A Minor, BWV 807: IV. Sarabande",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "93f65193-1079-4a80-a0de-515afb89aff5",
+        "title": "English Suite No. 2 in A Minor, BWV 807: V. Bourree I - II",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "a8452c90-e213-49c7-a6e8-61174004a542",
+        "title": "English Suite No. 2 in A Minor, BWV 807: VI. Gigue",
+        "bwv": "BWV 807"
+      },
+      {
+        "id": "52233c8b-5144-48f9-b323-0f4a3ebee122",
+        "title": "English Suite No. 3 in G Minor, BWV 808: I. Prelude",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "057df3f2-b953-466e-bc8e-3628d37c1b98",
+        "title": "English Suite No. 3 in G Minor, BWV 808: II. Allemande",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "50db04de-7945-4fee-927b-9cff0552ffe3",
+        "title": "English Suite No. 3 in G Minor, BWV 808: III. Courante",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "1430341e-6bb7-48cd-85ad-0fcda8e87645",
+        "title": "English Suite No. 3 in G Minor, BWV 808: V. Gavotte I - II",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "1c0e94b5-f1e1-4f25-8e4a-ca053f7ba29d",
+        "title": "English Suite No. 3 in G Minor, BWV 808: VI. Gigue",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "ac56d131-71b8-4e1b-9214-f4be38f75756",
+        "title": "English Suite no. 3 in G minor, BWV 808",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "ad98db7b-7d58-47d1-bd66-3f9459f87bdd",
+        "title": "English Suite no. 3 in G minor, BWV 808: IV. Sarabande",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "2e136c61-5e7e-4c9f-8e63-bb79ec51dfdb",
+        "title": "English Suite no. 6, BWV 811: Gavottes I & II",
+        "bwv": "BWV 811"
+      },
+      {
+        "id": "1b34ee8a-521a-3288-aa84-7bea99f172a1",
+        "title": "Fantasia a-Moll, BWV 922",
+        "bwv": "BWV 922"
+      },
+      {
+        "id": "979f8e32-521f-4fe4-b33d-66e35b36e2d0",
+        "title": "Fantasia in G minor, BWV 920",
+        "bwv": "BWV 920"
+      },
+      {
+        "id": "899cd634-4025-469c-83cb-71daa22905d4",
+        "title": "Fantasia, Adagio e Fuga, BWV 906/968, BV B 37",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "145cc44c-3a85-4345-a2da-3286ed02d245",
+        "title": "Fantasia, Adagio e Fuga, BWV 906/968, BV B 37: I. Fantasia",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "ef5cf483-91e5-474a-a241-66f4ff6ae63f",
+        "title": "Fantasia, Adagio e Fuga, BWV 906/968, BV B 37: II. Adagio",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "9f78edb3-98f5-4fbb-9ccb-bcd609b32965",
+        "title": "Fantasia, Adagio e Fuga, BWV 906/968, BV B 37: III. Fuga",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "7c0730cf-5dfd-4a15-9d4e-27d330a09cb1",
+        "title": "Fantasie c-Moll, BWV 919",
+        "bwv": "BWV 919"
+      },
+      {
+        "id": "11aa8eb7-dc56-3380-9e2f-03b7a49f6589",
+        "title": "Fantasie g-Moll, BWV 917",
+        "bwv": "BWV 917"
+      },
+      {
+        "id": "0f09f3c5-fe9e-4d0c-b59e-0c143c1493b7",
+        "title": "Fantasie und Fuge a-Moll, BWV 904",
+        "bwv": "BWV 904"
+      },
+      {
+        "id": "360eb5f1-db67-3851-9573-111162052d3e",
+        "title": "Fantasie und Fuge a-Moll, BWV 904: I. Fantasie",
+        "bwv": "BWV 904"
+      },
+      {
+        "id": "88bd3d3e-3864-3de2-8cfb-4a3f6956bbf8",
+        "title": "Fantasie und Fuge a-Moll, BWV 904: II. Fuge",
+        "bwv": "BWV 904"
+      },
+      {
+        "id": "2bda1f50-7bd5-3eee-aa8c-eda7f426ecf7",
+        "title": "Fantasie und Fuge a-Moll, BWV 944",
+        "bwv": "BWV 944"
+      },
+      {
+        "id": "4fd2a457-77dd-3088-acb9-2798ab618685",
+        "title": "Fantasie und Fuge a-Moll, BWV 944: I. Fantasia",
+        "bwv": "BWV 944"
+      },
+      {
+        "id": "5a206fd9-cd97-37fc-bf25-52505baf7943",
+        "title": "Fantasie und Fuge a-Moll, BWV 944: II. Fuga",
+        "bwv": "BWV 944"
+      },
+      {
+        "id": "7282d87c-4ccd-38ed-b1f8-f862518e4f68",
+        "title": "Fantasie und Fuge c-Moll, BWV 906",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "051a9d6d-2ad7-3ade-b016-b0e10bef1c5a",
+        "title": "Fantasie und Fuge c-Moll, BWV 906: I. Fantasie",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "46165cc3-2dd7-31dc-b84d-d4d271489a2b",
+        "title": "Fantasie und Fuge c-Moll, BWV 906: II. Fuge",
+        "bwv": "BWV 906"
+      },
+      {
+        "id": "4885ef4f-6570-4ebc-8205-b34060b6beb9",
+        "title": "Fantasie und Fuge d-moll, BWV 905",
+        "bwv": "BWV 905"
+      },
+      {
+        "id": "529a61ea-b57e-4e18-aa0d-c58ee4e876f6",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "272e4fe0-8819-4759-b6a0-16d21a11bcb9",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812.2/812",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "eccf451d-be7e-3bac-8f79-c9db789ede36",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: I. Allemande",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "28f2a6b5-f1d7-3312-87a2-e2934e24132f",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: II. Courante",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "d5eaf91a-2810-3249-8a4e-fa5d6995a089",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: III. Sarabande",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "48027cc2-6028-340c-b0c7-ad5242886ae9",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: IV. Menuet I",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "b0048b19-346f-3579-ab1a-95e4f5459e6d",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: V. Menuet II - Menuet I da capo",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "364ca62e-95e5-3d52-8876-19b8864f7d05",
+        "title": "Französische Suite Nr. 1 d-Moll, BWV 812: VI. Gigue",
+        "bwv": "BWV 812"
+      },
+      {
+        "id": "a6e7fc03-32e4-4266-bc00-174b229eb6db",
+        "title": "Französische Suite Nr. 2 c-Moll, BWV 813",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "0ca4a46f-cae1-4fc8-b1a2-5d43748e9b9f",
+        "title": "Französische Suite Nr. 3 h-Moll, BWV 814",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "01d06139-946b-41bc-8527-9a7aed416def",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "93c64f79-62f6-3d08-b089-dca9cd9a7855",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: I. Allemande",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "7a28816a-7b3b-3a74-bc46-9192f7ee7319",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: II. Courante",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "c5941fc9-4909-3c42-8bdb-7be1af2089b1",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: III. Sarabande",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "03d00de3-ccc7-304c-acb8-4341f1ea141f",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: IV. Gavotte",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "afed930f-375f-36cf-b522-50d222131fb1",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: V. Bourrée",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "3c330db8-cff8-3666-9f87-7de533043d6c",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: VI. Loure",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "08aead30-41f7-3b30-a668-38add709c9ce",
+        "title": "Französische Suite Nr. 5 G-dur, BWV 816: VII. Gigue",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "f8e6646a-360b-4b33-9889-1c20919a34e2",
+        "title": "Französische Suite Nr. 6 E-dur, BWV 817",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "afbbf190-e842-32f3-b142-819e0db45ae3",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: I. Allemande",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "0067ad61-c846-3c07-b3c0-f23d9b531c9a",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: II. Courante",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "15288765-0ac3-3f3a-aba1-66d06033890f",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: III. Sarabande",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "327322fe-b139-3951-be04-149588880ef3",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: IV. Air",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "57a19c40-cc75-3d50-882e-95de47b6a016",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: V. Menuet I",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "066a0e1e-8462-3dc1-9b11-df90860ab98e",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: VI. Menuet II",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "5c48148f-e930-3d17-af5a-d5bf141fbcd6",
+        "title": "Französische Suite no. 2 c-Moll, BWV 813: VII. Gigue",
+        "bwv": "BWV 813"
+      },
+      {
+        "id": "58769e8b-078c-3962-8a4c-2514fd5df72a",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: I. Allemande",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "c0a163a6-bfa2-34ad-b22a-bd6d4c646bef",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: II. Courante",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "a119cc5e-a299-3cb0-a6b1-0dee296d1da2",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: III. Sarabande",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "a7d29b93-00bf-3ff5-8e2c-41aadefd59f0",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: IV. Anglaise",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "7cc1ba9b-0d2f-3b63-bfb3-1ce22ecb80a8",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: V. Menuet I",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "0ef1e9ee-82eb-3605-b8b6-5ddaa6adcf15",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: VI. Menuet II - Menuet I da capo",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "c70bea0c-b9b2-3ee6-9895-35c4d11cf4b3",
+        "title": "Französische Suite no. 3 h-Moll, BWV 814: VII. Gigue",
+        "bwv": "BWV 814"
+      },
+      {
+        "id": "8a871ab9-5fb3-4237-bfc4-f229011cba48",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.1/815",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "5e6580af-a743-4a61-9307-f5bab4d5209f",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.2/815",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "0a6edbfa-0a40-3d60-9063-b6f41b03d360",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.2/815: VI. Menuett",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "2a4a137b-ccae-4a04-a604-6f092710f88e",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.3/815a",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "8d0f48df-1c58-3206-bb6a-0fd4f2ee338d",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.3/815a: I. Präludium",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "dca4e0be-7404-4002-87ed-883053386eee",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815.3/815a: VI. Gavotte II",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "8602d185-2c1d-3a86-81d7-2493cc578849",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: I. Allemande",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "dc6debaf-b094-36c5-abdf-b33b835c14b9",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: II. Courante",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "3221b61b-3a6e-3905-88a1-bdf40c71f95a",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: III. Sarabande",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "df95e01a-b466-3dca-b84b-0d29e0272b73",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: IV. Gavotte (I)",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "5574b602-15c3-350b-8b64-0493f087dfcf",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: V. Air",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "c72189ca-7e45-35eb-b96f-d3af265c747c",
+        "title": "Französische Suite no. 4 Es-Dur, BWV 815: VII. Gigue",
+        "bwv": "BWV 815"
+      },
+      {
+        "id": "bceda124-593c-430d-8074-ac2de2f6db26",
+        "title": "French Suite No. 5 in G major, BWV 816: I. Allemande",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "0ef222cc-7992-4294-87f1-dcccb13d8116",
+        "title": "French Suite No. 5 in G major, BWV 816: III. Sarabande",
+        "bwv": "BWV 816"
+      },
+      {
+        "id": "a9f9cbb2-4077-396a-8e64-675c4aaa7cef",
+        "title": "French Suite no. 6 in E major, BWV 817: I. Allemande",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "0af9bc7b-39ce-3109-8249-d4bcdc49216d",
+        "title": "French Suite no. 6 in E major, BWV 817: II. Courante",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "7e77e346-b6bd-30ac-b2ae-7bcc83ec4fc1",
+        "title": "French Suite no. 6 in E major, BWV 817: III. Sarabande",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "90f3c67a-528d-36ec-917b-26a9feee0957",
+        "title": "French Suite no. 6 in E major, BWV 817: IV. Gavotte",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "c6632594-2267-3230-8ef0-2fb4a5ad17fb",
+        "title": "French Suite no. 6 in E major, BWV 817: V. Polonaise",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "d8a68c73-ef63-3f28-9786-44a03324a0e4",
+        "title": "French Suite no. 6 in E major, BWV 817: VI. Menuett",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "6119f93a-d4fe-3711-81b9-439acdc767b8",
+        "title": "French Suite no. 6 in E major, BWV 817: VII. Bourrée",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "a500b14f-177c-3d8a-9122-a36bf11ef867",
+        "title": "French Suite no. 6 in E major, BWV 817: VIII. Gigue",
+        "bwv": "BWV 817"
+      },
+      {
+        "id": "a28742c9-317b-362c-ab0b-8ffff6a264c2",
+        "title": "Fuge B-Dur nach Johann Adam Reincken, BWV 954",
+        "bwv": "BWV 954"
+      },
+      {
+        "id": "021835ce-0b7c-3597-b5b5-609d637eed57",
+        "title": "Fuge B-Dur, BWV 955",
+        "bwv": "BWV 955"
+      },
+      {
+        "id": "438e48f7-5e69-39ba-a1fe-b77d19677435",
+        "title": "Fuge C-Dur, BWV 952",
+        "bwv": "BWV 952"
+      },
+      {
+        "id": "bd0adba3-41ce-3e96-8a95-631d13912658",
+        "title": "Fuge C-Dur, BWV 953",
+        "bwv": "BWV 953"
+      },
+      {
+        "id": "69a390a5-736d-37e8-baa4-3b9ea5395aec",
+        "title": "Fuge a-Moll, BWV 947",
+        "bwv": "BWV 947"
+      },
+      {
+        "id": "ff2b4efb-9cdd-392d-8f2f-9456530fd991",
+        "title": "Fuge d-Moll, BWV 948",
+        "bwv": "BWV 948"
+      },
+      {
+        "id": "7db79b61-5e43-3126-a297-19407ff43cd5",
+        "title": "Fuge e-Moll, BWV 956",
+        "bwv": "BWV 956"
+      },
+      {
+        "id": "8006776f-1d85-3b35-8a34-64772a8ca93b",
+        "title": "Fuge nach Tomaso Albinoni A-Dur, BWV 949",
+        "bwv": "BWV 949"
+      },
+      {
+        "id": "540ae683-fc15-3f6b-86e1-32eff31572c8",
+        "title": "Fuge nach Tomaso Albinoni A-Dur, BWV 950",
+        "bwv": "BWV 950"
+      },
+      {
+        "id": "9a0e2fe2-7cb5-34a5-823d-85a62faada43",
+        "title": "Fuge nach Tomaso Albinoni C-Dur, BWV 946",
+        "bwv": "BWV 946"
+      },
+      {
+        "id": "ebe594cc-894d-3b79-95d1-688b3ffa6bf9",
+        "title": "Fuge nach Tomaso Albinoni h-Moll, BWV 951",
+        "bwv": "BWV 951"
+      },
+      {
+        "id": "41b274e3-b449-469c-a14a-993ce4a8e401",
+        "title": "Fugue for Four Voices after J.S. Bach, K. 405 no. 1 in C minor (BWV 871)",
+        "bwv": "BWV 871"
+      },
+      {
+        "id": "a6474d2a-3d6d-48c5-b834-67ddfa74a982",
+        "title": "Fugue for Four Voices after J.S. Bach, K. 405 no. 2 in E-flat major (BWV 876)",
+        "bwv": "BWV 876"
+      },
+      {
+        "id": "907a51cb-2cc1-40ba-b695-f1fadaa5f8c6",
+        "title": "Fugue for Four Voices after J.S. Bach, K. 405 no. 3 in E major (BWV 878)",
+        "bwv": "BWV 878"
+      },
+      {
+        "id": "0f239f88-50fc-429a-a6e9-49ef23e0e5c0",
+        "title": "Fugue for Four Voices after J.S. Bach, K. 405 no. 4 in D minor (BWV 877)",
+        "bwv": "BWV 877"
+      },
+      {
+        "id": "af29f64c-9c77-4e92-a4e0-824bc1a3d8e9",
+        "title": "Fugue for Four Voices after J.S. Bach, K. 405 no. 5 in D major (BWV 874)",
+        "bwv": "BWV 874"
+      },
+      {
+        "id": "75bb8a4c-0554-4565-8331-9352bc9c3814",
+        "title": "Fugue in A minor, BWV 947",
+        "bwv": "BWV 947"
+      },
+      {
+        "id": "472f0fa6-bc7d-4725-a37d-3158aee5c2a8",
+        "title": "Fugue in C minor, no. 2, BWV 847",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "e87a0461-72c2-465e-a428-460f68c987ae",
+        "title": "Gavotte I (from English Suite No. 3, BWV 808)",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "b697b011-c562-4935-b777-a48e2a1c6de6",
+        "title": "Gavotte II (Musette) (from English Suite No. 3, BWV 808)",
+        "bwv": "BWV 808"
+      },
+      {
+        "id": "82c6db92-545c-48f9-8fd3-dd1e45505d5c",
+        "title": "Goldberg Variations, BWV 988",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "04ceae91-fa94-4af0-9ad4-406c4c59a906",
+        "title": "Goldberg Variations, BWV 988: Aria",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9c6dc6d4-1e16-4aa8-83d4-9c4171ab5067",
+        "title": "Goldberg Variations, BWV 988: Aria da Capo al Fine",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1918efbd-5a0c-4fd5-96e3-4fcc55f57258",
+        "title": "Goldberg Variations, BWV 988: Aria da capo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "ed3d5245-4e73-449b-857f-b968297c68e7",
+        "title": "Goldberg Variations, BWV 988: I. Aria",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4c58bbdf-ebf6-43a4-9fd2-3b27d3c7e734",
+        "title": "Goldberg Variations, BWV 988: II. Variation 1",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "85184990-0587-42bd-9ff1-0f4e10dd90e8",
+        "title": "Goldberg Variations, BWV 988: III. Variation 2",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "32eb3c59-4295-40ad-b809-308bfdcdddc7",
+        "title": "Goldberg Variations, BWV 988: IV. Variation 3 – Canone all’unisono",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "986d0309-6930-4b94-bd48-ff107ab1976a",
+        "title": "Goldberg Variations, BWV 988: IX. Variation 8",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d3939b6b-74c8-4e34-84ca-ae69a4c99e05",
+        "title": "Goldberg Variations, BWV 988: V. Variation 4",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8d0235fa-6918-48b7-8ce6-3255f6fd2d47",
+        "title": "Goldberg Variations, BWV 988: VI. Variation 5",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "deaddc38-6a7b-4f31-afc3-8aa426786871",
+        "title": "Goldberg Variations, BWV 988: VII. Variation 6",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d7996355-5df0-4a41-8965-f242d2e9af16",
+        "title": "Goldberg Variations, BWV 988: VIII. Variation 7 – Canone alla seconda",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "032c5a23-cfde-33e9-b501-0321feb88f63",
+        "title": "Goldberg Variations, BWV 988: Variation 1",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "426d68a7-b715-427d-8154-bb072f008965",
+        "title": "Goldberg Variations, BWV 988: Variation 10. Fughetta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e3b34bd7-f137-48f5-9449-8dd200d4a2ba",
+        "title": "Goldberg Variations, BWV 988: Variation 10: Fughetta: Alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "04797b5b-e7ca-424d-b5ec-c41e0d7b6b6f",
+        "title": "Goldberg Variations, BWV 988: Variation 11",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c8a8b833-f06c-4e7d-a56d-c4da60a0c914",
+        "title": "Goldberg Variations, BWV 988: Variation 11: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "171ef17a-c0e8-3904-90c2-e01c9f7a8847",
+        "title": "Goldberg Variations, BWV 988: Variation 12: Canone alla quarta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8950638b-bd7e-4195-95ef-6fce57707518",
+        "title": "Goldberg Variations, BWV 988: Variation 12: Canone alla quarta e per moto contrario: Moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "23b448e8-dd99-413d-b484-5658728221ee",
+        "title": "Goldberg Variations, BWV 988: Variation 13",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f8127a48-4774-456d-a883-26a16ec2f9f0",
+        "title": "Goldberg Variations, BWV 988: Variation 13: Andante con grazia",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "376f6156-320e-48a6-b2d9-c31bdb854299",
+        "title": "Goldberg Variations, BWV 988: Variation 14",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "a4561cd4-239b-4804-8329-3230110945dc",
+        "title": "Goldberg Variations, BWV 988: Variation 14: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "37e8b068-8438-4091-8bb1-5d6ba779e3fc",
+        "title": "Goldberg Variations, BWV 988: Variation 15, Canone alla Quinta: Andante",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7abe6615-c23d-3b6d-b774-6ed69ccc0c97",
+        "title": "Goldberg Variations, BWV 988: Variation 15: Canone alla quinta in moto contrario",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1366a67a-73d9-406f-a159-aa79773af0f9",
+        "title": "Goldberg Variations, BWV 988: Variation 15: Canone alla quinta in moto contrario: Andante tranquillo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bbd5ff34-b678-4b76-884c-72d533733c17",
+        "title": "Goldberg Variations, BWV 988: Variation 16. Ouverture",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "aef98b56-99a7-3144-a423-bba8282e7ece",
+        "title": "Goldberg Variations, BWV 988: Variation 16: Overture",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8bf55941-967f-4199-a79f-6fd4acd4a58e",
+        "title": "Goldberg Variations, BWV 988: Variation 16: Overture: Maestoso",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5229a36d-918d-4783-96fb-2fbcba7fdf8d",
+        "title": "Goldberg Variations, BWV 988: Variation 17",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "584c4e34-7dd8-4326-a7c1-8f8bc79dad0f",
+        "title": "Goldberg Variations, BWV 988: Variation 17: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "38075e25-a322-458a-b463-32f2a2c8bc93",
+        "title": "Goldberg Variations, BWV 988: Variation 18. Canone alla Sesta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4c5f992e-bb4f-3449-9e92-f825c50f9a92",
+        "title": "Goldberg Variations, BWV 988: Variation 18: Canone all sesta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1c8b8bc9-8f3a-4ec8-ac16-7faa2f37c05b",
+        "title": "Goldberg Variations, BWV 988: Variation 18: Canone alla sesta: Con moto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "26abdaea-5eb7-4dad-8d61-999027381474",
+        "title": "Goldberg Variations, BWV 988: Variation 19",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "88e54b36-d9b5-4b7f-8823-433b1d7b8a53",
+        "title": "Goldberg Variations, BWV 988: Variation 19: Allegretto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "18611cb0-8b01-4c40-b5f4-2b08743d7835",
+        "title": "Goldberg Variations, BWV 988: Variation 1: Allegro moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3387c1d4-5558-4dee-aa0e-059ceae2fa98",
+        "title": "Goldberg Variations, BWV 988: Variation 2",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "244b611c-5a15-486c-bb03-873a4beec0b4",
+        "title": "Goldberg Variations, BWV 988: Variation 20",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d18eff4b-c5e1-4f4d-b459-a7d00ac12077",
+        "title": "Goldberg Variations, BWV 988: Variation 20: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5c4c1b37-71e2-442a-9be7-1c6a09f5b9a4",
+        "title": "Goldberg Variations, BWV 988: Variation 21, Canone alla settima",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7aa1f1fe-a327-46f8-904b-092a57efd716",
+        "title": "Goldberg Variations, BWV 988: Variation 21: Canone alla settima: Andante con moto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2954da14-f725-43ae-a9ad-90420967cbb3",
+        "title": "Goldberg Variations, BWV 988: Variation 22",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "90c0a4c1-70e8-4b76-8999-80f3dfddc74f",
+        "title": "Goldberg Variations, BWV 988: Variation 22. Alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "81375ece-e25c-4ac7-a642-1bf2286d3dff",
+        "title": "Goldberg Variations, BWV 988: Variation 22: Fugato: Alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3a8d4ddb-00fd-4342-b172-97f2a6f708dd",
+        "title": "Goldberg Variations, BWV 988: Variation 23",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4ff80264-013b-4543-8ce3-66a6935147f0",
+        "title": "Goldberg Variations, BWV 988: Variation 23: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "657bfb30-be73-4906-b0e7-d9723f37f707",
+        "title": "Goldberg Variations, BWV 988: Variation 24. Canone all’Ottava",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "52189d51-b9e5-45dd-a822-bc801c724498",
+        "title": "Goldberg Variations, BWV 988: Variation 24: Canone all'ottava: Allegretto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0288f511-e191-3f26-9b86-8a82acd01b0c",
+        "title": "Goldberg Variations, BWV 988: Variation 24: Canone alla ottava",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c91f30f8-f565-3108-9279-aef334622994",
+        "title": "Goldberg Variations, BWV 988: Variation 25",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2c94d1cf-39fb-429b-a6e5-79715078544a",
+        "title": "Goldberg Variations, BWV 988: Variation 25: Adagio",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2fe92bb2-5441-4eda-8765-a771c3596f67",
+        "title": "Goldberg Variations, BWV 988: Variation 26",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6385a3f9-b114-4086-b918-d232c7be0b6a",
+        "title": "Goldberg Variations, BWV 988: Variation 26: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "008868d1-3ef6-3503-b652-c8cc5e86455c",
+        "title": "Goldberg Variations, BWV 988: Variation 27: Canone alla nona",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e88e5a7f-3077-428c-904b-c4f6f689c1d8",
+        "title": "Goldberg Variations, BWV 988: Variation 27: Canone alla nona: Tranquillo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4a38e379-d426-4b0a-9469-62237bb05769",
+        "title": "Goldberg Variations, BWV 988: Variation 28",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4f9e88e1-419c-4d8c-97e0-ebadbe198325",
+        "title": "Goldberg Variations, BWV 988: Variation 28: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6d6ce7da-ea04-4da5-890d-5b0e121d8ecc",
+        "title": "Goldberg Variations, BWV 988: Variation 29",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8e27c8b0-7160-4ea6-b486-2a56b254eb15",
+        "title": "Goldberg Variations, BWV 988: Variation 29: Allegro non troppo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "cae69d80-a8d2-4a80-a819-ead0385c60a1",
+        "title": "Goldberg Variations, BWV 988: Variation 2: Andantino",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "a34a6829-96e4-4268-9d40-965e49394a3a",
+        "title": "Goldberg Variations, BWV 988: Variation 3, Canone all'Unisono",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7b3d30cb-00f8-4b1f-974a-2b498edc1586",
+        "title": "Goldberg Variations, BWV 988: Variation 30, Quodlibet",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4838bcb7-e4d4-40b3-8514-90779e0c0969",
+        "title": "Goldberg Variations, BWV 988: Variation 30: Quodlibet: Moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "33c0f2eb-b056-4ef4-be80-e31b8e07b623",
+        "title": "Goldberg Variations, BWV 988: Variation 3: Canone all'unisono: Andante con moto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8f8ca67d-f61b-3c61-9bb9-a0c92c163649",
+        "title": "Goldberg Variations, BWV 988: Variation 3: Canone alla unisono",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "64fe9075-2c53-43e9-a92a-64f2f2c9739f",
+        "title": "Goldberg Variations, BWV 988: Variation 4",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8952da05-fbc6-4cbc-bbce-37888985dbcb",
+        "title": "Goldberg Variations, BWV 988: Variation 4: L'istesso movimento",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "227823d6-c909-3eec-83fc-a75b3a9bd134",
+        "title": "Goldberg Variations, BWV 988: Variation 5",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "fdc41d44-1976-472c-8801-ad8f4285ea01",
+        "title": "Goldberg Variations, BWV 988: Variation 5: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8371069e-5d66-420b-9678-e3d582205b4c",
+        "title": "Goldberg Variations, BWV 988: Variation 6. Canone alla Seconda",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "ff5f2a13-c479-3a48-beea-eff64ef41847",
+        "title": "Goldberg Variations, BWV 988: Variation 6: Canone all seconda",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "238520d1-bcaf-409f-98b0-f4ed021c7287",
+        "title": "Goldberg Variations, BWV 988: Variation 6: Canone alla seconda: Allegretto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "24a6003a-657f-3311-9358-9620d10125e0",
+        "title": "Goldberg Variations, BWV 988: Variation 7",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "000fa427-262f-47de-ae1e-5916e5f073ba",
+        "title": "Goldberg Variations, BWV 988: Variation 7, al Tempo di Giga",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "045ba111-5273-4fc0-9063-5cf8f81406bb",
+        "title": "Goldberg Variations, BWV 988: Variation 7: Allegro scherzando",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9536d71d-8e3d-48bb-b775-3dd496bf8856",
+        "title": "Goldberg Variations, BWV 988: Variation 8",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "356bd156-76f1-4ee9-aa8e-40c35d7ebedc",
+        "title": "Goldberg Variations, BWV 988: Variation 8: Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7a4aa38f-8773-4567-a7b5-4bb0777f5e62",
+        "title": "Goldberg Variations, BWV 988: Variation 9, Canone alla Terza",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "240e9817-9b7e-4ffe-8ea8-2d9f8edfe85e",
+        "title": "Goldberg Variations, BWV 988: Variation 9: Canone alla terza: Moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "78fca4a0-69b1-42b0-b8f8-dab747de42ff",
+        "title": "Goldberg Variations, BWV 988: X. Variation 9 – Canone alla terza",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3e91cb8f-a73a-4c3f-8a3f-54a7811bacee",
+        "title": "Goldberg Variations, BWV 988: XI. Variation 10 – Fughetta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "10a81f08-a4d0-497b-bd62-dbf857d4c894",
+        "title": "Goldberg Variations, BWV 988: XII. Variation 11",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "113dfbfa-12ea-4313-bcbc-43e5aa73fb4c",
+        "title": "Goldberg Variations, BWV 988: XIII. Variation 12 – Canone alla quarta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4e42c82f-53b1-4769-bcc7-d729f006d145",
+        "title": "Goldberg Variations, BWV 988: XIV. Variation 13",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7ce4a24c-227c-427a-a029-9db494c3a698",
+        "title": "Goldberg Variations, BWV 988: XIX. Variation 18 – Canone alla sesta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4af2050e-1542-4ae4-90c9-58d1e640d4a9",
+        "title": "Goldberg Variations, BWV 988: XV. Variation 14",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "63a9b4c7-a550-42b9-bd39-0892f42fecb8",
+        "title": "Goldberg Variations, BWV 988: XVI. Variation 15 – Canone alla quinta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c432084d-5a38-42f0-8ea4-889b745b9357",
+        "title": "Goldberg Variations, BWV 988: XVII. Variation 16 – Ouverture",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "14da2c7c-5812-4dbb-ab7c-55ed69205a40",
+        "title": "Goldberg Variations, BWV 988: XVIII. Variation 17",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "82048046-4254-4db6-8491-22402d015bac",
+        "title": "Goldberg Variations, BWV 988: XX. Variation 19",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "a463e606-8ba3-418a-a067-6cf0b3356c0c",
+        "title": "Goldberg Variations, BWV 988: XXI. Variation 20",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bac1ef43-03c2-40f1-8f10-70edb984efd4",
+        "title": "Goldberg Variations, BWV 988: XXII. Variation 21 – Canone alla settima",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "440f29e2-f2aa-41d3-9207-47842956f7a1",
+        "title": "Goldberg Variations, BWV 988: XXIII. Variation 22",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3ee15e94-8171-44e2-884d-ac1be3def8e2",
+        "title": "Goldberg Variations, BWV 988: XXIV. Variation 23",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "ba803b9a-3a2f-4d4d-bc31-c01538924640",
+        "title": "Goldberg Variations, BWV 988: XXIX. Variation 28",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2837d966-7d65-44fb-a4ec-cba2d25652b7",
+        "title": "Goldberg Variations, BWV 988: XXV. Variation 24 – Canone all’ottava",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0ad4cf57-2dcb-4621-b7a3-1f10aad7eccb",
+        "title": "Goldberg Variations, BWV 988: XXVI. Variation 25",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bc23495e-4766-408a-9a61-ebd3289a2851",
+        "title": "Goldberg Variations, BWV 988: XXVII. Variation 26",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2a00390a-8280-4a14-8b34-af67db48059d",
+        "title": "Goldberg Variations, BWV 988: XXVIII. Variation 27 – Canone alla nona",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bc79e0f2-9bb9-4f61-812e-e893a4f4fc17",
+        "title": "Goldberg Variations, BWV 988: XXX. Variation 29",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "df8fa636-eddd-4be0-bab3-baaefa692ffa",
+        "title": "Goldberg Variations, BWV 988: XXXI. Variation 30 – Quodlibet",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "4d0ee41f-5183-4a1f-813f-9f9cd61f940d",
+        "title": "Goldberg Variations, BWV 988: XXXII. Aria (Reprise)",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f3f64e33-b61c-4de8-ba01-03188d9983e4",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1dfaa5ad-12b0-454e-8b23-207e32dfb803",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Allegro finale, Quodlibet e Ripresa. Allegro non troppo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "cc81776d-d372-4a5c-a634-980696c05fc6",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Aria. Largamente e cantato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2414f1d2-b6e9-4161-8674-e0ff4c42d52f",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 1. Allegro con freschezza, e deciso",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0d162a0d-ef23-4840-b18f-cd9d332b192e",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 10. Fughetta I. Alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "27da85ec-b456-4375-a202-fdd20462e740",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 11. Lostesso tempo, più vivace",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "ef98c32f-d897-470e-a18d-f299443fcf29",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 12. Canone alla Quarta e per moto contrario. Moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5531ecf3-9367-4720-8002-fd2ed7ee041f",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 13. Andante con grazia",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6d3ce1d0-3ebd-4a00-ac6a-d930e5d72359",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 14. Allegro ritenuto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "32c6335e-35f2-4e82-8824-f47437efdf1d",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 15. Canone alla Quinta in moto contrario. Quasi Adagio",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "32592c48-a415-473b-b11c-4f74c451e2a0",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 16. Ouverture. Grave – Allegro moderato scherzoso (Fughetta II)",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "dc70bccf-2675-4dac-a1c0-d031bae1802b",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 17. Allegro slanciato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "db796c77-ce7e-4a01-b4b0-60deaa6fd6a6",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 18. Canone alla Sexta. Tempo giusto, alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1f6f8b6b-1e99-41d0-88ca-cc43400b93a4",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 19. Allegretto piacevole",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "ce3c1462-09e2-4cbb-9636-ee717e833710",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 2. Andantino, dolce",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "eb197e12-b3c7-455f-b3b1-93b6d050ce9b",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 20. Allegretto vivace",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7f927df6-a56d-4157-8a29-9add4169bb0d",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 21. Canone alla Settima, semi cromatico. Andante con moto, non troppo dolce",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "02546b89-84ca-4a48-8fce-226a5792e1bd",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 22. Fugato. Alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c4ea9b3c-9866-414a-801a-997323b4e147",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 23. Non Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "698048fb-36be-44b6-a03e-e586347ac595",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 24. Canone all'Ottava. Allegretto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2ad0d480-7d81-40ee-92b0-6f42c4fe395a",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 25. Adagio",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "49eb6ebf-e694-46a1-a6c8-80b814b1c875",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 26. Allegro corrente",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0dfae57e-1078-4f39-985d-8b7ec337e281",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 27. Canone alla Nona. Moderato ma vivacemente",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d545a7fd-c60f-46e0-9f40-279b80955137",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 28. Andante brillante",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0c07cd33-06c6-4653-8d98-2b775a8a9e58",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 3. Canone all Unisuono. Andante con eleganza e con moto",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8a6556d1-f47f-453c-ae16-65e7e7230134",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 4. Lo stesso movimento",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "70c6d030-cb59-417e-98ba-e481bea5cc8f",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 5. Allegro, non troppo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "89b1c05f-8065-4a75-bcd5-de992160d983",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 6. Canone alla Seconda. Allegretto tranquillo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1549002e-b33b-4f6b-b26e-e34d25bff2c6",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 7. Allegro scherzando",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9b5b0b0b-317a-4c9c-baf4-d096df7b3165",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 8. Allegro",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6ee1f160-e9fc-43b6-a149-d546e9c58c71",
+        "title": "Goldberg-Variationen, BWV 988, BV B 35: Variatio 9. Canone alla Terza. Moderato",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6934e59b-e82c-3050-b0cf-70907db1f1a3",
+        "title": "Goldberg-Variationen, BWV 988: Aria",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "1b2c17a5-d557-484c-bde8-d12e4d0361de",
+        "title": "Goldberg-Variationen, BWV 988: Aria da capo",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "84d128d5-7b06-3c41-ad1b-002a46821345",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 1. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "41dd331e-ae85-3737-a7d7-fa410552e455",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 10. Fughetta. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "b18cae0f-3504-346b-95af-fc359fe8c2a9",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 11. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "13604c9b-ba14-36a2-a129-97ed02771aa1",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 12. Canone alla Quarta",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "aed9a6d9-3d78-357c-a196-c3409cffdf7c",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 13. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "56b21b30-e704-30d8-bb6e-8ce38777b332",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 14. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5ae58af1-aeb7-3750-b1e2-b814b4253ab0",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 15. Canone alla Quinta. a 1 Clav. andante",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5188b6a0-a954-39a8-b6fa-afebcb4bff3c",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 16. Ouverture. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d0339bc2-11ff-3c91-ac61-1a3d8aea4394",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 17. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3ec58293-c8c9-3e9e-b9b4-45200bbf7cbd",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 18. Canone alla Sexta. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "320fb4df-5e34-3c62-a787-47aadb89c8ab",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 19. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "135e4c72-4f81-3d75-92d1-32497518758c",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 2. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "b1c74d41-0c52-3899-ae4f-751ca375021c",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 20. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "225a7bf4-8471-3bba-8cc0-60a7bc526b92",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 21. Canone alla Settima",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c37e8404-fcda-3853-91c1-9054efc84972",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 22. a 1 Clav. alla breve",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6b9458f6-a54b-3c04-8183-c710770d4b4f",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 23. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "074492b1-a7a4-3dd4-866f-bd62dcb09f44",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 24. Canone all’Ottava. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "74e82958-8850-3038-923a-bccdbe278831",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 25. a 2 Clav. adagio",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5c2086c3-4c21-3140-b999-53499eb63e31",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 26. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9286bc08-f79e-3b78-9359-fe37619b64a6",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 27. Canone alla Nona. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0876c383-e9ec-361a-878d-98e88d8c6841",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 28. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bdebe6c9-e146-3e4c-8a03-468f48d4a3cc",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 29. a 1 ô vero 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7faa9b36-1163-375b-82a4-e666f580dbe8",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 3. Canone all Unisuono. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e6b8a9aa-08a5-3401-94ed-e7116b1f9166",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 30. a 1 Clav. Quodlibet",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8dcffe3f-cb5c-3459-b6d7-0558a2174808",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 4. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6b3747d4-5ca7-309a-897d-f0477f022a81",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 5. a 1 ô vero 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "dc0292af-4363-31e1-abaa-4d95e29954d4",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 6. Canone alla Seconda. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "93b2a1f0-3e8b-3fff-8e63-8527749090c0",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 7. a 1 ô vero 2 Clav. al tempo di Giga",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "89db536c-182b-38f7-a593-b9297512f2d2",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 8. a 2 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3e8057ea-9b21-3e52-97fe-8146be9a4974",
+        "title": "Goldberg-Variationen, BWV 988: Variatio 9. Canone alla Terza. a 1 Clav.",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "831e8fe4-320b-4c5a-ad82-7e30c227f8f0",
+        "title": "Goldberg-Variationen, BWV 988: Variation 1",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f21ad4bd-38cb-4557-bfab-a03013c841b0",
+        "title": "Goldberg-Variationen, BWV 988: Variation 10",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5375c20b-a8d8-4bca-bdba-6ddb247a6438",
+        "title": "Goldberg-Variationen, BWV 988: Variation 11",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5f71e30e-8e9f-439c-97b2-866eadc89a31",
+        "title": "Goldberg-Variationen, BWV 988: Variation 12",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c472a4f2-6858-49fb-9bcc-2fc10c04a800",
+        "title": "Goldberg-Variationen, BWV 988: Variation 13",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "17ab9381-9d81-497f-b6b6-1086cec17338",
+        "title": "Goldberg-Variationen, BWV 988: Variation 14",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "de2c6ca5-a9e9-4694-af08-498586e81c84",
+        "title": "Goldberg-Variationen, BWV 988: Variation 15",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0a0081f1-16b8-4db7-ba38-493d7f51fbe0",
+        "title": "Goldberg-Variationen, BWV 988: Variation 16",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9013d437-551d-4ae8-a32e-8e71c395c331",
+        "title": "Goldberg-Variationen, BWV 988: Variation 17",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6a694bed-2e36-49ab-b255-2b6a7fd886c0",
+        "title": "Goldberg-Variationen, BWV 988: Variation 18",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2e8f7c31-5e78-432c-aa91-e05f3e855ae2",
+        "title": "Goldberg-Variationen, BWV 988: Variation 19",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "13c28c04-2131-4b64-a1dc-cc2d07803795",
+        "title": "Goldberg-Variationen, BWV 988: Variation 2",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "a2c7c064-2f03-4728-b77a-91d8f24537ea",
+        "title": "Goldberg-Variationen, BWV 988: Variation 20",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "85fcff33-7605-41d6-97e3-faf51cf5ec28",
+        "title": "Goldberg-Variationen, BWV 988: Variation 21",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "0fa93ec6-289c-4e72-b660-a209766632b5",
+        "title": "Goldberg-Variationen, BWV 988: Variation 22",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "bd53cfb7-991a-40ef-a6e4-8d241aac9ddd",
+        "title": "Goldberg-Variationen, BWV 988: Variation 23",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6d0a2241-eca8-4c37-a3aa-bdc7b7b51a28",
+        "title": "Goldberg-Variationen, BWV 988: Variation 24",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9586bdc6-4851-4d39-bd92-2563b44798d4",
+        "title": "Goldberg-Variationen, BWV 988: Variation 25",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e6a1ffe3-7cb7-4559-847e-34e071e2cb07",
+        "title": "Goldberg-Variationen, BWV 988: Variation 26",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "265ee1a8-4ed8-4b5d-a800-3009b6736a2a",
+        "title": "Goldberg-Variationen, BWV 988: Variation 27",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "062fe63b-b692-49f8-ab11-ede0c37883aa",
+        "title": "Goldberg-Variationen, BWV 988: Variation 28",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "712fb06b-925c-443d-ac32-1564576006de",
+        "title": "Goldberg-Variationen, BWV 988: Variation 29",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3afc8993-59ab-4977-b1da-45f65503e03f",
+        "title": "Goldberg-Variationen, BWV 988: Variation 3",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f3fbe311-bdc3-4f91-9fa0-d83962d53567",
+        "title": "Goldberg-Variationen, BWV 988: Variation 30",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "91377cfc-db08-4c87-a592-e676280ed532",
+        "title": "Goldberg-Variationen, BWV 988: Variation 4",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "62965c43-8ae6-417f-bed7-49c57dc248e6",
+        "title": "Goldberg-Variationen, BWV 988: Variation 5",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "3c5b7aec-3a0e-45ac-b86d-8fd96c9708d0",
+        "title": "Goldberg-Variationen, BWV 988: Variation 6",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "7056fce6-1acf-4721-bc5b-ee326b09a1a7",
+        "title": "Goldberg-Variationen, BWV 988: Variation 7",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "39a1144a-2585-4158-b365-695244c611da",
+        "title": "Goldberg-Variationen, BWV 988: Variation 8",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c550e630-4841-421b-a909-193ec1b98e69",
+        "title": "Goldberg-Variationen, BWV 988: Variation 9",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9a1c11bd-7ea5-4814-a6b6-dcd76930d2bd",
+        "title": "Goldberg-Variationen, BWV 988: Variation I",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "157747ad-6260-4d71-a657-245a8c011381",
+        "title": "Goldberg-Variationen, BWV 988: Variation II",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6a575145-8d6f-4a86-b243-e0b173af24e6",
+        "title": "Goldberg-Variationen, BWV 988: Variation III",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "db349cbd-48c8-466f-8ffd-6d203a83ef83",
+        "title": "Goldberg-Variationen, BWV 988: Variation IV",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "88dbc27a-c43d-42be-8c96-16b5e1c84f9e",
+        "title": "Goldberg-Variationen, BWV 988: Variation IX",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8f19a8d2-8fe7-4d33-bb2d-92306e5623df",
+        "title": "Goldberg-Variationen, BWV 988: Variation V",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "75e5a660-91e2-40ec-9382-3b5fcfc1c5b6",
+        "title": "Goldberg-Variationen, BWV 988: Variation VI",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c8416088-d26f-4403-a916-ee459d7e1e30",
+        "title": "Goldberg-Variationen, BWV 988: Variation VII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e612dac4-e821-4995-879f-dc561fcda25e",
+        "title": "Goldberg-Variationen, BWV 988: Variation VIII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "03508155-616a-4e53-affd-ea78b0f97cdd",
+        "title": "Goldberg-Variationen, BWV 988: Variation X",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "b5957fc3-f6bd-4baa-b05a-20dce5a8476e",
+        "title": "Goldberg-Variationen, BWV 988: Variation XI",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2d29f33d-60f0-475c-afb7-ff42d84b2c04",
+        "title": "Goldberg-Variationen, BWV 988: Variation XII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "98b03714-a949-45c3-93b2-97299f0fa1a0",
+        "title": "Goldberg-Variationen, BWV 988: Variation XIII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "31382962-6677-442d-a38d-1139062b3db1",
+        "title": "Goldberg-Variationen, BWV 988: Variation XIV",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "e75ed205-3c2f-4622-9649-d870986837af",
+        "title": "Goldberg-Variationen, BWV 988: Variation XIX",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "8ed50ef3-e7b2-4a59-ad37-a6a65c022422",
+        "title": "Goldberg-Variationen, BWV 988: Variation XV",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "68c77e71-c37b-4156-b13f-37ae4f2423c9",
+        "title": "Goldberg-Variationen, BWV 988: Variation XVI",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "12fe7a8f-8824-47ce-9ccf-828e05000166",
+        "title": "Goldberg-Variationen, BWV 988: Variation XVII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "c85a7327-f663-40f6-aab5-c3320b6b58fa",
+        "title": "Goldberg-Variationen, BWV 988: Variation XVIII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "9ee99bd2-1bc2-4e8d-81ab-a58ec1b90375",
+        "title": "Goldberg-Variationen, BWV 988: Variation XX",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f6e47c8e-6d21-48fa-8285-84a33d380b3f",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXI",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "d611f52a-1af7-43c3-911c-dd0c78373d0b",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "534e6cbd-ea31-49c9-b3d7-b563dde37c66",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXIII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "6a7649f6-b93f-4a50-a065-3ce3bc8a2ec4",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXIV",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5cd4eee5-7763-4b1e-a40c-c37df7c2e971",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXIX",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "f42e44a1-e414-4d3a-b821-fcda1a85af30",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXV",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "a6d07636-b890-47f5-92f6-d207565137e5",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXVI",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "5d0d2a86-a7ca-48c0-90d1-f2bd7bf1ec19",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXVII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "be1466e0-032a-4a81-b521-2926d4143122",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXVIII",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "2a53745d-46eb-402c-b56e-c24cd15453d9",
+        "title": "Goldberg-Variationen, BWV 988: Variation XXX. Quodlibet",
+        "bwv": "BWV 988"
+      },
+      {
+        "id": "b93ea9d2-1455-41ab-8af3-98fd5a4a632b",
+        "title": "Inventio Nr. 1 C-Dur, BWV 772",
+        "bwv": "BWV 772"
+      },
+      {
+        "id": "265cedde-4fd0-39a7-aad0-0b51e21cef0b",
+        "title": "Inventio Nr. 10 G-Dur, BWV 781",
+        "bwv": "BWV 781"
+      },
+      {
+        "id": "4646b275-6e9b-484f-b999-66a5fef95fa7",
+        "title": "Inventio Nr. 11 g-Moll, BWV 782",
+        "bwv": "BWV 782"
+      },
+      {
+        "id": "07c231eb-25f9-4892-865c-615035f24158",
+        "title": "Inventio Nr. 12 A-Dur, BWV 783",
+        "bwv": "BWV 783"
+      },
+      {
+        "id": "ba148b6e-d51a-3056-b5ab-d3efc7f644fa",
+        "title": "Inventio Nr. 13 a-Moll, BWV 784",
+        "bwv": "BWV 784"
+      },
+      {
+        "id": "111d441b-931d-42c2-982a-e125eb37f074",
+        "title": "Inventio Nr. 14 B-Dur, BWV 785",
+        "bwv": "BWV 785"
+      },
+      {
+        "id": "0207a591-4550-4fca-966f-ad0326b4e90b",
+        "title": "Inventio Nr. 15 h-Moll, BWV 786",
+        "bwv": "BWV 786"
+      },
+      {
+        "id": "7450f794-86be-4e57-ab96-0941eed076fe",
+        "title": "Inventio Nr. 2 c-Moll, BWV 773",
+        "bwv": "BWV 773"
+      },
+      {
+        "id": "dad01ad6-c683-4856-9cb4-336d13e300d5",
+        "title": "Inventio Nr. 3 D-Dur, BWV 774",
+        "bwv": "BWV 774"
+      },
+      {
+        "id": "64e02f57-85c9-4108-97cb-b0dc43a7fd2a",
+        "title": "Inventio Nr. 4 d-Moll, BWV 775",
+        "bwv": "BWV 775"
+      },
+      {
+        "id": "3efab86c-cd2c-4193-8e12-645f42744e2c",
+        "title": "Inventio Nr. 5 Es-Dur, BWV 776",
+        "bwv": "BWV 776"
+      },
+      {
+        "id": "45ab8e38-d351-416c-bd29-d8859ea06e1c",
+        "title": "Inventio Nr. 6 E-Dur, BWV 777",
+        "bwv": "BWV 777"
+      },
+      {
+        "id": "0e2c9e87-2f3c-375b-a1e0-97c4f0c05943",
+        "title": "Inventio Nr. 7 e-Moll, BWV 778",
+        "bwv": "BWV 778"
+      },
+      {
+        "id": "43487034-ab82-4a32-b970-ab394b4a1371",
+        "title": "Inventio Nr. 8 F-Dur, BWV 779",
+        "bwv": "BWV 779"
+      },
+      {
+        "id": "4373f1a1-ce53-47e1-94ce-4b75f61254a4",
+        "title": "Inventio Nr. 9 f-Moll, BWV 780",
+        "bwv": "BWV 780"
+      },
+      {
+        "id": "d1c48c8b-b82e-4524-95f9-27767bf45a7f",
+        "title": "Invention No. 10 in G major, BWV 781",
+        "bwv": "BWV 781"
+      },
+      {
+        "id": "08b038c5-e072-406f-9394-0550a0aedc2b",
+        "title": "Invention No. 4 in D minor, BWV 775",
+        "bwv": "BWV 775"
+      },
+      {
+        "id": "6402409b-bf2c-482f-8a70-0965174b796b",
+        "title": "Invention No. 6 in E Major, BWV 777",
+        "bwv": "BWV 777"
+      },
+      {
+        "id": "f7f6c913-796a-4b5a-8439-43e93eabc162",
+        "title": "Italian Concerto in F major, BWV 971",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "ea265913-b190-4555-bcfc-0d782794611c",
+        "title": "Italian Concerto in F major, BWV 971: I. [Allegro]",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "77d073e9-2fb1-41a8-9115-909b012439c0",
+        "title": "Italian Concerto in F major, BWV 971: II. Andante",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "0bb81324-836f-4abe-a2ba-5a7572effe0e",
+        "title": "Italian Concerto in F major, BWV 971: III. Presto",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "97a2c256-65d3-4da7-a633-6624261a7cf4",
+        "title": "Italienisches Konzert F-Dur, BWV 971",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "556b2cff-c431-3052-a5c1-91da91162e09",
+        "title": "Italienisches Konzert F-Dur, BWV 971: I. [Allegro]",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "ce540b99-1141-3436-9e95-6db739298497",
+        "title": "Italienisches Konzert F-Dur, BWV 971: II. Andante",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "82f2d45c-e4fc-3a02-9337-c39a38e7eeab",
+        "title": "Italienisches Konzert F-Dur, BWV 971: III. Presto",
+        "bwv": "BWV 971"
+      },
+      {
+        "id": "feaa395f-d152-42bd-9300-43f554d7d423",
+        "title": "Le Clavier Bien Tempéré, Livre I: Fugue No. 4 En Do Dièse Mineur, BWV 849 (Arr. Pour Flutes)",
+        "bwv": "BWV 849"
+      },
+      {
+        "id": "8aacfa91-c783-4efe-a3b0-4e8d54c1101c",
+        "title": "Le Clavier Bien Tempéré, Livre I: Prélude No. 22 En Si Bémol Mineur, BWV 867 (Arr. Pour Flutes)",
+        "bwv": "BWV 867"
+      },
+      {
+        "id": "bed6301d-41d9-414f-96d4-b56c6c7e6c09",
+        "title": "Menuet 1 in G, BWV 841",
+        "bwv": "BWV 841"
+      },
+      {
+        "id": "d3adba23-2850-4d73-983d-ac1a9da61378",
+        "title": "Menuet 2 in G, BWV 842",
+        "bwv": "BWV 842"
+      },
+      {
+        "id": "8f1910a7-02c8-488a-a71f-ea8da5ece218",
+        "title": "Menuet 3 in G, BWV 843",
+        "bwv": "BWV 843"
+      },
+      {
+        "id": "1c94e8c2-74ee-40db-83d6-bff729651a8d",
+        "title": "Minuet 1. Overture in G minor, BWV 822: VII. Minuet III",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "4967530d-d4d1-4ea8-b43b-36344129775e",
+        "title": "Ouverture (Suite) F-Dur, BWV 820",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "e086e6ef-7c19-3db3-bea0-40df6d704fcd",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: I. Ouverture",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "7aff333d-f96a-36fc-b95e-b6a0cfb7d029",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: II. Entrée",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "2cb32354-37ce-3a37-88fe-5d78fad94163",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: III. Menuet",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "6e1c5c8d-7865-380c-accf-920ec6bcb0a5",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: IV. Trio",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "4a7aa278-e7bd-3b42-96f3-9cfbeb6fd14f",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: V. Bourrée",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "cffd8059-3b1c-3bc7-865e-06d6638d7ec7",
+        "title": "Ouverture (Suite) F-Dur, BWV 820: VI. Gigue",
+        "bwv": "BWV 820"
+      },
+      {
+        "id": "c4b930eb-3ef1-4152-a27c-b765aebd85fb",
+        "title": "Ouverture g-Moll, BWV 822: III. Gavotte en Rondeau",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "13c7fae5-83ee-4a34-be2f-efbf7a0e6639",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "eb30bd32-6bdf-34b4-a8a5-2eba35cd7654",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: I. Ouverture",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "6b453f0a-dfb8-3c03-855c-70246b34e5fb",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: II. Courante",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "e78e31a9-48f7-380e-9a8f-6b17128e4cce",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: III. Gavotte I",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "ca6f55a1-4f0e-3100-84a7-c61a98716c62",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: IV. Gavotte II",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "ebfa380b-c9ac-32c2-b8d1-afdd10b50cda",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: IX. Bourree II",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "87f88e03-4f1d-3230-a37f-c12d23d8b091",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: V. Passepied I",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "36580573-9b66-3a7f-95ef-b12fb0b915ef",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: VI. Passepied II",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "5ac9d309-eaae-3ba3-b11f-9889f79ac671",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: VII. Sarabande",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "3829aa1f-0584-39ec-beab-350adf02a3e2",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: VIII. Bourree I",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "803c84c1-4180-3907-9c56-825b05093ede",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: X. Gigue",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "820908a7-9f0f-3a71-b63b-75d96ba76a7f",
+        "title": "Ouvertüre nach französischer Art h-Moll, BWV 831: XI. Echo",
+        "bwv": "BWV 831"
+      },
+      {
+        "id": "f08018d8-fe8e-4190-8f66-4c6d8bb96127",
+        "title": "Partita in C minor, BWV 997.1",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "bd14f791-ab3f-48ad-9ca3-ec49e1b257ee",
+        "title": "Partita in C minor, BWV 997.1: I. Preludio",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "24e6d19a-c55e-4f32-ad18-4c7d0dbfcf6b",
+        "title": "Partita in C minor, BWV 997.1: II. Fuga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "c65a04d4-1e22-427a-b96b-a61dc47aaa86",
+        "title": "Partita in C minor, BWV 997.1: III. Sarabande",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "783e3eb9-f353-4dfe-bd5b-8c8e73b4d3ca",
+        "title": "Partita in C minor, BWV 997.1: IV. Giga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "df3491e6-d1a3-4ece-b015-b760d0f88cf8",
+        "title": "Partita in C minor, BWV 997.1: V. Double",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "fd7bed9a-a415-40b3-b851-0a53cd7261c0",
+        "title": "Partita in C minor, BWV 997.2",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "76659be4-939d-4104-98a7-96fdd4a49648",
+        "title": "Partita in C minor, BWV 997.2: I. Preludio",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "0016cd3b-a2fe-47c2-8d31-d3b55edbda51",
+        "title": "Partita in C minor, BWV 997.2: II. Fuga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "ba4d0345-def5-4003-aadd-d245c1e8acac",
+        "title": "Partita in C minor, BWV 997.2: III. Sarabande",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "14530589-c595-45c7-9e86-9de9726a5873",
+        "title": "Partita in C minor, BWV 997.2: IV. Giga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "5cbfb6b0-d0b6-4dc3-8ae2-4ba4d22824d0",
+        "title": "Partita in C minor, BWV 997.2: V. Double",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "ddd67114-e7d5-4b79-bffc-38d6e9ea4ca9",
+        "title": "Partita no. 1 in B-flat major, BWV 825",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "a6c5118b-9c8a-3d9b-8a24-9a11199b07c0",
+        "title": "Partita no. 1 in B-flat major, BWV 825: I. Prelude",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "e4656bbd-1654-3e17-87c9-2552071d2207",
+        "title": "Partita no. 1 in B-flat major, BWV 825: II. Allemande",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "11ac3438-d7c8-32a0-a12a-e67071c6fa71",
+        "title": "Partita no. 1 in B-flat major, BWV 825: III. Courante",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "77621485-41d4-38f8-91a4-82cfbd0acb4c",
+        "title": "Partita no. 1 in B-flat major, BWV 825: IV. Sarabande",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "5d4c19b7-2e74-3581-b45c-ef514e9b8f55",
+        "title": "Partita no. 1 in B-flat major, BWV 825: V. Menuet I",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "19b3911b-5a27-357d-9229-743ac1fd3970",
+        "title": "Partita no. 1 in B-flat major, BWV 825: VI. Menuet II",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "839fd7c7-ba30-47fb-8411-3ac28613a7cb",
+        "title": "Partita no. 1 in B-flat major, BWV 825: VII. Gigue",
+        "bwv": "BWV 825"
+      },
+      {
+        "id": "24e90057-a120-4d28-af83-fb8236c45982",
+        "title": "Partita no. 2 in C minor, BWV 826",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "710e0c88-bb6e-3d99-91ce-f702ffb8b5a2",
+        "title": "Partita no. 2 in C minor, BWV 826: I. Sinfonia",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "dd3008aa-a67d-3b84-a3dd-49c0cdb8b533",
+        "title": "Partita no. 2 in C minor, BWV 826: II. Allemande",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "30b5f154-64f2-3baa-ba72-f0a43be8be4d",
+        "title": "Partita no. 2 in C minor, BWV 826: III. Courante",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "158b18f6-e5fc-3985-aca3-014e343b51da",
+        "title": "Partita no. 2 in C minor, BWV 826: IV. Sarabande",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "480d2f6e-2af7-3d77-9018-02acc8876c81",
+        "title": "Partita no. 2 in C minor, BWV 826: V. Rondeaux",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "ab3c95de-9c1c-3a34-80db-2bfdab08b70f",
+        "title": "Partita no. 2 in C minor, BWV 826: VI. Capriccio",
+        "bwv": "BWV 826"
+      },
+      {
+        "id": "55ab379b-1a4c-4d31-9ed0-e60b4787a79b",
+        "title": "Partita no. 3 in A minor, BWV 827",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "1653af2e-a3e7-34a8-80ad-39d04f72e32a",
+        "title": "Partita no. 3 in A minor, BWV 827: I. Fantaisie",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "b0b195aa-ad0e-3806-85db-9449621c0a9a",
+        "title": "Partita no. 3 in A minor, BWV 827: II. Allemande",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "c40adbcb-446f-309d-a301-ef096fbbc77d",
+        "title": "Partita no. 3 in A minor, BWV 827: III. Courante",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "54b3315d-d9a6-3c95-8697-6aec58a36eff",
+        "title": "Partita no. 3 in A minor, BWV 827: IV. Sarabande",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "765c7ac2-2ead-3fc0-9a4a-84f555fa65be",
+        "title": "Partita no. 3 in A minor, BWV 827: V. Burlesca",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "9fc89758-80c6-32f4-a375-d4af79d09c5a",
+        "title": "Partita no. 3 in A minor, BWV 827: VI. Scherzo",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "007b4ca8-dfff-38ba-91e4-9a03542dfb70",
+        "title": "Partita no. 3 in A minor, BWV 827: VII. Gigue",
+        "bwv": "BWV 827"
+      },
+      {
+        "id": "d8f36fa6-3653-41b6-97f2-5d3378fc5bb1",
+        "title": "Partita no. 4 in D major, BWV 828",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "94d09282-0a94-32ea-b6d2-c4330314bff4",
+        "title": "Partita no. 4 in D major, BWV 828: I. Overture",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "f23f09ce-b75e-3a06-a028-411b9f9f7996",
+        "title": "Partita no. 4 in D major, BWV 828: II. Allemande",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "19375cd3-5355-33ee-85b7-77a187b4e5c7",
+        "title": "Partita no. 4 in D major, BWV 828: III. Courante",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "143d33e7-9bd7-3c6b-92b6-bbfaa49c5576",
+        "title": "Partita no. 4 in D major, BWV 828: IV. Aria",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "43bc6928-5f06-3f54-8a96-1e098ca80fa7",
+        "title": "Partita no. 4 in D major, BWV 828: V. Sarabande",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "da7f5a7c-3002-3ea3-ac8d-b9967c66a1d5",
+        "title": "Partita no. 4 in D major, BWV 828: VI. Menuet",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "2c2b8ac8-5653-383e-a626-0f43f51c9b98",
+        "title": "Partita no. 4 in D major, BWV 828: VII. Gigue",
+        "bwv": "BWV 828"
+      },
+      {
+        "id": "3c93dd4b-038f-3c09-a793-78bef9e4c42b",
+        "title": "Partita no. 5 in G major, BWV 829: I. Praeambulum",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "e961a3c0-f1a9-307c-b0a8-dd011706f63c",
+        "title": "Partita no. 5 in G major, BWV 829: II. Allemande",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "42398554-776c-36d4-9437-64b02ff1ab68",
+        "title": "Partita no. 5 in G major, BWV 829: III. Courante",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "86ec3918-2bd9-36c7-8f36-d55b4831da4a",
+        "title": "Partita no. 5 in G major, BWV 829: IV. Sarabande",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "db5fc006-4c8e-373f-b3ed-d9a1e3b1c5e2",
+        "title": "Partita no. 5 in G major, BWV 829: V. Tempo di Minuetto",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "40fb8ba8-e1db-3fe8-be28-cc4684063462",
+        "title": "Partita no. 5 in G major, BWV 829: VI. Passepied",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "ce1ab85c-ea95-3989-b727-9f3068cbe555",
+        "title": "Partita no. 5 in G major, BWV 829: VII. Gigue",
+        "bwv": "BWV 829"
+      },
+      {
+        "id": "13f9f078-8ce3-4b66-be68-7b6815d4fa08",
+        "title": "Partita no. 6 in E minor, BWV 830",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "801c3afb-f8be-3993-81b7-27b555957d76",
+        "title": "Partita no. 6 in E minor, BWV 830: I. Toccata",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "8f541d61-4bc3-39c0-9771-009dc83989d6",
+        "title": "Partita no. 6 in E minor, BWV 830: II. Allemande",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "ef4ba836-8b28-3a68-aad8-c16cb2b686d5",
+        "title": "Partita no. 6 in E minor, BWV 830: III. Courante",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "96990ba9-4819-3268-86d2-a5a5b0e2fe7b",
+        "title": "Partita no. 6 in E minor, BWV 830: IV. Air",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "1c9d29f3-8aaa-3355-a84b-d69d73f23c43",
+        "title": "Partita no. 6 in E minor, BWV 830: V. Sarabande",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "e06db868-f253-36fc-aba7-f5bd4c20ab8e",
+        "title": "Partita no. 6 in E minor, BWV 830: VI. Tempo di Gavotta",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "2c166786-f471-35f2-8242-c80dff0b384c",
+        "title": "Partita no. 6 in E minor, BWV 830: VII. Gigue",
+        "bwv": "BWV 830"
+      },
+      {
+        "id": "2016b681-af04-30d5-9c05-11773502a613",
+        "title": "Praeludium, Fuge und Allegro Es-Dur, BWV 998",
+        "bwv": "BWV 998"
+      },
+      {
+        "id": "49d8fb5a-caa2-4a74-b91d-08fc24387076",
+        "title": "Praeludium, Fuge und Allegro Es-Dur, BWV 998: I. Praeludium",
+        "bwv": "BWV 998"
+      },
+      {
+        "id": "c1c4a5b2-3c38-4cd2-8fe7-6baf1d5392c2",
+        "title": "Praeludium, Fuge und Allegro Es-Dur, BWV 998: II. Fuge",
+        "bwv": "BWV 998"
+      },
+      {
+        "id": "1a282ab1-09ae-4f23-9bf3-84e26b25ed26",
+        "title": "Praeludium, Fuge und Allegro Es-Dur, BWV 998: III. Allegro",
+        "bwv": "BWV 998"
+      },
+      {
+        "id": "728de281-d7f2-469a-9c6e-74104770a4f8",
+        "title": "Prelude and Fugue in C-sharp major, BWV 872: I. Prelude",
+        "bwv": "BWV 872"
+      },
+      {
+        "id": "e7fc23f7-3765-4f04-a7b3-46b58d512b73",
+        "title": "Prelude and Fugue in D minor, BWV 851: I. Prelude",
+        "bwv": "BWV 851"
+      },
+      {
+        "id": "c7d42692-2f5b-353a-9d3b-2748db8478c3",
+        "title": "Prelude and Fugue no. 1 in C major, BWV 846.1/846a: I. Prelude",
+        "bwv": "BWV 846"
+      },
+      {
+        "id": "1f015bfb-f671-4bea-8827-493abebb11ff",
+        "title": "Prelude and Fugue on 'B-A-C-H', BWV 898",
+        "bwv": "BWV 898"
+      },
+      {
+        "id": "fdba474c-ab1b-3e97-964d-037c91477c3c",
+        "title": "Prelude in B minor no. 24, BWV 869/1",
+        "bwv": "BWV 869"
+      },
+      {
+        "id": "a04098e4-5523-4b9b-bbd9-db37a180af7c",
+        "title": "Prelude no. 1 in C major, BWV 846",
+        "bwv": "BWV 846"
+      },
+      {
+        "id": "62f7c153-d4b9-4a68-9b16-a3fc05373025",
+        "title": "Prelude, Fugue & Allegro in E-flat Major, BV B 36 (After J. S. Bach's BWV 998)",
+        "bwv": "BWV 998"
+      },
+      {
+        "id": "cf31eb14-fdb3-47b4-ae4b-b714babaf9e8",
+        "title": "Preludes and Fugues from Bach's Well-Tempered Clavier: Fugue from Fugue no. 8 in E-flat minor, BWV 853",
+        "bwv": "BWV 853"
+      },
+      {
+        "id": "63ef34f8-44b6-3426-b411-48f2de8d8301",
+        "title": "Preludio d-Moll, BWV 905/1",
+        "bwv": "BWV 905"
+      },
+      {
+        "id": "04d4389d-76f6-368a-b662-1e592e835c54",
+        "title": "Präludium C-Dur, BWV 939",
+        "bwv": "BWV 939"
+      },
+      {
+        "id": "bb655498-b181-3df0-b71b-9cfef8acf059",
+        "title": "Präludium C-Dur, BWV 943",
+        "bwv": "BWV 943"
+      },
+      {
+        "id": "326d57a3-28b4-3894-91f4-c6d9e7cc9b2f",
+        "title": "Präludium a-Moll, BWV 942",
+        "bwv": "BWV 942"
+      },
+      {
+        "id": "037c4a97-badd-38da-9be7-2e71e9030483",
+        "title": "Präludium d-Moll, BWV 940",
+        "bwv": "BWV 940"
+      },
+      {
+        "id": "fbbc4d42-3141-32f8-b7f2-86329ef88396",
+        "title": "Präludium e-Moll, BWV 941",
+        "bwv": "BWV 941"
+      },
+      {
+        "id": "f7d6c923-33bb-4b44-96fd-76b21086931b",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "93b861be-a761-3849-bb80-30648277db6b",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: I. Präludium (Andante)",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "833fcf94-79b0-3f88-b878-ab63b5dda620",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: II. Allemande",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "ddb5815c-8027-38e8-8774-e4a2c0d2ba2d",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: III. Courante",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "bca5645b-e692-389f-88a5-dce471cc5740",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: IV. Sarabande",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "8bc1b1a2-ef76-3c1b-98cb-c4c62f1521d2",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: V. Double (Allegro)",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "450d7953-35c7-3c80-ba5a-fe21db62fd98",
+        "title": "Präludium et parita del tuono terzo F-Dur, BWV 833: VI. Air (Allegro)",
+        "bwv": "BWV 833"
+      },
+      {
+        "id": "b3cfd628-0b17-3ba7-af34-5ba1add770be",
+        "title": "Präludium h-Moll, BWV 923",
+        "bwv": "BWV 923"
+      },
+      {
+        "id": "e8444863-7ca2-4f09-b9d3-2c5e4344d00a",
+        "title": "Präludium und Fuge A-Dur, BWV 896",
+        "bwv": "BWV 896"
+      },
+      {
+        "id": "cc43e3fb-a218-352c-9a1a-f6eaa5160020",
+        "title": "Präludium und Fuge A-Dur, BWV 896: I. Präludium",
+        "bwv": "BWV 896"
+      },
+      {
+        "id": "f631cb61-a15d-3880-a36f-eae22f4fe38e",
+        "title": "Präludium und Fuge A-Dur, BWV 896: II. Fuge",
+        "bwv": "BWV 896"
+      },
+      {
+        "id": "0b55adf9-6e70-3d91-8ac7-e322e3bb2041",
+        "title": "Präludium und Fuge a-Moll, BWV 894",
+        "bwv": "BWV 894"
+      },
+      {
+        "id": "e756f456-a482-3569-bf40-07d5a9081410",
+        "title": "Präludium und Fuge a-Moll, BWV 894: I. Präludium",
+        "bwv": "BWV 894"
+      },
+      {
+        "id": "26127e15-c755-3bc8-bd38-b96db71ea245",
+        "title": "Präludium und Fuge a-Moll, BWV 894: II. Fuge",
+        "bwv": "BWV 894"
+      },
+      {
+        "id": "11133d0f-5568-421e-8a4b-c2fe74b34395",
+        "title": "Präludium und Fuge a-Moll, BWV 895",
+        "bwv": "BWV 895"
+      },
+      {
+        "id": "49c6f54f-bee3-3bf9-9d91-336dd328682e",
+        "title": "Präludium und Fuge a-Moll, BWV 895: Fuge",
+        "bwv": "BWV 895"
+      },
+      {
+        "id": "e076b0c1-36d3-34ee-bd5a-df7e2e6a949f",
+        "title": "Präludium und Fuge a-Moll, BWV 895: Präludium",
+        "bwv": "BWV 895"
+      },
+      {
+        "id": "3c3d2be3-9f18-4dda-b981-7d1662ce3668",
+        "title": "Präludium und Fughetta F-Dur, BWV 901",
+        "bwv": "BWV 901"
+      },
+      {
+        "id": "2b83d778-ad4f-3251-99f1-5290a6639f79",
+        "title": "Präludium und Fughetta F-Dur, BWV 901: I. Präludium",
+        "bwv": "BWV 901"
+      },
+      {
+        "id": "19be8f1a-ef62-3577-90e8-9255143f8c20",
+        "title": "Präludium und Fughetta F-Dur, BWV 901: II. Fughetta",
+        "bwv": "BWV 901"
+      },
+      {
+        "id": "43016f57-c472-4398-8f74-e816cbf14ac1",
+        "title": "Präludium und Fughetta G-Dur, BWV 902",
+        "bwv": "BWV 902"
+      },
+      {
+        "id": "d27947b2-fa87-3db4-8009-bb670e615092",
+        "title": "Präludium und Fughetta G-Dur, BWV 902: I. Präludium",
+        "bwv": "BWV 902"
+      },
+      {
+        "id": "fba5d19f-d944-33eb-99bc-6b89f9483627",
+        "title": "Präludium und Fughetta G-Dur, BWV 902: II. Fughetta",
+        "bwv": "BWV 902"
+      },
+      {
+        "id": "fcea6ac3-ddf0-4db9-ac7f-554c4e106506",
+        "title": "Präludium und Fughetta d-Moll, BWV 899",
+        "bwv": "BWV 899"
+      },
+      {
+        "id": "2bb688b6-3f46-3bad-a4b0-f49ceceb1c7c",
+        "title": "Präludium und Fughetta d-Moll, BWV 899: I. Präludium",
+        "bwv": "BWV 899"
+      },
+      {
+        "id": "c1b2494e-9889-345b-9289-1f517defdddf",
+        "title": "Präludium und Fughetta d-Moll, BWV 899: II. Fughetta",
+        "bwv": "BWV 899"
+      },
+      {
+        "id": "be778930-662e-4456-b128-dc3762cd8739",
+        "title": "Präludium und Fughetta e-Moll, BWV 900",
+        "bwv": "BWV 900"
+      },
+      {
+        "id": "0bd1d503-d665-334d-bd16-67c0cb2f375e",
+        "title": "Präludium und Fughetta e-Moll, BWV 900: I. Präludium",
+        "bwv": "BWV 900"
+      },
+      {
+        "id": "0578f9c5-e0d3-3aa2-9d94-f443911ad3d7",
+        "title": "Präludium und Fughetta e-Moll, BWV 900: II. Fughetta",
+        "bwv": "BWV 900"
+      },
+      {
+        "id": "6e76e293-9fb8-4648-81ce-c9e3f60e7754",
+        "title": "Præludium C-moll, BWV 921",
+        "bwv": "BWV 921"
+      },
+      {
+        "id": "2f566341-0b68-4de4-9c64-f52e0d84451e",
+        "title": "Præludium und Fughetta e-Moll, BWV 855.1/855a",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "3f8dea36-2f49-4ece-af62-b0e8be3681cd",
+        "title": "Prélude BWV 846a - Fugue BWV 953",
+        "bwv": "BWV 953"
+      },
+      {
+        "id": "4baa245f-4433-4fd8-941a-394b29045886",
+        "title": "Sarabande con partite in C Major, BWV 990",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "9f06adc3-264a-3c18-bd0c-d92f94a64f4a",
+        "title": "Sarabande h-Moll, BWV 990: I.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "ac970e30-3b41-3315-bcbb-c13c88035769",
+        "title": "Sarabande h-Moll, BWV 990: II.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "f46de910-b2d5-35c5-b052-c0a427caba78",
+        "title": "Sarabande h-Moll, BWV 990: III.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "d3561ae3-2516-3862-a797-181ea5ec7271",
+        "title": "Sarabande h-Moll, BWV 990: IV.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "7cc45f25-8b88-3b78-8c92-3afe8af2c22b",
+        "title": "Sarabande h-Moll, BWV 990: IX.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "010ec4e4-f8e1-359a-aca7-07929cca182d",
+        "title": "Sarabande h-Moll, BWV 990: V.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "c772e13a-b6b6-311a-bda0-5e1d040bccc4",
+        "title": "Sarabande h-Moll, BWV 990: VI.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "5f56ee37-d614-3bab-a819-052337a939cb",
+        "title": "Sarabande h-Moll, BWV 990: VII.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "3e52e88b-fb44-31a9-8c98-c692cd11240a",
+        "title": "Sarabande h-Moll, BWV 990: VIII.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "33cf28b0-87d6-380a-b8cc-915f2a36d28e",
+        "title": "Sarabande h-Moll, BWV 990: X.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "26073e42-4038-3a65-ab09-f1a2d356a400",
+        "title": "Sarabande h-Moll, BWV 990: XI.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "ceb8d057-7aaf-34ee-af3e-6760f53524a5",
+        "title": "Sarabande h-Moll, BWV 990: XII.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "e5d9816c-20a9-39e5-b295-1791212ccedc",
+        "title": "Sarabande h-Moll, BWV 990: XIII.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "235f3ccd-ee2c-3243-8d11-8ed1241e64a9",
+        "title": "Sarabande h-Moll, BWV 990: XIV.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "6efcc274-4aac-3288-a8d9-2401915425e6",
+        "title": "Sarabande h-Moll, BWV 990: XV.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "5c11aedb-2696-3ab1-8eae-5ae5d669c4cf",
+        "title": "Sarabande h-Moll, BWV 990: XVI.",
+        "bwv": "BWV 990"
+      },
+      {
+        "id": "0276b262-7965-46a4-8330-83c1f2eff37e",
+        "title": "Sarabande in C minor, BWV 997",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "e9cedffe-366c-46e7-a283-42cc64c5d5a0",
+        "title": "Scherzo in D minor, BWV 844",
+        "bwv": "BWV 844"
+      },
+      {
+        "id": "8e2b7c00-968f-32f6-85de-393f6d501765",
+        "title": "Sinfonia Nr. 1 C-Dur, BWV 787",
+        "bwv": "BWV 787"
+      },
+      {
+        "id": "8e340663-b0f3-35c9-a9d6-2e9bc8aacf2d",
+        "title": "Sinfonia Nr. 10 G-Dur, BWV 796",
+        "bwv": "BWV 796"
+      },
+      {
+        "id": "ea2d3aa8-562e-3ba4-bbc3-fc03448f6e52",
+        "title": "Sinfonia Nr. 11 g-Moll, BWV 797",
+        "bwv": "BWV 797"
+      },
+      {
+        "id": "e44cd98a-ff77-3b06-a058-303795c8face",
+        "title": "Sinfonia Nr. 12 A-Dur, BWV 798",
+        "bwv": "BWV 798"
+      },
+      {
+        "id": "11f2fc15-ce96-3b8c-b17f-ac6695a7bc6a",
+        "title": "Sinfonia Nr. 13 a-Moll, BWV 799",
+        "bwv": "BWV 799"
+      },
+      {
+        "id": "034a9551-409e-3efc-8fae-38c55a14b143",
+        "title": "Sinfonia Nr. 14 B-Dur, BWV 800",
+        "bwv": "BWV 800"
+      },
+      {
+        "id": "b0315f29-2007-3a18-a60c-ee10eca8c125",
+        "title": "Sinfonia Nr. 15 h-Moll, BWV 801",
+        "bwv": "BWV 801"
+      },
+      {
+        "id": "13e9cd3c-8fd9-3fef-9841-854e8d908cfd",
+        "title": "Sinfonia Nr. 2 c-Moll, BWV 788",
+        "bwv": "BWV 788"
+      },
+      {
+        "id": "4cae1af8-fc11-31a3-977e-3bdc72a0e0c5",
+        "title": "Sinfonia Nr. 3 D-Dur, BWV 789",
+        "bwv": "BWV 789"
+      },
+      {
+        "id": "12ea8ecc-8ff5-330e-98d7-f95510fc5ceb",
+        "title": "Sinfonia Nr. 4 d-Moll, BWV 790",
+        "bwv": "BWV 790"
+      },
+      {
+        "id": "f48e5f51-395d-34c6-9932-abc036335147",
+        "title": "Sinfonia Nr. 5 Es-Dur, BWV 791",
+        "bwv": "BWV 791"
+      },
+      {
+        "id": "54e264da-0ce9-38dd-8d2e-02eef0e19a5d",
+        "title": "Sinfonia Nr. 6 E-Dur, BWV 792",
+        "bwv": "BWV 792"
+      },
+      {
+        "id": "e97507a6-86c9-3e48-8af1-90e077247c02",
+        "title": "Sinfonia Nr. 7 e-Moll, BWV 793",
+        "bwv": "BWV 793"
+      },
+      {
+        "id": "145dab90-1c69-31bc-acb1-f697275677bf",
+        "title": "Sinfonia Nr. 8 F-Dur, BWV 794",
+        "bwv": "BWV 794"
+      },
+      {
+        "id": "c45a4bd2-f436-3070-a73c-9ed581c4d37f",
+        "title": "Sinfonia Nr. 9 f-Moll, BWV 795",
+        "bwv": "BWV 795"
+      },
+      {
+        "id": "40bee10b-388c-46b1-afa9-874135561d69",
+        "title": "Sinfonia in G major, BWV 796",
+        "bwv": "BWV 796"
+      },
+      {
+        "id": "c290609a-606a-4090-9702-9de9502e67bb",
+        "title": "Suite A-Dur, BWV 832",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "dd803349-d354-38e3-af8c-83ab37b7bd6c",
+        "title": "Suite A-Dur, BWV 832: I. Allemande",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "659bfd29-9a6f-3d11-a094-7116fbfe46f7",
+        "title": "Suite A-Dur, BWV 832: II. Air pour les Trompettes",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "a4dae65e-2053-3ea1-aba1-9fac6c2de83e",
+        "title": "Suite A-Dur, BWV 832: III. Sarabande",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "37f99449-6407-3901-a96b-4b43c2f32611",
+        "title": "Suite A-Dur, BWV 832: IV. Bourrée",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "2ee6e8df-df1b-3cd1-a76d-e94ca3c35a06",
+        "title": "Suite A-Dur, BWV 832: V. Gigue",
+        "bwv": "BWV 832"
+      },
+      {
+        "id": "1c2ca5e7-6471-423b-8e66-dfcad0cf3c56",
+        "title": "Suite Es-Dur, BWV 819",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "5f426779-9724-3438-8176-3fc46b5fec47",
+        "title": "Suite Es-Dur, BWV 819: I. Allemande",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "8ce6b055-8a44-3a08-b2d5-4df3cafd32ec",
+        "title": "Suite Es-Dur, BWV 819: II. Courante",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "6d6d4750-122e-3c88-aa76-e8d3c90fcddf",
+        "title": "Suite Es-Dur, BWV 819: III. Sarabande",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "fdecdc23-e42f-3700-a4ba-6accc52d54eb",
+        "title": "Suite Es-Dur, BWV 819: IV. Bourrée",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "9d382f8e-90dc-32ce-ab22-1645bb0e41dc",
+        "title": "Suite Es-Dur, BWV 819: V. Menuet I",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "cede1cdb-2518-39ea-9441-71148126ced8",
+        "title": "Suite Es-Dur, BWV 819: VI. Menuet II (Trio)",
+        "bwv": "BWV 819"
+      },
+      {
+        "id": "f3c8b189-4be8-42f9-9591-63e35f438f7f",
+        "title": "Suite a-Moll, BWV 818",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "29fad2ac-fd27-3450-8e8a-cdcdbb214844",
+        "title": "Suite a-Moll, BWV 818: I. Allemande",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "d2ce4b04-da22-39bf-b641-8c2c6c08b0b8",
+        "title": "Suite a-Moll, BWV 818: II. Courante",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "e3ff87a7-be67-3fc3-9328-ea22740a3fe1",
+        "title": "Suite a-Moll, BWV 818: III. Sarabande simple",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "02375ba3-3d94-3ca1-a1d0-c4ab6f55c7b4",
+        "title": "Suite a-Moll, BWV 818: IV. Sarabande double",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "866ee2d6-3663-3bca-a1ea-71d95a7cef80",
+        "title": "Suite a-Moll, BWV 818: V. Gigue",
+        "bwv": "BWV 818"
+      },
+      {
+        "id": "beff096a-a472-4961-9aab-276344abfd24",
+        "title": "Suite for Lute in G minor, BWV 995",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "71022882-85e3-36ac-a020-6fa64f155f71",
+        "title": "Suite for Lute in G minor, BWV 995: I. Prelude",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "ec45b32f-e6d9-3380-89b5-d14d6b9c8d79",
+        "title": "Suite for Lute in G minor, BWV 995: II. Allemande",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "8461e30f-f8e8-3a5f-bd17-70f0f539154a",
+        "title": "Suite for Lute in G minor, BWV 995: III. Courante",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "f882a468-dfd2-34f9-8a66-b51c8f47a63f",
+        "title": "Suite for Lute in G minor, BWV 995: IV. Sarabande",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "74e076a9-0452-455b-85b6-3a2376a88877",
+        "title": "Suite for Lute in G minor, BWV 995: V. Gavotte I",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "29d1eedb-d1b6-364c-a1a7-25149701d8f5",
+        "title": "Suite for Lute in G minor, BWV 995: VI. Gavotte II en Rondeau",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "7df58ca8-9b17-38dc-be8d-5e6052736e00",
+        "title": "Suite for Lute in G minor, BWV 995: VII. Gigue",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "b85067c6-bcbd-4ac1-abaf-eaf2581f0592",
+        "title": "Suite in C minor, BWV 997",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "7d4a5078-5193-4f42-9c6a-8f5b14de7711",
+        "title": "Suite in C minor, BWV 997: I. Preludio",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "61eb2a53-85fa-4e93-9208-c853dce02419",
+        "title": "Suite in C minor, BWV 997: II. Fuga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "35d7690e-b52f-440f-b9b6-713e7b9f2b35",
+        "title": "Suite in C minor, BWV 997: III. Sarabande",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "b2e48cbb-6f3c-450f-a6c1-cb8787503783",
+        "title": "Suite in C minor, BWV 997: IV. Giga",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "616d95d4-c4bb-41f9-bb37-13ee21c194a7",
+        "title": "Suite in C minor, BWV 997: V. Double",
+        "bwv": "BWV 997"
+      },
+      {
+        "id": "8ea818b8-0582-4a2f-a94d-e350d9762a19",
+        "title": "Suite in E minor, BWV 996",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "330be69f-e539-4f1d-b397-27d2340e839f",
+        "title": "Suite in E minor, BWV 996: I. Präludium. Presto",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "9579fa06-715a-4980-867c-565f998949df",
+        "title": "Suite in E minor, BWV 996: II. Allemande",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "93313f52-a29d-4878-a072-6305a7f38fa5",
+        "title": "Suite in E minor, BWV 996: III. Courante",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "d4d7f34a-7c89-4de7-90bb-86384ca90e26",
+        "title": "Suite in E minor, BWV 996: IV. Sarabande",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "39939244-c190-45bb-858e-7447f73d0e74",
+        "title": "Suite in E minor, BWV 996: V. Bourrée",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "e957cde3-6247-43d0-a448-8b5ec1eb3849",
+        "title": "Suite in E minor, BWV 996: VI. Gigue",
+        "bwv": "BWV 996"
+      },
+      {
+        "id": "84d10b4f-7144-4b91-b548-9432ca35e194",
+        "title": "Suite in G minor, BWV 995 [trans. A minor]",
+        "bwv": "BWV 995"
+      },
+      {
+        "id": "59d5880c-c450-4c39-bfbd-5a770f8a24b2",
+        "title": "Suite in g-Moll, BWV 822",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "48ef3f49-8438-368b-9b09-0b1ab281ac15",
+        "title": "Suite in g-Moll, BWV 822: I. Ouverture",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "b5fc369e-332f-3fb5-a12c-f4afacbfcf7c",
+        "title": "Suite in g-Moll, BWV 822: II. Aria",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "a27e3af0-864b-3aa0-8963-45f3f4945a47",
+        "title": "Suite in g-Moll, BWV 822: III. Gavotte en Rondeau",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "40caacee-2cdf-327a-8474-e1b97f0d90a4",
+        "title": "Suite in g-Moll, BWV 822: IV. Bourrée",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "2c92fe74-4400-339c-b670-1b95c33b7fcb",
+        "title": "Suite in g-Moll, BWV 822: V. Menuet I",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "5fd40e49-8d53-3838-b8f6-5e12348c1a38",
+        "title": "Suite in g-Moll, BWV 822: VI. Menuet II",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "797b678e-7a8c-351e-9a44-515d861866a0",
+        "title": "Suite in g-Moll, BWV 822: VII. Menuet III",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "2d369366-7d46-39f8-b5f9-dd8e02fc912c",
+        "title": "Suite in g-Moll, BWV 822: VIII. Gigue",
+        "bwv": "BWV 822"
+      },
+      {
+        "id": "5a54ee81-c61c-46bf-be7e-116b0b32a21e",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 1 in C major, BWV 846: Fugue",
+        "bwv": "BWV 846"
+      },
+      {
+        "id": "4f0aef0b-908b-4997-ab50-e4580dbb7a3e",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 1 in C major, BWV 846: Prelude",
+        "bwv": "BWV 846"
+      },
+      {
+        "id": "04b65218-73ae-469c-ab93-5325fe7302b1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855.2",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "ed369c6e-8b35-3901-858e-3fc275e4af34",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855.2/855",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "da99a69b-776c-3fd8-8a97-ecd9863b415b",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855.2/855: Fugue",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "79fe9cce-934b-3547-b9d3-499a55911a09",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855.2/855: Prelude",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "6ac05cba-147f-4d18-b3be-f92fb9bf2553",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855: Fugue",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "e148a982-b4fd-4f28-81ed-b19b03f85303",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 10 in E minor, BWV 855: Prelude",
+        "bwv": "BWV 855"
+      },
+      {
+        "id": "db74cd81-142f-41f4-a00b-eaa5ef16c7d2",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "ca57207f-eb1c-3362-bbdf-83ef53c8a947",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856.2/856",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "cdfae883-7907-38f1-abb2-48f20584cb0f",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856.2/856: Fugue",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "945a584a-23ce-3f7b-87ee-750cdccc789c",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856.2/856: Prelude",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "323dd5b2-8751-449a-b5f2-78624dee5875",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856: Fugue",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "7f118e35-d836-48b8-a3cf-c4e662b1bfa4",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 11 in F major, BWV 856: Prelude",
+        "bwv": "BWV 856"
+      },
+      {
+        "id": "27421f91-de7c-3df5-aba2-595c8932b3e1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 12 in F minor, BWV 857",
+        "bwv": "BWV 857"
+      },
+      {
+        "id": "0642bf33-7efe-4bb9-b915-9969b6cd5ded",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 12 in F minor, BWV 857: Fugue",
+        "bwv": "BWV 857"
+      },
+      {
+        "id": "36c2279b-5ea4-305e-a5d8-0de7ca2d272d",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 12 in F minor, BWV 857: Prelude",
+        "bwv": "BWV 857"
+      },
+      {
+        "id": "47293104-6ef4-36db-b6f4-561e6ef94df1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 13 in F-sharp major, BWV 858",
+        "bwv": "BWV 858"
+      },
+      {
+        "id": "ae46d530-9525-3abe-951a-d8e842037df4",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 13 in F-sharp major, BWV 858: Fugue",
+        "bwv": "BWV 858"
+      },
+      {
+        "id": "7181a2e0-6f41-3f8e-aa7b-cdd5e115a389",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 13 in F-sharp major, BWV 858: Prelude",
+        "bwv": "BWV 858"
+      },
+      {
+        "id": "05cf3ea0-7a8f-38ce-b2fc-db5543767003",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 14 in F-sharp minor, BWV 859",
+        "bwv": "BWV 859"
+      },
+      {
+        "id": "71ea6887-287f-3121-9c8d-62e0a1619eb1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 14 in F-sharp minor, BWV 859: Fugue",
+        "bwv": "BWV 859"
+      },
+      {
+        "id": "fbe8fd3f-20a4-3a2e-a62c-7a48b71761d0",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 14 in F-sharp minor, BWV 859: Prelude",
+        "bwv": "BWV 859"
+      },
+      {
+        "id": "53abd6c3-621e-3d25-b7de-2a87d7d4fe1e",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 15 in G major, BWV 860",
+        "bwv": "BWV 860"
+      },
+      {
+        "id": "306006c7-a946-33e2-b35c-add3a2c74638",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 15 in G major, BWV 860: Fugue",
+        "bwv": "BWV 860"
+      },
+      {
+        "id": "931c920e-c7ee-3644-9ff8-ddac0792d415",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 15 in G major, BWV 860: Prelude",
+        "bwv": "BWV 860"
+      },
+      {
+        "id": "e7427926-1a19-32cf-b27d-1c7de26efa4c",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 16 in G minor, BWV 861",
+        "bwv": "BWV 861"
+      },
+      {
+        "id": "0236d60e-db04-36f6-b3d2-1e6fa2e396ba",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 16 in G minor, BWV 861: Fugue",
+        "bwv": "BWV 861"
+      },
+      {
+        "id": "716924f8-df00-3274-a722-464f079c65a3",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 16 in G minor, BWV 861: Prelude",
+        "bwv": "BWV 861"
+      },
+      {
+        "id": "c3659c57-e801-3595-bb7f-2f33c0276347",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 17 in A-flat major, BWV 862",
+        "bwv": "BWV 862"
+      },
+      {
+        "id": "529643f1-6feb-3185-9af5-394cc6efbd03",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 17 in A-flat major, BWV 862: Fugue",
+        "bwv": "BWV 862"
+      },
+      {
+        "id": "73b3a136-0b4e-3884-a032-acb2ba1654e9",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 17 in A-flat major, BWV 862: Prelude",
+        "bwv": "BWV 862"
+      },
+      {
+        "id": "b801de7d-63ec-3dfc-a213-d426ea7d0091",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 18 in G-sharp minor, BWV 863",
+        "bwv": "BWV 863"
+      },
+      {
+        "id": "ca09b228-a480-3f39-bfad-a8e249455912",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 18 in G-sharp minor, BWV 863: Fugue",
+        "bwv": "BWV 863"
+      },
+      {
+        "id": "08161aa2-f048-3735-b5ae-c1a5edc64f00",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 18 in G-sharp minor, BWV 863: Prelude",
+        "bwv": "BWV 863"
+      },
+      {
+        "id": "bdb2a5a9-f5bc-421c-b94a-139f7e940b2f",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 19 in A major, BWV 864",
+        "bwv": "BWV 864"
+      },
+      {
+        "id": "218a2038-216d-4a01-bfca-612b48f40608",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 19 in A major, BWV 864: Fugue",
+        "bwv": "BWV 864"
+      },
+      {
+        "id": "4ad63609-dda2-4c10-9f70-375d8fa4b9c9",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 19 in A major, BWV 864: Prelude",
+        "bwv": "BWV 864"
+      },
+      {
+        "id": "6b30199e-0f04-4559-9f11-2171de7932e6",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 2 in C minor, BWV 847",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "d6039ef6-51d7-3aac-a925-d68e411005ac",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 2 in C minor, BWV 847.2/847",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "23c05cd3-0f72-3a61-9aa5-65a5be34010f",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 2 in C minor, BWV 847: Fugue",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "2611e8b6-1fde-36df-9743-bfb59a538570",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 2 in C minor, BWV 847: Prelude",
+        "bwv": "BWV 847"
+      },
+      {
+        "id": "55c23ae4-5bf7-3eb5-bb6e-bff9ad539e7d",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 20 in A minor, BWV 865",
+        "bwv": "BWV 865"
+      },
+      {
+        "id": "22bc2518-5fed-4241-ae19-02f25f0cfad8",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 20 in A minor, BWV 865: Fugue",
+        "bwv": "BWV 865"
+      },
+      {
+        "id": "3cc3f7cc-1b1e-4e99-898d-6f01784f46ef",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 20 in A minor, BWV 865: Prelude",
+        "bwv": "BWV 865"
+      },
+      {
+        "id": "5b97fc3f-01d2-46d7-981a-dcb2f28df40b",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 21 in B-flat major, BWV 866",
+        "bwv": "BWV 866"
+      },
+      {
+        "id": "43c37acc-75ba-466f-81ed-b696746b9b39",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 21 in B-flat major, BWV 866: Fugue",
+        "bwv": "BWV 866"
+      },
+      {
+        "id": "9f794734-9f11-39cb-b1ef-6d2998f16665",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 21 in B-flat major, BWV 866: Prelude",
+        "bwv": "BWV 866"
+      },
+      {
+        "id": "4755d719-916b-38d4-97bb-1ab6cc01b079",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 22 in B-flat minor, BWV 867",
+        "bwv": "BWV 867"
+      },
+      {
+        "id": "47f4737f-fe7b-41d1-a37d-635476ef213f",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 22 in B-flat minor, BWV 867: Fugue",
+        "bwv": "BWV 867"
+      },
+      {
+        "id": "0fa0ef5e-b7c7-3c4b-93a2-25235cb28b56",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 22 in B-flat minor, BWV 867: Prelude",
+        "bwv": "BWV 867"
+      },
+      {
+        "id": "16fecb08-5ed4-40d2-88e0-5f91a5dc2677",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 23 in B major, BWV 868",
+        "bwv": "BWV 868"
+      },
+      {
+        "id": "08d68178-e9a4-337d-9b02-25d5b828daa8",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 23 in B major, BWV 868: Fugue",
+        "bwv": "BWV 868"
+      },
+      {
+        "id": "14e2a2c1-2902-4a40-b05f-787f5bcaf0df",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 23 in B major, BWV 868: Prelude",
+        "bwv": "BWV 868"
+      },
+      {
+        "id": "19ff778e-04b5-491a-be87-78186102d92b",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 24 in B minor, BWV 869",
+        "bwv": "BWV 869"
+      },
+      {
+        "id": "342bd6e9-69b8-4b59-a8b4-0e4678a67eec",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 24 in B minor, BWV 869: Fugue",
+        "bwv": "BWV 869"
+      },
+      {
+        "id": "368b6103-9871-4303-8b27-3748c44efcc1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 24 in B minor, BWV 869: Prelude",
+        "bwv": "BWV 869"
+      },
+      {
+        "id": "7070af5d-208c-4c9c-ab85-815dd7926444",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "515b47a5-5d4a-3039-b1e6-3130e090ebc9",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848.2/848",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "5c26ec4e-4c97-3b2c-893b-fed40c7e6da2",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848.2/848: Fugue",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "7e1eed97-1939-3fe5-9d59-5ec203413c4c",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848.2/848: Prelude",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "d3f36387-05a2-44aa-a029-a3efa658184b",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848: Fugue",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "b6697960-f5f9-4d0b-9a0b-324afcba9277",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848: Prelude",
+        "bwv": "BWV 848"
+      },
+      {
+        "id": "455cab77-7a5f-40dc-92e8-cd7f0e558380",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 4 in C-sharp minor, BWV 849",
+        "bwv": "BWV 849"
+      },
+      {
+        "id": "096bc376-3fcf-4794-84da-61db4d563ea4",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 4 in C-sharp minor, BWV 849: Fugue",
+        "bwv": "BWV 849"
+      },
+      {
+        "id": "3233dddd-dea3-370c-a057-3095cf7cf994",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 4 in C-sharp minor, BWV 849: Prelude",
+        "bwv": "BWV 849"
+      },
+      {
+        "id": "eabac538-5f12-4141-9350-a94cac3886f0",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "3576bb27-fb36-35c7-887d-acde4adcc85a",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850.2/850",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "ae36455a-7294-3e62-be22-6dc3815c3ebf",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850.2/850: Fugue",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "4b4fb7f5-ddb9-3a08-9549-1f9439a3f4c5",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850.2/850: Prelude",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "0ff0b390-b445-4804-a5e1-7cbc9d48434b",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850: Fugue",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "148f8928-a254-486b-b866-73676697085c",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 5 in D major, BWV 850: Prelude",
+        "bwv": "BWV 850"
+      },
+      {
+        "id": "5a674e1e-b11f-3cf4-a748-bcf33d13cf87",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 6 in D minor, BWV 851",
+        "bwv": "BWV 851"
+      },
+      {
+        "id": "017393fc-ba16-4d3a-9d7a-8e50cb102e53",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 6 in D minor, BWV 851: Fugue",
+        "bwv": "BWV 851"
+      },
+      {
+        "id": "347696c8-3884-3e34-9679-4a3b1fd86018",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 6 in D minor, BWV 851: Prelude",
+        "bwv": "BWV 851"
+      },
+      {
+        "id": "56983eba-c55c-347a-830d-af1781f7fe79",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 7 in E-flat major, BWV 852",
+        "bwv": "BWV 852"
+      },
+      {
+        "id": "13329613-6352-3b32-832f-5eae13ebcf52",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 7 in E-flat major, BWV 852: Fugue",
+        "bwv": "BWV 852"
+      },
+      {
+        "id": "a416e698-8d36-46c4-9878-8599fe375ee0",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 7 in E-flat major, BWV 852: Prelude",
+        "bwv": "BWV 852"
+      },
+      {
+        "id": "9d08729b-5fc7-3ca7-bfff-0ca02b3fd23d",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 8 in E-flat minor, BWV 853",
+        "bwv": "BWV 853"
+      },
+      {
+        "id": "b262507f-7168-3596-9b8b-d0d14bdee0aa",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 8 in E-flat minor, BWV 853: Fugue",
+        "bwv": "BWV 853"
+      },
+      {
+        "id": "3f5adcc2-4c3d-3d17-bcc2-f8d0b6af4d05",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 8 in E-flat minor, BWV 853: Prelude",
+        "bwv": "BWV 853"
+      },
+      {
+        "id": "e7ef778d-8afc-4fc0-a3c2-d9e8e65fbfed",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "009a158e-3a81-3805-ad22-c6b2ec046294",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854.2/854",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "17907684-9c50-3ca2-b872-84c4fe5c20e1",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854.2/854: Fugue",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "18b7d303-0c64-387f-9a73-c5c8c33394d5",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854.2/854: Prelude",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "15b176d1-99fd-49f7-be90-a96e5eba1508",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854: Fugue",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "199b4d80-7d3d-4db9-93eb-b6558aa60277",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 9 in E major, BWV 854: Prelude",
+        "bwv": "BWV 854"
+      },
+      {
+        "id": "0040df29-2b88-44ca-9d16-71ddac192fa7",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 1 in C major, BWV 870",
+        "bwv": "BWV 870"
+      },
+      {
+        "id": "a5f8bf52-0d61-4488-a3ef-121adf7f54f8",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 1 in C major, BWV 870: Fugue",
+        "bwv": "BWV 870"
+      },
+      {
+        "id": "e521507a-da3b-45a0-8154-b31ab07a97bc",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 1 in C major, BWV 870: Prelude",
+        "bwv": "BWV 870"
+      },
+      {
+        "id": "4aa12429-12ef-30fa-977f-01128ac77d47",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 10 in E minor, BWV 879",
+        "bwv": "BWV 879"
+      },
+      {
+        "id": "50ac9ddd-e9b5-3004-a907-57b5c813085f",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 10 in E minor, BWV 879: Fugue",
+        "bwv": "BWV 879"
+      },
+      {
+        "id": "16203366-c27b-4345-80fb-2c74fed0e20e",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 10 in E minor, BWV 879: Prelude",
+        "bwv": "BWV 879"
+      },
+      {
+        "id": "4ec573ca-06d0-4b57-839f-8842bce62a9d",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 11 in F major, BWV 880",
+        "bwv": "BWV 880"
+      },
+      {
+        "id": "35e53d10-af65-409e-9d50-f48fdb98ad8e",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 11 in F major, BWV 880: Fugue",
+        "bwv": "BWV 880"
+      },
+      {
+        "id": "112b6674-9cb4-4c2a-80b7-a646040e4769",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 11 in F major, BWV 880: Prelude",
+        "bwv": "BWV 880"
+      },
+      {
+        "id": "2467c978-a4c9-3061-9471-12b506fbca29",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 12 in F minor, BWV 881",
+        "bwv": "BWV 881"
+      },
+      {
+        "id": "77a4880a-020c-3d34-b0e3-cce1f0c765ed",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 12 in F minor, BWV 881: Fugue",
+        "bwv": "BWV 881"
+      },
+      {
+        "id": "48caaab6-abbf-38f0-9936-81e1c5de5aef",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 12 in F minor, BWV 881: Prelude",
+        "bwv": "BWV 881"
+      },
+      {
+        "id": "37077378-ebf2-328c-9c6d-d4e4f1c83696",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 13 in F-sharp major, BWV 882",
+        "bwv": "BWV 882"
+      },
+      {
+        "id": "d4b68e66-e231-3efb-bcff-50e1e35a93f5",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 13 in F-sharp major, BWV 882: Fugue",
+        "bwv": "BWV 882"
+      },
+      {
+        "id": "9efc0f59-671b-31bb-937d-e33535d34bc6",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 13 in F-sharp major, BWV 882: Prelude",
+        "bwv": "BWV 882"
+      },
+      {
+        "id": "06265d52-2920-3317-becf-ce5bb5cfde97",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 14 in F-sharp minor, BWV 883",
+        "bwv": "BWV 883"
+      },
+      {
+        "id": "a405f596-bd41-3cdf-886b-14c89dd580a3",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 14 in F-sharp minor, BWV 883: Fugue",
+        "bwv": "BWV 883"
+      },
+      {
+        "id": "1672a2f5-d94e-3fe4-a2e3-f885a0c2d728",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 14 in F-sharp minor, BWV 883: Prelude",
+        "bwv": "BWV 883"
+      },
+      {
+        "id": "369d59f6-ffb8-4906-a30f-31702109bfa6",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 15 in G major, BWV 884",
+        "bwv": "BWV 884"
+      },
+      {
+        "id": "20af2e5d-4647-4d39-bf2f-a19fca383e03",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 15 in G major, BWV 884: Fugue",
+        "bwv": "BWV 884"
+      },
+      {
+        "id": "24702757-2340-45b2-bd37-468b695fb5d3",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 15 in G major, BWV 884: Prelude",
+        "bwv": "BWV 884"
+      },
+      {
+        "id": "7260e0b3-5171-41fd-8e75-ff9317bb56e3",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 16 in G minor, BWV 885",
+        "bwv": "BWV 885"
+      },
+      {
+        "id": "025276a0-300c-3b61-9ed9-a1fe14efe01c",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 16 in G minor, BWV 885: Fugue",
+        "bwv": "BWV 885"
+      },
+      {
+        "id": "0148609a-d376-39d0-a521-bf8cb9fb65cd",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 16 in G minor, BWV 885: Prelude",
+        "bwv": "BWV 885"
+      },
+      {
+        "id": "d3eee0bd-f761-3505-b975-517c3156e8d0",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 17 in A-flat major, BWV 886",
+        "bwv": "BWV 886"
+      },
+      {
+        "id": "2eb0fd38-77b3-3de3-96d0-46050947f68d",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 17 in A-flat major, BWV 886: Fugue",
+        "bwv": "BWV 886"
+      },
+      {
+        "id": "5b9a2cb2-4b74-395e-a934-66c99762e203",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 17 in A-flat major, BWV 886: Prelude",
+        "bwv": "BWV 886"
+      },
+      {
+        "id": "c9f3e3f1-8e62-3d27-b057-33926aaf1fb6",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 18 in G-sharp minor, BWV 887",
+        "bwv": "BWV 887"
+      },
+      {
+        "id": "ab67156f-56be-3dab-8729-1327a88642ab",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 18 in G-sharp minor, BWV 887: Fugue",
+        "bwv": "BWV 887"
+      },
+      {
+        "id": "07ec5795-6fe9-3952-b2d0-637aa84db65b",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 18 in G-sharp minor, BWV 887: Prelude",
+        "bwv": "BWV 887"
+      },
+      {
+        "id": "d519210a-655b-3fbd-9bce-f82f9f5306da",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 19 in A major, BWV 888",
+        "bwv": "BWV 888"
+      },
+      {
+        "id": "7d5e1f29-1470-3d05-99c9-3135cbaff7fc",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 19 in A major, BWV 888: Fugue",
+        "bwv": "BWV 888"
+      },
+      {
+        "id": "66fb28c7-56dc-31ad-b573-950f2fe1a326",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 19 in A major, BWV 888: Prelude",
+        "bwv": "BWV 888"
+      },
+      {
+        "id": "72e4df74-a817-3b4e-8f62-3a2a93585917",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 2 in C minor, BWV 871",
+        "bwv": "BWV 871"
+      },
+      {
+        "id": "e5d93400-0021-3788-9d6e-20a1c89be626",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 2 in C minor, BWV 871: Fugue",
+        "bwv": "BWV 871"
+      },
+      {
+        "id": "423bd31e-800c-40f1-969c-44440ed4a1af",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 2 in C minor, BWV 871: Prelude",
+        "bwv": "BWV 871"
+      },
+      {
+        "id": "13f19085-4b1b-4d20-9f06-b902035430e2",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 20 in A minor, BWV 889",
+        "bwv": "BWV 889"
+      },
+      {
+        "id": "49215487-7684-3f13-9599-63b1cffcd89d",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 20 in A minor, BWV 889: Fugue",
+        "bwv": "BWV 889"
+      },
+      {
+        "id": "56f4447f-f97f-4852-b1fc-ba303f89ca9b",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 20 in A minor, BWV 889: Prelude",
+        "bwv": "BWV 889"
+      },
+      {
+        "id": "5b056811-0c81-399e-85d6-1e50e5d3107a",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 21 in B-flat major, BWV 890",
+        "bwv": "BWV 890"
+      },
+      {
+        "id": "2f509323-e4e2-4b73-bda1-546eb2cbb116",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 21 in B-flat major, BWV 890: Fugue",
+        "bwv": "BWV 890"
+      },
+      {
+        "id": "177b2123-f443-3dcf-a742-0550bf221ea2",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 21 in B-flat major, BWV 890: Prelude",
+        "bwv": "BWV 890"
+      },
+      {
+        "id": "66954334-bfd3-4118-b5d8-0bbb44687780",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 22 in B-flat minor, BWV 891",
+        "bwv": "BWV 891"
+      },
+      {
+        "id": "952a97de-7654-4631-b471-afd3041b0882",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 22 in B-flat minor, BWV 891: Fugue",
+        "bwv": "BWV 891"
+      },
+      {
+        "id": "a9396899-3dde-34d0-ad48-80d3a7d384a1",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 22 in B-flat minor, BWV 891: Prelude",
+        "bwv": "BWV 891"
+      },
+      {
+        "id": "2526a115-f2a1-4ef4-bd98-4d7eb24b6ec7",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 23 in B major, BWV 892",
+        "bwv": "BWV 892"
+      },
+      {
+        "id": "3f0d9c2b-9f19-45d8-ab89-437f1ed9b2c4",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 23 in B major, BWV 892: Fugue",
+        "bwv": "BWV 892"
+      },
+      {
+        "id": "011b0637-e14e-3a78-9400-bdd7374ddafa",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 23 in B major, BWV 892: Prelude",
+        "bwv": "BWV 892"
+      },
+      {
+        "id": "b315694e-302f-45db-8b9c-02b6edf38121",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 24 in B minor, BWV 893",
+        "bwv": "BWV 893"
+      },
+      {
+        "id": "2c5d2917-f354-3c7c-9fdd-73a110cacc53",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 24 in B minor, BWV 893: Fugue",
+        "bwv": "BWV 893"
+      },
+      {
+        "id": "9530198d-6fac-3f74-8b1a-ad75a04584ff",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 24 in B minor, BWV 893: Prelude",
+        "bwv": "BWV 893"
+      },
+      {
+        "id": "28a3d4ab-cc31-3cc9-a036-4817a3e8496c",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 3 in C-sharp major, BWV 872",
+        "bwv": "BWV 872"
+      },
+      {
+        "id": "d35ee4d6-4c3f-4644-8d8a-482382ecde51",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 3 in C-sharp major, BWV 872: Fugue",
+        "bwv": "BWV 872"
+      },
+      {
+        "id": "6d0c5642-d975-4212-b04f-74d3eb47bf0d",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 3 in C-sharp major, BWV 872: Prelude",
+        "bwv": "BWV 872"
+      },
+      {
+        "id": "3498f267-440f-3e68-93a0-b4f7465547b5",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 4 in C-sharp minor, BWV 873",
+        "bwv": "BWV 873"
+      },
+      {
+        "id": "5e7c3e21-056b-3d32-b0c2-efa03ba4e099",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 4 in C-sharp minor, BWV 873: Fugue",
+        "bwv": "BWV 873"
+      },
+      {
+        "id": "6994ea21-7226-4a8c-85c6-fa946734f65f",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 4 in C-sharp minor, BWV 873: Prelude",
+        "bwv": "BWV 873"
+      },
+      {
+        "id": "4af192b9-b98e-3d2f-9c09-42f93389cd9e",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 5 in D major, BWV 874",
+        "bwv": "BWV 874"
+      },
+      {
+        "id": "22a010dd-2afd-46a6-b6f1-5deb622f8cfb",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 5 in D major, BWV 874: Fugue",
+        "bwv": "BWV 874"
+      },
+      {
+        "id": "cc7e6a6d-871b-4c2a-a486-c3fd999e3442",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 5 in D major, BWV 874: Prelude",
+        "bwv": "BWV 874"
+      },
+      {
+        "id": "46959969-790d-49e3-9127-b3e6b38cc87b",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 6 in D minor, BWV 875",
+        "bwv": "BWV 875"
+      },
+      {
+        "id": "e1fdaaad-8103-3969-bf8c-a22173a7c6c5",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 6 in D minor, BWV 875: Fugue",
+        "bwv": "BWV 875"
+      },
+      {
+        "id": "64c4e260-ac82-4c3e-8687-66d7b57554df",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 6 in D minor, BWV 875: Prelude",
+        "bwv": "BWV 875"
+      },
+      {
+        "id": "7a2c0cc1-e366-4001-a269-40f9491f57bd",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 7 in E-flat major, BWV 876",
+        "bwv": "BWV 876"
+      },
+      {
+        "id": "aed885e3-4667-3d12-b92f-e5a4d4b16dde",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 7 in E-flat major, BWV 876: Fugue",
+        "bwv": "BWV 876"
+      },
+      {
+        "id": "b08d0828-1572-4399-bc8f-689bcf15606d",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 7 in E-flat major, BWV 876: Prelude",
+        "bwv": "BWV 876"
+      },
+      {
+        "id": "3ba7c2ba-3cde-355d-a23e-85b3363444fe",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 8 in D-sharp minor, BWV 877",
+        "bwv": "BWV 877"
+      },
+      {
+        "id": "e62494af-6289-3642-9d5c-f9855190c5ee",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 8 in D-sharp minor, BWV 877: Fugue",
+        "bwv": "BWV 877"
+      },
+      {
+        "id": "9fd95238-4c28-3fca-9ad1-6682ecf07546",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 8 in D-sharp minor, BWV 877: Prelude",
+        "bwv": "BWV 877"
+      },
+      {
+        "id": "705056f6-c8b1-3b22-966b-4a7d09208c98",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 9 in E major, BWV 878",
+        "bwv": "BWV 878"
+      },
+      {
+        "id": "a783e5cf-8048-3abc-869d-6aada3f78e7e",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 9 in E major, BWV 878: Fugue",
+        "bwv": "BWV 878"
+      },
+      {
+        "id": "bb5e9a04-9990-3e02-98e6-f2083136f5a1",
+        "title": "The Well-Tempered Clavier, Book II: Prelude and Fugue no. 9 in E major, BWV 878: Prelude",
+        "bwv": "BWV 878"
+      },
+      {
+        "id": "3e14c8a3-287a-39b5-87c6-f3177444d366",
+        "title": "Toccata G-Dur, BWV 916",
+        "bwv": "BWV 916"
+      },
+      {
+        "id": "8fc0b796-5afe-3659-a694-93e5792a4910",
+        "title": "Toccata G-Dur, BWV 916: I. Presto",
+        "bwv": "BWV 916"
+      },
+      {
+        "id": "93e0fe1e-c5c6-3a94-8259-cf695f717a87",
+        "title": "Toccata G-Dur, BWV 916: II. Adagio",
+        "bwv": "BWV 916"
+      },
+      {
+        "id": "4e75d4a5-927c-3d1c-96ce-f8568a13223c",
+        "title": "Toccata G-Dur, BWV 916: III. Allegro",
+        "bwv": "BWV 916"
+      },
+      {
+        "id": "8ffef4a4-a695-452b-a668-f05c7d954b99",
+        "title": "Toccata and Fugue in F-sharp major, BWV 910",
+        "bwv": "BWV 910"
+      },
+      {
+        "id": "3cc8b19b-ece8-4ca7-873e-9a39c66ef36c",
+        "title": "Toccata in C minor, BWV 911",
+        "bwv": "BWV 911"
+      },
+      {
+        "id": "00d4276d-a706-309d-a624-4ba1a85d447c",
+        "title": "Toccata in D major, BWV 912",
+        "bwv": "BWV 912"
+      },
+      {
+        "id": "042fa4a6-bade-4ad1-97db-7c27d66231ff",
+        "title": "Toccata in D minor, BWV 913",
+        "bwv": "BWV 913"
+      },
+      {
+        "id": "2971256d-a198-4095-bd4b-146a0a4bdfe6",
+        "title": "Toccata in D-dur, BWV 912: I. Presto - Allegro",
+        "bwv": "BWV 912"
+      },
+      {
+        "id": "5c90a3ea-b015-48c3-aa82-d010032c592b",
+        "title": "Toccata in D-dur, BWV 912: II. Adagio - Fuga",
+        "bwv": "BWV 912"
+      },
+      {
+        "id": "d845042e-11a0-4caa-8a60-3c6d90a83f11",
+        "title": "Toccata in D-dur, BWV 912: III. Con discrezione - Fuga",
+        "bwv": "BWV 912"
+      },
+      {
+        "id": "a86749bc-d939-3a92-98c7-b561901ad48f",
+        "title": "Toccata in E minor, BWV 914",
+        "bwv": "BWV 914"
+      },
+      {
+        "id": "dba02b5b-1b2e-30c7-a741-3885ccd0e49b",
+        "title": "Toccata in F-sharp minor, BWV 910",
+        "bwv": "BWV 910"
+      },
+      {
+        "id": "7404cd22-591c-3790-baa8-a0d16567b3ae",
+        "title": "Toccata in G minor, BWV 915",
+        "bwv": "BWV 915"
+      },
+      {
+        "id": "92be70c6-a985-4c7d-b8f5-dc052a78975a",
+        "title": "Toccata in G minor, BWV 915: I. Toccata",
+        "bwv": "BWV 915"
+      },
+      {
+        "id": "3d220d04-3c3b-4c2c-af97-e1a1ac36eb8b",
+        "title": "Toccata in G minor, BWV 915: II. Fugue",
+        "bwv": "BWV 915"
+      },
+      {
+        "id": "e6d0c23f-dd7e-4742-bb43-e48caac5e52b",
+        "title": "Toccata in e-moll, BWV 914: I.",
+        "bwv": "BWV 914"
+      },
+      {
+        "id": "74cbf2ee-5e6a-4f05-9557-42e558c2c302",
+        "title": "Toccata in e-moll, BWV 914: II. Un poco allegro",
+        "bwv": "BWV 914"
+      },
+      {
+        "id": "592ccf06-07e4-4d97-bf0a-c35795cdf158",
+        "title": "Toccata in e-moll, BWV 914: III. Adagio",
+        "bwv": "BWV 914"
+      },
+      {
+        "id": "32aefcbc-c101-45d2-9ba3-22ee33a52a68",
+        "title": "Toccata in e-moll, BWV 914: IV. Fuga a 3. Allegro",
+        "bwv": "BWV 914"
+      }
+    ]
+  },
+  "protected": {
+    "artwork": [
+      {
+        "id": "3c1d42c1-0cdc-402e-8a0b-771b79c60742",
+        "title": "6 Partitas, BWV 825-830",
+        "bwv": "BWV 825",
+        "reason": "bundled composition artwork"
+      },
+      {
+        "id": "dc1b8a78-7287-44e2-a673-1ff60884e902",
+        "title": "English Suites, BWV 806-811",
+        "bwv": "BWV 806",
+        "reason": "bundled composition artwork"
+      },
+      {
+        "id": "1d51e560-2a59-4e97-8943-13052b6adc03",
+        "title": "Goldberg-Variationen, BWV 988",
+        "bwv": "BWV 988",
+        "reason": "bundled composition artwork"
+      },
+      {
+        "id": "10b0f6d8-acc5-46c8-8a5a-96077b790e77",
+        "title": "Partita no. 5 in G major, BWV 829",
+        "bwv": "BWV 829",
+        "reason": "bundled composition artwork"
+      },
+      {
+        "id": "44933da0-ec90-3545-9b1b-7cb7812889bf",
+        "title": "The Well-Tempered Clavier, Book I: Prelude and Fugue no. 1 in C major, BWV 846",
+        "bwv": "BWV 846",
+        "reason": "bundled composition artwork"
+      }
+    ],
+    "notebook": []
+  },
+  "retained": {
+    "outsideCanonicalScope": 5419,
+    "notebookWorks": 49,
+    "note": "Bach works outside the curated BWV catalogue (cantatas, organ, vocal, appendix works) stay in the general MusicBrainz catalogue."
+  },
+  "remainingAfterPurge": 5424
+}

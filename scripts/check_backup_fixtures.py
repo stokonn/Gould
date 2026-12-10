@@ -41,8 +41,8 @@ for path in sorted((root / 'app/src/androidTest/assets/backups').glob('*.json'))
     studio_source=(root/'app/src/main/java/com/opus/piano/data/StudioData.kt').read_text()
     for sql in re.findall(r'db\.execSQL\("([^"\n]+)"\)', studio_source):
         db.execute(sql)
-    # 11 -> 12 Activity, 12 -> 13 tour, and 13 -> 14 session-title migrations
-    for old in (11, 12, 13):
+    # 11 -> 12 Activity, 12 -> 13 tour, 13 -> 14 session title, 14 -> 15 movement tables
+    for old in (11, 12, 13, 14):
         migration = source.split(f"val MIGRATION_{old}_{old+1} =", 1)[1].split("\n        }", 1)[0]
         for sql in re.findall(r'db\.execSQL\("([^"]+)"\)', migration):
             db.execute(sql)

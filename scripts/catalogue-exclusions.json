@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "purpose": "High-confidence records removed from the shipped catalogue by scripts/build_curated_bundle.py. Every entry is an audit finding from docs/planning/gould-0.18/catalogue-quality-audit.json: only confidence 'high' records that name no identifiable composition (MusicBrainz '[unknown work by X]' placeholder entities) may appear here. Medium- and low-confidence candidates are retained in the catalogue and listed in the audit report for review; they must never be added to this file without new evidence.",
+  "audit": "docs/planning/gould-0.18/catalogue-quality-audit.json",
+  "excluded": [
+    {
+      "id": "a086a8ee-0d20-4db2-a501-b5ed9847f708",
+      "kind": "work",
+      "title": "[unknown work by Bach]",
+      "disambiguation": "catch-all for unknown works and arrangements",
+      "composers": ["Johann Sebastian Bach"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by Bach]' is MusicBrainz's placeholder entity for unidentified works; disambiguation 'catch-all for unknown works and arrangements'",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    },
+    {
+      "id": "9855f58b-aedf-4a05-91d8-3bce40643494",
+      "kind": "work",
+      "title": "[unknown work by Beethoven]",
+      "disambiguation": "catch‐all for unknown works by Ludwig van Beethoven",
+      "composers": ["Ludwig van Beethoven"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by Beethoven]' is MusicBrainz's placeholder entity for unidentified works; disambiguation 'catch‐all for unknown works by Ludwig van Beethoven'",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    },
+    {
+      "id": "eec4cb92-372d-4627-8e3d-7a401f420194",
+      "kind": "work",
+      "title": "[unknown work by Chopin]",
+      "disambiguation": null,
+      "composers": ["Frédéric Chopin"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by Chopin]' is MusicBrainz's placeholder entity for unidentified works",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    },
+    {
+      "id": "23253c89-885f-4fcf-b547-f03f57fcf6fa",
+      "kind": "work",
+      "title": "[unknown work by Franz Schubert]",
+      "disambiguation": "catch-all for unknown works",
+      "composers": ["Franz Schubert"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by Franz Schubert]' is MusicBrainz's placeholder entity for unidentified works; disambiguation 'catch-all for unknown works'",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    },
+    {
+      "id": "f05e3271-d568-43e3-9425-160bbef3b48b",
+      "kind": "work",
+      "title": "[unknown work by George Fredric Handel]",
+      "disambiguation": null,
+      "composers": ["George Frideric Handel"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by George Fredric Handel]' is MusicBrainz's placeholder entity for unidentified works",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    },
+    {
+      "id": "9371034a-9490-4d29-b7d2-07a32d37e12d",
+      "kind": "work",
+      "title": "[unknown work by Mozart]",
+      "disambiguation": "catch-all for unknown works and arrangements",
+      "composers": ["Wolfgang Amadeus Mozart"],
+      "action": "EXCLUDE",
+      "confidence": "high",
+      "evidence": "title '[unknown work by Mozart]' is MusicBrainz's placeholder entity for unidentified works; disambiguation 'catch-all for unknown works and arrangements'",
+      "reason": "non-composition technical placeholder: the record names no identifiable composition, so it must not be listed as a work",
+      "artworkImpact": "none"
+    }
+  ]
+}

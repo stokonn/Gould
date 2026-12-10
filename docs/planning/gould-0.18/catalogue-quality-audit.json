@@ -1,0 +1,1712 @@
+{
+  "formatVersion": 1,
+  "bundle": "app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz",
+  "totals": {
+    "entities": 82096,
+    "works": 81996,
+    "artists": 100,
+    "composerCredits": 82049,
+    "aliases": 110204,
+    "externalIdentities": 82096
+  },
+  "integrity": {
+    "problems": [],
+    "ok": true
+  },
+  "duplicates": {
+    "groups": 9,
+    "records": 18
+  },
+  "catalogueNumberDuplicates": {
+    "groups": 1176,
+    "records": 12048,
+    "examples": [
+      {
+        "composers": [
+          "Alexander Glazunov"
+        ],
+        "catalogueNumber": "op.109",
+        "records": [
+          {
+            "catalogueId": "2671a464-58fe-4247-97f9-5d77f106d88d",
+            "title": "Saxophone Quartet in B-flat major, op. 109: III. Finale"
+          },
+          {
+            "catalogueId": "50fdbc5d-d5c6-43b1-a01f-d33fb885876a",
+            "title": "Saxophone Concerto in E-flat major, op. 109"
+          },
+          {
+            "catalogueId": "9eca33fc-81a3-4515-9371-556eb50bd469",
+            "title": "Saxophone Quartet in B-flat major, op. 109: II. Canzone variée"
+          },
+          {
+            "catalogueId": "9ef7b92f-f2be-4f40-9226-ca58195abca3",
+            "title": "Saxophone Quartet in B-flat major, op. 109"
+          },
+          {
+            "catalogueId": "e4e5ecfa-9e03-4dbe-854e-94e247762cda",
+            "title": "Saxophone Quartet in B-flat major, op. 109: I. Première partie"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Alexander Glazunov"
+        ],
+        "catalogueNumber": "op.82",
+        "records": [
+          {
+            "catalogueId": "067fd7d8-49f4-47a7-adbc-69f40e0179d6",
+            "title": "Violin Concerto in A minor, op. 82"
+          },
+          {
+            "catalogueId": "d580204a-c3b2-4656-8232-0424a6e56d84",
+            "title": "Violin concerto in A minor, op. 82: 1. Moderato - Andante"
+          },
+          {
+            "catalogueId": "ec925217-59fa-4131-a110-3047de9642f6",
+            "title": "Violin concerto in A minor, op. 82: 2. Allegro"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Alexander Scriabin"
+        ],
+        "catalogueNumber": "op.16",
+        "records": [
+          {
+            "catalogueId": "071c2cfd-833a-4257-a272-dd64d83312cc",
+            "title": "5 Preludes, op. 16: No. 1 in B major"
+          },
+          {
+            "catalogueId": "1209a391-4061-3e21-b10c-ef5c75c9547a",
+            "title": "5 Preludes, op. 16: No. 3 in G‐flat major. Andante cantabile"
+          },
+          {
+            "catalogueId": "1748b36d-189f-3148-a824-b32df7852e13",
+            "title": "5 Preludes, op. 16: No. 1 in B major. Andante"
+          },
+          {
+            "catalogueId": "394db329-e987-3f5f-a5a1-81e812558e8d",
+            "title": "5 Preludes, op. 16: No. 2 in G‐sharp minor. Allegro"
+          },
+          {
+            "catalogueId": "4b229715-02c7-444c-a8b3-dede58172edb",
+            "title": "5 Preludes, op. 16"
+          },
+          {
+            "catalogueId": "772ccfce-8fa2-4cd6-92fd-93084290844f",
+            "title": "Prelude No.4, Op.16"
+          },
+          {
+            "catalogueId": "b3fa31c2-836c-3302-a4b7-36151c7b3f88",
+            "title": "5 Preludes, op. 16: No. 5 in F‐sharp major. Allegretto"
+          },
+          {
+            "catalogueId": "e4d0a825-6e66-3626-8af4-2f1f286c0e7f",
+            "title": "5 Preludes, op. 16: No. 4 in E‐flat minor. Lento"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Alexander Scriabin"
+        ],
+        "catalogueNumber": "op.54",
+        "records": [
+          {
+            "catalogueId": "81d8acb1-278b-47ca-a0d8-9e1ecf56a88a",
+            "title": "Le Poème de l'extase, op. 54"
+          },
+          {
+            "catalogueId": "bc2d0194-97b0-3c0c-aacf-8679c71130a7",
+            "title": "Le Poème de l'extase, op. 54 \"Symphony no. 4\""
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Alfred Schnittke"
+        ],
+        "catalogueNumber": "k.39",
+        "records": [
+          {
+            "catalogueId": "709429e5-ec0b-46e2-8188-567bc9c1934d",
+            "title": "Two cadenzas to Mozart’s Piano Concerto no. 2 in B-flat major, K. 39"
+          },
+          {
+            "catalogueId": "86fee279-58f4-4e7f-a6ef-677ff3c28e8f",
+            "title": "Cadenza to Mozart’s Piano Concerto no. 2, K. 39: Third movement"
+          },
+          {
+            "catalogueId": "af0d1be4-41da-49e5-a78f-acecf7402c0f",
+            "title": "Cadenza to Mozart’s Piano Concerto no. 2, K. 39: First movement"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Alfred Schnittke"
+        ],
+        "catalogueNumber": "k.467",
+        "records": [
+          {
+            "catalogueId": "2d7eba8f-2100-4702-900b-009734915695",
+            "title": "Cadenza to Mozart’s Piano Concerto no. 21, K. 467: First movement"
+          },
+          {
+            "catalogueId": "c772bbf8-38eb-4a87-91d7-98fa200b0d07",
+            "title": "Cadenza to Mozart’s Piano Concerto no. 21, K. 467: Third movement"
+          },
+          {
+            "catalogueId": "daaca025-5fa8-4caa-b0f2-4fa7833332e9",
+            "title": "Two cadenzas to Mozart’s Piano Concerto no. 21 in C major, K. 467"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Amy Beach"
+        ],
+        "catalogueNumber": "op.75",
+        "records": [
+          {
+            "catalogueId": "06f1fd2f-dbae-40ce-9018-e37985e6c90d",
+            "title": "4 Songs, op. 75"
+          },
+          {
+            "catalogueId": "3b44ab10-f0a7-477a-b5e4-aa4d644e8207",
+            "title": "Prayer of a Tired Child, op. 75, no. 4"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.1",
+        "records": [
+          {
+            "catalogueId": "10306121-58cd-452d-907c-b0adde353a10",
+            "title": "Smyčcový kvintet č. 1 a moll, op. 1, B7: III. Finale. Allegro con brio"
+          },
+          {
+            "catalogueId": "7ea2bc7a-a74d-4273-afc6-641c8c2b385e",
+            "title": "Smyčcový kvintet č. 1 a moll, op. 1, B. 7"
+          },
+          {
+            "catalogueId": "bfb66763-4425-4e16-bb98-17a5807f8511",
+            "title": "Smyčcový kvintet č. 1 a moll, op. 1, B7: II. Lento"
+          },
+          {
+            "catalogueId": "dcb69b3e-dda6-4692-8248-2e1abd3a1802",
+            "title": "Smyčcový kvintet č. 1 a moll, op. 1, B7: I. Adagio. Allegro ma non troppo"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.101no.7",
+        "records": [
+          {
+            "catalogueId": "095e027e-192e-4954-80b3-4a3979d9b45e",
+            "title": "Humoresque in G-flat major, op. 101 no. 7"
+          },
+          {
+            "catalogueId": "134f4e53-e0d5-3ec7-aa86-5d3456379c4b",
+            "title": "Humoresque no. 7 for Piano in G-flat major, B. 187/7, op. 101 no. 7: Poco lento e grazioso"
+          },
+          {
+            "catalogueId": "18e52c65-8a71-480b-a448-bab45c1bb0d0",
+            "title": "Humoresque, op. 101 no. 7"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.103",
+        "records": [
+          {
+            "catalogueId": "6b78c950-4a86-3e93-95dd-0147e34105ec",
+            "title": "Te Deum, op. 103: II. Lento maestoso -"
+          },
+          {
+            "catalogueId": "6bde2885-2995-3aef-9714-ddb289b748ec",
+            "title": "Te Deum, op. 103: III. Vivace -"
+          },
+          {
+            "catalogueId": "a555e2a0-16ce-4429-9db0-9e8473b805d2",
+            "title": "Te Deum, op. 103, B. 176"
+          },
+          {
+            "catalogueId": "d827267f-8a1b-3aaa-b04c-ea3c3ac09d3d",
+            "title": "Te Deum, op. 103: IV. Lento"
+          },
+          {
+            "catalogueId": "f6d91671-5a6a-328b-aca0-e6adfd13fb1f",
+            "title": "Te Deum, op. 103: I. Allegro moderato, maestoso -"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.11",
+        "records": [
+          {
+            "catalogueId": "43a9857b-42d5-4e8c-ab8a-afd606bec83e",
+            "title": "Romance in F minor, op. 11, B. 38"
+          },
+          {
+            "catalogueId": "54b5e409-6521-311d-a28c-7bb764e4aa4e",
+            "title": "Romance in F minor, op. 11, B. 39"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.112",
+        "records": [
+          {
+            "catalogueId": "26eb1160-1b38-4bf0-808c-f512c5ea36ee",
+            "title": "Čert a Káča, op. 112, B. 201: 2. jednání"
+          },
+          {
+            "catalogueId": "51a07fc5-cab1-4c69-b354-8cebabc88608",
+            "title": "Čert a Káča, op. 112: Předehra, B. 201a"
+          },
+          {
+            "catalogueId": "b3e8a828-f950-445f-9959-45d82f3a13e6",
+            "title": "Čert a Káča, op. 112, B. 201: 3. jednání"
+          },
+          {
+            "catalogueId": "c1a0f14a-c59e-4748-a71b-7783403a39eb",
+            "title": "Čert a Káča, op. 112, B. 201"
+          },
+          {
+            "catalogueId": "ceac9234-7220-4ffc-9bb4-541c42aa05f2",
+            "title": "Čert a Káča, op. 112, B. 201: 1. jednání"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.114",
+        "records": [
+          {
+            "catalogueId": "0615bc80-693b-4d14-aa32-9ff8c2eacc64",
+            "title": "Rusalka, op. 114, B. 203: 1. jednání"
+          },
+          {
+            "catalogueId": "07b2663f-0836-4654-9254-583158d05c36",
+            "title": "Rusalka, op. 114, B. 203"
+          },
+          {
+            "catalogueId": "1e57f529-7c47-3a6d-ba7e-4b6902de4df9",
+            "title": "Rusalka, op. 114, B. 203: 2. jednání: Polonaise"
+          },
+          {
+            "catalogueId": "4d2af768-40fc-42f4-8ad1-8dc8edaf55aa",
+            "title": "Rusalka, op. 114: Song to the Moon"
+          },
+          {
+            "catalogueId": "8f1cd345-9fe1-4c94-94a0-e78ec5562fcf",
+            "title": "Rusalka, op. 114: Overture, B. 203a"
+          },
+          {
+            "catalogueId": "b5358e0b-a617-4874-abbe-5d897424e472",
+            "title": "Rusalka, op. 114, B. 203: 1. jednání. “Měsíčku na nebi hlubokém” (Rusalka)"
+          },
+          {
+            "catalogueId": "db126c03-e8ef-443e-99b9-a8abdb52dfa6",
+            "title": "Rusalka, op. 114, B. 203: 2. jednání"
+          },
+          {
+            "catalogueId": "fab9c20a-9537-41c7-8d0a-0d18c68bf1a8",
+            "title": "Rusalka, op. 114, B. 203: 3. jednání"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.115",
+        "records": [
+          {
+            "catalogueId": "05ef59ea-7df9-497a-846e-e6bd27bd829e",
+            "title": "Armida, op. 115, B. 206: 1. Jednání"
+          },
+          {
+            "catalogueId": "7cde9b7d-be42-484d-82f4-be0b668cd9d6",
+            "title": "Armida, op. 115: Overture, B. 206a"
+          },
+          {
+            "catalogueId": "811b14fd-cc94-4433-8c74-1c522f7f5e3d",
+            "title": "Armida, op. 115, B. 206"
+          },
+          {
+            "catalogueId": "9e8c7d44-9c57-4fe3-9ae4-10dc154e8080",
+            "title": "Armida, op. 115, B. 206: 4. Jednání"
+          },
+          {
+            "catalogueId": "c454b713-b6a2-4a66-ab59-fa87ef77b122",
+            "title": "Armida, op. 115, B. 206: 3. Jednání"
+          },
+          {
+            "catalogueId": "db5bfad0-5694-4ba4-9b7b-068909ac5d91",
+            "title": "Armida, op. 115, B. 206: 2. Jednání"
+          },
+          {
+            "catalogueId": "de174490-ae1d-47b5-a7ba-18d16c514b46",
+            "title": "Armida, op. 115, B. 206: 1. Jednání: \"Za štíhlou Gazelou\""
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.12",
+        "records": [
+          {
+            "catalogueId": "0fc39c3b-4fdb-3be5-a762-a56abaefe723",
+            "title": "Dumka und Furiant, op. 12, B. 136/137"
+          },
+          {
+            "catalogueId": "55d599f6-c719-3a39-86a7-5263f65e793a",
+            "title": "String Quartet no. 6 in A minor, op. 12, B. 40: III. Poco adagio"
+          },
+          {
+            "catalogueId": "7e1de001-1fa9-3a32-8ff7-ef542bc8b3de",
+            "title": "String Quartet no. 6 in A minor, op. 12, B. 40: IV. Finale: Allegro molto"
+          },
+          {
+            "catalogueId": "8ee16a29-5291-3c03-9816-9f00685204b0",
+            "title": "String Quartet no. 6 in A minor, op. 12, B. 40: I. Allegro ma non troppo"
+          },
+          {
+            "catalogueId": "a0be4bd3-f018-4357-bbac-d8c9fc8b9168",
+            "title": "Furiant in G minor, op. 12/2, B. 137"
+          },
+          {
+            "catalogueId": "a7fcd097-a757-44ff-9624-722ce31fa20a",
+            "title": "Dumka in C minor, op. 12/1, B. 136"
+          },
+          {
+            "catalogueId": "a9235f7c-9a2c-322b-ab8d-03239a9771e5",
+            "title": "String Quartet no. 6 in A minor, op. 12, B. 40: II. Poco allegro"
+          },
+          {
+            "catalogueId": "bc887ac4-7cab-49ca-8435-989ea6e92529",
+            "title": "String Quartet no. 6 in A minor, op. 12"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.14",
+        "records": [
+          {
+            "catalogueId": "25e3208e-be5d-48fa-8b7c-a32e3bcadb04",
+            "title": "Král a uhlíř, op. 14, B. 42"
+          },
+          {
+            "catalogueId": "3cdb8c5e-843d-42ec-b0ff-f7a5c90bfc9c",
+            "title": "Král a uhlíř, op. 14, B. 151: Předehra"
+          },
+          {
+            "catalogueId": "53c0c71a-1964-4a85-8245-b2939246dd85",
+            "title": "Král a uhlíř, op. 14, B. 151: 2. jednání"
+          },
+          {
+            "catalogueId": "577ff31d-adb5-47b2-a93d-271b31eca191",
+            "title": "Král a uhlíř, op. 14, B. 151: 3. jednání"
+          },
+          {
+            "catalogueId": "6a45d8ba-0662-4ca9-b8d8-d473c574441c",
+            "title": "Symphonic Poem (Rhapsody) in A minor, op. 14, B. 44"
+          },
+          {
+            "catalogueId": "d9010422-cda4-4e55-a12a-987e2b50b06f",
+            "title": "Král a uhlíř, op. 14, B. 151"
+          },
+          {
+            "catalogueId": "ee9df50d-eee5-4a49-aed2-93f798a4ff3f",
+            "title": "Král a uhlíř, op. 14, B. 151: 1. jednání"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.22",
+        "records": [
+          {
+            "catalogueId": "2fff788d-a789-3771-9ee9-5b84b24d4172",
+            "title": "Serenade for Strings in E major, op. 22, B. 52: I. Moderato"
+          },
+          {
+            "catalogueId": "653c55ef-bfef-3908-a962-b23b6e0cb89b",
+            "title": "Serenade for Strings in E major, op. 22, B. 52: V. Finale. Allegro vivace"
+          },
+          {
+            "catalogueId": "7e8c486b-1127-3c09-af68-2db30dbacc08",
+            "title": "Serenade for Strings in E major, op. 22, B. 52: IV. Larghetto"
+          },
+          {
+            "catalogueId": "9d5dc9a2-633a-3b03-ad47-5bef2ebfa561",
+            "title": "Smyčcová serenáda E dur, op. 22, B. 52"
+          },
+          {
+            "catalogueId": "d539063c-6cb4-4240-a8a8-93bd2424261d",
+            "title": "Smyčcová serenáda E dur, op. 22, B. 504"
+          },
+          {
+            "catalogueId": "dcceef17-1dd6-3b66-8207-719e734b666a",
+            "title": "Serenade for Strings in E major, op. 22, B. 52: II. Tempo di valse"
+          },
+          {
+            "catalogueId": "df43ae54-07fd-3058-b259-e541de0ae244",
+            "title": "Serenade for Strings in E major, op. 22, B. 52: III. Scherzo. Vivace"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.29",
+        "records": [
+          {
+            "catalogueId": "2e87525a-02cf-44a4-9114-95bcfdbfbe39",
+            "title": "Čtyři sbory pro smíšené hlasy, op. 29: I. Misto klekání"
+          },
+          {
+            "catalogueId": "385d7218-8184-49ec-8965-fbd4650b2741",
+            "title": "Čtyři sbory pro smíšené hlasy, op. 29: II. Ukolébavka"
+          },
+          {
+            "catalogueId": "59323216-9a57-4ce3-b0a0-0eeb683b135e",
+            "title": "Čtyři sbory pro smíšené hlasy, op. 29, B. 59"
+          },
+          {
+            "catalogueId": "6da279ce-ecaf-4b68-b81f-a6062a9fe7f4",
+            "title": "Mahrische Duette, op. 29 Nr. 1: Ich schwimm' dir davon"
+          },
+          {
+            "catalogueId": "8badaa5e-1808-4107-af68-e4ec631b4641",
+            "title": "Čtyři sbory pro smíšené hlasy, op. 29: IV. Opuštěný"
+          },
+          {
+            "catalogueId": "a4979768-8708-40d6-9f22-85b3b6129adc",
+            "title": "Mährische Duette, op. 29 Nr. 3: Wenn die Sense"
+          },
+          {
+            "catalogueId": "abe14cd6-a499-40d7-85e0-adfc2d9f8183",
+            "title": "Čtyři sbory pro smíšené hlasy, op. 29: III. Nepovím"
+          },
+          {
+            "catalogueId": "b3ed4804-7402-4b26-8ea1-f4fdf7244fdc",
+            "title": "Mährische Duette, op. 29 Nr. 2: Fliege, Vöglein"
+          },
+          {
+            "catalogueId": "baedec6d-f7d2-4f84-9d4d-3675978985ea",
+            "title": "Mährische Duette, op. 29 Nr. 4: Freundlich lass uns scheiden"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.3",
+        "records": [
+          {
+            "catalogueId": "117245b3-f431-423d-8687-0c80a356aa60",
+            "title": "Večerní písně, op. 3, B. 61: 1. Ty hvězdičky tam na nebi"
+          },
+          {
+            "catalogueId": "440946aa-73dc-48cf-aca6-f8ccb691633e",
+            "title": "Večerní písně, op. 3, B. 61: 3. Já jsem ten rytíř z pohádky"
+          },
+          {
+            "catalogueId": "bbd0d8f7-52d6-4cea-ab72-5dbf4d2fab51",
+            "title": "Večerní písně, op. 3, B. 61: 2. Mně zdálo se, žes umřela"
+          },
+          {
+            "catalogueId": "f2422353-7621-43dd-adaf-e7edceac66a4",
+            "title": "Večerní písně, op. 3, B. 61: 4. Když bůh byl nejvíc rozkochán"
+          },
+          {
+            "catalogueId": "f7b5b74e-903e-41ce-9184-1576578b1451",
+            "title": "Večerní písně, op. 3"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.31",
+        "records": [
+          {
+            "catalogueId": "0e734012-e113-4285-8a68-464f7c299804",
+            "title": "Večerní písně, op. 31, B. 61: 10. Vy všichni, kdo jste stísněni"
+          },
+          {
+            "catalogueId": "558e6816-17c9-4ec8-86fb-05423a13b1f6",
+            "title": "Večerní písně, op. 31, B. 61: 8. Vy malí, drobní ptáčkové"
+          },
+          {
+            "catalogueId": "9858a427-2bfb-4f0e-b7ad-727ae32df701",
+            "title": "Večerní písně, op. 31"
+          },
+          {
+            "catalogueId": "e443c008-2a17-4b5f-9112-dd812973abeb",
+            "title": "Večerní písně, op. 31, B. 61: 9. Jsem jako lípa košatá"
+          },
+          {
+            "catalogueId": "ecdbf987-63af-44ce-b07e-7e96d9b58818",
+            "title": "Večerní písně, op. 31, B. 61: 11. Ten ptáček"
+          },
+          {
+            "catalogueId": "fb8a7134-b9f6-470c-bbb2-2c0bbc8580a2",
+            "title": "Večerní písně, op. 31, B. 61: 7. Když jsem se díval do nebe"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.32",
+        "records": [
+          {
+            "catalogueId": "00f823d1-ba2c-4fcf-a5b7-8aba31ff28bf",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 2. Velet’, vtáčku"
+          },
+          {
+            "catalogueId": "2055ebd5-2b8b-49d0-9f19-afaf392e62fb",
+            "title": "Mährische Duette, op. 32 Nr. 3: Die Bescheidene"
+          },
+          {
+            "catalogueId": "2ab6710d-77f3-48dd-9bea-de0ffe86a0ea",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62"
+          },
+          {
+            "catalogueId": "325694c7-b556-40d4-a1cd-f8af6d0277bb",
+            "title": "Mährische Duette, op. 32 Nr. 5: Grüne, du Gras!"
+          },
+          {
+            "catalogueId": "3e106682-79b2-43c4-a23c-c0b6e320b774",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 9. Prsten"
+          },
+          {
+            "catalogueId": "3ffa6618-1ae0-46f8-ae25-67cd53b79091",
+            "title": "Mährische Duette, op. 32 Nr. 7: Der Trost"
+          },
+          {
+            "catalogueId": "443bf7a4-c7e8-47f5-92cc-42ea97be484e",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 11. Zajatá"
+          },
+          {
+            "catalogueId": "4a2f99ab-d41f-41d6-a2b0-ccec27c57e12",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 14. Život vojenský"
+          },
+          {
+            "catalogueId": "57fcf870-a2b9-4bd7-a82e-f7cc2b092477",
+            "title": "Mährische Duette, op. 32 Nr. 8: Wilde Rose"
+          },
+          {
+            "catalogueId": "5857a31b-cfdd-4092-ab91-994ed582bad0",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 6. Holub na javoře"
+          },
+          {
+            "catalogueId": "7e39cf98-5c2e-498f-bffa-7bae7b9ad150",
+            "title": "Mährische Duette, op. 32 Nr. 4: Der Ring"
+          },
+          {
+            "catalogueId": "8210161d-afa4-4380-a54d-8ea79ac77996",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 12. Neveta"
+          },
+          {
+            "catalogueId": "919b8e99-662c-41df-8cad-032150190bc8",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 7. Voda a pláč"
+          },
+          {
+            "catalogueId": "9d06f7fc-8bbe-436e-8584-43394dade310",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 8. Skromná"
+          },
+          {
+            "catalogueId": "a79ab8ae-e490-46c2-88ed-d4659cb15c9f",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 13. Šípek"
+          },
+          {
+            "catalogueId": "a7b35cfb-7837-4493-85a7-413befab3200",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 1. A já ti uplynu"
+          },
+          {
+            "catalogueId": "abfd5f86-3415-4999-aee9-48ceb4eeddad",
+            "title": "Mährische Duette, op. 32 Nr. 1: Die Taube auf dem Ahorn"
+          },
+          {
+            "catalogueId": "bee616ce-f02d-4f31-b4ec-a69dd6dfe0bb",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 10. Zelenaj se, zelenaj"
+          },
+          {
+            "catalogueId": "e0282bde-3fc7-48e7-973a-dd2abb50c59a",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 3. Dyby byla kosa nabróšená"
+          },
+          {
+            "catalogueId": "e420ddf1-9689-4da8-a72c-2ba357c5db49",
+            "title": "Mährische Duette, op. 32 Nr. 6: Die Gefangene"
+          },
+          {
+            "catalogueId": "e779adcf-47a2-466a-86cd-04a7156b4aa0",
+            "title": "Mährische Duette, op. 32 Nr. 2: Wasser und Weinen"
+          },
+          {
+            "catalogueId": "f5fb2efe-b10e-4382-9d9e-28701501ab39",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 4. V dobrým sme se sešli"
+          },
+          {
+            "catalogueId": "fa0520f4-03a2-4651-a68d-1e0955ac7d62",
+            "title": "Moravské dvojzpěvy, op. 32, B. 62: 5. Slavíkovský polečko malý"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.34",
+        "records": [
+          {
+            "catalogueId": "40f02bc0-4cbf-4026-8fca-a5ea736e23e1",
+            "title": "Smyčcový kvartet č. 9 d moll, op. 34: II. Alla polka. Allegreto scherzando"
+          },
+          {
+            "catalogueId": "49a08ee1-17a8-4058-a395-408808b3e0d8",
+            "title": "Smyčcový kvartet č. 9 d moll, op. 34: I. Allegro"
+          },
+          {
+            "catalogueId": "4d9f6545-dea3-499a-becd-ec3f0ae91844",
+            "title": "Smyčcový kvartet č. 9 d moll, op. 34, B. 75"
+          },
+          {
+            "catalogueId": "b86d793e-1816-4cb5-be58-8c2b473985c9",
+            "title": "Smyčcový kvartet č. 9 d moll, op. 34: IV. Poco Allegro"
+          },
+          {
+            "catalogueId": "e5a5590e-792c-4cd1-ab52-55d2ebbc0d71",
+            "title": "Smyčcový kvartet č. 9 d moll, op. 34: III. Adagio"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.37",
+        "records": [
+          {
+            "catalogueId": "04ae5185-cda4-4da4-98cb-f4faa594fa08",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 2: So Deep in Though Again"
+          },
+          {
+            "catalogueId": "0eb97af2-94fe-444d-8881-04acf27fdbba",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 3: Very Well, Then, Leave Me for Him"
+          },
+          {
+            "catalogueId": "1eba7ef8-31e8-4069-9e5f-54850f5d9d95",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 8: Call Her at Once"
+          },
+          {
+            "catalogueId": "2bdf5bcd-8c9a-4d8d-abd5-2ac9d6283bda",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 2: Good Night, My Dear"
+          },
+          {
+            "catalogueId": "371ed71e-8d3d-4b05-8d03-5e03f91d5325",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 3: I Say, Bětuška, What´s That Supposed to Mean"
+          },
+          {
+            "catalogueId": "3ca9d320-67fd-4879-9502-84ea27f0f1da",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 15: There Now - There She Is Still"
+          },
+          {
+            "catalogueId": "3cf9433c-1303-477b-a1af-f396afb9ad58",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 6: Oh, Night in May"
+          },
+          {
+            "catalogueId": "56ef5723-5817-445c-ad38-0a93e6294fb1",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 1: I Cannot Wait to See That Moment of Delight"
+          },
+          {
+            "catalogueId": "574ad539-df91-4d4a-a5bf-8d67ba8ee87b",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 14: How Uneasy and How Pained"
+          },
+          {
+            "catalogueId": "5a4fd771-b8ce-4193-9291-38a27310aef7",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 10: Find Me a Man Who Will Put into Words"
+          },
+          {
+            "catalogueId": "5eff6722-c34b-4019-9123-3887235bdfd5",
+            "title": "Šelma sedlák, op. 37, B. 67: Overture"
+          },
+          {
+            "catalogueId": "62478fb3-118c-49ec-a5ae-99c807d76e53",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 4: Do I Look Just like Bětuška?"
+          },
+          {
+            "catalogueId": "6b6d9063-d331-41d5-bc3b-2054a134bbba",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 1: Cheer Up, Let´s Stretch Our Limbs"
+          },
+          {
+            "catalogueId": "73ff9556-3c66-4769-9b5f-73f07eabc393",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 4: Oh, Veruna!"
+          },
+          {
+            "catalogueId": "75cf7aa1-b12c-4f21-9b80-6055b508778c",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 9: Today, My Lad, Be a Man"
+          },
+          {
+            "catalogueId": "761d37ea-7ddf-474e-9400-1b9efe868437",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 5: What Is It Really Worth To Me, Sir"
+          },
+          {
+            "catalogueId": "9a9cb0d2-2ad8-4b0e-aa45-a3ad22ac1dad",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 9: Is It True That We Now Belong to Each Other?"
+          },
+          {
+            "catalogueId": "a4e962c7-e4a0-4ad8-8232-595eb3a71337",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 12: My, That Was Really Something"
+          },
+          {
+            "catalogueId": "a60340ab-77e1-4375-9c83-e434db6bf70a",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 8: In Token of Our Loyalty and Affection"
+          },
+          {
+            "catalogueId": "b11aa5d3-e7ce-434e-8c63-a95883ea0674",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 3: Hurry up, lads!"
+          },
+          {
+            "catalogueId": "be091851-9fd3-41e7-945c-425b3a1ff1dd",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 11: There He Is, Now Do Go and Meet Him"
+          },
+          {
+            "catalogueId": "bf578990-35ce-4ca6-a826-42ecdd4f2376",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 13: You Scoundrel!"
+          },
+          {
+            "catalogueId": "c5d15bad-416f-4cc8-880e-199665fb2d3b",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 1: There Stands the Maypole"
+          },
+          {
+            "catalogueId": "c9b2e256-cd22-4f1b-b3bc-5f1f4cd2762d",
+            "title": "Šelma sedlák, op. 37, B. 67"
+          },
+          {
+            "catalogueId": "cda47b16-5707-4847-828d-ae6f18bbe9d5",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 6: The Prince Is Riding in a Carriage"
+          },
+          {
+            "catalogueId": "e873e82f-0edf-475c-8dc0-c52c1970b21b",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 5: Hurry up Now, My Lad"
+          },
+          {
+            "catalogueId": "e99d4b9a-46aa-482d-b6ee-ecca0d6e2dff",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act II, Scene 8: No More Hesitation Now"
+          },
+          {
+            "catalogueId": "f8db0fa9-7762-43cb-abea-4a672b6b00cb",
+            "title": "The Cunning Peasant, op. 37, B. 67, Act I, Scene 1: The Month of May Has Come"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.38",
+        "records": [
+          {
+            "catalogueId": "3191e2ee-9bab-4f4f-9d59-246776dafe3c",
+            "title": "Moravské dvojzpěvy, op. 38: 2. Jablko"
+          },
+          {
+            "catalogueId": "46a070a3-32e6-4a98-ba4c-219c50960161",
+            "title": "Moravské dvojzpěvy, op. 38: 3. Věneček"
+          },
+          {
+            "catalogueId": "6094360e-0b36-4913-9dd8-9874841eb65b",
+            "title": "Moravské dvojzpěvy, op. 38, B. 69"
+          },
+          {
+            "catalogueId": "6c974280-fdaa-4cfa-8b88-e2bd560a8c0d",
+            "title": "Moravské dvojzpěvy, op. 38: 1. Možnost"
+          },
+          {
+            "catalogueId": "8ad49f73-a651-4967-94d6-ca2ef77248f3",
+            "title": "Moravské dvojzpěvy, op. 38: 4. Hoře"
+          }
+        ]
+      },
+      {
+        "composers": [
+          "Antonín Dvořák"
+        ],
+        "catalogueNumber": "op.4",
+        "records": [
+          {
+            "catalogueId": "18dd95fa-2580-4fcd-8c3f-dbdf569074ee",
+            "title": "Symphony no. 2 in B-flat major, op. 4, B. 12"
+          },
+          {
+            "catalogueId": "33533614-5216-33b3-921e-6ae7cf9b1048",
+            "title": "Symfonie č. 2 B dur, op. 4: II. Poco adagio"
+          },
+          {
+            "catalogueId": "40d24f86-4f98-3f91-a2b5-5f4c1849b05e",
+            "title": "Symfonie č. 2 B dur, op. 4: III. Scherzo. Allegro con brio"
+          },
+          {
+            "catalogueId": "9106c713-a04f-3ea6-ba3c-83b49b95fd25",
+            "title": "Symfonie č. 2 B dur, op. 4: I. Allegro con moto"
+          },
+          {
+            "catalogueId": "ca7d1add-1606-447f-af89-89f678b0dcc6",
+            "title": "Symfonie č. 2 B dur, op. 4: IV. Finale. Allegro con fuoco"
+          }
+        ]
+      }
+    ],
+    "note": "medium-confidence candidates only; never merged automatically"
+  },
+  "placeholders": {
+    "unknownWorkPlaceholders": 0,
+    "bracketedEditorial": 8,
+    "placeholderTitles": 9
+  },
+  "candidateCounts": {
+    "high": 0,
+    "medium": 22,
+    "low": 13,
+    "total": 35
+  },
+  "highConfidenceExclusions": [],
+  "mediumConfidenceCandidates": [
+    {
+      "catalogueId": "53c9f503-7119-4eab-a16c-c5b524a235a4",
+      "composer": [
+        {
+          "id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+          "name": "Hans Zimmer"
+        }
+      ],
+      "title": "Stay",
+      "disambiguation": "Interstellar",
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:53c9f503-7119-4eab-a16c-c5b524a235a4"
+        ],
+        "aliasCount": 1
+      },
+      "action": "MERGE",
+      "evidence": "same composer(s) Hans Zimmer and identical titles after normalisation: ['Stay', 'S.T.A.Y.']; disambiguations ['Interstellar', 'Interstellar']",
+      "reason": "titles differ only by separators/spacing with no disambiguation distinguishing the records; may be two MusicBrainz records of one work",
+      "confidence": "medium",
+      "artworkImpact": "none",
+      "groupId": "('Hans Zimmer',)|stay"
+    },
+    {
+      "catalogueId": "af6d4cf8-0dd5-42d6-8cef-d3e0c2fd8196",
+      "composer": [
+        {
+          "id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+          "name": "Hans Zimmer"
+        }
+      ],
+      "title": "S.T.A.Y.",
+      "disambiguation": "Interstellar",
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:af6d4cf8-0dd5-42d6-8cef-d3e0c2fd8196"
+        ],
+        "aliasCount": 1
+      },
+      "action": "MERGE",
+      "evidence": "same composer(s) Hans Zimmer and identical titles after normalisation: ['Stay', 'S.T.A.Y.']; disambiguations ['Interstellar', 'Interstellar']",
+      "reason": "titles differ only by separators/spacing with no disambiguation distinguishing the records; may be two MusicBrainz records of one work",
+      "confidence": "medium",
+      "artworkImpact": "none",
+      "groupId": "('Hans Zimmer',)|stay"
+    },
+    {
+      "catalogueId": "38da5b5f-a08f-4db7-9fca-9fe0edf63f53",
+      "composer": [
+        {
+          "id": "509f20b2-5df3-4aec-9bbc-002131fb3f99",
+          "name": "Max Richter"
+        }
+      ],
+      "title": "Time Piece",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:38da5b5f-a08f-4db7-9fca-9fe0edf63f53"
+        ],
+        "aliasCount": 1
+      },
+      "action": "MERGE",
+      "evidence": "same composer(s) Max Richter and identical titles after normalisation: ['Time Piece', 'Timepiece']; disambiguations [None, None]",
+      "reason": "titles differ only by separators/spacing with no disambiguation distinguishing the records; may be two MusicBrainz records of one work",
+      "confidence": "medium",
+      "artworkImpact": "none",
+      "groupId": "('Max Richter',)|timepiece"
+    },
+    {
+      "catalogueId": "b213ed5a-c91b-4753-b8e5-b93fc40e4c7c",
+      "composer": [
+        {
+          "id": "509f20b2-5df3-4aec-9bbc-002131fb3f99",
+          "name": "Max Richter"
+        }
+      ],
+      "title": "Timepiece",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:b213ed5a-c91b-4753-b8e5-b93fc40e4c7c"
+        ],
+        "aliasCount": 1
+      },
+      "action": "MERGE",
+      "evidence": "same composer(s) Max Richter and identical titles after normalisation: ['Time Piece', 'Timepiece']; disambiguations [None, None]",
+      "reason": "titles differ only by separators/spacing with no disambiguation distinguishing the records; may be two MusicBrainz records of one work",
+      "confidence": "medium",
+      "artworkImpact": "none",
+      "groupId": "('Max Richter',)|timepiece"
+    }
+  ],
+  "lowConfidenceCandidates": [
+    {
+      "catalogueId": "03fec374-7720-4f1b-9ed8-1de4c172391e",
+      "composer": [
+        {
+          "id": "c3161cf7-cab1-4409-9b1f-876561dd7716",
+          "name": "Michael Nyman"
+        }
+      ],
+      "title": "[That's Why] I’m Here",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:03fec374-7720-4f1b-9ed8-1de4c172391e"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title \"[That's Why] I’m Here\" is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "11ed1676-65b0-399b-9163-819bae52c01c",
+      "composer": [
+        {
+          "id": "e1d521ea-5b97-4981-987c-ba988b2a87d7",
+          "name": "Erik Satie"
+        }
+      ],
+      "title": "[Hymne pour le] Salut drapeau !",
+      "disambiguation": "Inst.: v + pf",
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:11ed1676-65b0-399b-9163-819bae52c01c"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Hymne pour le] Salut drapeau !' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "263062bf-6bc6-46e8-995a-3d5c2550cdb8",
+      "composer": [
+        {
+          "id": "0e85eb79-1c05-44ba-827c-7b259a3d941a",
+          "name": "Felix Mendelssohn"
+        }
+      ],
+      "title": "[Passacaglia] c-Moll, MWV W 7",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:263062bf-6bc6-46e8-995a-3d5c2550cdb8"
+        ],
+        "aliasCount": 2
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Passacaglia] c-Moll, MWV W 7' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "2d641e88-015b-4f58-9a5a-44bf9fed7bd4",
+      "composer": [
+        {
+          "id": "3cd3882c-00f8-4362-a0c2-ad89ed248533",
+          "name": "Robert Schumann"
+        }
+      ],
+      "title": "[Preludio], op. 68 Anh. Nr. 16 (WoO 30.13)",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:2d641e88-015b-4f58-9a5a-44bf9fed7bd4"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Preludio], op. 68 Anh. Nr. 16 (WoO 30.13)' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "3939d45c-1dd6-4b27-a603-836da79088a4",
+      "composer": [
+        {
+          "id": "3cd3882c-00f8-4362-a0c2-ad89ed248533",
+          "name": "Robert Schumann"
+        }
+      ],
+      "title": "[Fragment], WoO 30.8",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:3939d45c-1dd6-4b27-a603-836da79088a4"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Fragment], WoO 30.8' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "3ecba8d1-d4af-4359-a010-545f36bdfc70",
+      "composer": [
+        {
+          "id": "27870d47-bb98-42d1-bf2b-c7e972e6befc",
+          "name": "George Frideric Handel"
+        }
+      ],
+      "title": "[Capriccio] in G minor, HWV 483",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:3ecba8d1-d4af-4359-a010-545f36bdfc70"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Capriccio] in G minor, HWV 483' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "4f14a107-4801-4484-99b2-4149eadce56d",
+      "composer": [
+        {
+          "id": "b8f27069-283c-4a2d-979a-7ee9e0b49c75",
+          "name": "Florence Price"
+        }
+      ],
+      "title": "Untitled Sketch no. 3",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:4f14a107-4801-4484-99b2-4149eadce56d"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "title 'Untitled Sketch no. 3' is unusual but the record carries a composer credit and a MusicBrainz identity",
+      "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "50d668e5-cd28-4084-839a-c85c3607a2d8",
+      "composer": [
+        {
+          "id": "0e85eb79-1c05-44ba-827c-7b259a3d941a",
+          "name": "Felix Mendelssohn"
+        }
+      ],
+      "title": "[Choral-Partita] Wie groß ist des Allmächt’gen Güte G-Dur, MWV W 8",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:50d668e5-cd28-4084-839a-c85c3607a2d8"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Choral-Partita] Wie groß ist des Allmächt’gen Güte G-Dur, MWV W 8' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "60ab3520-3751-429c-9fad-aa4b50908e54",
+      "composer": [
+        {
+          "id": "b8f27069-283c-4a2d-979a-7ee9e0b49c75",
+          "name": "Florence Price"
+        }
+      ],
+      "title": "Untitled Sketch no. 2",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:60ab3520-3751-429c-9fad-aa4b50908e54"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "title 'Untitled Sketch no. 2' is unusual but the record carries a composer credit and a MusicBrainz identity",
+      "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "616bf5a6-10e7-430b-86c2-3d684e0b27f4",
+      "composer": [
+        {
+          "id": "509f20b2-5df3-4aec-9bbc-002131fb3f99",
+          "name": "Max Richter"
+        }
+      ],
+      "title": "Untitled (Figures). Con moto",
+      "disambiguation": "solo violin, solo cello & orchestra",
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:616bf5a6-10e7-430b-86c2-3d684e0b27f4"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "title 'Untitled (Figures). Con moto' is unusual but the record carries a composer credit and a MusicBrainz identity",
+      "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "975ecb67-be5a-44e5-9a28-3ab87d2578bc",
+      "composer": [
+        {
+          "id": "9ddd7abc-9e1b-471d-8031-583bc6bc8be9",
+          "name": "Pyotr Ilyich Tchaikovsky"
+        }
+      ],
+      "title": "Untitled No. 1",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:975ecb67-be5a-44e5-9a28-3ab87d2578bc"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "title 'Untitled No. 1' is unusual but the record carries a composer credit and a MusicBrainz identity",
+      "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "a7ff8b8c-73b0-41f8-94e1-1798fb2a490e",
+      "composer": [
+        {
+          "id": "ddea5540-2c7d-4266-8507-b367c2635d35",
+          "name": "Henry Purcell"
+        }
+      ],
+      "title": "[Purcell & Draghi Manuscript Discovered in 1993]",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:a7ff8b8c-73b0-41f8-94e1-1798fb2a490e"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "bracketed title '[Purcell & Draghi Manuscript Discovered in 1993]' is an editorially supplied name for an identified work (MusicBrainz convention for reconstructed titles)",
+      "reason": "legitimate editorial title, not an import artifact",
+      "confidence": "low",
+      "artworkImpact": "none"
+    },
+    {
+      "catalogueId": "e01c4c93-6882-461b-9559-a7458b60b8aa",
+      "composer": [
+        {
+          "id": "b8f27069-283c-4a2d-979a-7ee9e0b49c75",
+          "name": "Florence Price"
+        }
+      ],
+      "title": "Untitled Sketch no. 1",
+      "disambiguation": null,
+      "identifiers": {
+        "external": [
+          "musicbrainz:work:e01c4c93-6882-461b-9559-a7458b60b8aa"
+        ],
+        "aliasCount": 1
+      },
+      "action": "KEEP",
+      "evidence": "title 'Untitled Sketch no. 1' is unusual but the record carries a composer credit and a MusicBrainz identity",
+      "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+      "confidence": "low",
+      "artworkImpact": "none"
+    }
+  ],
+  "retainedForReview": {
+    "keepMedium": [
+      {
+        "catalogueId": "199cc677-3c27-3f30-8ed2-6cc059792207",
+        "composer": [
+          {
+            "id": "fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988",
+            "name": "Béla Bartók"
+          }
+        ],
+        "title": "Allegro barbaro, Sz. 49, BB 63",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:199cc677-3c27-3f30-8ed2-6cc059792207"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Béla Bartók and identical titles after normalisation: ['Allegro barbaro, Sz. 49, BB 63', 'Allegro Barbaro Sz.49, BB63']; disambiguations [None, 'for brass ensemble']",
+        "reason": "the records are distinguished by their disambiguations (for example different source works, films, orchestrations or editions), so they are separate records that happen to share a title",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Béla Bartók',)|allegrobarbarosz49bb63"
+      },
+      {
+        "catalogueId": "20ccffc2-ca48-48ab-8d68-32a6ef925151",
+        "composer": [
+          {
+            "id": "fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988",
+            "name": "Béla Bartók"
+          }
+        ],
+        "title": "Allegro Barbaro Sz.49, BB63",
+        "disambiguation": "for brass ensemble",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:20ccffc2-ca48-48ab-8d68-32a6ef925151"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Béla Bartók and identical titles after normalisation: ['Allegro barbaro, Sz. 49, BB 63', 'Allegro Barbaro Sz.49, BB63']; disambiguations [None, 'for brass ensemble']",
+        "reason": "the records are distinguished by their disambiguations (for example different source works, films, orchestrations or editions), so they are separate records that happen to share a title",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Béla Bartók',)|allegrobarbarosz49bb63"
+      },
+      {
+        "catalogueId": "50c2c0d9-a1c3-3fa5-8738-65d3b35a1994",
+        "composer": [
+          {
+            "id": "3af06bc4-68ad-4cae-bb7a-7eeeb45e411f",
+            "name": "Duke Ellington"
+          }
+        ],
+        "title": "In a Mellow Tone",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:50c2c0d9-a1c3-3fa5-8738-65d3b35a1994"
+          ],
+          "aliasCount": 2
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Duke Ellington and identical titles after normalisation: ['In a Mellow Tone', 'In a Mellowtone']; disambiguations [None, 'arr. Oliver Nelson']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Duke Ellington',)|inamellowtone"
+      },
+      {
+        "catalogueId": "76105cd5-d819-45f3-bd27-52f3c260e7df",
+        "composer": [
+          {
+            "id": "3af06bc4-68ad-4cae-bb7a-7eeeb45e411f",
+            "name": "Duke Ellington"
+          }
+        ],
+        "title": "In a Mellowtone",
+        "disambiguation": "arr. Oliver Nelson",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:76105cd5-d819-45f3-bd27-52f3c260e7df"
+          ],
+          "aliasCount": 2
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Duke Ellington and identical titles after normalisation: ['In a Mellow Tone', 'In a Mellowtone']; disambiguations [None, 'arr. Oliver Nelson']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Duke Ellington',)|inamellowtone"
+      },
+      {
+        "catalogueId": "101c6438-f85a-4ceb-b28d-7b54f0713a8c",
+        "composer": [
+          {
+            "id": "e1d521ea-5b97-4981-987c-ba988b2a87d7",
+            "name": "Erik Satie"
+          }
+        ],
+        "title": "Parade: Rag-time du paquebot",
+        "disambiguation": "for piano four hands",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:101c6438-f85a-4ceb-b28d-7b54f0713a8c"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Erik Satie and identical titles after normalisation: ['Parade: Rag-time du paquebot', 'Parade: Ragtime du paquebot']; disambiguations ['for piano four hands', None]",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Erik Satie',)|paraderagtimedupaquebot"
+      },
+      {
+        "catalogueId": "50566066-71e9-3e6f-b988-8e6b98c87d74",
+        "composer": [
+          {
+            "id": "e1d521ea-5b97-4981-987c-ba988b2a87d7",
+            "name": "Erik Satie"
+          }
+        ],
+        "title": "Parade: Ragtime du paquebot",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:50566066-71e9-3e6f-b988-8e6b98c87d74"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Erik Satie and identical titles after normalisation: ['Parade: Rag-time du paquebot', 'Parade: Ragtime du paquebot']; disambiguations ['for piano four hands', None]",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Erik Satie',)|paraderagtimedupaquebot"
+      },
+      {
+        "catalogueId": "22b482b0-4df2-41e0-9c17-244a3293f429",
+        "composer": [
+          {
+            "id": "2cd475bb-1abd-40c4-9904-6d4b691c752c",
+            "name": "Franz Liszt"
+          }
+        ],
+        "title": "Marche hongroise, S. 425/2b",
+        "disambiguation": "second version, Richault edition",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:22b482b0-4df2-41e0-9c17-244a3293f429"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Franz Liszt and identical titles after normalisation: ['Marche hongroise, S. 425/2b', 'Marche hongroise, S425/2b']; disambiguations ['second version, Richault edition', 'fourth version, for Sophie Menter']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Franz Liszt',)|marchehongroises4252b"
+      },
+      {
+        "catalogueId": "df6678c9-268d-4865-ba36-0b819bfbf136",
+        "composer": [
+          {
+            "id": "2cd475bb-1abd-40c4-9904-6d4b691c752c",
+            "name": "Franz Liszt"
+          }
+        ],
+        "title": "Marche hongroise, S425/2b",
+        "disambiguation": "fourth version, for Sophie Menter",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:df6678c9-268d-4865-ba36-0b819bfbf136"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Franz Liszt and identical titles after normalisation: ['Marche hongroise, S. 425/2b', 'Marche hongroise, S425/2b']; disambiguations ['second version, Richault edition', 'fourth version, for Sophie Menter']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Franz Liszt',)|marchehongroises4252b"
+      },
+      {
+        "catalogueId": "7180d46c-9a14-4353-bfa4-5f1567c2eedf",
+        "composer": [
+          {
+            "id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+            "name": "Hans Zimmer"
+          }
+        ],
+        "title": "Hammer Head",
+        "disambiguation": "The Rock",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:7180d46c-9a14-4353-bfa4-5f1567c2eedf"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Hans Zimmer and identical titles after normalisation: ['Hammer Head', 'Hammerhead']; disambiguations ['The Rock', 'Broken Arrow']",
+        "reason": "the records are distinguished by their disambiguations (for example different source works, films, orchestrations or editions), so they are separate records that happen to share a title",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Hans Zimmer',)|hammerhead"
+      },
+      {
+        "catalogueId": "a7237a8b-10fb-44f5-b75f-96145fb17eed",
+        "composer": [
+          {
+            "id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+            "name": "Hans Zimmer"
+          }
+        ],
+        "title": "Hammerhead",
+        "disambiguation": "Broken Arrow",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:a7237a8b-10fb-44f5-b75f-96145fb17eed"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Hans Zimmer and identical titles after normalisation: ['Hammer Head', 'Hammerhead']; disambiguations ['The Rock', 'Broken Arrow']",
+        "reason": "the records are distinguished by their disambiguations (for example different source works, films, orchestrations or editions), so they are separate records that happen to share a title",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Hans Zimmer',)|hammerhead"
+      },
+      {
+        "catalogueId": "a27b6056-0720-41dd-87e9-03fc1e87f16d",
+        "composer": [
+          {
+            "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+            "name": "Johann Sebastian Bach"
+          }
+        ],
+        "title": "Kantate, BWV 99 \"Was Gott tut, das ist wohl getan\": I. Coro \"Was Gott tut, das ist wohl getan\"",
+        "disambiguation": "for piano, Rummel",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:a27b6056-0720-41dd-87e9-03fc1e87f16d"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Johann Sebastian Bach and identical titles after normalisation: ['Kantate, BWV 99 \"Was Gott tut, das ist wohl getan\": I. Coro \"Was Gott tut, das ist wohl getan\"', 'Kantate, BWV 99 \"Was Gott tut, das ist wohlgetan\": I. Coro \"Was Gott tut, das ist wohlgetan\"']; disambiguations ['for piano, Rummel', None]",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Johann Sebastian Bach',)|kantatebwv99wasgotttutdasistwohlgetanicorowasgotttutdasistwohlgetan"
+      },
+      {
+        "catalogueId": "b6e1be19-0137-37ad-8a3c-6aceeb02ccb9",
+        "composer": [
+          {
+            "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+            "name": "Johann Sebastian Bach"
+          }
+        ],
+        "title": "Kantate, BWV 99 \"Was Gott tut, das ist wohlgetan\": I. Coro \"Was Gott tut, das ist wohlgetan\"",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:b6e1be19-0137-37ad-8a3c-6aceeb02ccb9"
+          ],
+          "aliasCount": 2
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Johann Sebastian Bach and identical titles after normalisation: ['Kantate, BWV 99 \"Was Gott tut, das ist wohl getan\": I. Coro \"Was Gott tut, das ist wohl getan\"', 'Kantate, BWV 99 \"Was Gott tut, das ist wohlgetan\": I. Coro \"Was Gott tut, das ist wohlgetan\"']; disambiguations ['for piano, Rummel', None]",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Johann Sebastian Bach',)|kantatebwv99wasgotttutdasistwohlgetanicorowasgotttutdasistwohlgetan"
+      },
+      {
+        "catalogueId": "71f2be69-42df-3edd-953d-2fac3902a617",
+        "composer": [
+          {
+            "id": "c1380b12-3909-47d8-a5fd-d20e76123310",
+            "name": "Modest Mussorgsky"
+          }
+        ],
+        "title": "Pictures at an Exhibition: VII. The Marketplace at Limoges",
+        "disambiguation": "orchestrated by Gortschakov",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:71f2be69-42df-3edd-953d-2fac3902a617"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Modest Mussorgsky and identical titles after normalisation: ['Pictures at an Exhibition: VII. The Marketplace at Limoges', 'Pictures at an Exhibition: VII. The Market Place at Limoges']; disambiguations ['orchestrated by Gortschakov', 'orchestrated by Wood']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Modest Mussorgsky',)|picturesatanexhibitionviithemarketplaceatlimoges"
+      },
+      {
+        "catalogueId": "7a2e7715-d174-4b9e-8e6a-33f988bb193d",
+        "composer": [
+          {
+            "id": "c1380b12-3909-47d8-a5fd-d20e76123310",
+            "name": "Modest Mussorgsky"
+          }
+        ],
+        "title": "Pictures at an Exhibition: VII. The Market Place at Limoges",
+        "disambiguation": "orchestrated by Wood",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:7a2e7715-d174-4b9e-8e6a-33f988bb193d"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "same composer(s) Modest Mussorgsky and identical titles after normalisation: ['Pictures at an Exhibition: VII. The Marketplace at Limoges', 'Pictures at an Exhibition: VII. The Market Place at Limoges']; disambiguations ['orchestrated by Gortschakov', 'orchestrated by Wood']",
+        "reason": "disambiguation names an arrangement, orchestration, version or editorial role, so the records are legitimate variants of one composition",
+        "confidence": "medium",
+        "artworkImpact": "none",
+        "groupId": "('Modest Mussorgsky',)|picturesatanexhibitionviithemarketplaceatlimoges"
+      },
+      {
+        "catalogueId": "5e0ca437-ab88-4a87-aae1-1f63aa4928a8",
+        "composer": [
+          {
+            "id": "69802473-e361-4e15-bbd8-53fe83cd1587",
+            "name": "César Franck"
+          }
+        ],
+        "title": "[untitled]",
+        "disambiguation": "Pièce - Andante quasi lento pour Harmonium",
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:5e0ca437-ab88-4a87-aae1-1f63aa4928a8"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "title '[untitled]' is unusual but the record carries a composer credit and a MusicBrainz identity",
+        "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+        "confidence": "medium",
+        "artworkImpact": "none"
+      },
+      {
+        "catalogueId": "7a814a20-1105-431e-9b01-e240e29af0bd",
+        "composer": [
+          {
+            "id": "3af06bc4-68ad-4cae-bb7a-7eeeb45e411f",
+            "name": "Duke Ellington"
+          }
+        ],
+        "title": "No Title",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:7a814a20-1105-431e-9b01-e240e29af0bd"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "title 'No Title' is unusual but the record carries a composer credit and a MusicBrainz identity",
+        "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+        "confidence": "medium",
+        "artworkImpact": "none"
+      },
+      {
+        "catalogueId": "b06ff9cb-7f7b-46dc-8da8-73a9935ddae8",
+        "composer": [
+          {
+            "id": "53b106e7-0cc6-42cc-ac95-ed8d30a3a98e",
+            "name": "John Williams"
+          }
+        ],
+        "title": "No Title",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:b06ff9cb-7f7b-46dc-8da8-73a9935ddae8"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "title 'No Title' is unusual but the record carries a composer credit and a MusicBrainz identity",
+        "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+        "confidence": "medium",
+        "artworkImpact": "none"
+      },
+      {
+        "catalogueId": "de758737-adfb-4d6a-900f-9b7d6e3b28c1",
+        "composer": [
+          {
+            "id": "a6b93c3c-88bc-431c-a46c-155dee9371aa",
+            "name": "George Winston"
+          }
+        ],
+        "title": "[untitled]",
+        "disambiguation": null,
+        "identifiers": {
+          "external": [
+            "musicbrainz:work:de758737-adfb-4d6a-900f-9b7d6e3b28c1"
+          ],
+          "aliasCount": 1
+        },
+        "action": "KEEP",
+        "evidence": "title '[untitled]' is unusual but the record carries a composer credit and a MusicBrainz identity",
+        "reason": "placeholder-looking title that may still name a real work (a sketch, an untitled piece or a work catalogued under that name); not removable without evidence that the record is artificial",
+        "confidence": "medium",
+        "artworkImpact": "none"
+      }
+    ],
+    "note": "Medium- and low-confidence candidates are retained in the catalogue and listed here for later review; only HIGH-confidence records are ever removed automatically."
+  },
+  "artwork": {
+    "mappedWorkIds": 76,
+    "mappedIdsMissingFromCatalogue": []
+  }
+}

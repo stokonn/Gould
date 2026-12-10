@@ -43,7 +43,7 @@ class StudioBackupTest {
     }
     @Test fun journalOnlyDisclosesExcludedBytesAndRestoresMissingRatherThanFakePlayableAudio()=runBlocking { fixture { source,root ->
         val saved=take(source,root,17);val text=backup(source,root).export();val document=JSONObject(text)
-        assertEquals(9,document.getInt("version"));assertEquals(14,document.getInt("journalSchema"))
+        assertEquals(10,document.getInt("version"));assertEquals(15,document.getInt("journalSchema"))
         val studio=document.getJSONObject("sections").getJSONObject("studio").getJSONObject("data")
         assertFalse(studio.getBoolean("audioFilesIncluded"));assertFalse(text.contains("rawAudio"))
         fixture { target,targetRoot ->
@@ -94,7 +94,7 @@ class StudioBackupTest {
         source.personalDao().saveSettings(ProfileSettings(username="Historical Goldberg",favoriteEra="Baroque"))
         val old=JSONObject(backup(source,root).export());old.put("version",5);old.put("journalSchema",10)
         old.getJSONObject("sections").getJSONObject("preferences").getJSONObject("data").getJSONObject("local").apply { remove("tourVersion");remove("tourCompleted");remove("tourSkipped");remove("tourSeenSteps") }
-        old.getJSONObject("sections").remove("studio");old.getJSONObject("sections").remove("activity");resign(old,"preferences")
+        old.getJSONObject("sections").remove("studio");old.getJSONObject("sections").remove("activity");old.getJSONObject("sections").remove("movements");resign(old,"preferences")
         fixture { target,targetRoot ->
             val original=take(target,targetRoot,21);backup(target,targetRoot).restore(old.toString())
             assertEquals("Historical Goldberg",target.personalDao().getSettings()!!.username)
@@ -106,7 +106,7 @@ class StudioBackupTest {
         source.personalDao().saveSettings(ProfileSettings(username="Historical v6"))
         val old=JSONObject(backup(source,root).export());old.put("version",6);old.put("journalSchema",11)
         old.getJSONObject("sections").getJSONObject("preferences").getJSONObject("data").getJSONObject("local").apply { remove("tourVersion");remove("tourCompleted");remove("tourSkipped");remove("tourSeenSteps") }
-        old.getJSONObject("sections").remove("activity");resign(old,"preferences")
+        old.getJSONObject("sections").remove("activity");old.getJSONObject("sections").remove("movements");resign(old,"preferences")
         fixture { target,targetRoot ->
             backup(target,targetRoot).restore(old.toString())
             assertEquals("Historical v6",target.personalDao().getSettings()!!.username)
