@@ -35,6 +35,9 @@ ROOT = Path("app/src/main/assets/catalogue")
 BUNDLE_DIR = ROOT / "musicbrainz-core-20261205"
 BUNDLE = BUNDLE_DIR / "catalogue.dbz"
 EXCLUSIONS = Path("scripts/catalogue-exclusions.json")
+# Bach records replaced by the curated Bach catalogue; see scripts/audit_bach_catalogue.py.
+SUPERSEDED = Path("scripts/bach-superseded.json")
+BACH_CATALOGUE = Path("app/src/main/assets/bach/bach-catalogue.json")
 # Source dataset the curated bundle is rebuilt from; present in a rebuild checkout only.
 DATASET = Path("build/curated-018/dataset.json")
 DEFAULT_REPORT = Path("docs/planning/gould-0.18/catalogue-quality-audit.json")
@@ -387,6 +390,26 @@ def check(db_path: Path, report: dict) -> list[str]:
                 failures.append(f"exclusions reference ids absent from the source dataset: {sorted(invented)}")
     elif report["highConfidenceExclusions"]:
         failures.append("high-confidence exclusions exist but scripts/catalogue-exclusions.json is missing")
+    if SUPERSEDED.is_file():
+        # Every record superseded by the curated Bach catalogue must be gone from the bundle and
+        # must still name a real curated work; a stale list would otherwise hide a real removal.
+        document = json.loads(SUPERSEDED.read_text(encoding="utf-8"))
+        canonical = json.loads(BACH_CATALOGUE.read_text(encoding="utf-8"))
+        canonical_ids = {work["id"] for work in canonical["works"]}
+        ids = [row["id"] for row in document.get("superseded") or []]
+        if len(set(ids)) != len(ids):
+            failures.append("bach-superseded.json contains duplicate ids")
+        for row in document.get("superseded") or []:
+            if row.get("canonicalId") not in canonical_ids:
+                failures.append(f"superseded {row.get('id')!r} names an unknown curated work {row.get('canonicalId')!r}")
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            present = {row[0] for row in conn.execute(
+                "SELECT id FROM entities WHERE id IN (%s)" % ",".join("?" for _ in ids), ids)} if ids else set()
+        finally:
+            conn.close()
+        if present:
+            failures.append(f"superseded Bach records still bundled: {sorted(present)}")
     if report["artwork"]["mappedIdsMissingFromCatalogue"]:
         failures.append("artwork mapped to ids absent from the catalogue: "
                         f"{report['artwork']['mappedIdsMissingFromCatalogue']}")

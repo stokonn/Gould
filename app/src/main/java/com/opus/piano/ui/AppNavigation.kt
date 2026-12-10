@@ -26,6 +26,8 @@ internal object Routes {
     const val HISTORY_CATALOG = "history/catalog/{id}"
     const val BADGE = "badge/{id}"
     const val DISCOVER_ENTITY = "discover/entity/{id}"
+    const val BACH_WORK = "bach/work/{id}"
+    const val BACH_COLLECTION = "bach/collection/{id}"
 }
 
 internal const val PROFILE_ROUTE = Routes.PROFILE

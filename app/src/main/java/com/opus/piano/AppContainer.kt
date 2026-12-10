@@ -37,6 +37,7 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     /// Theme ownership is recorded from the one shared Day streak the Activity projection derives.
     val activityRepository by lazy { ActivityRepository(database, onDayStreak = { streak -> appearance.recordStreakUnlocks(streak) }) }
     val repository by lazy { OpusRepository(database, achievements) }
+    val movements by lazy { com.opus.piano.data.MovementRepository(database, repository) }
     val recordings by lazy { RecordingRepository(database) }
     val catalogRepository by lazy { CatalogRepository(database, app.filesDir, achievements = achievements, mediaAllowed = { media.allowed() }) }
     val practiceRepository by lazy { PracticeRepository(database, repository) }

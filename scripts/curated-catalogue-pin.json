@@ -216,14 +216,14 @@
   "triggers": [],
   "identityHash": "b7085e0c2a4e1f86c5c778f4771c0f27",
   "userVersion": 2,
-  "content": "4e4f80844e024e1dc0808c67ebf6ae61aee4a11a98684801c900307ce8bda950",
+  "content": "46deb459f873eb0a78eddcc286893104151a2444e6ce49dfd1ec3b53a4f11a32",
   "database": {
-    "bytes": 82944000,
-    "sha256": "eff63ae3d9b4339409cff03a6af61373b223324d8d3a149fb0e7c3c88ded8070"
+    "bytes": 81866752,
+    "sha256": "71aa31e6014d43e7b2071b7a1a79d7e3a3b365cd3305de9ad23ddc2b70e71b26"
   },
   "asset": {
     "file": "catalogue.dbz",
-    "bytes": 29764550,
-    "sha256": "881f3f5811c0bb4af8efc61946c037e3fc0a7cb34ccb9dbe7882ac9809903369"
+    "bytes": 29407338,
+    "sha256": "560002b99c679a70a6195aee2013cc801d94f647cbf204ae10f21b8328d04e21"
   }
 }

@@ -62,3 +62,34 @@ Monday and cannot be exercised for the current week through the UI.
 - Czech: plurals ("Ještě 2 cvičení tento týden", "0 týdnů v řadě", "1 aktivní den"),
   dates ("Týden od 7. 12. 2026") and the default profile name now localise correctly.
 - Dark theme (Nocturne) keeps pink primary actions, green success and amber streak legible.
+
+## Repertoire work entry visual QA — 2026-12-10
+
+Disposable **API 36 emulator** (`gould018-verify`, `ro.kernel.qemu=1`), debug build; this is
+emulator evidence, not owner physical-device acceptance. A Goldberg Variations work was added
+to the Repertoire and its Aria set to **Learning**, then the Repertoire row and the shared Work
+detail were captured in every accent and both system palettes.
+
+| Accent | Light row | Light detail | Dark row | Dark detail |
+| --- | --- | --- | --- | --- |
+| Gold | `01-gold-light-repertoire.png` | `01-gold-light-work-detail.png` | `05-gold-dark-repertoire.png` | `05-gold-dark-work-detail.png` |
+| Olive | `02-olive-light-repertoire.png` | `02-olive-light-work-detail.png` | `06-olive-dark-repertoire.png` | `06-olive-dark-work-detail.png` |
+| Rose | `03-rose-light-repertoire.png` | `03-rose-light-work-detail.png` | `07-rose-dark-repertoire.png` | `07-rose-dark-work-detail.png` |
+| Slate | `04-slate-light-repertoire.png` | `04-slate-light-work-detail.png` | `08-slate-dark-repertoire.png` | `08-slate-dark-work-detail.png` |
+
+Screenshots: `build/reports/gould-0.18-repertoire-qa/`.
+
+Checked on the rendered screens:
+
+- The row shows the canonical **Goldberg Variations**, **Johann Sebastian Bach**, **BWV 988**,
+  the work's own manuscript artwork, and `Stage 2 of 4 · Learning` derived from the Aria.
+- The Work detail opened from the row is the composer-profile detail: artwork, composer line,
+  original title, **1 / 31 started**, four state counts, and the movement grid with Aria in the
+  Learning colour and the remaining movements To learn.
+- Text, stage bars and semantic state colours stay legible in all four accents and both
+  palettes; no clipping, overlap or missing artwork was observed.
+- The disabled **In repertoire** button is intentionally lower contrast in dark mode (disabled
+  control); it remains readable and is not an enabled action.
+
+Limitations: emulator only; smaller/larger font scales, RTL, TalkBack and the owner's
+Samsung Galaxy A55 were not exercised in this pass.

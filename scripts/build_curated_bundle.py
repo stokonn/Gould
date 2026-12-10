@@ -28,6 +28,9 @@ from pathlib import Path
 
 NAMESPACE = uuid.UUID("d4e6c45a-7528-5f53-9c75-ff7ee7ea8122")
 EXCLUSIONS_PATH = Path("scripts/catalogue-exclusions.json")
+SUPERSEDED_PATH = Path("scripts/bach-superseded.json")
+BACH_CATALOGUE_PATH = Path("app/src/main/assets/bach/bach-catalogue.json")
+ARTWORK_PATH = Path("app/src/main/assets/catalogue/artwork/manifest.json")
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 LATIN = re.compile(r"[A-Za-z\u00c0-\u024f\u1e00-\u1eff]")
 WORK_TYPE_MAP = {"movement": "movement", "part": "part", "medley": "medley", "mashup": "mashup"}
@@ -85,6 +88,46 @@ def load_exclusions(path):
     return excluded, rows
 
 
+def load_superseded(path, catalogue_path=BACH_CATALOGUE_PATH, artwork_path=ARTWORK_PATH):
+    """Read the reviewed list of Bach records the curated catalogue supersedes.
+
+    These are not audit placeholders: each entry is a real MusicBrainz work credited to
+    J.S. Bach whose BWV the curated Bach catalogue presents with movements and practice
+    state. The loader refuses anything that is not provably such a duplicate, so a bundle
+    rebuild can never quietly drop a Bach work that the curated catalogue does not cover,
+    a notebook work, an artwork source or another composer's work.
+    """
+    if not path.is_file():
+        return set(), set(), []
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("formatVersion") != 1:
+        raise ValueError(f"unsupported superseded formatVersion in {path}")
+    catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    canonical = {work["bwv"]: work["id"] for work in catalogue["works"]}
+    artwork = set((json.loads(artwork_path.read_text(encoding="utf-8")).get("works") or {}).keys())
+    superseded, rows = set(), []
+    for row in document.get("superseded") or []:
+        if row.get("kind") != "work" or row.get("action") != "SUPERSEDED" or row.get("confidence") != "high":
+            raise ValueError(f"superseded entry {row.get('id')!r} is not a high-confidence SUPERSEDED work")
+        if not CANONICAL_ID.match(row.get("id") or ""):
+            raise ValueError(f"superseded id {row.get('id')!r} is not a canonical catalogue id")
+        if not row.get("evidence") or not row.get("reason"):
+            raise ValueError(f"superseded entry {row.get('id')!r} is missing evidence or reason")
+        canonical_id = row.get("canonicalId")
+        if canonical.get(row.get("canonicalBwv")) != canonical_id:
+            raise ValueError(f"superseded entry {row.get('id')!r} does not name a curated Bach work")
+        if row["id"] in artwork:
+            raise ValueError(f"superseded entry {row['id']!r} is a bundled artwork source and cannot be removed")
+        if row["id"] in superseded:
+            raise ValueError(f"duplicate superseded entry {row['id']!r}")
+        superseded.add(row["id"])
+        rows.append(row)
+    # MusicBrainz carries several records for one composition. Dropping only the bundled
+    # representative would let an identical-title variant back in through the title dedup, so
+    # the whole normalised-title group is superseded as well.
+    return superseded, {normalize(row["title"]) for row in rows}, rows
+
+
 def date_parts(value):
     if not value:
         return None, None
@@ -119,7 +162,7 @@ def _preference(work):
 
 
 def build(dataset, selection, schema_path, portraits_path, output_dir, snapshot_id, source_url,
-          retrieved_at, report_path=None, exclusions_path=EXCLUSIONS_PATH):
+          retrieved_at, report_path=None, exclusions_path=EXCLUSIONS_PATH, supersede_path=SUPERSEDED_PATH):
     schema = json.loads(schema_path.read_text(encoding="utf-8"))["database"]
     portraits = json.loads(portraits_path.read_text(encoding="utf-8"))["composers"] if portraits_path.is_file() else {}
     chosen = json.loads(selection.read_text(encoding="utf-8"))
@@ -132,6 +175,7 @@ def build(dataset, selection, schema_path, portraits_path, output_dir, snapshot_
         raise ValueError("dataset composers differ from the reviewed selection")
 
     excluded_ids, excluded_rows = load_exclusions(exclusions_path)
+    superseded_ids, superseded_keys, superseded_rows = load_superseded(supersede_path)
 
     # One work row per (composer, normalised title): MusicBrainz can carry several work records for
     # the same composition, and a catalogue must not list a work twice.
@@ -139,11 +183,16 @@ def build(dataset, selection, schema_path, portraits_path, output_dir, snapshot_
     dropped_duplicate = 0
     dropped_non_latin = 0
     dropped_excluded = set()
+    dropped_superseded = set()
     for mbid, composer in composers.items():
         kept = {}
         for work in composer.get("works") or []:
             if work["id"] in excluded_ids:
                 dropped_excluded.add(work["id"])
+                continue
+            if work["id"] in superseded_ids or normalize(work["title"]) in superseded_keys:
+                if work["id"] in superseded_ids:
+                    dropped_superseded.add(work["id"])
                 continue
             aliases = composer.get("workAliases", {}).get(work["id"], [])
             names = [work["title"]] + [alias["value"] for alias in aliases]
@@ -163,6 +212,10 @@ def build(dataset, selection, schema_path, portraits_path, output_dir, snapshot_
             else:
                 dropped_duplicate += 1
         selected[mbid] = list(kept.values())
+
+    stale = superseded_ids - dropped_superseded
+    if stale:
+        raise ValueError(f"superseded Bach works are absent from the dataset: {sorted(stale)[:5]}")
 
     output_dir.mkdir(parents=True, exist_ok=True)
     database = output_dir / "catalogue.db"
@@ -342,10 +395,14 @@ def build(dataset, selection, schema_path, portraits_path, output_dir, snapshot_
         "composers": [],
         "totals": {"composers": len(composers), "works": work_count, "credits": credits,
                    "droppedDuplicateWorks": dropped_duplicate, "droppedNonLatinWorks": dropped_non_latin,
-                   "droppedExcludedWorks": len(dropped_excluded)},
+                   "droppedExcludedWorks": len(dropped_excluded),
+                   "droppedSupersededBachWorks": len(dropped_superseded)},
         "exclusions": [{"id": row["id"], "title": row["title"], "confidence": row["confidence"],
                         "applied": row["id"] in dropped_excluded, "evidence": row["evidence"]}
                        for row in excluded_rows],
+        "superseded": [{"id": row["id"], "title": row["title"], "bwv": row["bwv"],
+                        "canonicalId": row["canonicalId"], "applied": row["id"] in dropped_superseded}
+                       for row in superseded_rows],
         "database": {"bytes": database_bytes, "sha256": database_sha},
     }
     for mbid in sorted(composers, key=lambda value: by_mbid[value]["name"]):
@@ -401,8 +458,12 @@ if __name__ == "__main__":
     parser.add_argument("--report", type=Path, default=Path("build/curated-018/validation-report.json"))
     parser.add_argument("--exclusions", type=Path, default=EXCLUSIONS_PATH,
                         help="reviewed high-confidence cleanup file (scripts/catalogue-exclusions.json)")
+    parser.add_argument("--supersede", type=Path, default=SUPERSEDED_PATH,
+                        help="reviewed Bach duplicates replaced by the curated catalogue "
+                             "(scripts/bach-superseded.json)")
     args = parser.parse_args()
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
     result = build(data, args.selection, args.schema, args.portraits, args.output,
-                   args.snapshot, args.source_url, args.retrieved_at, args.report, args.exclusions)
+                   args.snapshot, args.source_url, args.retrieved_at, args.report, args.exclusions,
+                   args.supersede)
     print(json.dumps(result["totals"] | {"database": result["database"]}, indent=2))

@@ -624,4 +624,115 @@ Purpose: finish the owner-reviewed interface polish on top of the merged
 - **Not executed.** Owner physical-device acceptance (agents must not touch the owner's phone);
   no push, merge to `main`, tag, GitHub Release or publication was performed.
 
+## Bach catalogue, composer profiles and work movements — 2026-12-09
+
+Purpose: implement the owner-requested Bach catalogue and composer-profile
+experience, with a reusable Work → Movement hierarchy and per-movement learning
+state, from the references in `docs/bachprofile/`. Details and provenance are in
+[BACH-CATALOGUE.md](BACH-CATALOGUE.md).
+
+- [x] Curated manifest with 200 works, 400 movements, Notebook 1722 and 1725 as
+  separate collections and 53 collection entries; generator, checker and 12 data
+  tests; unique ids/BWV, set coverage, arrangement and doubtful flags validated.
+- [x] Composer profile content below the unchanged Bach header: bio, essentials,
+  collection cards with public-domain scans, two-column work grid.
+- [x] Work detail and movement popup with four user-set states, independent time
+  and history, state counts and grid position preserved on close.
+- [x] Additive Room migration 14 → 15 (`movement_progress`,
+  `movement_session_links`), exported schema 15, backup format 10 with a
+  `movements` section; versions 5–9 still import.
+- [x] English and Czech strings; action state changes and added sessions appear in
+  the journal through the existing repository path.
+- [x] Tests: `BachCatalogueTest` 10/10 JVM, `BachMovementTest` 6/6 instrumentation,
+  `scripts/verify-fast.sh` FAST PASS.
+
+**Verification.** FAST PASS 25 s; instrumentation on one disposable API 36
+emulator (6/6); emulator visual QA of profile, collection, 2- and 31-movement work
+detail, movement popup, state change and added session in light and dark palettes.
+Pre-existing failures reproduced at `f6102f9` are unchanged: four
+`StudioBackupTest` media-archive tests and the v5 journal-hash assertion in
+`Stage3bBackupTest`. Not executed: owner physical-device acceptance.
+
+**Status.** Implementation and local verification complete. Changes remain
+uncommitted on `gould-0.18-ui-fixes`; no push, merge or release was performed.
+
+## Bach catalogue audit — removal of superseded bundled duplicates (2026-12-09)
+
+**Purpose.** The curated Bach catalogue replaced the generic MusicBrainz Bach
+works on the composer profile, but the shipped bundle still listed 6,318 Bach
+works, including a generic duplicate of almost every curated work. Audit the two
+datasets and remove only the superseded duplicates.
+
+**Scope.** `scripts/audit_bach_catalogue.py` (new), `scripts/bach-superseded.json`
+(new reviewed list), `scripts/build_curated_bundle.py`,
+`scripts/audit_canonical_catalogue.py`, `scripts/curated-catalogue-pin.json`,
+the rebuilt `musicbrainz-core-20261205/{catalogue.dbz,manifest.json}`, and
+`BACH-CATALOGUE-AUDIT.md`. No app source, Room schema, migration, backup format
+or user database change.
+
+- [x] Comparison of all 6,318 bundled Bach works with the canonical 200: 899 share
+  a BWV, 5 are artwork sources, 894 are superseded duplicates, 5,419 are
+  out-of-scope works (cantatas, organ, vocal, appendix) and 49 Notebook/appendix
+  works stay.
+- [x] Reviewed removal list with per-record evidence; the builder validates
+  action, confidence, BWV match, artwork protection and dataset presence, and
+  drops the whole normalised-title group so a MusicBrainz sibling cannot return.
+- [x] Bundle rebuilt from the pinned snapshot: 82,890 → 81,996 works, 82,943 →
+  82,049 credits; asset 29,764,550 → 29,407,338 bytes; pin re-recorded.
+- [x] Curated catalogue checked for duplicate ids/BWV/titles/collections/
+  movements and broken or mismatched collection links: none.
+- [x] No Notebook or other-composer work removed; 5 artwork-source rows kept so
+  curated artwork still resolves.
+- [x] User practice history, pieces, sessions, favourites, journal, movement
+  progress and backups untouched (bundle-only change).
+
+**Verification.** `audit_bach_catalogue.py --check` PASS (0 superseded left, 5
+artwork and 49 notebook records retained); `audit_canonical_catalogue.py --check`
+PASS; `check_curated_catalogue.py` PASS against the new pin;
+`check_curated_composers.py` PASS; `check_gould_bach_catalogue.py` PASS and its
+data tests **12/12**; `check_migrations.py` **v1 → v15 PASS** (legacy rows kept,
+new tables empty, Room export matches); `check_backup_fixtures.py` PASS.
+Focused JVM catalogue/database tests (`com.opus.piano.catalogue.*`,
+`com.opus.piano.data.catalogue.*`, `com.opus.piano.Catalogue*`) — **102 tests,
+0 failures** after replacing the pagination test's Goldberg query (its ten
+"results" were the removed duplicates) with `sonata`, which still asserts 20
+distinct results across two pages. `scripts/verify-fast.sh` — **FAST PASS 25 s**,
+full JVM suite green. Not executed: owner physical-device acceptance; no
+APK/emulator run for this data-only change.
+
+**Status.** Local changes only on `gould-0.18-ui-fixes`; no commit, push, merge,
+tag or release.
+
+## Repertoire work integration — 2026-12-10
+
+**Purpose.** Make the canonical Bach Work the Repertoire unit, so a user adds and opens a whole
+work and reaches exactly the same Work detail (artwork, composer, movement grid, states and
+popup) as from the composer profile.
+
+**Scope.** `BachCatalogue.kt`, `Movements.kt`, `BachScreens.kt`, `RepertoireScreen.kt`,
+`OpusApp.kt`, two instrumentation test classes and planning/QA documentation. No Room schema,
+migration, backup format or user data change.
+
+- [x] Add an entire work from the Work screen; show **In repertoire** once saved.
+- [x] Canonical work identity and duplicate guard via the unique `pieces.catalogWorkId` index;
+  repeat adds return the existing entry.
+- [x] Repertoire rows resolve title/composer/BWV/artwork from the curated work and derive the
+  four-state overall state from movements (`overallWorkState`).
+- [x] Movement practice time and recency in the row come from `movement_session_links`.
+- [x] Both entry points navigate to the shared `Routes.BACH_WORK` / `BachWorkScreen`; no second
+  detail screen. Renaming a canonical work entry is disabled; delete remains available.
+- [x] Single-movement works (BWV 772) are one stable practice unit, so they have the same state,
+  detail grid and popup.
+- [x] Existing pieces, sessions, favourites, journal, movement rows and backups preserved.
+
+**Verification.** `verify-fast.sh` **PASS 25 s**; `verify-integration.sh` **PASS 129 s**;
+full JVM suite **448 tests, 0 failures**; instrumentation on the disposable API 36 emulator
+**12/12** (`BachMovementTest` 10, `BachRepertoireUiTest` 2); Bach catalogue audit
+`--check` PASS; migrations v1→v15 and backup fixtures PASS. Visual QA captured Gold, Olive,
+Rose and Slate in light and dark; row and work detail inspected in Gold light/dark plus all
+eight rows. Not executed: owner physical-device acceptance (owner-only).
+
+**Status.** Complete in source on `gould-0.18-ui-fixes`, pending commit/merge and the
+prerelease build described in `REPERTOIRE-WORK-INTEGRATION.md`.
+
 created by stokonn with love <3

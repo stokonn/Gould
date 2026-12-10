@@ -1,0 +1,153 @@
+package com.opus.piano.data
+
+import androidx.room.Dao
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Upsert
+import androidx.room.withTransaction
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * User-owned progress for one movement of a curated work. Learning state is the existing Gould
+ * state machine; no percentage mastery replaces it. The curated catalogue itself (titles, BWV
+ * numbers, movement lists) ships read-only in `assets/bach/bach-catalogue.json`, so only the
+ * user's own rows live in the journal database.
+ */
+@Entity(tableName = "movement_progress", indices = [Index("workId")])
+data class MovementProgress(
+    @PrimaryKey val movementId: String,
+    val workId: String,
+    val status: LearningStatus = LearningStatus.PLANNED,
+    val updatedAt: Long = 0,
+)
+
+/**
+ * Links a completed journal session to the movement it belongs to. The session remains the single
+ * source of truth for practice time and history (and therefore for streaks and statistics); the
+ * link only adds the movement association, and is deleted with its session.
+ */
+@Entity(
+    tableName = "movement_session_links",
+    foreignKeys = [ForeignKey(
+        entity = PracticeSession::class,
+        parentColumns = ["id"],
+        childColumns = ["sessionId"],
+        onDelete = ForeignKey.CASCADE,
+    )],
+    indices = [Index("movementId"), Index("workId")],
+)
+data class MovementSessionLink(
+    @PrimaryKey val sessionId: Long,
+    val movementId: String,
+    val workId: String,
+)
+
+data class WorkPracticeTotal(val workId: String, val total: Long, val lastCompletedAt: Long?)
+
+data class MovementSessionRow(
+    val sessionId: Long,
+    val completedAt: Long,
+    val durationMillis: Long,
+    val practiceDay: String?,
+    val sessionTitle: String,
+)
+
+@Dao
+interface MovementDao {
+    @Query("SELECT * FROM movement_progress WHERE workId = :workId") fun observe(workId: String): Flow<List<MovementProgress>>
+    @Query("SELECT * FROM movement_progress") fun observeAll(): Flow<List<MovementProgress>>
+    @Query("SELECT status FROM movement_progress WHERE movementId = :movementId") suspend fun status(movementId: String): LearningStatus?
+    @Query("SELECT status FROM movement_progress WHERE workId = :workId") suspend fun statuses(workId: String): List<LearningStatus>
+    /** Practice time of a whole work, summed from the sessions linked to its movements. */
+    @Query("SELECT l.workId AS workId, SUM(s.durationMillis) AS total, MAX(s.completedAt) AS lastCompletedAt " +
+        "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId GROUP BY l.workId")
+    fun observeWorkTotals(): Flow<List<WorkPracticeTotal>>
+    @Upsert suspend fun save(progress: MovementProgress)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun link(link: MovementSessionLink): Long
+    @Query("SELECT s.id AS sessionId, s.completedAt, s.durationMillis, s.practiceDay, s.sessionTitle " +
+        "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId " +
+        "WHERE l.movementId = :movementId ORDER BY s.completedAt DESC")
+    fun observeSessions(movementId: String): Flow<List<MovementSessionRow>>
+}
+
+class MovementRepository(private val db: OpusDatabase, private val journal: OpusRepository) {
+    private val dao = db.movementDao()
+
+    fun progress(workId: String): Flow<List<MovementProgress>> = dao.observe(workId)
+    fun allProgress(): Flow<List<MovementProgress>> = dao.observeAll()
+    fun sessions(movementId: String): Flow<List<MovementSessionRow>> = dao.observeSessions(movementId)
+
+    fun workPracticeTotals(): Flow<List<WorkPracticeTotal>> = dao.observeWorkTotals()
+
+    /** The Repertoire entry for a curated work, if the user already added it. */
+    suspend fun repertoirePiece(workId: String): Long? = db.dao().catalogPiece(workId)?.id
+
+    /**
+     * Adds an entire work to the Repertoire as one canonical entry. The pieces table's unique
+     * catalogue id is the duplicate guard: adding the same work again returns the existing entry
+     * instead of creating a second one. No movement is ever added on its own.
+     */
+    suspend fun addWorkToRepertoire(workId: String, title: String, composer: String): Long = db.withTransaction {
+        require(workId.isNotBlank() && title.isNotBlank())
+        db.dao().catalogPiece(workId)?.let { return@withTransaction it.id }
+        val inserted = db.dao().insertCatalogPiece(
+            Piece(title = title, composer = composer, difficulty = Difficulty.UNRATED,
+                status = LearningStatus.PLANNED, catalogWorkId = workId,
+                createdAt = System.currentTimeMillis()),
+        )
+        if (inserted > 0) inserted else requireNotNull(db.dao().catalogPiece(workId)).id
+    }
+
+    /**
+     * Saves one movement's state and keeps the work's Repertoire entry in step with the derived
+     * overall state. The movements stay the source of truth; the piece row only mirrors it.
+     */
+    suspend fun setStatus(movementId: String, workId: String, status: LearningStatus,
+                          totalUnits: Int? = null) = db.withTransaction {
+        require(movementId.isNotBlank() && workId.isNotBlank())
+        dao.save(MovementProgress(movementId = movementId, workId = workId, status = status,
+            updatedAt = System.currentTimeMillis()))
+        if (totalUnits != null) {
+            val overall = com.opus.piano.data.catalogue.overallWorkState(totalUnits, dao.statuses(workId))
+            db.dao().catalogPiece(workId)?.takeIf { it.status != overall }
+                ?.let { db.dao().save(it.copy(status = overall)) }
+        }
+    }
+
+    /**
+     * Records a completed practice session for one movement through the normal journal path, so it
+     * counts towards practice statistics, streaks and history like every other session. Sessions
+     * stay independent rows; the movement association is a link, not a copy of the session.
+     */
+    suspend fun addSession(
+        workId: String,
+        movementId: String,
+        workTitle: String,
+        movementTitle: String,
+        durationMillis: Long,
+        completedAt: Long = System.currentTimeMillis(),
+    ): Long = db.withTransaction {
+        require(workId.isNotBlank() && movementId.isNotBlank())
+        require(durationMillis > 0 && durationMillis <= 24L * 60 * 60 * 1000)
+        require(completedAt >= durationMillis)
+        val sessionId = journal.complete(
+            PracticeSession(
+                pieceId = null,
+                pieceTitle = "$workTitle · $movementTitle",
+                startedAt = completedAt - durationMillis,
+                completedAt = completedAt,
+                durationMillis = durationMillis,
+                practiceMode = "Manual",
+                timingQuality = "Manual",
+                sessionTitle = movementTitle.take(120),
+            )
+        )
+        dao.link(MovementSessionLink(sessionId = sessionId, movementId = movementId, workId = workId))
+        sessionId
+    }
+}

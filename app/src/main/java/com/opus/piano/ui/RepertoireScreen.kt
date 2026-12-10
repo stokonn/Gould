@@ -26,9 +26,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.opus.piano.data.*
 import com.opus.piano.data.catalogue.DiscoverRepository
+import com.opus.piano.data.catalogue.practiceMovements
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun RepertoireScreen(state: LibraryState, catalog: CatalogSnapshot, model: OpusViewModel, detail: (Long) -> Unit, cataloguePage:(String)->Unit, catalogueRepository: DiscoverRepository? = null, composerPage: ((String)->Unit)? = null, profile: ProfileViewModel? = null) {
+@Composable internal fun RepertoireScreen(state: LibraryState, catalog: CatalogSnapshot, model: OpusViewModel, detail: (Long) -> Unit, cataloguePage:(String)->Unit, catalogueRepository: DiscoverRepository? = null, composerPage: ((String)->Unit)? = null, profile: ProfileViewModel? = null, openBachWork: (String) -> Unit = {}) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     val appearance=LocalAppearance.current
     val store=(androidx.compose.ui.platform.LocalContext.current.appContainer).appearance
@@ -60,11 +61,40 @@ import com.opus.piano.data.catalogue.DiscoverRepository
             runCatching { app.catalogueRepertoire.catalogueWorkIds(state.pieces.map { it.id }) }.getOrDefault(emptyMap())
         }
     }
+    // Curated Bach works are Repertoire entries too. Their row is the canonical Work: state and
+    // practice time are derived from its movements, and opening it goes to the one Work detail
+    // screen used by the composer profile — never a second, parallel detail.
+    val bach = rememberBachCatalogue()
+    val movementProgress by app.movements.allProgress().collectAsStateWithLifecycle(emptyList())
+    val workTotals by app.movements.workPracticeTotals().collectAsStateWithLifecycle(emptyList())
+    val workTotalsById = remember(workTotals) { workTotals.associateBy { it.workId } }
+    val bachWorksByPiece = remember(state.pieces, bach) {
+        state.pieces.mapNotNull { piece -> bach?.work(piece.catalogWorkId.orEmpty())?.let { piece.id to it } }.toMap()
+    }
+    val statusesByWork = remember(movementProgress) { movementProgress.groupBy { it.workId } }
+    val bachWorkStages = remember(bachWorksByPiece, statusesByWork) {
+        bachWorksByPiece.mapValues { (_, work) ->
+            val units = work.practiceMovements
+            val states = statusesByWork[work.id].orEmpty()
+                .filter { row -> units.any { it.id == row.movementId } }.map { it.status }
+            com.opus.piano.data.catalogue.overallWorkState(units.size, states)
+        }
+    }
     val lastPractice = state.summary.lastPractice
     val practiceTotals = state.summary.practiceTotals
-    val pieces = remember(state.pieces,sort,lastPractice,stageFilter) {
-        PracticeInsights.sorted(state.pieces,sort,lastPractice)
-            .filter { stageFilter == null || it.status.name == stageFilter }
+    // Work entries take their practice recency from their movement sessions, so
+    // "Recently practiced" orders them like every other repertoire entry.
+    val effectiveLastPractice = remember(lastPractice, bachWorksByPiece, workTotalsById) {
+        lastPractice + bachWorksByPiece.entries.mapNotNull { (pieceId, work) ->
+            workTotalsById[work.id]?.lastCompletedAt?.let { pieceId to it }
+        }.toMap()
+    }
+    val pieces = remember(state.pieces, sort, effectiveLastPractice, stageFilter, bachWorkStages) {
+        PracticeInsights.sorted(state.pieces, sort, effectiveLastPractice)
+            .filter { piece ->
+                val stage = bachWorkStages[piece.id] ?: piece.status
+                stageFilter == null || stage.name == stageFilter
+            }
     }
     Column(Modifier.fillMaxSize()) {
         LibraryHeader(showActions=true) {
@@ -107,45 +137,53 @@ import com.opus.piano.data.catalogue.DiscoverRepository
             }
         }
         items(pieces, key = { it.id }) { piece ->
-            Surface(modifier = Modifier.animateItem(), onClick = { detail(piece.id) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface) {
+            // A curated Bach work is one Repertoire entry: the canonical Work, its own artwork,
+            // its movement-derived state and its movement practice time.
+            val work = bachWorksByPiece[piece.id]
+            val stageStatus = work?.let { bachWorkStages[piece.id] } ?: piece.status
+            val rowTitle = work?.title ?: piece.title
+            val rowComposer = work?.let { bach?.composer?.name } ?: piece.composer
+            val rowTotal = work?.let { workTotalsById[it.id]?.total } ?: practiceTotals[piece.id]
+            Surface(modifier = Modifier.animateItem().then(if (work != null) Modifier.testTag("repertoire-work") else Modifier), onClick = { if (work != null) openBachWork(work.id) else detail(piece.id) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = if(appearance.density=="Compact") 8.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                         // A saved composition shows its own licensed artwork (resolved by the work's
                         // catalogue id) or the neutral music placeholder — never the composer's portrait.
-                        CompositionArtwork(linkedWorkIds[piece.id] ?: piece.catalogWorkId,
+                        CompositionArtwork(work?.artworkWorkId ?: linkedWorkIds[piece.id] ?: piece.catalogWorkId,
                             null,
-                            Modifier.size(width=44.dp,height=54.dp),fallbackToComposer=false,description=piece.title)
-                        PieceRowContent(piece.title,piece.composer,
-                            works[piece.catalogWorkId]?.catalogLabel?.takeIf { it.isNotBlank() && !catalogText(piece.title).contains(catalogText(it)) }.orEmpty(),
+                            Modifier.size(width=44.dp,height=54.dp),fallbackToComposer=false,description=rowTitle)
+                        PieceRowContent(rowTitle,rowComposer,
+                            (work?.bwv ?: works[piece.catalogWorkId]?.catalogLabel)?.takeIf { it.isNotBlank() && !catalogText(rowTitle).contains(catalogText(it)) }.orEmpty(),
                             Modifier.weight(1f),
-                            composerId=works[linkedWorkIds[piece.id] ?: piece.catalogWorkId]?.composerId,
+                            composerId=work?.let { com.opus.piano.data.catalogue.BachCatalogue.COMPOSER_ID } ?: works[linkedWorkIds[piece.id] ?: piece.catalogWorkId]?.composerId,
                             openComposer=composerPage)
                         Box {
                             var expanded by remember { mutableStateOf(false) }
-                            IconButton(onClick = { expanded = true }) { Icon(Icons.Outlined.MoreVert, L.s(R.string.msg_actions_for_piece_title_311c, (piece.title))) }
+                            IconButton(onClick = { expanded = true }) { Icon(Icons.Outlined.MoreVert, L.s(R.string.msg_actions_for_piece_title_311c, rowTitle)) }
                             DropdownMenu(expanded, { expanded = false }) {
-                                DropdownMenuItem(text = { Text(L.s(R.string.msg_edit_5301)) }, onClick = { expanded = false; editingId = piece.id; editor = true })
+                                // A canonical work entry is not renamed: its identity is the catalogue Work.
+                                if (work == null) DropdownMenuItem(text = { Text(L.s(R.string.msg_edit_5301)) }, onClick = { expanded = false; editingId = piece.id; editor = true })
                                 DropdownMenuItem(text = { Text(L.s(R.string.msg_delete_f6fd)) }, onClick = { expanded = false; deleting = piece })
                             }
                         }
                     }
                     // Progress is a named stage out of four, not an unexplained percentage bar.
-                    val stage = learningStage(piece.status)
+                    val stage = learningStage(stageStatus)
                     val stages = LearningStatus.entries.size
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            L.s(R.string.library_stage_progress, stage, stages, L.fixed(piece.status.label)),
+                            L.s(R.string.library_stage_progress, stage, stages, L.fixed(stageStatus.label)),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
                         )
-                        practiceTotals[piece.id]?.let {
+                        rowTotal?.let {
                             Text(L.quantity(R.plurals.minutes_count, it / 60000), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Row(
                         Modifier.fillMaxWidth().semantics {
-                            contentDescription = L.s(R.string.library_stage_progress, stage, stages, L.fixed(piece.status.label))
+                            contentDescription = L.s(R.string.library_stage_progress, stage, stages, L.fixed(stageStatus.label))
                         },
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {

@@ -677,13 +677,16 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
         }
     }
 }
-@Composable internal fun DiscoverDetailScreen(id:String,back:()->Unit,open:(String)->Unit,openPiece:(Long)->Unit,profile:ProfileViewModel?=null) {
+@Composable internal fun DiscoverDetailScreen(id:String,back:()->Unit,open:(String)->Unit,openPiece:(Long)->Unit,profile:ProfileViewModel?=null,openWork:(String)->Unit={},openCollection:(String)->Unit={}) {
     val app=LocalContext.current.appContainer
     // Favorite composers are the same persisted favorites used by the catalogue and the library.
     val favoriteState=profile?.favoriteComposers?.collectAsStateWithLifecycle(emptyList())
     val favoriteComposers=favoriteState?.value.orEmpty()
     val scope=rememberCoroutineScope();val uri=LocalUriHandler.current
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
+    // The curated Bach catalogue replaces the generic work list only for Bach's own profile.
+    // Every other composer keeps the existing MusicBrainz-backed artist page unchanged.
+    val bach = if(id==com.opus.piano.data.catalogue.BachCatalogue.COMPOSER_ID) rememberBachCatalogue() else null
     var supplementSources by remember {mutableStateOf(emptyList<SearchSource>())}
     var detail by remember(id){mutableStateOf<DiscoverDetail?>(null)}
     var loaded by remember(id){mutableStateOf(false)}
@@ -773,7 +776,8 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 .filterNot {data.entity.kind=="artist" && it.field=="type"}
             if(metadata.isNotEmpty())item {EditorialMetadata(metadata.take(3).map {essentialValue(it) to fieldLabel(it.field)})}
 
-            if(data.entity.kind=="artist") {
+            if(bach!=null && data.entity.kind=="artist") bachComposerItems(bach, language, openWork, openCollection)
+            if(data.entity.kind=="artist" && bach==null) {
                 item {EditorialSectionHeader(L.s(R.string.discover_artist_works),L.s(R.string.discover_artist_works_scope))}
                 item {OutlinedTextField(artistQuery,{artistQuery=it.take(256)},Modifier.fillMaxWidth(),singleLine=true,
                     label={Text(L.s(R.string.msg_find_a_composition_bfc2))},trailingIcon={if(artistQuery.isNotEmpty())IconButton({artistQuery=""}){Icon(Icons.Outlined.Close,L.s(R.string.msg_clear_search_6730))}})}

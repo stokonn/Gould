@@ -71,7 +71,7 @@ class BackupRepository(
         val budget=Budget()
         val local=db.practiceDao().localNow() ?: LocalAppState()
         fun section(data:JSONObject)=JSONObject().put("version",1).put("data",data).put("sha256",BackupJson.hash(data))
-        val root=JSONObject().put("format","goldberg-backup").put("version",9).put("journalSchema",14).put("createdAt",System.currentTimeMillis())
+        val root=JSONObject().put("format","goldberg-backup").put("version",10).put("journalSchema",15).put("createdAt",System.currentTimeMillis())
         val journal=JSONObject();journalTables.forEach {journal.put(it,rows(it,budget))}
         val identities=JSONObject();identityTables.forEach {identities.put(it,rows(it,budget))}
         val pending=db.backupStateDao().state()?.takeIf{it.status=="pending"}
@@ -83,6 +83,11 @@ class BackupRepository(
         root.getJSONObject("sections").put("studio",section(StudioBackup.document {rows(it,budget)}))
         val activity=JSONObject();activityTables.forEach {activity.put(it,rows(it,budget))}
         root.getJSONObject("sections").put("activity",section(activity))
+        // Movement progress and movement-session links are user data too; they are stored
+        // separately from sessions (the link is an association, never a copy of the session).
+        val movements=JSONObject().put("movement_progress",rows("movement_progress",budget))
+            .put("movement_session_links",rows("movement_session_links",budget))
+        root.getJSONObject("sections").put("movements",section(movements))
         root.put("sha256",BackupJson.hash(root));root
     }
     suspend fun export():String=withContext(Dispatchers.IO) {
@@ -94,10 +99,10 @@ class BackupRepository(
     suspend fun receive(input:java.io.InputStream):File=withContext(Dispatchers.IO){files.receive(File(directory,"input-${UUID.randomUUID()}.json"),input)}
     private fun sections(root:JSONObject):Map<String,JSONObject> {
         BackupJson.keys(root,setOf("format","version","journalSchema","createdAt","sections","sha256"))
-        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L) || (root.integer("version")==9L && root.integer("journalSchema")==14L)) && root.integer("createdAt")>0)
+        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L) || (root.integer("version")==9L && root.integer("journalSchema")==14L) || (root.integer("version")==10L && root.integer("journalSchema")==15L)) && root.integer("createdAt")>0)
         val expected=root.getString("sha256");root.remove("sha256")
         try {require(BackupJson.hash(root)==expected){"Backup integrity mismatch"}} finally {root.put("sha256",expected)}
-        val sections=root.getJSONObject("sections");BackupJson.keys(sections,setOf("journal","identities","preferences","recovery") + (if(root.integer("version")>=6L)setOf("studio") else emptySet()) + (if(root.integer("version")>=7L)setOf("activity") else emptySet()))
+        val sections=root.getJSONObject("sections");BackupJson.keys(sections,setOf("journal","identities","preferences","recovery") + (if(root.integer("version")>=6L)setOf("studio") else emptySet()) + (if(root.integer("version")>=7L)setOf("activity") else emptySet()) + (if(root.integer("version")>=10L)setOf("movements") else emptySet()))
         return sections.keys().asSequence().associateWith {key->
             val section=sections.getJSONObject(key);BackupJson.keys(section,setOf("version","sha256","data"));require(section.integer("version")==1L)
             section.getJSONObject("data").also {require(BackupJson.hash(it)==section.getString("sha256")){"Backup section integrity mismatch"}}
@@ -230,7 +235,7 @@ class BackupRepository(
         }
     }
     private suspend fun validate(root:JSONObject):String {
-        if(root.integer("version") !in setOf(5L,6L,7L,8L,9L))return legacy.validate(root.toString())
+        if(root.integer("version") !in setOf(5L,6L,7L,8L,9L,10L))return legacy.validate(root.toString())
         val s=sections(root);val settings=s.getValue("preferences")
         BackupJson.keys(settings,setOf("appearance","locale","previousMeteredConsent","local"))
         val portable=JSONObject(settings.toString()).apply{remove("local")};PortablePreferences.validate(portable)
@@ -256,6 +261,18 @@ class BackupRepository(
         val archives=recovery.getJSONArray("archives");for(i in 0 until archives.length()){val row=archives.getJSONObject(i);BackupJson.keys(row,setOf("id","updatedAt","archivedAt","rawBase64","sha256"));require(row.integer("id")>0 && row.integer("archivedAt")>0);raw(row)}
         val evidence=recovery.getJSONArray("evidence");val ids=mutableSetOf<String>()
         for(i in 0 until evidence.length()) {val row=evidence.getJSONObject(i);BackupJson.keys(row,setOf("id","rawBase64","sha256","updatedAt","archivedAt","origin","classification","completionToken"));require(ids.add(row.getString("id")) && row.getString("id").matches(Regex("[a-f0-9]{64}")) && row.integer("archivedAt")>0 && row.getString("origin").isNotBlank() && row.getString("classification").isNotBlank());raw(row);require(row.isNull("completionToken") || row.getString("completionToken").length in 1..256)}
+        val movements=s["movements"]
+        if(movements!=null) {
+            BackupJson.keys(movements,setOf("movement_progress","movement_session_links"))
+            val progress=movements.getJSONArray("movement_progress");val seen=mutableSetOf<String>()
+            for(i in 0 until progress.length()) {val row=progress.getJSONObject(i)
+                require(seen.add(row.getString("movementId")) && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank() && row.integer("updatedAt")>=0)
+                require(row.getString("status") in LearningStatus.entries.map{it.name})}
+            val links=movements.getJSONArray("movement_session_links");val sessionIds=mutableSetOf<Long>();val linked= mutableSetOf<Long>()
+            for(i in 0 until journal.getJSONArray("sessions").length())sessionIds.add(journal.getJSONArray("sessions").getJSONObject(i).integer("id"))
+            for(i in 0 until links.length()) {val row=links.getJSONObject(i)
+                require(linked.add(row.integer("sessionId")) && row.integer("sessionId") in sessionIds && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank())}
+        }
         val stage=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).build()
         try {
             stage.withTransaction {
@@ -265,6 +282,7 @@ class BackupRepository(
                 insertRecovery(stage,recovery)
                 s["studio"]?.let {studio->val data=StudioBackup.tables(studio);StudioSchema.tables.forEach {table->insertRows(stage,table,data.getJSONArray(table))}}
                 s["activity"]?.let {activity->activityTables.forEach {table->insertRows(stage,table,activity.getJSONArray(table))};validateActivityRows(stage)}
+                movements?.let {data->insertRows(stage,"movement_progress",data.getJSONArray("movement_progress"));insertRows(stage,"movement_session_links",data.getJSONArray("movement_session_links"))}
             }
             if(s.containsKey("studio")) StudioBackup.validate(stage)
             val uuids=mutableSetOf<String>()
@@ -300,7 +318,7 @@ class BackupRepository(
         val previous=exportSnapshot();phase("destination_preserved")
         val source=files.publish(File(directory,"import-${BackupJson.hash(root)}.json"),root)
         val sourceHash=BackupJson.hash(root)
-        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L)
+        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L,10L)
         val sections=if(isStructured)sections(root) else emptyMap()
         db.withTransaction {
             val sql=db.openHelper.writableDatabase
@@ -314,6 +332,7 @@ class BackupRepository(
             if(oldDraft!=null || oldArchives.length()>0 || oldIdentityContext.getJSONArray("personal_catalogue_identities").length()>0) BackupState.preserve(db,oldIdentityContext.toString().toByteArray(Charsets.UTF_8),0,"destination-context:$oldScope","identity_context")
             PersonalCatalogueBridge.suspendCapture(sql)
             sql.execSQL("DELETE FROM personal_catalogue_anchors");if(isStructured)sql.execSQL("DELETE FROM personal_catalogue_identities");sql.execSQL("DELETE FROM personal_catalogue_state")
+            sql.execSQL("DELETE FROM movement_session_links");sql.execSQL("DELETE FROM movement_progress")
             tables.asReversed().forEach {sql.execSQL("DELETE FROM `$it`")};sql.execSQL("DELETE FROM practice_drafts")
             if(isStructured) {
                 val journal=withSessionTitles(sections.getValue("journal"), root.integer("version") < 9L).put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
@@ -332,6 +351,10 @@ class BackupRepository(
                     val row=recovery.getJSONArray("completions").getJSONObject(i);db.backupStateDao().completed(CompletionEvidence(row.getString("token"),row.integer("durationMillis")))
                 }
                 insertRecovery(db,recovery)
+                sections["movements"]?.let {movements->
+                    insertRows(db,"movement_progress",movements.getJSONArray("movement_progress"))
+                    insertRows(db,"movement_session_links",movements.getJSONArray("movement_session_links"))
+                }
                 for(i in 0 until recovery.getJSONArray("evidence").length()) {
                     val row=recovery.getJSONArray("evidence").getJSONObject(i)
                     var evidence=RecoveryEvidence(row.getString("id"),raw(row),row.getString("sha256"),row.integer("updatedAt"),row.integer("archivedAt"),row.getString("origin"),row.getString("classification"),if(row.isNull("completionToken"))null else row.getString("completionToken"))

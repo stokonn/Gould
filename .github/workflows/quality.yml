@@ -43,12 +43,14 @@ jobs:
           python3 scripts/check_curated_catalogue.py
           python3 scripts/check_curated_composers.py
           python3 scripts/audit_canonical_catalogue.py --check
+          python3 scripts/audit_bach_catalogue.py --check
           python3 -m unittest discover -s scripts -p 'test_publication_workflows.py'
           python3 -m unittest discover -s scripts -p 'test_upgrade_table_expectations.py'
           python3 -m unittest discover -s scripts -p 'test_emulator_network_assertion.py'
           python3 -m unittest discover -s scripts -p 'test_curated_catalogue_pin.py'
           python3 -m unittest discover -s scripts -p 'test_audit_canonical_catalogue.py'
           python3 -m unittest discover -s scripts -p 'test_composition_artwork.py'
+          python3 -m unittest discover -s scripts -p 'test_gould_bach_catalogue.py'
           git diff --exit-code -- app/schemas
 # This workflow never publishes APKs signed with a runner-generated key.
 # Owner physical-device UI/upgrade acceptance and release signing/publication follow AGENTS.md; emulator CI is optional.
