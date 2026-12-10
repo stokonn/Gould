@@ -29,6 +29,8 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Build, JVM tests, instrumentation compilation and lint
         run: ./gradlew clean assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug --no-daemon --max-workers=1
+      - name: Install artwork verification dependency
+        run: python3 -m pip install --user --break-system-packages pillow
       - name: Host data and policy checks
         run: |
           python3 scripts/check_migrations.py
