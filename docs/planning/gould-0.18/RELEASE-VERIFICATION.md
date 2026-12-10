@@ -146,3 +146,22 @@ Executed checks for this build: `verify-fast.sh` FAST PASS, `verify-integration.
 INTEGRATION PASS, 414 app JVM tests, 63 domain tests, lint 0 errors / 65 warnings, 21 affected
 instrumentation tests on the emulator, localization and UI-literal gates. The 38 remaining
 connected-suite failures are pre-existing on `HEAD` (see the stage checklist).
+
+## Final Bach/Repertoire release build — 2026-12-10
+
+- Source: merged `main` at `4be2d8d` (PR #62), versionCode 18, versionName 0.18.0.
+- `scripts/verify-release.sh` — **PASS** (161 s, clean policy build + 7 policy checks); audit line
+  appended to `verification-audit.jsonl`.
+- Signed build command: `./gradlew -PgoldbergStable=true -I
+  docs/releases/goldberg-0.11-stable-signing.init.gradle :app:assembleRelease --offline
+  --max-workers=1 --no-parallel` — **PASS**.
+- APK: `app/build/outputs/apk/release/app-release.apk`; 54,023,327 bytes;
+  SHA-256 `70e77ef8234146712168cd7210c933fb9f71281487e38a2b8e0a9688a524d8a6`.
+- `aapt2`: package `com.opus.piano`, versionCode 18, versionName 0.18.0, minSdk 30, targetSdk 37;
+  no `debuggable` or `testOnly` attribute.
+- `apksigner`: certificate SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`
+  (trusted identity).
+- Instrumentation re-ran on the disposable API 36 emulator before the docs-only changes:
+  12/12 passing (`BachMovementTest` 10, `BachRepertoireUiTest` 2). Android source did not change
+  after that run; only release notes/docs and the two CI fixes did.
+- Not executed: owner physical-device acceptance and in-place upgrade on the owner's phone.
