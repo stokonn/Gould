@@ -9,7 +9,7 @@
 <p>A thoughtful, local-first piano practice companion for Android.<br />
 Build your repertoire, record your sessions, and see how far you've come.</p>
 
-<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.15.0"><strong>Gould 0.15.0 — latest pre-release</strong></a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
+<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.18.0"><strong>Gould 0.18.0 — latest pre-release</strong></a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
 
 <p>
 <img alt="Android 11+" src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&amp;logoColor=white" />
@@ -24,7 +24,7 @@ Build your repertoire, record your sessions, and see how far you've come.</p>
 
 ## Your music. Your progress.
 
-> **Gould 0.15.0 is the latest published pre-release, not Stable.** It adds the curated offline catalogue with opt-in online MusicBrainz search, a redesigned Library and Artist pages, guided onboarding and safer community-draft recovery. See the [release notes](docs/releases/GOULD-0.15.md) for behavior and verification details.
+> **Gould 0.18.0 is the latest published pre-release, not Stable.** It introduces Work-based Repertoire and the curated Bach catalogue in the redesigned 0.18 interface. The shared composer catalogue in the current source also provides a curated Chopin profile. See the [release notes](docs/releases/GOULD-0.18.md) for behavior and verification details.
 
 Each eligible perfect week can earn its own claimable cosmetic. Beta Week can earn that weekly reward but does not count toward official Streak or Freeze progress; four consecutive perfect official Streak weeks award one additional Freeze.
 
@@ -32,11 +32,11 @@ Gould brings the practical parts of piano practice together without turning your
 
 | 🎼 **Repertoire & history** | ⏱️ **Practice Studio** | 🎙️ **Local recordings** |
 | :--- | :--- | :--- |
-| Organize your pieces, browse the local catalogue and revisit past sessions. | Track manual sessions, use experimental Smart Practice, add notes, switch pieces and use the metronome. | Record deliberately from **Record → Stop**, then replay, export or recover saved takes. |
+| Organize works and pieces, add an entire Work from the catalogue, and revisit sessions, movement progress and practice history. The shared composer catalogue includes curated Bach and Chopin profiles. | Track manual sessions, use experimental Smart Practice, add notes, switch pieces, queue individual movements and use the metronome. | Record deliberately from **Record → Stop**, then replay, export or recover saved takes. |
 
 | 📊 **Progress & achievements** | 📱 **Home-screen widgets** | 💾 **Backups & control** |
 | :--- | :--- | :--- |
-| Follow weekly activity, statistics and earned badges. | Quick Practice and Weekly Activity bring your journal to the launcher without automatically starting the microphone or timer. | Export and restore portable journal backups, with a separate option for audio files. |
+| Follow weekly activity, statistics, streaks, weekly rewards and earned badges. | Quick Practice and Weekly Activity bring your journal to the launcher without automatically starting the microphone or timer. | Export and restore portable journal backups, with a separate option for audio files. |
 
 ## A look inside
 
@@ -53,20 +53,20 @@ Gould brings the practical parts of piano practice together without turning your
   </tr>
 </table>
 
-<sub>Screenshots captured from the Gould 0.13 pre-release on an Android API 36 emulator, using fictional demo data. See the [capture evidence](docs/wiki/images/gould-0.13/CAPTURE-EVIDENCE.md) and [English screenshot plan](docs/planning/gould-0.13/README-SCREENSHOT-CAPTURE.md).</sub>
+<sub>Screenshots of the Gould 0.18 interface, using fictional demo data. See the [0.18 capture evidence](docs/wiki/images/gould-0.18/CAPTURE-EVIDENCE.md) and [visual QA](docs/planning/gould-0.18/VISUAL-QA.md) for provenance and limitations.</sub>
 
 ## Get Gould
 
-**Latest published pre-release: [Gould 0.15.0](https://github.com/stokonn/Gould/releases/tag/v0.15.0)**. This is a pre-release, not Stable. [Gould 0.14.0](https://github.com/stokonn/Gould/releases/tag/v0.14.0) and [Gould 0.13 — Project Renaissance](https://github.com/stokonn/Gould/releases/tag/v0.13) remain available as earlier releases.
+**Latest published pre-release: [Gould 0.18.0](https://github.com/stokonn/Gould/releases/tag/v0.18.0)**. This is a pre-release, not Stable. [Gould 0.15.0](https://github.com/stokonn/Gould/releases/tag/v0.15.0), [Gould 0.14.0](https://github.com/stokonn/Gould/releases/tag/v0.14.0) and [Gould 0.13 — Project Renaissance](https://github.com/stokonn/Gould/releases/tag/v0.13) remain available as earlier releases.
 
 - **Android:** 11 or newer (API 30+).
 - **Languages:** English and Czech, with light and dark appearance.
-- **Install:** download the signed [gould-0.15.0.apk](https://github.com/stokonn/Gould/releases/download/v0.15.0/gould-0.15.0.apk) from GitHub Releases; this is a **pre-release**, not Stable.
+- **Install:** download the signed [Gould-0.18.0-release.apk](https://github.com/stokonn/Gould/releases/download/v0.18.0/Gould-0.18.0-release.apk) from GitHub Releases; this is a **pre-release**, not Stable.
 - **Sideload safely:** read [Is it safe to sideload Gould?](docs/SAFE-SIDELOADING.md) for source, hash, compatibility and update checks.
 - **Already using Goldberg/Gould?** Export a backup before updating, then install over your existing compatible application. **Do not uninstall** just to bypass a signing or version mismatch.
-- **Release integrity:** SHA-256 `f3df006e36aa55fb940b5a938cc36737156c3ff77a5c960a9c5da10b53ade8ea`.
+- **Release integrity:** SHA-256 `70e77ef8234146712168cd7210c933fb9f71281487e38a2b8e0a9688a524d8a6`.
 
-Gould 0.15.0 targets Android 11 (API 30) and compile/target API 37. Android 8–10 remain supported only by earlier releases.
+Gould 0.18.0 supports Android 11 (API 30) and newer, and compiles/targets API 37. Android 8–10 remain supported only by earlier releases.
 
 [All releases](https://github.com/stokonn/Gould/releases) · [Getting started](docs/wiki/Getting-Started.md) · [FAQ & troubleshooting](docs/wiki/FAQ-and-Troubleshooting.md)
 
@@ -85,9 +85,8 @@ Gould is a native Android app using **Kotlin**, **Jetpack Compose**, **Material 
 For developers:
 
 - Start with [AGENTS.md](AGENTS.md) for repository and release-safety rules, and the [Developer Guide](docs/wiki/Developer-Guide.md) for architecture.
-- Use **JDK 17**, the **Android SDK 37 platform** and the committed Gradle wrapper.
-- Gould 0.15.0 bundles the curated MusicBrainz Core catalogue for offline browsing, keeps Room as the Android personal database, and retains the JVM-targeted Kotlin Multiplatform domain module. See [the 0.15 release notes](docs/releases/GOULD-0.15.md) for implementation and verification details.
-- Gould 0.14.0 includes a JVM-targeted Kotlin Multiplatform domain module and keeps Room as the Android personal database. See [the 0.14 release notes](docs/releases/GOULD-0.14.md) for implementation and verification details.
+- Use **JDK 17 or newer** (a local JDK 25 runtime is supported), the **Android SDK 37 platform** and the committed Gradle wrapper.
+- The current source uses a shared, data-driven composer catalogue to render curated Bach and Chopin profiles through the same Work and Movement screens. Room (`opus.db`) remains the Android personal database, alongside the JVM-targeted Kotlin Multiplatform domain module. See [the 0.18 release notes](docs/releases/GOULD-0.18.md) and [Chopin catalogue notes](docs/planning/gould-0.18/CHOPIN-CATALOGUE.md).
 - Gould **0.13 Project Renaissance** remains available as an earlier [pre-release](https://github.com/stokonn/Gould/releases/tag/v0.13). See its [release notes](docs/releases/GOULD-0.13.md), [release readiness](docs/planning/gould-0.13/RELEASE-READINESS.md), and the [English screenshot capture plan](docs/planning/gould-0.13/README-SCREENSHOT-CAPTURE.md).
 - Source compilation and CI are not substitutes for on-device, upgrade or release-signing acceptance. Published releases undergo separate checks.
 
