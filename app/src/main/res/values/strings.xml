@@ -1229,8 +1229,11 @@
     <string name="bach_no_history">No practice recorded for this part yet.</string>
     <string name="bach_practiced">Practised</string>
     <string name="bach_add_practice">Add practice session</string>
+    <string name="bach_add_to_studio">Add to Studio</string>
+    <string name="bach_added_to_studio">Movement added to Studio</string>
     <string name="bach_edit_progress">Edit my progress</string>
     <string name="bach_practice_duration">How long did you practise?</string>
+    <string name="bach_practice_minutes">Minutes</string>
     <string name="bach_save_session">Save session</string>
     <string name="bach_cancel">Cancel</string>
     <string name="bach_practice_saved">Practice session saved.</string>

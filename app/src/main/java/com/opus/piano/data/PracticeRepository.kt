@@ -57,6 +57,14 @@ class PracticeRepository(private val db: OpusDatabase, private val journal: Opus
             sessionTitle = s.sessionTitle), parts)
         val id = requireNotNull(db.practiceDao().completed(s.token)).id
         db.practiceDao().intervals(s.intervals.map { it.copy(id = 0, sessionId = id) })
+        // Studio sessions can contain several queued catalogue movements. Link each one with its
+        // own credited part time, so movement history and the Work aggregate stay per-movement.
+        s.movements.forEach { (index, queued) ->
+            val part = s.parts.getOrNull(index)
+            if (part != null && part.durationMillis > 0) db.movementDao().link(
+                MovementSessionLink(sessionId = id, movementId = queued.movementId,
+                    workId = queued.workId, durationMillis = part.durationMillis))
+        }
         db.backupStateDao().completed(CompletionEvidence(s.token,s.elapsed))
         BackupState.rawDraft(db)?.let {BackupState.preserve(db,it.first,it.second,"completed-draft","already_completed",s.token)}
         db.practiceDao().clearDraft()
@@ -80,6 +88,9 @@ class PracticeRepository(private val db: OpusDatabase, private val journal: Opus
                 put("active", u.active); put("order", JSONArray(u.order)); put("removed", JSONArray(u.removed.toList()))
             }) }
             put("status", s.status); put("quality", s.timingQuality); put("removed", JSONArray(s.removed.toList())); put("sessionTitle",s.sessionTitle)
+            put("movements", JSONArray().apply { s.movements.entries.sortedBy { it.key }.forEach { (index, m) -> put(JSONObject().apply {
+                put("part", index); put("work", m.workId); put("movement", m.movementId)
+            }) } })
             put("parts", JSONArray().apply { s.parts.forEach { p -> put(JSONObject().apply {
                 put("piece", p.pieceId ?: JSONObject.NULL); put("title", p.title); put("composer", p.composer)
                 put("catalog", p.catalogWorkId ?: JSONObject.NULL); put("era", p.musicalEra); put("duration", p.durationMillis); put("notes", p.notes)
@@ -106,13 +117,27 @@ class PracticeRepository(private val db: OpusDatabase, private val journal: Opus
                 require(p.isNull("piece") || p.get("piece") is Long || p.get("piece") is Int)
                 require(p.isNull("catalog") || p.get("catalog") is String)
             }
+            require(!o.has("movements") || o.get("movements") is JSONArray)
+            if (o.has("movements")) o.getJSONArray("movements").objects().forEach { m ->
+                typed(m, listOf("work", "movement"), listOf("part"))
+                require(m.getString("work").length in 1..256 && m.getString("movement").length in 1..256)
+            }
             o.getJSONArray("intervals").objects().forEach{r->typed(r,listOf("reason"),listOf("part","start","end","credit"))}
 
-            val parts = o.getJSONArray("parts").objects().map { p -> SessionPart(pieceId = if (p.isNull("piece")) null else p.getLong("piece"), title = p.getString("title"), composer = p.getString("composer"), catalogWorkId = if (p.isNull("catalog")) null else p.getString("catalog"), musicalEra = p.getString("era"), durationMillis = p.getLong("duration"), notes = p.getString("notes")) }
+            val parts = o.getJSONArray("parts").objects().map { p ->
+                SessionPart(pieceId = if (p.isNull("piece")) null else p.getLong("piece"), title = p.getString("title"), composer = p.getString("composer"), catalogWorkId = if (p.isNull("catalog")) null else p.getString("catalog"), musicalEra = p.getString("era"), durationMillis = p.getLong("duration"), notes = p.getString("notes"))
+            }
             require(parts.isNotEmpty() && parts.all { it.durationMillis >= 0 })
+            val movements = mutableMapOf<Int, QueuedMovement>()
+            if (o.has("movements")) o.getJSONArray("movements").objects().forEach { m ->
+                val index = m.getInt("part")
+                require(index in parts.indices && movements[index] == null) { "Conflicting movement queue index; original retained" }
+                movements[index] = QueuedMovement(m.getString("work"), m.getString("movement"))
+            }
+            movements.forEach { (index, queued) -> require(parts[index].pieceId == null && parts[index].catalogWorkId == queued.workId) { "Conflicting movement queue context; original retained" } }
             val rows = o.getJSONArray("intervals").objects().map { r -> SessionInterval(partIndex = r.getInt("part"), startMillis = r.getLong("start"), endMillis = r.getLong("end"), creditedMillis = r.getLong("credit"), reason = r.getString("reason")) }
             val s = PracticeState(execution = o.optLong("execution",0), status = o.optString("status", "Interrupted"), token = o.getString("token"), startedAt = o.getLong("start"), elapsed = o.getLong("credited"), wallElapsed = o.getLong("elapsed"), detectedActive = o.getLong("detected"), mode = o.getString("mode"), smart = o.getBoolean("smart"), active = o.getInt("active"), notes = o.getString("notes"), reflection = o.getString("reflection"), sensitivity = o.getInt("sensitivity"), pauseSeconds = o.getInt("pause"), timingQuality = o.getString("quality"), parts = parts, intervals = rows,
-                removed = o.getJSONArray("removed").let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() }, sessionTitle = o.optString("sessionTitle", ""))
+                removed = o.getJSONArray("removed").let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() }, movements = movements, sessionTitle = o.optString("sessionTitle", ""))
             require(s.active in parts.indices && parts.fold(0L) { sum, part -> Math.addExact(sum,part.durationMillis) } == s.elapsed)
             require(rows.isNotEmpty() || s.wallElapsed == 0L) {"Missing draft timing evidence; original retained"}
             validateTiming(s.elapsed, s.wallElapsed, s.detectedActive.takeIf { s.mode != "Manual" }, s.mode, rows, parts.size)

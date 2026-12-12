@@ -13,13 +13,18 @@ data class PracticeState(
     val parts: List<SessionPart> = listOf(SessionPart()), val active: Int = 0,
     val queueOrder: List<Int>? = null, val queueUndo: QueueIntent? = null,
     val removed: Set<Long> = emptySet(), val selected: Piece? = null,
+    /** Curated catalogue Movements queued in this session, keyed by their stable part index. */
+    val movements: Map<Int, QueuedMovement> = emptyMap(),
     val notes: String = "", val reflection: String = "", val intervals: List<SessionInterval> = emptyList(),
     val sensitivity: Int = 50, val pauseSeconds: Int = 5, val timingQuality: String = "Measured",
     val ready: Boolean = false, val sessionTitle: String = ""
 )
 
 /** Stable part indexes are ledger identities; display order never renumbers them. */
-fun PracticeState.visibleQueue(): List<Int> = queueOrder ?: parts.indices.filter { parts[it].pieceId !in removed }
+fun PracticeState.visibleQueue(): List<Int> = queueOrder ?: parts.indices.filter { index ->
+    val part = parts[index]
+    part.pieceId !in removed && (movements[index]?.queueId ?: 0L) !in removed
+}
 
 /** One monotonic clock; UI, capture and notification commands are serialized by the coordinator. */
 class PracticeEngine(initial: PracticeState = PracticeState()) {
@@ -119,13 +124,60 @@ class PracticeEngine(initial: PracticeState = PracticeState()) {
         select(now, piece)
         state = state.copy(queueOrder = (previous.order + state.active).distinct(), queueUndo = previous)
     }
+    /** Selects a visible queue row by stable index; works for Movement parts without a Piece row. */
+    fun queueSelectIndex(now: Long, index: Int) {
+        if (index !in state.visibleQueue()) return
+        advance(now)
+        state = state.copy(active = index, selected = pieceAt(index))
+    }
+
     fun queueRemove(now: Long, index: Int) {
-        if (index !in state.visibleQueue() || state.parts[index].pieceId == null) return
+        val part = state.parts.getOrNull(index) ?: return
+        val key = part.pieceId ?: state.movements[index]?.queueId ?: return
+        if (index !in state.visibleQueue()) return
         advance(now)
         val previous = queueIntent()
-        if (state.active == index) select(now, null)
-        state = state.copy(queueOrder = (previous.order - index + state.active).distinct(),
-            removed = state.removed + requireNotNull(state.parts[index].pieceId), queueUndo = previous)
+        val removed = state.removed + key
+        val remaining = state.parts.indices.filter { candidate ->
+            val row = state.parts[candidate]
+            row.pieceId !in removed && (state.movements[candidate]?.queueId ?: 0L) !in removed
+        }
+        val active = if (state.active == index) remaining.firstOrNull() ?: 0 else state.active
+        state = state.copy(active = active,
+            queueOrder = (previous.order - index + active).distinct(),
+            removed = removed, queueUndo = previous)
+    }
+    /**
+     * Queues one curated Movement as a normal Studio part. The part keeps its canonical Work id
+     * and Movement id, is idempotent (queueing the same movement selects the existing part) and
+     * never creates a Piece, Work or catalogue row.
+     */
+    fun queueMovement(
+        now: Long,
+        workId: String,
+        workTitle: String,
+        movementId: String,
+        movementTitle: String,
+        composer: String,
+    ) {
+        require(workId.isNotBlank() && movementId.isNotBlank() && movementTitle.isNotBlank())
+        advance(now)
+        val queued = QueuedMovement(workId, movementId)
+        val key = queued.queueId
+        val existing = state.movements.entries.firstOrNull { it.value == queued }?.key ?: -1
+        val previous = queueIntent()
+        val parts = if (existing >= 0) state.parts else state.parts + SessionPart(
+            pieceId = null,
+            title = movementTitle,
+            composer = listOf(workTitle, composer).filter { it.isNotBlank() }.joinToString(" · "),
+            catalogWorkId = workId,
+        )
+        val active = if (existing >= 0) existing else parts.lastIndex
+        val movements = if (existing >= 0) state.movements else state.movements + (active to queued)
+        state = state.copy(parts = parts, active = active, selected = null, movements = movements,
+            removed = state.removed - key,
+            queueOrder = (previous.order + active).distinct(), queueUndo = previous,
+            status = if (state.running && state.smart) "Listening" else state.status)
     }
     fun queueMove(now: Long, index: Int, delta: Int) {
         require(delta == -1 || delta == 1)
@@ -140,10 +192,12 @@ class PracticeEngine(initial: PracticeState = PracticeState()) {
     }
     fun undoQueue(now: Long) {
         val intent = state.queueUndo ?: return
-        // Charge through the Undo boundary to the current piece first. Never restore credit.
+        // Charge through the Undo boundary to the current part first. Never restore credit.
         advance(now)
-        select(now, pieceAt(intent.active))
-        state = state.copy(queueOrder = intent.order, removed = intent.removed, queueUndo = null)
+        if (intent.active !in state.parts.indices) return
+        // Restore by index, not by Piece: a queued Movement part has no pieces row to look up.
+        state = state.copy(active = intent.active, selected = pieceAt(intent.active),
+            queueOrder = intent.order, removed = intent.removed, queueUndo = null)
     }
     fun edit(transform: (PracticeState) -> PracticeState) { state = transform(state) }
 }

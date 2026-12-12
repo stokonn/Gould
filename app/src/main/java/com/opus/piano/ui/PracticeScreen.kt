@@ -147,7 +147,8 @@ import com.opus.piano.service.SmartPracticeService
             Text(activePart?.displayTitle?.takeIf{it.isNotBlank()} ?: timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) },style=MaterialTheme.typography.headlineMedium)
             Icon(Icons.Outlined.ExpandMore,L.s(R.string.studio_rename_session))
         }
-        if(activePart?.pieceId==null) Text(L.s(R.string.studio_free_practice_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(activePart?.pieceId==null && !timer.movements.containsKey(timer.active)) Text(L.s(R.string.studio_free_practice_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(timer.movements.containsKey(timer.active) && !activePart?.composer.isNullOrBlank()) Text(activePart.composer,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text(duration(timer.elapsed),style=MaterialTheme.typography.displayLarge,fontFamily=MaterialTheme.typography.bodyLarge.fontFamily)
         // One secondary metric at most: wall-elapsed duplicated the timer and is gone.
         if(timer.mode!="Manual") Text(L.s(R.string.msg_detected_active_duration_timer_detectedactiv_764f, (duration(timer.detectedActive))),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -209,6 +210,9 @@ import com.opus.piano.service.SmartPracticeService
                     JournalTextButton(onClick = { model.selectPart(i) }, Modifier.fillMaxWidth().semantics { selected = i == timer.active }) {
                         Text(L.s(R.string.msg_if_i_timer_active_else_p_title_duration_p_du_9c1d,
                             if (i == timer.active) "▶ " else "", p.displayTitle, duration(p.durationMillis)))
+                        if (p.composer.isNotBlank()) Text(p.composer, style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                         IconButton(onClick = { model.move(i,-1) }, enabled = position > 0) {
@@ -217,7 +221,7 @@ import com.opus.piano.service.SmartPracticeService
                         IconButton(onClick = { model.move(i,1) }, enabled = position < queue.lastIndex) {
                             Icon(Icons.Outlined.ArrowDownward,L.s(R.string.studio_queue_down))
                         }
-                        if (p.pieceId != null) JournalTextButton(onClick = { model.remove(i) }) { Text(L.s(R.string.msg_remove_e963)) }
+                        if (p.pieceId != null || timer.movements.containsKey(i)) JournalTextButton(onClick = { model.remove(i) }) { Text(L.s(R.string.msg_remove_e963)) }
                     }
                 }
             }

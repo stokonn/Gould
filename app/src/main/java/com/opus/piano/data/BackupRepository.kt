@@ -268,10 +268,18 @@ class BackupRepository(
             for(i in 0 until progress.length()) {val row=progress.getJSONObject(i)
                 require(seen.add(row.getString("movementId")) && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank() && row.integer("updatedAt")>=0)
                 require(row.getString("status") in LearningStatus.entries.map{it.name})}
-            val links=movements.getJSONArray("movement_session_links");val sessionIds=mutableSetOf<Long>();val linked= mutableSetOf<Long>()
-            for(i in 0 until journal.getJSONArray("sessions").length())sessionIds.add(journal.getJSONArray("sessions").getJSONObject(i).integer("id"))
+            val links=movements.getJSONArray("movement_session_links");val linked=mutableSetOf<String>()
+            val sessionDurations= mutableMapOf<Long,Long>()
+            for(i in 0 until journal.getJSONArray("sessions").length()) {val session=journal.getJSONArray("sessions").getJSONObject(i);sessionDurations[session.integer("id")]=session.integer("durationMillis")}
             for(i in 0 until links.length()) {val row=links.getJSONObject(i)
-                require(linked.add(row.integer("sessionId")) && row.integer("sessionId") in sessionIds && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank())}
+                val sessionId=row.integer("sessionId")
+                // Older backups have one session-level link per session and no duration column;
+                // that link's credited time is the session duration, exactly as before.
+                val duration=if(row.has("durationMillis"))row.integer("durationMillis") else sessionDurations[sessionId] ?: 0L
+                require(duration>=0 && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank())
+                row.put("durationMillis",duration)
+                require(linked.add("$sessionId:${row.getString("movementId")}") && sessionId in sessionDurations)
+            }
         }
         val stage=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).build()
         try {

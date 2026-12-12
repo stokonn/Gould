@@ -10,7 +10,12 @@ import com.opus.piano.data.MovementProgress
 import com.opus.piano.data.MovementRepository
 import com.opus.piano.data.OpusDatabase
 import com.opus.piano.data.OpusRepository
+import com.opus.piano.data.PracticeRepository
+import com.opus.piano.data.QueuedMovement
+import com.opus.piano.data.SessionPart
 import com.opus.piano.data.catalogue.BachCatalogue
+import com.opus.piano.practice.PracticeEngine
+import com.opus.piano.practice.PracticeState
 import com.opus.piano.data.catalogue.WorkProgressSummary
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -55,6 +60,8 @@ class BachMovementTest {
         val history = repository.sessions("bach-bwv-988-m1").first()
         assertEquals(1, history.size)
         assertEquals(id, history.single().sessionId)
+        // The movement's own credited time must survive the link, not just the session row.
+        assertEquals(25 * 60_000L, history.single().durationMillis)
         assertEquals(0, repository.sessions("bach-bwv-988-m2").first().size)
     }
 
@@ -128,6 +135,51 @@ class BachMovementTest {
         val piece = db.dao().catalogPiece("bach-bwv-772")!!
         assertEquals(LearningStatus.POLISHING, piece.status)
         assertEquals(1, db.movementDao().statuses("bach-bwv-772").size)
+    }
+
+    @Test fun studioSessionLinksEachQueuedMovementToItsOwnWorkAndTime() = runBlocking {
+        val practice = PracticeRepository(db, OpusRepository(db, AchievementStore(db)))
+        val minutes = 60_000L
+        val state = PracticeState(
+            token = "movement-studio-session", startedAt = System.currentTimeMillis() - 45 * minutes,
+            elapsed = 45 * minutes, ready = true, active = 1,
+            parts = listOf(
+                SessionPart(title = "Aria", catalogWorkId = "bach-bwv-988", durationMillis = 20 * minutes),
+                SessionPart(title = "No. 1", catalogWorkId = "chopin-etudes-op-10", durationMillis = 10 * minutes),
+                SessionPart(title = "No. 2", catalogWorkId = "chopin-etudes-op-10", durationMillis = 15 * minutes),
+            ),
+            movements = mapOf(
+                0 to QueuedMovement("bach-bwv-988", "bach-bwv-988-m1"),
+                1 to QueuedMovement("chopin-etudes-op-10", "chopin-etudes-op-10-m1"),
+                2 to QueuedMovement("chopin-etudes-op-10", "chopin-etudes-op-10-m2"),
+            ),
+        )
+        val sessionId = practice.complete(state)
+        assertEquals(3, db.movementDao().links().size)
+        val bach = repository.workPracticeTotals().first().single { it.workId == "bach-bwv-988" }
+        val chopin = repository.workPracticeTotals().first().single { it.workId == "chopin-etudes-op-10" }
+        assertEquals(20 * minutes, bach.total)
+        assertEquals(25 * minutes, chopin.total)
+        assertEquals(10 * minutes, repository.sessions("chopin-etudes-op-10-m1").first().single().durationMillis)
+        assertEquals(15 * minutes, repository.sessions("chopin-etudes-op-10-m2").first().single().durationMillis)
+        // The whole session is still one journal entry with the sum of all its parts.
+        assertEquals(45 * minutes, db.dao().allSessions().single { it.id == sessionId }.durationMillis)
+        // No synthetic Piece or duplicate Work is created by queueing catalogue movements.
+        assertTrue(db.dao().allPieces().isEmpty())
+        db.openHelper.writableDatabase.execSQL("DELETE FROM sessions WHERE id=?", arrayOf(sessionId))
+        assertEquals(0, db.movementDao().links().size)
+    }
+
+    @Test fun movementQueueContextSurvivesDraftEncoding() {
+        val engine = PracticeEngine(PracticeState(ready = true))
+        engine.begin(0, 1_000, "draft-token", false)
+        engine.queueMovement(1_000, "bach-bwv-988", "Goldberg Variations", "bach-bwv-988-m1", "Aria", "Johann Sebastian Bach")
+        engine.advance(61_000)
+        val restored = PracticeRepository.decode(PracticeRepository.encode(engine.state))
+        assertEquals(engine.state.movements, restored.movements)
+        assertEquals(listOf("bach-bwv-988"), restored.parts.drop(1).map { it.catalogWorkId })
+        assertEquals(60_000L, restored.parts[1].durationMillis)
+        assertEquals(60_000L, restored.elapsed)
     }
 
     @Test fun statusUpdateIsIdempotentPerMovement() = runBlocking {

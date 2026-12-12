@@ -68,7 +68,10 @@ class OpusViewModel(private val repository: OpusRepository, private val saved: S
         catch (_: Exception) { practice.notice.value = L.s(R.string.msg_recording_interrupted) }
     }
     fun select(piece: Piece?) = practice.command { select(piece) }
-    fun selectPart(index: Int) { timer.value.parts.getOrNull(index)?.let { p -> select(p.pieceId?.let { Piece(it, p.title, p.composer, catalogWorkId = p.catalogWorkId, musicalEra = p.musicalEra) }) } }
+    fun selectPart(index: Int) = practice.command { selectPart(index) }
+    /** Queues a curated Movement from the shared Work detail into this Studio session. */
+    fun queueMovement(workId: String, workTitle: String, movementId: String, movementTitle: String, composer: String) =
+        practice.command { queueMovement(workId, workTitle, movementId, movementTitle, composer) }
     fun remove(index: Int) = practice.command { remove(index) }
     fun move(index: Int, delta: Int) = practice.command { move(index, delta) }
     fun undoQueue() = practice.command { undoQueue() }

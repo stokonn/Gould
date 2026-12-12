@@ -1244,8 +1244,11 @@
     <string name="bach_no_history">Pro tuto část zatím není zaznamenáno procvičování.</string>
     <string name="bach_practiced">Procvičováno</string>
     <string name="bach_add_practice">Přidat procvičování</string>
+    <string name="bach_add_to_studio">Přidat do Studia</string>
+    <string name="bach_added_to_studio">Věta byla přidána do Studia</string>
     <string name="bach_edit_progress">Upravit můj postup</string>
     <string name="bach_practice_duration">Jak dlouho jste procvičovali?</string>
+    <string name="bach_practice_minutes">Minuty</string>
     <string name="bach_save_session">Uložit</string>
     <string name="bach_cancel">Zrušit</string>
     <string name="bach_practice_saved">Procvičování bylo uloženo.</string>

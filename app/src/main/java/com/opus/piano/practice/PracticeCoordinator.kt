@@ -155,6 +155,18 @@ class PracticeCoordinator(
         finally { releaseCapture?.invoke() }
     }
     suspend fun select(piece: Piece?) { if (state.value.status != "Review") { engine.queueSelect(now(), piece); selectionChanged?.invoke(engine.state.parts[engine.state.active]); publish(); checkpoint() } else notice.value = message(R.string.practice_request_unavailable) }
+    /**
+     * Adds one curated Movement to the open Studio session. It references the canonical Work and
+     * Movement ids, reuses an already-queued part, and is persisted in the normal draft until the
+     * session completes; completion writes the movement link, never a duplicate Work.
+     */
+    suspend fun selectPart(index: Int) { engine.queueSelectIndex(now(), index); selectionChanged?.invoke(engine.state.parts[engine.state.active]); publish(); checkpoint() }
+    suspend fun queueMovement(workId: String, workTitle: String, movementId: String, movementTitle: String, composer: String) {
+        if (state.value.status == "Review") { notice.value = message(R.string.practice_request_unavailable); return }
+        engine.queueMovement(now(), workId, workTitle, movementId, movementTitle, composer)
+        selectionChanged?.invoke(engine.state.parts[engine.state.active])
+        publish(); checkpoint()
+    }
     suspend fun note(index: Int, text: String) { engine.edit { it.copy(parts = it.parts.mapIndexed { i, p -> if (i == index) p.copy(notes = text.take(10000)) else p }) }; notesDirty = true; if (dirtySince == null) dirtySince = now(); notesChangedAt = now(); unsaved.value = true; publish() }
     suspend fun sessionNotes(notes: String, reflection: String) { engine.edit { it.copy(notes = notes.take(10000), reflection = reflection.take(10000)) }; notesDirty = true; if (dirtySince == null) dirtySince = now(); notesChangedAt = now(); unsaved.value = true; publish() }
     suspend fun renameSession(title: String) { require(title.trim().isNotEmpty() && title.length <= 120); engine.edit { it.copy(sessionTitle = title.trim()) }; publish(); checkpoint() }

@@ -1,5 +1,6 @@
 package com.opus.piano.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -27,12 +28,14 @@ data class MovementProgress(
 )
 
 /**
- * Links a completed journal session to the movement it belongs to. The session remains the single
- * source of truth for practice time and history (and therefore for streaks and statistics); the
- * link only adds the movement association, and is deleted with its session.
+ * Links one completed journal session to one of the movements it practised. A single Studio
+ * session can contain several queued movements, so the identity is (sessionId, movementId), and
+ * the credited duration is the part's own time rather than the whole session's. The session stays
+ * the source of truth for streaks and statistics; the link is created and deleted with it.
  */
 @Entity(
     tableName = "movement_session_links",
+    primaryKeys = ["sessionId", "movementId"],
     foreignKeys = [ForeignKey(
         entity = PracticeSession::class,
         parentColumns = ["id"],
@@ -42,10 +45,30 @@ data class MovementProgress(
     indices = [Index("movementId"), Index("workId")],
 )
 data class MovementSessionLink(
-    @PrimaryKey val sessionId: Long,
+    val sessionId: Long,
     val movementId: String,
     val workId: String,
+    @ColumnInfo(defaultValue = "0") val durationMillis: Long = 0,
 )
+
+/** Draft-only association between a stable Studio part index and a curated Movement. */
+data class QueuedMovement(val workId: String, val movementId: String) {
+    val queueId: Long get() = movementQueueId(workId, movementId)
+}
+
+/**
+ * Stable, always-negative queue identity for a curated Movement part. Negative values can never
+ * collide with a persisted `pieces.id`, so the shared queue can remove catalogue movements and
+ * library pieces through the same [Long] removal ledger.
+ */
+fun movementQueueId(workId: String, movementId: String): Long {
+    var hash = -3750763034362895579L // FNV-1a 64-bit offset basis
+    for (character in "$workId\u0000$movementId") {
+        hash = hash xor character.code.toLong()
+        hash *= 1099511628211L
+    }
+    return -((hash ushr 1) + 1)
+}
 
 data class WorkPracticeTotal(val workId: String, val total: Long, val lastCompletedAt: Long?)
 
@@ -63,13 +86,14 @@ interface MovementDao {
     @Query("SELECT * FROM movement_progress") fun observeAll(): Flow<List<MovementProgress>>
     @Query("SELECT status FROM movement_progress WHERE movementId = :movementId") suspend fun status(movementId: String): LearningStatus?
     @Query("SELECT status FROM movement_progress WHERE workId = :workId") suspend fun statuses(workId: String): List<LearningStatus>
-    /** Practice time of a whole work, summed from the sessions linked to its movements. */
-    @Query("SELECT l.workId AS workId, SUM(s.durationMillis) AS total, MAX(s.completedAt) AS lastCompletedAt " +
+    /** Practice time of a whole work, summed from each linked movement's own credited time. */
+    @Query("SELECT l.workId AS workId, SUM(l.durationMillis) AS total, MAX(s.completedAt) AS lastCompletedAt " +
         "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId GROUP BY l.workId")
     fun observeWorkTotals(): Flow<List<WorkPracticeTotal>>
     @Upsert suspend fun save(progress: MovementProgress)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun link(link: MovementSessionLink): Long
-    @Query("SELECT s.id AS sessionId, s.completedAt, s.durationMillis, s.practiceDay, s.sessionTitle " +
+    @Query("SELECT * FROM movement_session_links") suspend fun links(): List<MovementSessionLink>
+    @Query("SELECT s.id AS sessionId, s.completedAt, l.durationMillis AS durationMillis, s.practiceDay, s.sessionTitle " +
         "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId " +
         "WHERE l.movementId = :movementId ORDER BY s.completedAt DESC")
     fun observeSessions(movementId: String): Flow<List<MovementSessionRow>>
@@ -147,7 +171,8 @@ class MovementRepository(private val db: OpusDatabase, private val journal: Opus
                 sessionTitle = movementTitle.take(120),
             )
         )
-        dao.link(MovementSessionLink(sessionId = sessionId, movementId = movementId, workId = workId))
+        dao.link(MovementSessionLink(sessionId = sessionId, movementId = movementId, workId = workId,
+            durationMillis = durationMillis))
         sessionId
     }
 }
