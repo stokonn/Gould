@@ -736,3 +736,61 @@ eight rows. Not executed: owner physical-device acceptance (owner-only).
 prerelease build described in `REPERTOIRE-WORK-INTEGRATION.md`.
 
 created by stokonn with love <3
+
+## Chopin composer profile and curated catalogue — 2026-12-10
+
+**Purpose.** Give Chopin the same curated profile, Work detail and Movement components as Bach,
+with Chopin as data rather than a parallel UI, without changing Bach's design.
+
+**Scope.** `data/catalogue/ComposerCatalogue.kt` (generalised from `BachCatalogue.kt`),
+`ui/ComposerCatalogueScreens.kt` (generalised from `BachScreens.kt`), `DiscoverScreen.kt`,
+`RepertoireScreen.kt`, `OpusApp.kt`, `assets/chopin/chopin-catalogue.json`, the Chopin
+builder/checker/tests, `ChopinCatalogueUiTest`, and five localized/UI strings. No Room schema,
+migration, backup format or user data change; no Bach content change.
+
+- [x] One data-driven catalogue pipeline serves Bach and Chopin; `ComposerCatalogues` resolves
+  composer, Work and collection by id.
+- [x] Chopin profile reuses the unchanged portrait hero, biography, essentials, collection cards,
+  Works grid and the shared Work detail / movement grid / popup / four states.
+- [x] Curated Chopin catalogue: 124 works, 202 movements, 18 categories; Op. 28 = 24 preludes;
+  Opp. 10/25 = 12 études each; four separate Ballades; three four-movement sonatas.
+- [x] Explicit publication state (64 lifetime, 12 posthumous, 48 without opus) and attribution
+  (111 confirmed, 1 probable, 8 uncertain, 3 doubtful, 1 disputed).
+- [x] 17 works use bundled, provenance-checked Chopin artwork with an opus match check; the rest
+  use the neutral placeholder. Four documented collections.
+- [x] Repertoire resolves curated Chopin Works through the same row and shared Work route as Bach.
+- [x] Manual movement practice accepts a user-chosen duration (1–1440 minutes), not a fixed one.
+- [x] Catalogue composer rows no longer prefix the redundant "Composer" label; period and life
+  years remain, and the composer page header keeps its label.
+- [x] Checks added to `quality.yml` and `verify-fast.sh`; Chopin build, check and 16 Python tests
+  pass; Kotlin catalogue tests (including the shared registry) pass.
+- [x] Movement → Studio from the shared Work detail for Bach and Chopin; canonical ids are kept
+  in the draft, queue select/remove/undo works, and completion writes per-movement links.
+- [x] Room v15 → v16 additive movement-link migration; old links keep their session duration and
+  old backups normalize to the same credited time. No session, journal, Repertoire or user row is
+  rewritten.
+- [x] Generic bundle cleanup: 22 superseded Chopin records removed (563 → 541 credited works),
+  73 artwork/movement/arrangement/uncertain records protected, and the regression audit wired into
+  `verify-fast.sh` and `quality.yml`.
+- [x] Release asset recompression kept every portrait and artwork but reduced the release APK from
+  54.0 MB to 48.76 MB, below the 50 MB target.
+
+**Verification.** `scripts/verify-fast.sh` FAST PASS; mandatory release command
+`clean assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug` BUILD SUCCESSFUL with
+463 JVM tests and 0 failures; Chopin/Bach/canonical audits PASS; migration, backup-fixture,
+localization and curated-catalogue checks PASS. `ChopinCatalogueUiTest` and `ChopinVisualQaTest`
+compiled but were **not executed**: the API 36 and API 37 emulator images crash during guest boot
+on this host with KVM and TCG (evidence in `build/reports/gould-0.18-qa/`). No visual or
+responsiveness conclusion is claimed. Owner physical-device acceptance was not performed.
+
+**Status (2026-12-11 final stabilization).** Source, debug APK and an **unsigned** R8 release
+APK are complete on the working tree; not committed, merged, tagged or published. A review of
+all 269 entries found and fixed one defect: manual per-movement sessions linked with 0 credited
+duration, so movement history and Work totals ignored them. New JVM regressions cover Work-state
+derivation and Movement remove/re-add. Final executed checks: FAST PASS (463 JVM tests, 0
+failures), 112 Python tests PASS, lint 0 errors / 156 warnings, debug plus unsigned release build
+successful, instrumentation compiled only. Production signing is unavailable (the configured
+keystore certificate does not match the trusted fingerprint); owner physical-device QA was not
+performed. Details in [the cleanup record](../../maintenance/LEGACY-CLEANUP.md).
+
+created by stokonn with love <3

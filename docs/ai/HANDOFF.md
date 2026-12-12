@@ -1,5 +1,13 @@
 # Gould current maintenance handoff
 
+> **Superseded as current guidance — 2026-12-11.** Read
+> [GOULD-CURRENT-STATUS.md](GOULD-CURRENT-STATUS.md) and the latest dated entry in
+> [LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first. The dated handoffs
+> below are preserved as historical evidence. Since they were written, the legacy
+> Open Opus browsing path was retired and the local draft types moved from
+> `data/community/` (`CommunityDraftArchive`, `CommunityDraftStore`, …) to
+> `data/drafts/` (`DraftArchive`, `DraftStore`, …).
+
 ## Gould 0.15 takeover — November 15, 2026
 
 The owner directed completion of the 100-composer offline Core seed, direct

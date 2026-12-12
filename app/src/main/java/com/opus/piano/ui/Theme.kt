@@ -66,7 +66,6 @@ internal fun journalSemantics(dark: Boolean, appearance: com.opus.piano.preferen
     )
 }
 internal val JournalDarkSemantics = journalSemantics(true, com.opus.piano.preferences.Appearance())
-internal val JournalLightSemantics = journalSemantics(false, com.opus.piano.preferences.Appearance())
 val LocalJournalSemantics = androidx.compose.runtime.staticCompositionLocalOf { JournalDarkSemantics }
 
 /**
@@ -124,21 +123,4 @@ internal object ActivityColors {
     val training = Color(0xFF4F8A62)
     val dayOff = Color(0xFFB59C67)
     val miss = Color(0xFFB65C63)
-}
-
-/** Stage 7B owner-approved dark admin surface. Keep app-wide Ivory/Nocturne and
- * typography preferences intact; admin headings use the selected sans family. */
-@Composable internal fun AdminTheme(content: @Composable () -> Unit) {
-    val family = MaterialTheme.typography.bodyLarge.fontFamily
-    val type = MaterialTheme.typography
-    val adminType = type.copy(
-        headlineLarge = type.headlineLarge.copy(fontFamily = family),
-        headlineMedium = type.headlineMedium.copy(fontFamily = family),
-        headlineSmall = type.headlineSmall.copy(fontFamily = family),
-        titleLarge = type.titleLarge.copy(fontFamily = family),
-    )
-    val colors = adminColors()
-    MaterialTheme(colorScheme = colors, typography = adminType) {
-        Surface(modifier = androidx.compose.ui.Modifier.fillMaxSize(), color = colors.background, content = content)
-    }
 }

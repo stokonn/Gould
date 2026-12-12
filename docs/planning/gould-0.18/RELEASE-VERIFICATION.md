@@ -1,5 +1,13 @@
 # Gould 0.18.0 Signed Release APK Verification
 
+> **Historical evidence — not the current production artifact.** This record covers
+> an earlier 0.18 development build signed through the documented local init script,
+> which used the debug identity. It is **not** signed with the trusted production
+> certificate. The final stabilization build on 2026-12-11 is an **unsigned** R8
+> release build (`app-release-unsigned.apk`); no production keystore matching the
+> trusted SHA-256 was available, and no debug key was substituted. Do not cite this
+> page as proof of a production-signed APK.
+
 ## Build identity
 - Branch: main
 - HEAD: 4b84598e7b93ea710febf5706488bb315795cbf3 (local `main` fast-forwarded from
@@ -165,3 +173,27 @@ connected-suite failures are pre-existing on `HEAD` (see the stage checklist).
   12/12 passing (`BachMovementTest` 10, `BachRepertoireUiTest` 2). Android source did not change
   after that run; only release notes/docs and the two CI fixes did.
 - Not executed: owner physical-device acceptance and in-place upgrade on the owner's phone.
+
+## Final Chopin/Studio release build — 2026-12-10
+
+- Source: uncommitted working tree on `main`; applicationId `com.opus.piano`, versionCode 18,
+  versionName 0.18.0, minSdk 30, targetSdk 37.
+- Mandatory policy build `clean assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug`
+  — **BUILD SUCCESSFUL**, 463 JVM tests / 0 failures, lint 0 errors.
+- `:app:assembleRelease -PgoldbergStable=true` produced an unsigned 48,693,544-byte APK; it was
+  zipaligned (verified) and signed with `~/.android/debug.keystore` to
+  `app/build/outputs/apk/release/app-release.apk`.
+- APK: 48,758,527 bytes; SHA-256
+  `7429a267357cf1c2e32d05851af0373912060717fb0a00fc2366ce4b46ef8010`.
+- `apksigner`: v3 signature verified for minSdk 30; certificate SHA-256
+  `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e` (trusted identity).
+- `aapt2`: no `debuggable` or `testOnly` attribute; curated Bach/Chopin JSON and the rebuilt
+  29,403,781-byte bundle are packaged (`check_curated_apk.py` PASS).
+- Asset recompression: portraits 10,988,824 → 6,055,848 bytes (800 px, q68) and artwork
+  4,200,010 → 3,841,034 bytes (900 px, q68); manifests updated with exact sizes, hashes and stored
+  dimensions. No image was removed.
+- Not executed: emulator installation and instrumentation/visual QA — both API 36 and API 37
+  images crash during guest boot on this host (KVM and TCG); see
+  `build/reports/gould-0.18-qa/EMULATOR-UNAVAILABLE.txt`. Owner physical-device acceptance was not
+  performed.
+- Not performed: commit, push, merge, tag or GitHub release.

@@ -32,9 +32,6 @@ import androidx.compose.ui.unit.dp
         }
     }
 }
-@Composable internal fun JournalEmpty(title: String, description: String, actionLabel: String?=null, action: () -> Unit = {}) {
-    Column(verticalArrangement=Arrangement.spacedBy(8.dp)) { SectionTitle(title);Text(description,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant);if(actionLabel!=null) TextButton(onClick=action) {Text(actionLabel)} }
-}
 
 /** One button system across all destinations, including dialogs and secondary pages. */
 /** Primary actions always use the semantic action accent, never the editorial accent. */

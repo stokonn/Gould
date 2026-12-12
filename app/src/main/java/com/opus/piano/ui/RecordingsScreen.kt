@@ -36,29 +36,6 @@ import com.opus.piano.data.*
         }
     }
 }
-@OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun ListenAndStudy(key: String, composer: String, title: String, catalogue: String, recordings: List<SavedRecording>, manage: (String) -> Unit) {
-    val open = rememberOpenExternal()
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionTitle(L.s(R.string.msg_listen_study_0d87))
-        Text(L.s(R.string.msg_search_performances_and_scores_e56b), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyService.entries.forEach { service ->
-                val tint = MaterialTheme.colorScheme.primary
-                JournalSecondaryButton(onClick = { open(RecordingLinks.search(service, composer, title, catalogue)) }) {
-                    Icon(if (service == StudyService.SPOTIFY || service == StudyService.YOUTUBE) Icons.Outlined.PlayCircleOutline else Icons.AutoMirrored.Outlined.MenuBook, null, tint = tint, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp)); Text(service.label, color = tint)
-                }
-            }
-        }
-        Text(L.s(R.string.msg_generated_searches_not_verified_recordings_a_0e42), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        recordings.firstOrNull { it.preferred }?.let { recording ->
-            JournalSecondaryButton(onClick = { open(recording.url) }) { Icon(Icons.Outlined.StarOutline, null); Text(L.s(R.string.msg_recording_title_ifblank_preferred_interpreta_0716, (recording.title.ifBlank { L.s(R.string.preferred_interpretation) }))) }
-        }
-        JournalPrimaryButton(onClick = { manage(key) }) { Text(L.s(R.string.msg_saved_interpretations_recordings_size_499b, (recordings.size))) }
-    }
-}
-
 @Composable fun RecordingsScreen(key: String, title: String, model: ExperienceViewModel, back: () -> Unit) {
     val all by model.recordings.collectAsStateWithLifecycle()
     val loading by model.recordingsLoading.collectAsStateWithLifecycle()

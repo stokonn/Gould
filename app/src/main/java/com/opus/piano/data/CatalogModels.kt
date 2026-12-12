@@ -96,13 +96,6 @@ fun canonicalCatalogueComposers(composers: List<CatalogComposer>, works: List<Ca
     return canonical to aliases
 }
 
-data class Portrait(val url: String, val artist: String, val credit: String, val license: String, val licenseUrl: String, val sourceUrl: String)
-data class ComposerProfile(
-    val text: String = "", val articleUrl: String = "", val wikidataUrl: String = "",
-    val birth: String = "", val death: String = "", val portrait: Portrait? = null,
-    val license: String = "", val licenseUrl: String = "", val origin: String = ""
-)
-data class CatalogLoad<T>(val value: T, val cached: Boolean, val warning: String? = null, val fetchedAt: Long = 0L)
 
 @Dao
 interface CatalogDao {

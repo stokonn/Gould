@@ -762,8 +762,3 @@ private fun kindLabel(kind: DayKind) = L.s(when (kind) {
     DayKind.DAY_OFF -> R.string.activity_day_off
     DayKind.MISS -> R.string.activity_miss
 })
-private fun activityColor(kind: DayKind) = when (kind) {
-    DayKind.TRAINING -> ActivityColors.training
-    DayKind.DAY_OFF -> ActivityColors.dayOff
-    DayKind.MISS -> ActivityColors.miss
-}

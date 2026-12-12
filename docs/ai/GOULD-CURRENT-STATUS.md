@@ -1,5 +1,31 @@
 # Gould current status
 
+## Repository state — December 11, 2026
+
+Gould 0.18.0 remains the latest published GitHub pre-release (not Stable); the
+release links, asset name and SHA-256 in `README.md` were verified in December.
+The current `main` source additionally contains the shared Bach/Chopin catalogue
+and Movement → Studio work, which is not part of the published 0.18.0 APK. A
+repository cleanup removed only regenerable build artifacts, unreferenced dead
+code and fully merged local branches. A second phase then consolidated the
+catalogue on the bundled `data/catalogue/` architecture (retired Open Opus
+browsing screens/routes removed; Room `catalog_*` tables retained only as
+migration/label input), renamed the device-local `data/community/` package to
+`data/drafts/` while preserving persisted identifiers, and removed the redundant
+`~/Gould` clone. See the dated Phase 2 entry in
+[`docs/maintenance/LEGACY-CLEANUP.md`](../maintenance/LEGACY-CLEANUP.md).
+
+Final stabilization (same date) fixed one movement-history defect: manual
+movement sessions linked with zero credited duration, so Work totals and
+movement history showed 0 minutes; the link now records the session duration.
+Final executed checks: FAST tier PASS (463 JVM tests, 0 failures, 14 static
+checks), 112 Python tests PASS, Bach/Chopin validation PASS, lint 0 errors / 156
+warnings, debug and unsigned R8 release builds successful, instrumentation
+compiled only. Room schema 16 and backup fixtures 11→16 validate. Physical-device
+QA is unexecuted by policy; release signing is unavailable because the configured
+keystore certificate does not match the trusted fingerprint. No commit or push
+was made.
+
 ## Backend retirement — November 25, 2026
 
 The owner decided that Gould is an **Android-first, local-first application**:

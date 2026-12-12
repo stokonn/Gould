@@ -313,18 +313,3 @@ data class CatalogueState(@PrimaryKey val key: String, val value: String)
 
 /** Lightweight projection for page-wide work-type lookups (no entity row copy). */
 data class CatalogueWorkTypeRow(val id: String, val workType: String)
-
-/** Composer portrait metadata; images are separate cached assets, never rows in this database. */
-data class CataloguePortrait(
-    val composerId: String,
-    val assetPath: String,
-    val sourcePage: String,
-    val imageUrl: String,
-    val author: String,
-    val license: String,
-    val licenseUrl: String,
-    val sha256: String,
-    val bytes: Long,
-    val width: Int,
-    val height: Int
-)
