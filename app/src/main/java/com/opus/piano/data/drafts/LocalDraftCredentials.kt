@@ -1,4 +1,4 @@
-package com.opus.piano.data.community
+package com.opus.piano.data.drafts
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
@@ -12,8 +12,13 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** No OAuth/profile integration. The future authorized service-auth flow owns enrollment. */
-class AndroidCommunityCredentials(context: Context): CommunityCredentials {
+/**
+ * Device-local credential vault for contribution drafts.
+ *
+ * No OAuth, profile or network integration exists. The file name, keystore alias and ciphertext
+ * layout keep their historical `community` identity so drafts written by older builds stay readable.
+ */
+class LocalDraftCredentials(context: Context): DraftCredentials {
     private val file=AtomicFile(File(context.noBackupFilesDir,"community-credentials.v1"))
     private val alias="goldberg.community.service.v1"
     @Synchronized private fun key(): SecretKey {
@@ -23,18 +28,18 @@ class AndroidCommunityCredentials(context: Context): CommunityCredentials {
             init(KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build())
         }.generateKey()
     }
-    private var cached: CommunitySession?=null
-    @Synchronized override fun current(): CommunitySession? {
+    private var cached: DraftSession?=null
+    @Synchronized override fun current(): DraftSession? {
         cached?.let {return it}
         return runCatching {
             val data=file.openRead().use {it.readBytes()};require(data.size in 29..32768)
             val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,key(),GCMParameterSpec(128,data.copyOfRange(0,12)));cipher.updateAAD(alias.toByteArray())
             val o=JSONObject(String(cipher.doFinal(data.copyOfRange(12,data.size)),Charsets.UTF_8))
-            CommunitySession(o.getString("principal"),o.getString("credential"),o.getLong("expires"),o.getBoolean("submit"))
+            DraftSession(o.getString("principal"),o.getString("credential"),o.getLong("expires"),o.getBoolean("submit"))
         }.getOrNull()?.also {cached=it}
     }
     /** Internal seam for synthetic instrumentation and future separately authorized auth. */
-    @Synchronized internal fun store(session: CommunitySession) {
+    @Synchronized internal fun store(session: DraftSession) {
         val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key());cipher.updateAAD(alias.toByteArray())
         val o=JSONObject().put("principal",session.principalId).put("credential",session.credential).put("expires",session.expiresAt).put("submit",session.canSubmit)
         val bytes=cipher.iv+cipher.doFinal(o.toString().toByteArray());val out=file.startWrite()

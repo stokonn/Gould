@@ -1,34 +1,34 @@
-package com.opus.piano.data.community
+package com.opus.piano.data.drafts
 
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URI
 import java.util.UUID
 
-enum class CommunityKind(val wire: String) { WORK("work"), ARRANGEMENT("arrangement"), ARTIST("artist"), ALBUM("album"), RELEASE("release"), RECORDING("recording"), COLLECTION("collection") }
+enum class ContributionKind(val wire: String) { WORK("work"), ARRANGEMENT("arrangement"), ARTIST("artist"), ALBUM("album"), RELEASE("release"), RECORDING("recording"), COLLECTION("collection") }
 @JvmInline value class CatalogueUuid(val value: String) { init { require(UUID.fromString(value).toString()==value && UUID.fromString(value).version() in 1..5 && UUID.fromString(value).variant()==2) } }
 /** Decimal strings retain the entire positive PostgreSQL BIGINT range on reads. */
-@JvmInline value class CommunityRevision(val value: String) { init { require(value.length<=19 && value.matches(Regex("[1-9][0-9]*")) && value.toBigInteger()<=Long.MAX_VALUE.toBigInteger()) } }
+@JvmInline value class ContributionRevision(val value: String) { init { require(value.length<=19 && value.matches(Regex("[1-9][0-9]*")) && value.toBigInteger()<=Long.MAX_VALUE.toBigInteger()) } }
 data class SourceEvidence(val type: String, val value: String, val license: String)
 data class ContributionField(val field: String, val newValue: String, val evidence: List<SourceEvidence>)
-enum class CommunityProvider(val wire: String) { WIKIDATA("wikidata"), MUSICBRAINZ("musicbrainz"), OPENOPUS("openopus") }
-data class CommunityExternalIdentity(val provider: CommunityProvider, val providerKind: CommunityKind, val externalId: String)
-data class ContributionPayload(val target: CatalogueUuid?, val kind: CommunityKind, val fields: List<ContributionField>, val intendedLicense: String, val changeKind: String="new_metadata", val externalIdentity: CommunityExternalIdentity?=null)
+enum class ContributionProvider(val wire: String) { WIKIDATA("wikidata"), MUSICBRAINZ("musicbrainz"), OPENOPUS("openopus") }
+data class ContributionExternalIdentity(val provider: ContributionProvider, val providerKind: ContributionKind, val externalId: String)
+data class ContributionPayload(val target: CatalogueUuid?, val kind: ContributionKind, val fields: List<ContributionField>, val intendedLicense: String, val changeKind: String="new_metadata", val externalIdentity: ContributionExternalIdentity?=null)
 enum class ContributionOperation(val wire: String) { CREATE("submission.create"), REVISE("submission.revise"), WITHDRAW("submission.withdraw") }
 data class ContributionCommand(val operation: ContributionOperation, val expectedRevision: Long=0, val submissionId: String?=null, val expectedSubmissionRevision: Long?=null, val reason: String?=null)
 data class ProvenanceSummary(val licenses: List<String>, val sourceCount: Int)
-data class PublicOverlayEntry(val kind: CommunityKind, val catalogueUuid: CatalogueUuid, val displayTitle: String, val revision: CommunityRevision, val provenanceSummary: ProvenanceSummary)
-data class PublicChange(val sequence: CommunityRevision, val kind: CommunityKind, val catalogueUuid: CatalogueUuid, val revision: CommunityRevision, val event: String, val status: String, val createdAt: String, val provenanceSummary: ProvenanceSummary)
+data class PublicOverlayEntry(val kind: ContributionKind, val catalogueUuid: CatalogueUuid, val displayTitle: String, val revision: ContributionRevision, val provenanceSummary: ProvenanceSummary)
+data class PublicChange(val sequence: ContributionRevision, val kind: ContributionKind, val catalogueUuid: CatalogueUuid, val revision: ContributionRevision, val event: String, val status: String, val createdAt: String, val provenanceSummary: ProvenanceSummary)
 data class OverlayPage(val items: List<PublicOverlayEntry>, val nextCursor: String?)
 data class ChangePage(val items: List<PublicChange>, val nextCursor: String?, val pollCursor: String?)
 
 /** Wire encoding selects contract fields explicitly. No personal domain entity is accepted. */
-object CommunityCodec {
+object ContributionCodec {
     const val SCHEMA_VERSION=1
     private const val MAX_SAFE=9007199254740991L
     private fun plain(v: String, max: Int) { require(v.isNotBlank() && v.toByteArray().size<=max && v.none { it<' ' || it=='<' || it=='>' || it=='\u007f' } && !Regex("&#|&lt;|&gt;|javascript:|data:|vbscript:",RegexOption.IGNORE_CASE).containsMatchIn(v)) }
     fun payload(p: ContributionPayload, validate: Boolean=true): JSONObject {
-        fun plain(v: String,max: Int) { if(validate) CommunityCodec.plain(v,max) }
+        fun plain(v: String,max: Int) { if(validate) ContributionCodec.plain(v,max) }
         if(validate) require(p.changeKind in setOf("new_metadata","correction"));plain(p.intendedLicense,80)
         if(validate) require(p.fields.size in 1..20 && p.fields.map { it.field }.distinct().size==p.fields.size)
         if(validate) require(p.target!=null||p.externalIdentity!=null)
@@ -39,9 +39,9 @@ object CommunityCodec {
                 plain(e.externalId,128)
                 require(e.providerKind==p.kind)
                 when(e.provider) {
-                    CommunityProvider.WIKIDATA -> require(e.externalId.matches(Regex("Q[1-9][0-9]*")))
-                    CommunityProvider.MUSICBRAINZ -> {require(p.kind in setOf(CommunityKind.WORK,CommunityKind.ARTIST,CommunityKind.RECORDING,CommunityKind.RELEASE,CommunityKind.ALBUM));CatalogueUuid(e.externalId)}
-                    CommunityProvider.OPENOPUS -> require(p.kind in setOf(CommunityKind.WORK,CommunityKind.ARTIST) && e.externalId.matches(Regex("[1-9][0-9]*")))
+                    ContributionProvider.WIKIDATA -> require(e.externalId.matches(Regex("Q[1-9][0-9]*")))
+                    ContributionProvider.MUSICBRAINZ -> {require(p.kind in setOf(ContributionKind.WORK,ContributionKind.ARTIST,ContributionKind.RECORDING,ContributionKind.RELEASE,ContributionKind.ALBUM));CatalogueUuid(e.externalId)}
+                    ContributionProvider.OPENOPUS -> require(p.kind in setOf(ContributionKind.WORK,ContributionKind.ARTIST) && e.externalId.matches(Regex("[1-9][0-9]*")))
                 }
             }
             target.put("externalIdentity",JSONObject().put("provider",e.provider.wire).put("providerKind",e.providerKind.wire).put("externalId",e.externalId))
@@ -86,20 +86,20 @@ object CommunityCodec {
             val f=a.getJSONObject(i);keys(f,setOf("field","newValue","evidence"));val e=f.getJSONArray("evidence")
             ContributionField(f.getString("field"),f.getString("newValue"),(0 until e.length()).map { j -> val v=e.getJSONObject(j);keys(v,setOf("type","value","license"));SourceEvidence(v.getString("type"),v.getString("value"),v.getString("license")) })
         }
-        val external=t.optJSONObject("externalIdentity")?.let {e -> keys(e,setOf("provider","providerKind","externalId"));CommunityExternalIdentity(CommunityProvider.entries.first {it.wire==e.getString("provider")},CommunityKind.entries.first {it.wire==e.getString("providerKind")},e.getString("externalId"))}
-        return ContributionPayload(if(t.has("catalogueUuid"))CatalogueUuid(t.getString("catalogueUuid")) else null,CommunityKind.entries.first { it.wire==t.getString("kind") },fields,o.getString("intendedLicense"),o.getString("changeKind"),external).also {if(validate)payload(it)}
+        val external=t.optJSONObject("externalIdentity")?.let {e -> keys(e,setOf("provider","providerKind","externalId"));ContributionExternalIdentity(ContributionProvider.entries.first {it.wire==e.getString("provider")},ContributionKind.entries.first {it.wire==e.getString("providerKind")},e.getString("externalId"))}
+        return ContributionPayload(if(t.has("catalogueUuid"))CatalogueUuid(t.getString("catalogueUuid")) else null,ContributionKind.entries.first { it.wire==t.getString("kind") },fields,o.getString("intendedLicense"),o.getString("changeKind"),external).also {if(validate)payload(it)}
     }
     private fun keys(o: JSONObject, allowed: Set<String>, required: Set<String> =allowed) {val actual=o.keys().asSequence().toSet();require(actual.all {it in allowed} && actual.containsAll(required))}
     private fun provenance(o: JSONObject): ProvenanceSummary {val a=o.getJSONArray("licenses");return ProvenanceSummary((0 until a.length()).map {a.getString(it)},o.getInt("sourceCount").also {require(it>=0)})}
     fun overlay(raw: String): OverlayPage {
         require(raw.toByteArray().size<=262144)
         val o=JSONObject(raw);val a=o.getJSONArray("items");require(a.length()<=20)
-        return OverlayPage((0 until a.length()).map {i -> val v=a.getJSONObject(i);PublicOverlayEntry(CommunityKind.entries.first {it.wire==v.getString("kind")},CatalogueUuid(v.getString("catalogueUuid")),v.getString("displayTitle"),CommunityRevision(v.getString("revision")),provenance(v.getJSONObject("provenanceSummary")))},o.optString("nextCursor").takeUnless {it.isEmpty()||it=="null"})
+        return OverlayPage((0 until a.length()).map {i -> val v=a.getJSONObject(i);PublicOverlayEntry(ContributionKind.entries.first {it.wire==v.getString("kind")},CatalogueUuid(v.getString("catalogueUuid")),v.getString("displayTitle"),ContributionRevision(v.getString("revision")),provenance(v.getJSONObject("provenanceSummary")))},o.optString("nextCursor").takeUnless {it.isEmpty()||it=="null"})
     }
     fun changes(raw: String): ChangePage {
         require(raw.toByteArray().size<=262144)
         val o=JSONObject(raw);val a=o.getJSONArray("items");require(a.length()<=20)
-        val items=(0 until a.length()).map {i -> val v=a.getJSONObject(i);PublicChange(CommunityRevision(v.getString("sequence")),CommunityKind.entries.first {it.wire==v.getString("kind")},CatalogueUuid(v.getString("catalogueUuid")),CommunityRevision(v.getString("revision")),v.getString("event").also {require(it in setOf("publication","supersession","quarantine","rollback"))},v.getString("status").also {require(it in setOf("published","superseded","quarantined"))},v.getString("createdAt"),provenance(v.getJSONObject("provenanceSummary")))}
+        val items=(0 until a.length()).map {i -> val v=a.getJSONObject(i);PublicChange(ContributionRevision(v.getString("sequence")),ContributionKind.entries.first {it.wire==v.getString("kind")},CatalogueUuid(v.getString("catalogueUuid")),ContributionRevision(v.getString("revision")),v.getString("event").also {require(it in setOf("publication","supersession","quarantine","rollback"))},v.getString("status").also {require(it in setOf("published","superseded","quarantined"))},v.getString("createdAt"),provenance(v.getJSONObject("provenanceSummary")))}
         require(items.zipWithNext().all {(a,b)->a.sequence.value.toLong()<b.sequence.value.toLong()})
         return ChangePage(items,o.optString("nextCursor").takeUnless {it.isEmpty()||it=="null"},o.optString("pollCursor").takeUnless {it.isEmpty()||it=="null"})
     }

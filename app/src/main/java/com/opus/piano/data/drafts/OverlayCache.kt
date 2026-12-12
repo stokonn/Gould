@@ -1,4 +1,4 @@
-package com.opus.piano.data.community
+package com.opus.piano.data.drafts
 
 import org.json.JSONObject
 import org.json.JSONArray
@@ -8,9 +8,9 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
 /** Cache contains only explicitly selected public metadata, never credentials or drafts. */
-class CommunityOverlayCache(private val file: File) {
+class OverlayCache(private val file: File) {
     fun read(): OverlaySnapshot?=runCatching {
-        val o=JSONObject(file.readText());OverlaySnapshot(CommunityCodec.overlay(o.getJSONObject("page").toString()),o.getLong("at"),true,o.getBoolean("synthetic"))
+        val o=JSONObject(file.readText());OverlaySnapshot(ContributionCodec.overlay(o.getJSONObject("page").toString()),o.getLong("at"),true,o.getBoolean("synthetic"))
     }.getOrNull()
     fun write(snapshot: OverlaySnapshot) {
         val items=JSONArray();snapshot.page.items.forEach {v ->

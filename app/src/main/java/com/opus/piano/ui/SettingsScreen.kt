@@ -39,8 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
     var lastTap by remember { mutableLongStateOf(0) }
     val sessionCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { it?.let { uri -> profile.csv(uri,false) } }
     val partCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { it?.let { uri -> profile.csv(uri,true) } }
-    val draftExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(com.opus.piano.data.community.CommunityDraftArchive.MIME_TYPE)) { uri ->
-        if(uri!=null) scope.launch { try { val bytes=app.community.exportDraftArchive(); kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { requireNotNull(context.contentResolver.openOutputStream(uri,"wt")).use { it.write(bytes) } } } catch (c: kotlinx.coroutines.CancellationException) { throw c } catch (_: Exception) { profile.notice.value=L.s(R.string.draft_archive_export_failed) } }
+    val draftExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(com.opus.piano.data.drafts.DraftArchive.MIME_TYPE)) { uri ->
+        if(uri!=null) scope.launch { try { val bytes=app.drafts.exportDraftArchive(); kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { requireNotNull(context.contentResolver.openOutputStream(uri,"wt")).use { it.write(bytes) } } } catch (c: kotlinx.coroutines.CancellationException) { throw c } catch (_: Exception) { profile.notice.value=L.s(R.string.draft_archive_export_failed) } }
     }
     val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) local?.let { profile.reminder(true,it.reminderHour,it.reminderMinute) }

@@ -35,13 +35,14 @@ class OpusApplication : Application(), ContainerOwner {
         com.opus.piano.i18n.L.refresh()
         com.opus.piano.widgets.WidgetRefresh.request(this)
     }
-    // Stage 6: no endpoint, fixture, startup job or Google-profile authorization.
-    val community by lazy {
+    // Device-local contribution drafts only: no endpoint, networking or startup job is configured.
+    // The on-disk root keeps its historical "community-v1" name so existing draft files stay readable.
+    val drafts by lazy {
         val root=java.io.File(noBackupFilesDir,"community-v1")
-        com.opus.piano.data.community.LocalCommunityRepository(
-            com.opus.piano.data.community.CommunityDraftStore(java.io.File(root,"drafts")),
-            com.opus.piano.data.community.AndroidCommunityCredentials(this),
-            cache=com.opus.piano.data.community.CommunityOverlayCache(java.io.File(root,"public-overlay.json")))
+        com.opus.piano.data.drafts.LocalDraftRepository(
+            com.opus.piano.data.drafts.DraftStore(java.io.File(root,"drafts")),
+            com.opus.piano.data.drafts.LocalDraftCredentials(this),
+            cache=com.opus.piano.data.drafts.OverlayCache(java.io.File(root,"public-overlay.json")))
     }
     val portablePreferences by lazy { com.opus.piano.data.backup.PortablePreferences(this,live=true) }
     val identity get() = container.identity

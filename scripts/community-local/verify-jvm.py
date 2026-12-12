@@ -12,7 +12,7 @@ except RuntimeError:pass
 cp=[jar('org.jetbrains.kotlin','kotlin-stdlib','2.2.10'),jar('org.jetbrains.kotlinx','kotlinx-coroutines-core-jvm','1.10.2'),jar('org.json','json','20240303'),jar('junit','junit','4.13.2'),jar('org.hamcrest','hamcrest-core','1.3'),str(Path(os.environ.get('ANDROID_HOME',str(Path.home()/'Android/Sdk')))/'platforms/android-36/android.jar')]
 parent=root/'.gradle/community-jvm';parent.mkdir(parents=True,exist_ok=True)
 out=Path(tempfile.mkdtemp(prefix='classes-',dir=parent))
-sources=list((root/'app/src/main/java/com/opus/piano/data/community').glob('*.kt'))+list((root/'app/src/test/java/com/opus/piano/community').glob('*.kt'))
+sources=list((root/'app/src/main/java/com/opus/piano/data/drafts').glob('*.kt'))+list((root/'app/src/test/java/com/opus/piano/drafts').glob('*.kt'))
 results=root/'.gradle/community-jvm/evidence';results.mkdir(parents=True,exist_ok=True)
 evidence=Path(tempfile.mkdtemp(prefix='jvm-',dir=results))
 source_hashes={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)}
@@ -22,8 +22,8 @@ args=['java','-cp',os.pathsep.join(compiler),'org.jetbrains.kotlin.cli.jvm.K2JVM
 compile=subprocess.run(args,cwd=root)
 if compile.returncode:
  (evidence/'result.json').write_text(json.dumps({'compileExit':compile.returncode,'testsExecuted':False})+'\n');sys.exit(compile.returncode)
-assert (root/'app/src/test/java/com/opus/piano/community/CommunityRepositoryTest.kt').exists(),'Community test source missing'
-test=subprocess.run(['java','-Dgoldberg.projectRoot='+str(root),'-cp',os.pathsep.join([str(out)]+cp),'org.junit.runner.JUnitCore','com.opus.piano.community.CommunityRepositoryTest'],cwd=root,capture_output=True,text=True)
+assert (root/'app/src/test/java/com/opus/piano/drafts/DraftRepositoryTest.kt').exists(),'Draft test source missing'
+test=subprocess.run(['java','-Dgoldberg.projectRoot='+str(root),'-cp',os.pathsep.join([str(out)]+cp),'org.junit.runner.JUnitCore','com.opus.piano.drafts.DraftRepositoryTest'],cwd=root,capture_output=True,text=True)
 print(test.stdout,end='');print(test.stderr,end='',file=sys.stderr)
 (evidence/'junit.log').write_text(test.stdout+test.stderr)
 assert all(hashlib.sha256((root/p).read_bytes()).hexdigest()==v for p,v in source_hashes.items()),'Source changed during execution'

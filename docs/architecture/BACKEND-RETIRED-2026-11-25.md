@@ -71,3 +71,15 @@ the retired surface reappears (legacy admin routes, canonical admin code,
 transport, or public documentation claiming an operated backend).
 
 created by stokonn with love <3
+
+## Local drafts rename — 2026-12-11
+
+The surviving device-local draft code moved from `app/src/main/java/com/opus/piano/data/community/`
+to `data/drafts/`, and the types that implied a remote community were renamed
+(`DraftStore`, `DraftRepository`, `DraftArchive`, `DraftTransport`, …). This is a
+naming correction only: the production transport remains disabled, no endpoint
+or networking was added, and the persisted identifiers (`community-v1` root,
+`community-credentials.v1`, Keystore alias and draft-archive MIME/format) are
+unchanged so existing local drafts remain readable. The obsolete privacy copy
+describing a Cloudflare/Supabase catalogue backend was replaced with the
+local-first description.

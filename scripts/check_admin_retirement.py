@@ -98,6 +98,7 @@ def check_legacy_admin():
 
 def check_canonical_admin():
     assert not (MAIN / "data/community/canonical").exists(), "canonical admin client remains in main source"
+    assert not (MAIN / "data/drafts/canonical").exists(), "canonical admin client remains under the renamed drafts package"
     for source_set in ("main", "test", "androidTest", "canonicalIntegration"):
         leftover = list((APP_SRC / source_set).rglob("*.kt")) if (APP_SRC / source_set).exists() else []
         for path in leftover:
@@ -129,10 +130,10 @@ def check_backend_removal():
 
 
 def check_community_transport():
-    transport = (MAIN / "data/community/CommunityTransport.kt").read_text()
-    assert "object DisabledCommunityTransport" in transport
+    transport = (MAIN / "data/drafts/DraftTransport.kt").read_text()
+    assert "object DisabledDraftTransport" in transport
     assert "DISABLED" in transport
-    assert not re.search(r"https?://", transport), "CommunityTransport must not carry a URL"
+    assert not re.search(r"https?://", transport), "DraftTransport must not carry a URL"
 
 
 def check_documentation_claims():

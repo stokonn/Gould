@@ -62,7 +62,7 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     fun currentPracticeForWidgets(): com.opus.piano.practice.PracticeCoordinator? = if (practiceDelegate.isInitialized()) practice else null
 
     // Transitional adapters keep older services lazy while callers move onto this graph.
-    val community get() = app.community
+    val drafts get() = app.drafts
     val portablePreferences get() = app.portablePreferences
     val catalogOnline get() = app.catalogOnline
     val quotes get() = app.quotes
