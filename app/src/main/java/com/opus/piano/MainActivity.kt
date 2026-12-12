@@ -39,7 +39,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                 initializer { OpusViewModel(app.repository, createSavedStateHandle(), app.practice, app.recording, application) }
             })
             val catalog: CatalogViewModel = viewModel(factory = viewModelFactory {
-                initializer { CatalogViewModel(app.catalogRepository, createSavedStateHandle()) }
+                initializer { CatalogViewModel(app.catalogRepository) }
             })
             val experience: ExperienceViewModel = viewModel(factory = viewModelFactory {
                 initializer { ExperienceViewModel(app.achievements, app.recordings) }

@@ -1,6 +1,111 @@
 # Developer Guide — Gould
 
-> Gould 0.15.0 is the latest published pre-release, not Stable. Historical sections retain their original evidence.
+> Gould 0.18.0 is the latest published pre-release, not Stable. The current
+> source also contains the shared Bach/Chopin catalogue and Movement → Studio
+> work described in the [Chopin catalogue notes](../planning/gould-0.18/CHOPIN-CATALOGUE.md),
+> which is not in the published 0.18.0 APK. Historical sections below retain their
+> original dated evidence.
+
+## Current architecture (December 2026)
+
+Gould is a local-first Android piano-practice companion: Kotlin, Jetpack Compose,
+Material 3 and Room, application ID/namespace `com.opus.piano`, personal database
+`opus.db` (Room schema 16), minimum Android 11 (API 30), compile/target API 37.
+The `:activity-domain` Kotlin Multiplatform module holds platform-free calendar
+and weekly-projection rules with a JVM target. There is no first-party backend.
+
+| Area | Where it lives | Responsibility |
+|---|---|---|
+| App wiring | `OpusApplication.kt`, `AppContainer.kt`, `MainActivity.kt` | Single application-scoped container; repositories, databases, practice coordinator and schedulers are created once. |
+| Navigation/UI | `ui/` (`OpusApp.kt`, `AppNavigation.kt`, screens, `Theme.kt`, `ThemeColors.kt`) | Four destinations plus detail routes; one semantic theme system for Ivory/Nocturne. |
+| Practice | `practice/` (`PracticeCoordinator.kt`, `PracticeEngine.kt`) | Serialized commands and monotonic accounting. UI and services never own a competing timer. |
+| Personal data | `data/` (`OpusDatabase.kt`, repositories, `BackupRepository.kt`) | Room entities/DAOs, CSV export, journal backups and media archives. |
+| Bundled catalogue | `data/catalogue/` | Canonical catalogue: schema-2 entity store (`LocalCatalogueStore`, `DiscoverRepository`), curated composer catalogues (`ComposerCatalogue`), Work/Movement screens, portraits/artwork, provider adapters. |
+| Offline bundles | `data/offline/` | Consented, resumable catalogue-bundle downloads and installation. |
+| Identity, reminders, widgets | `identity/`, `reminders/`, `widgets/`, `service/`, `audio/` | Credential Manager profile, notification rescheduling, launcher widgets, foreground capture, playback. |
+| Local contribution drafts | `data/drafts/` | Device-local draft storage and archive export/import. Nothing leaves the device; the production transport is disabled. |
+
+**Data flow.** Compose screens observe ViewModels; ViewModels call repositories;
+repositories own Room access. Practice commands go through the application-scoped
+`PracticeCoordinator`, which persists a draft before publishing running state and
+reconciles completion idempotently. The bundled catalogue is installed from
+`app/src/main/assets/catalogue/musicbrainz-core-*/catalogue.dbz` into the separate,
+disposable catalogue database; personal `opus.db` is never replaced.
+
+## Canonical catalogue architecture
+
+There is one catalogue architecture, with three deliberately separate layers:
+
+1. **Personal data — `opus.db`.** Repertoire (`pieces`), practice sessions and parts,
+   movement progress, movement-to-session links, favorites, recordings and settings.
+   Room is authoritative here and migrations are additive and committed under `app/schemas/`.
+2. **Bundled entity catalogue — separate disposable database.**
+   `app/src/main/assets/catalogue/musicbrainz-core-*/catalogue.dbz` is installed through
+   `LocalCatalogueStore` and queried by `CatalogueRepository` / `DiscoverRepository` for
+   artists, works, arrangements and their relationships. Search, paging, provenance and
+   optional provider refresh live here. Reinstalling it never touches `opus.db`.
+3. **Curated composer catalogues — read-only JSON assets.**
+   `app/src/main/assets/bach/bach-catalogue.json` and `chopin/chopin-catalogue.json` are
+   parsed by `ComposerCatalogue` into composer profiles, sets, `CuratedWork` and
+   `CuratedMovement` rows. `ComposerCatalogues` resolves a work or collection id across all
+   curated catalogues, so Bach and Chopin share the same models, screens and navigation.
+
+**Work and Movement model.** A curated `CuratedWork` is the Repertoire unit: adding it creates
+one saved `Piece` whose `catalogWorkId` is the work id. Each `CuratedMovement` is a practice
+unit; `overallWorkState` derives the work's four-state status from its movement states, and
+`PracticeInsights`/`CatalogueRepertoire` resolve practice history and movement-to-session
+links. `CuratedWork.practiceMovements` guarantees works without a parsed movement list still
+behave as one stable practice unit.
+
+**Where the UI sits.** Library → Catalogue embeds `DiscoverScreen` (the bundled entity
+catalogue). Curated composers open `CatalogueWorkScreen` / `CatalogueCollectionScreen` from
+`ComposerCatalogueScreens.kt`; a saved piece without a curated work opens the general
+`CompositionScreen`. Practice selection always flows through the application-scoped
+`PracticeCoordinator`.
+
+**Adding a composer or work.** Add the asset JSON under `app/src/main/assets/<composer>/`,
+register its asset path in `ComposerCatalogue.loadAll`, and let the audits
+(`scripts/check_gould_*_catalogue.py`, `scripts/audit_*_catalogue.py`) validate ids,
+collections, duplicate catalogue identifiers and artwork references. No Bach-specific
+behavior belongs in the generic models, screens or navigation.
+
+**Legacy `catalog_*` Room tables.** These are retained as migration input only. They hold
+metadata that older installations cached from the retired Open Opus online catalogue;
+`LegacyCatalogueImport` replays them into the bundled store, and saved repertoire entries
+still read their catalogue label/composer name from them. Gould no longer browses, searches
+or downloads that catalogue; `CatalogViewModel` now exposes only the read-only snapshot and
+`CatalogRepository` only cache maintenance. Do not add features to that path, and do not drop
+the tables until the import and saved-entry labels have a verified replacement.
+
+## Build, test and release
+
+Use JDK 17+ and the committed Gradle wrapper. Verify at the smallest tier that
+covers the change (see [`VERIFICATION-MATRIX.md`](../planning/gould-0.13/VERIFICATION-MATRIX.md)):
+
+```
+scripts/verify-fast.sh          # compile + JVM tests + fast checks
+scripts/verify-integration.sh   # full JVM, lint, instrumentation compile
+scripts/verify-release.sh       # mandatory frozen-source gate
+```
+
+[`scripts/README.md`](../../scripts/README.md) classifies every script as
+authoritative, catalogue-pipeline, optional-emulator or historical. Compiling an
+instrumentation APK is not execution, and no agent may target the owner's phone.
+Publication additionally requires the artifact, version, certificate and upgrade
+gates plus explicit owner approval; see [AGENTS.md](../../AGENTS.md).
+
+## Generated versus authoritative files
+
+- `app/src/main/assets/catalogue/*/catalogue.dbz` — **generated** by
+  `scripts/build_curated_bundle.py` from the audited dataset and **pinned** in
+  `scripts/curated-catalogue-pin.json`; the pin and audits, not the binary, are authoritative.
+- `app/schemas/` — generated by Room, committed and authoritative for migrations.
+- `app/src/main/assets/*.json`, artwork and portraits — committed data assets;
+  regenerate only through the documented catalogue pipeline.
+- `build/`, `app/build/`, `.gradle/` — disposable outputs. `build/curated-018/`
+  holds the cached source dataset and can be regenerated online.
+- `docs/planning/`, `docs/releases/`, `docs/verification/` — dated evidence;
+  preserve them rather than rewriting them to look current.
 
 ## Gould 0.15.0 release implementation
 
@@ -19,7 +124,7 @@ Focused API 37 instrumentation executed repository/reward tests and a populated 
 > **Latest release:** [Gould 0.15.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.15.0). This is not Stable.
 
 
-The application remains native Kotlin/Compose/Material3 with application ID com.opus.piano. Personal Room schema13 in opus.db is authoritative; catalogue schema1 is separate and disposable. Additive migration12→13 adds guided-tour state. Backup format8 retains readers1–7; optional media archives validate byte hashes and paths separately. Database Simplifier changes catalogue reads and idempotent local compatibility import, without destructive migration or personal-row replacement.
+The application remains native Kotlin/Compose/Material3 with application ID com.opus.piano. Personal Room schema13 in opus.db was authoritative for 0.15; the current source is schema 16 after the additive movement-session-link migration. The catalogue database is separate and disposable. Additive migration12→13 adds guided-tour state. Backup format8 retains readers1–7; optional media archives validate byte hashes and paths separately. Database Simplifier changes catalogue reads and idempotent local compatibility import, without destructive migration or personal-row replacement.
 
 Library and Discover use the existing DiscoverRepository/LocalCatalogueStore and canonical detail route. Legacy provider response replay preserves source hashes/licences; normalized-only snapshots retain unknown rights. Online search talks to third-party providers (MusicBrainz, Wikidata, Wikipedia, Commons, Open Opus) directly from the device under the default-off consent toggle; Gould operates no first-party Worker, catalogue API or BFF, and there is no OAuth or community write path.
 

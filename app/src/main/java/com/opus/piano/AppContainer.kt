@@ -39,7 +39,7 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val repository by lazy { OpusRepository(database, achievements) }
     val movements by lazy { com.opus.piano.data.MovementRepository(database, repository) }
     val recordings by lazy { RecordingRepository(database) }
-    val catalogRepository by lazy { CatalogRepository(database, app.filesDir, achievements = achievements, mediaAllowed = { media.allowed() }) }
+    val catalogRepository by lazy { CatalogRepository(database, app.filesDir) }
     val practiceRepository by lazy { PracticeRepository(database, repository) }
     val recording by lazy { com.opus.piano.audio.RecordingController(com.opus.piano.data.LocalRecordingRepository(database, java.io.File(app.filesDir, "recordings"))) }
     private val practiceDelegate = lazy {

@@ -54,7 +54,10 @@ if [[ "${FAST_STATIC:-run}" != "skip" ]]; then
   python3 scripts/audit_canonical_catalogue.py --check || fail
   python3 scripts/check_gould_bach_catalogue.py || fail
   python3 scripts/audit_bach_catalogue.py --check || fail
-  detail_parts+=("static:localization+migrations+backup+history+ui-literals+curated-catalogue+curated-composers+canonical-audit+bach-catalogue+bach-audit")
+  python3 scripts/audit_chopin_catalogue.py --check || fail
+  python3 scripts/check_gould_chopin_catalogue.py || fail
+  python3 -m unittest discover -s scripts -p 'test_gould_chopin_catalogue.py' || fail
+  detail_parts+=("static:localization+migrations+backup+history+ui-literals+curated-catalogue+curated-composers+canonical-audit+bach-catalogue+bach-audit+chopin-catalogue+chopin-audit")
 fi
 
 elapsed=$(($(date +%s) - start))

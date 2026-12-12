@@ -657,14 +657,18 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                             modifier=Modifier.clickable(role=Role.Button,onClickLabel=L.s(R.string.composer_open_profile,name)){openComposer(ids[index])})
                     }
                 } else if(names.isNotEmpty())Text(names.joinToString(", "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
-                // Composer rows read "Composer · Baroque · 1685–1750" from stored catalogue data:
-                // role, curated era and the artist's own life years. No nationality is invented.
+                // Composer listings read "Romantic · 1810–1849": every row here is already a
+                // composer, so the role word adds nothing. Person/group rows keep their type,
+                // and the composer page header still names the role where it is meaningful.
                 val period=info?.period?.takeIf{it.isNotBlank()}
                 val years=composerYears(info?.birth,info?.death)
                 val type=when {
-                    period!=null || info?.artistType=="composer"->L.s(R.string.composer_role_composer)
+                    period!=null || info?.artistType=="composer"->null
                     info?.artistType=="person"->L.s(R.string.discover_person)
                     info?.artistType=="group"->L.s(R.string.discover_group)
+                    // Every row in this section is a composer; without a stored type there is no
+                    // extra label worth showing.
+                    entity.kind=="artist"->null
                     else->kindLabel(workType ?: entity.kind)
                 }
                 val metadata=listOfNotNull(type,period?.let(L::fixed),years)
@@ -684,9 +688,10 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
     val favoriteComposers=favoriteState?.value.orEmpty()
     val scope=rememberCoroutineScope();val uri=LocalUriHandler.current
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
-    // The curated Bach catalogue replaces the generic work list only for Bach's own profile.
+    // A curated catalogue replaces the generic work list only for the composer it belongs to.
     // Every other composer keeps the existing MusicBrainz-backed artist page unchanged.
-    val bach = if(id==com.opus.piano.data.catalogue.BachCatalogue.COMPOSER_ID) rememberBachCatalogue() else null
+    val catalogues = rememberComposerCatalogues()
+    val curated = catalogues?.forComposer(id)
     var supplementSources by remember {mutableStateOf(emptyList<SearchSource>())}
     var detail by remember(id){mutableStateOf<DiscoverDetail?>(null)}
     var loaded by remember(id){mutableStateOf(false)}
@@ -776,8 +781,8 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 .filterNot {data.entity.kind=="artist" && it.field=="type"}
             if(metadata.isNotEmpty())item {EditorialMetadata(metadata.take(3).map {essentialValue(it) to fieldLabel(it.field)})}
 
-            if(bach!=null && data.entity.kind=="artist") bachComposerItems(bach, language, openWork, openCollection)
-            if(data.entity.kind=="artist" && bach==null) {
+            if(curated!=null && data.entity.kind=="artist") composerCatalogueItems(curated, language, openWork, openCollection)
+            if(data.entity.kind=="artist" && curated==null) {
                 item {EditorialSectionHeader(L.s(R.string.discover_artist_works),L.s(R.string.discover_artist_works_scope))}
                 item {OutlinedTextField(artistQuery,{artistQuery=it.take(256)},Modifier.fillMaxWidth(),singleLine=true,
                     label={Text(L.s(R.string.msg_find_a_composition_bfc2))},trailingIcon={if(artistQuery.isNotEmpty())IconButton({artistQuery=""}){Icon(Icons.Outlined.Close,L.s(R.string.msg_clear_search_6730))}})}

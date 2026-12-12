@@ -1,0 +1,4855 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-10",
+ "assetDir": "chopin",
+ "collectionsSubtitle": "Manuscripts, first editions and albums",
+ "scope": "Documented works by Frédéric Chopin: solo piano, piano with orchestra, chamber music and songs, with posthumous and doubtful attributions marked separately",
+ "composer": {
+  "id": "09ff1fe8-d61c-4b98-bb82-18487c74d7b7",
+  "name": "Frédéric Chopin",
+  "birth": "1810-03-01",
+  "death": "1849-10-17",
+  "epoch": "Romantic",
+  "biography": "Frédéric Chopin was born in Żelazowa Wola in 1810 and died in Paris in 1849. He left Warsaw at twenty and made Paris his home, where the piano became the centre of a compact but endlessly refined output: ballades, nocturnes, mazurkas, polonaises, études, preludes and waltzes, together with two piano concertos and a small body of chamber music. His music joins Polish dance and song to a French salon idiom and a highly individual harmonic language, and it remains the core of the Romantic piano repertoire.",
+  "biographyLanguage": "en",
+  "essentials": [
+   {
+    "label": "Born",
+    "value": "1 March 1810, Żelazowa Wola"
+   },
+   {
+    "label": "Died",
+    "value": "17 October 1849, Paris"
+   },
+   {
+    "label": "Period",
+    "value": "Romantic"
+   },
+   {
+    "label": "Main areas",
+    "value": "Solo piano, piano with orchestra, chamber music, songs"
+   },
+   {
+    "label": "Centres",
+    "value": "Warsaw, Vienna, Paris"
+   }
+  ]
+ },
+ "sets": [
+  {
+   "id": "ballades",
+   "title": "Ballades",
+   "subtitle": "Four narrative works, 1835–1843"
+  },
+  {
+   "id": "etudes",
+   "title": "Études",
+   "subtitle": "Op. 10, Op. 25 and the three nouvelles études"
+  },
+  {
+   "id": "impromptus",
+   "title": "Impromptus",
+   "subtitle": "Op. 29, 36, 51 and the Fantaisie-Impromptu"
+  },
+  {
+   "id": "mazurkas",
+   "title": "Mazurkas",
+   "subtitle": "Published sets and posthumous mazurkas"
+  },
+  {
+   "id": "nocturnes",
+   "title": "Nocturnes",
+   "subtitle": "Twenty-one nocturnes, 1827–1846"
+  },
+  {
+   "id": "polonaises",
+   "title": "Polonaises",
+   "subtitle": "Published polonaises and early works"
+  },
+  {
+   "id": "preludes",
+   "title": "Preludes",
+   "subtitle": "Op. 28 and the separate preludes"
+  },
+  {
+   "id": "rondos",
+   "title": "Rondos",
+   "subtitle": "Solo and two-piano rondos"
+  },
+  {
+   "id": "scherzos",
+   "title": "Scherzos",
+   "subtitle": "Four scherzos, 1831–1843"
+  },
+  {
+   "id": "sonatas",
+   "title": "Piano Sonatas",
+   "subtitle": "Three sonatas for solo piano"
+  },
+  {
+   "id": "waltzes",
+   "title": "Waltzes",
+   "subtitle": "Published waltzes and posthumous waltzes"
+  },
+  {
+   "id": "variations",
+   "title": "Variations",
+   "subtitle": "Independent variation sets"
+  },
+  {
+   "id": "fantasies",
+   "title": "Fantasies",
+   "subtitle": "Fantasia and fantasia-like works"
+  },
+  {
+   "id": "other-piano",
+   "title": "Other piano works",
+   "subtitle": "Character pieces, dances and fragments"
+  },
+  {
+   "id": "concertos",
+   "title": "Piano Concertos",
+   "subtitle": "Works for piano and orchestra"
+  },
+  {
+   "id": "concertante",
+   "title": "Concertante works",
+   "subtitle": "Piano with orchestra and orchestra reductions"
+  },
+  {
+   "id": "chamber",
+   "title": "Chamber music",
+   "subtitle": "Works with piano and other instruments"
+  },
+  {
+   "id": "songs",
+   "title": "Songs",
+   "subtitle": "Polish songs for voice and piano"
+  }
+ ],
+ "works": [
+  {
+   "id": "chopin-ballade-1",
+   "catalog": "Op. 23",
+   "catalogNumber": 23,
+   "title": "Ballade no. 1 in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Ballade",
+   "set": "ballades",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1835–1836",
+   "published": "1836",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 23"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-ballade-2",
+   "catalog": "Op. 38",
+   "catalogNumber": 38,
+   "title": "Ballade no. 2 in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Ballade",
+   "set": "ballades",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1836–1839",
+   "published": "1839",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 38"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-ballade-3",
+   "catalog": "Op. 47",
+   "catalogNumber": 47,
+   "title": "Ballade no. 3 in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Ballade",
+   "set": "ballades",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 47"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-ballade-4",
+   "catalog": "Op. 52",
+   "catalogNumber": 52,
+   "title": "Ballade no. 4 in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Ballade",
+   "set": "ballades",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1842–1843",
+   "published": "1843",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 52"
+    }
+   ],
+   "artworkWorkId": "43ad4521-d89a-3eb0-b474-ece7a28dd242",
+   "movements": []
+  },
+  {
+   "id": "chopin-etudes-op-10",
+   "catalog": "Op. 10",
+   "catalogNumber": 10,
+   "title": "Études, Op. 10",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Étude",
+   "set": "etudes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1829–1832",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 10"
+    }
+   ],
+   "artworkWorkId": "09fb2287-f5d3-4bf6-aa2d-ae6b07352b68",
+   "movements": [
+    {
+     "id": "chopin-etudes-op-10-m1",
+     "position": 1,
+     "title": "Étude no. 1 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m2",
+     "position": 2,
+     "title": "Étude no. 2 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-etudes-op-10-m3",
+     "position": 3,
+     "title": "Étude no. 3 in E major",
+     "key": "E major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m4",
+     "position": 4,
+     "title": "Étude no. 4 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-etudes-op-10-m5",
+     "position": 5,
+     "title": "Étude no. 5 in G-flat major",
+     "key": "G-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m6",
+     "position": 6,
+     "title": "Étude no. 6 in E-flat minor",
+     "key": "E-flat minor"
+    },
+    {
+     "id": "chopin-etudes-op-10-m7",
+     "position": 7,
+     "title": "Étude no. 7 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m8",
+     "position": 8,
+     "title": "Étude no. 8 in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m9",
+     "position": 9,
+     "title": "Étude no. 9 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-etudes-op-10-m10",
+     "position": 10,
+     "title": "Étude no. 10 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m11",
+     "position": 11,
+     "title": "Étude no. 11 in E-flat major",
+     "key": "E-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-10-m12",
+     "position": 12,
+     "title": "Étude no. 12 in C minor",
+     "key": "C minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-etudes-op-25",
+   "catalog": "Op. 25",
+   "catalogNumber": 25,
+   "title": "Études, Op. 25",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Étude",
+   "set": "etudes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1832–1836",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 25"
+    }
+   ],
+   "artworkWorkId": "4e2cd2d3-52bc-4031-bce7-caccaa9b52fa",
+   "movements": [
+    {
+     "id": "chopin-etudes-op-25-m1",
+     "position": 1,
+     "title": "Étude no. 1 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-25-m2",
+     "position": 2,
+     "title": "Étude no. 2 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m3",
+     "position": 3,
+     "title": "Étude no. 3 in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-etudes-op-25-m4",
+     "position": 4,
+     "title": "Étude no. 4 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m5",
+     "position": 5,
+     "title": "Étude no. 5 in E minor",
+     "key": "E minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m6",
+     "position": 6,
+     "title": "Étude no. 6 in G-sharp minor",
+     "key": "G-sharp minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m7",
+     "position": 7,
+     "title": "Étude no. 7 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m8",
+     "position": 8,
+     "title": "Étude no. 8 in D-flat major",
+     "key": "D-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-25-m9",
+     "position": 9,
+     "title": "Étude no. 9 in G-flat major",
+     "key": "G-flat major"
+    },
+    {
+     "id": "chopin-etudes-op-25-m10",
+     "position": 10,
+     "title": "Étude no. 10 in B minor",
+     "key": "B minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m11",
+     "position": 11,
+     "title": "Étude no. 11 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-etudes-op-25-m12",
+     "position": 12,
+     "title": "Étude no. 12 in C minor",
+     "key": "C minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nouvelles-etudes",
+   "catalog": "B. 130",
+   "catalogNumber": null,
+   "title": "Trois nouvelles études",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Étude",
+   "set": "etudes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1839",
+   "published": "1839",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 130"
+    },
+    {
+     "value": "KK IIb/3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nouvelles-etudes-m1",
+     "position": 1,
+     "title": "Étude no. 1 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-nouvelles-etudes-m2",
+     "position": 2,
+     "title": "Étude no. 2 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-nouvelles-etudes-m3",
+     "position": 3,
+     "title": "Étude no. 3 in D-flat major",
+     "key": "D-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-impromptu-1",
+   "catalog": "Op. 29",
+   "catalogNumber": 29,
+   "title": "Impromptu no. 1 in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Impromptu",
+   "set": "impromptus",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1837",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 29"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-impromptu-2",
+   "catalog": "Op. 36",
+   "catalogNumber": 36,
+   "title": "Impromptu no. 2 in F-sharp major",
+   "originalTitle": "",
+   "key": "F-sharp major",
+   "workType": "Impromptu",
+   "set": "impromptus",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1839",
+   "published": "1839",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 36"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-impromptu-3",
+   "catalog": "Op. 51",
+   "catalogNumber": 51,
+   "title": "Impromptu no. 3 in G-flat major",
+   "originalTitle": "",
+   "key": "G-flat major",
+   "workType": "Impromptu",
+   "set": "impromptus",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1843",
+   "published": "1843",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 51"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-fantaisie-impromptu",
+   "catalog": "Op. posth. 66",
+   "catalogNumber": 66,
+   "title": "Fantaisie-Impromptu in C-sharp minor",
+   "originalTitle": "",
+   "key": "C-sharp minor",
+   "workType": "Impromptu",
+   "set": "impromptus",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1834–1835",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 66"
+    },
+    {
+     "value": "WN 46"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-op-6",
+   "catalog": "Op. 6",
+   "catalogNumber": 6,
+   "title": "Four Mazurkas, Op. 6",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830–1832",
+   "published": "1832",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 6"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-6-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in F-sharp minor",
+     "key": "F-sharp minor"
+    },
+    {
+     "id": "chopin-mazurka-op-6-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-mazurka-op-6-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in E major",
+     "key": "E major"
+    },
+    {
+     "id": "chopin-mazurka-op-6-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in E-flat minor",
+     "key": "E-flat minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-7",
+   "catalog": "Op. 7",
+   "catalogNumber": 7,
+   "title": "Five Mazurkas, Op. 7",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830–1832",
+   "published": "1832",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 7"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-7-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in B-flat major",
+     "key": "B-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-7-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-mazurka-op-7-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-mazurka-op-7-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-7-m5",
+     "position": 5,
+     "title": "Mazurka no. 5 in C major",
+     "key": "C major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-17",
+   "catalog": "Op. 17",
+   "catalogNumber": 17,
+   "title": "Four Mazurkas, Op. 17",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 17"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-17-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in B-flat major",
+     "key": "B-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-17-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in E minor",
+     "key": "E minor"
+    },
+    {
+     "id": "chopin-mazurka-op-17-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-17-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in A minor",
+     "key": "A minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-24",
+   "catalog": "Op. 24",
+   "catalogNumber": 24,
+   "title": "Four Mazurkas, Op. 24",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1835",
+   "published": "1835",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 24"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-24-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in G minor",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-mazurka-op-24-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-mazurka-op-24-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-24-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in B-flat minor",
+     "key": "B-flat minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-30",
+   "catalog": "Op. 30",
+   "catalogNumber": 30,
+   "title": "Four Mazurkas, Op. 30",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1837",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 30"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-30-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in C minor",
+     "key": "C minor"
+    },
+    {
+     "id": "chopin-mazurka-op-30-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in B minor",
+     "key": "B minor"
+    },
+    {
+     "id": "chopin-mazurka-op-30-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in D-flat major",
+     "key": "D-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-30-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in C-sharp minor",
+     "key": "C-sharp minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-33",
+   "catalog": "Op. 33",
+   "catalogNumber": 33,
+   "title": "Four Mazurkas, Op. 33",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1838",
+   "published": "1838",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 33"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-33-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in G-sharp minor",
+     "key": "G-sharp minor"
+    },
+    {
+     "id": "chopin-mazurka-op-33-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in D major",
+     "key": "D major"
+    },
+    {
+     "id": "chopin-mazurka-op-33-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-mazurka-op-33-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in B minor",
+     "key": "B minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-41",
+   "catalog": "Op. 41",
+   "catalogNumber": 41,
+   "title": "Four Mazurkas, Op. 41",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1839–1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 41"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-41-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-mazurka-op-41-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in E minor",
+     "key": "E minor"
+    },
+    {
+     "id": "chopin-mazurka-op-41-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-mazurka-op-41-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in A-flat major",
+     "key": "A-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-50",
+   "catalog": "Op. 50",
+   "catalogNumber": 50,
+   "title": "Three Mazurkas, Op. 50",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1842",
+   "published": "1842",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 50"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-50-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-mazurka-op-50-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-50-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in C-sharp minor",
+     "key": "C-sharp minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-56",
+   "catalog": "Op. 56",
+   "catalogNumber": 56,
+   "title": "Three Mazurkas, Op. 56",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1844",
+   "published": "1844",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 56"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-56-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-mazurka-op-56-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-mazurka-op-56-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in C minor",
+     "key": "C minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-59",
+   "catalog": "Op. 59",
+   "catalogNumber": 59,
+   "title": "Three Mazurkas, Op. 59",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1845–1846",
+   "published": "1846",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 59"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-59-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-mazurka-op-59-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-mazurka-op-59-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in F-sharp minor",
+     "key": "F-sharp minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-63",
+   "catalog": "Op. 63",
+   "catalogNumber": 63,
+   "title": "Three Mazurkas, Op. 63",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1846–1847",
+   "published": "1847",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 63"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-63-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-mazurka-op-63-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-mazurka-op-63-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in C-sharp minor",
+     "key": "C-sharp minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-67",
+   "catalog": "Op. posth. 67",
+   "catalogNumber": 67,
+   "title": "Four Mazurkas, Op. posth. 67",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1833–1849",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 67"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-67-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-mazurka-op-67-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in G minor",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-mazurka-op-67-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-mazurka-op-67-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in A minor",
+     "key": "A minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-op-68",
+   "catalog": "Op. posth. 68",
+   "catalogNumber": 68,
+   "title": "Four Mazurkas, Op. posth. 68",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1827–1849",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 68"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-op-68-m1",
+     "position": 1,
+     "title": "Mazurka no. 1 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-mazurka-op-68-m2",
+     "position": 2,
+     "title": "Mazurka no. 2 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-mazurka-op-68-m3",
+     "position": 3,
+     "title": "Mazurka no. 3 in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-mazurka-op-68-m4",
+     "position": 4,
+     "title": "Mazurka no. 4 in F minor",
+     "key": "F minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-b-16",
+   "catalog": "B. 16",
+   "catalogNumber": null,
+   "title": "Two Mazurkas (1826)",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1826",
+   "published": "1826",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 16"
+    },
+    {
+     "value": "KK IIa/2–3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-mazurka-b-16-m1",
+     "position": 1,
+     "title": "Mazurka in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-mazurka-b-16-m2",
+     "position": 2,
+     "title": "Mazurka in B-flat major",
+     "key": "B-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-mazurka-b-134",
+   "catalog": "B. 134",
+   "catalogNumber": null,
+   "title": "Mazurka in A minor, \"Notre Temps\"",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1840",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Published in the album Six morceaux de salon.",
+   "identifiers": [
+    {
+     "value": "B. 134"
+    },
+    {
+     "value": "KK IIb/4"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-140",
+   "catalog": "B. 140",
+   "catalogNumber": null,
+   "title": "Mazurka in A minor, \"À Émile Gaillard\"",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1840",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Published in the album Album de pianistes polonais.",
+   "identifiers": [
+    {
+     "value": "B. 140"
+    },
+    {
+     "value": "KK IIb/5"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-82",
+   "catalog": "B. 82",
+   "catalogNumber": null,
+   "title": "Mazurka in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1833",
+   "published": "1870",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 82"
+    },
+    {
+     "value": "KK IVb/3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-31",
+   "catalog": "B. 31",
+   "catalogNumber": null,
+   "title": "Mazurka in D major (first version)",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1829",
+   "published": "1875",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 31"
+    },
+    {
+     "value": "KK IVa/7"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-71",
+   "catalog": "B. 71",
+   "catalogNumber": null,
+   "title": "Mazurka in D major (second version)",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1832",
+   "published": "1880",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 71"
+    },
+    {
+     "value": "KK IVb/2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-73",
+   "catalog": "B. 73",
+   "catalogNumber": null,
+   "title": "Mazurka in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1832",
+   "published": "1909",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 73"
+    },
+    {
+     "value": "KK IVb/1"
+    },
+    {
+     "value": "WN 41"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-85",
+   "catalog": "B. 85",
+   "catalogNumber": null,
+   "title": "Mazurka in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1834",
+   "published": "1930",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 85"
+    },
+    {
+     "value": "KK IVb/4"
+    },
+    {
+     "value": "WN 45"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurka-b-4",
+   "catalog": "B. 4",
+   "catalogNumber": null,
+   "title": "Mazurka in D major",
+   "originalTitle": "",
+   "key": "D major",
+   "workType": "Mazurka",
+   "set": "mazurkas",
+   "instrumentation": "Piano",
+   "confidence": "doubtful",
+   "publication": "without opus",
+   "composed": "c. 1820",
+   "published": "1910",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "Attribution is doubtful; it is kept separately so the confirmed catalogue is not inflated.",
+   "identifiers": [
+    {
+     "value": "B. 4"
+    },
+    {
+     "value": "KK Anh. Ia/1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-nocturne-op-9",
+   "catalog": "Op. 9",
+   "catalogNumber": 9,
+   "title": "Three Nocturnes, Op. 9",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830–1832",
+   "published": "1832",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 9"
+    }
+   ],
+   "artworkWorkId": "660d0d25-4253-4d30-a818-61fc94e375bf",
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-9-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in B-flat minor",
+     "key": "B-flat minor"
+    },
+    {
+     "id": "chopin-nocturne-op-9-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in E-flat major",
+     "key": "E-flat major"
+    },
+    {
+     "id": "chopin-nocturne-op-9-m3",
+     "position": 3,
+     "title": "Nocturne no. 3 in B major",
+     "key": "B major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-15",
+   "catalog": "Op. 15",
+   "catalogNumber": 15,
+   "title": "Three Nocturnes, Op. 15",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830–1833",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 15"
+    }
+   ],
+   "artworkWorkId": "4965815e-43b7-4d51-82dd-c19838b348c8",
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-15-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-nocturne-op-15-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in F-sharp major",
+     "key": "F-sharp major"
+    },
+    {
+     "id": "chopin-nocturne-op-15-m3",
+     "position": 3,
+     "title": "Nocturne no. 3 in G minor",
+     "key": "G minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-27",
+   "catalog": "Op. 27",
+   "catalogNumber": 27,
+   "title": "Two Nocturnes, Op. 27",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1835–1836",
+   "published": "1836",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 27"
+    }
+   ],
+   "artworkWorkId": "dc6c3632-3852-4d33-8219-0e9c5ae2ba28",
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-27-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-nocturne-op-27-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in D-flat major",
+     "key": "D-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-32",
+   "catalog": "Op. 32",
+   "catalogNumber": 32,
+   "title": "Two Nocturnes, Op. 32",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1836–1837",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 32"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-32-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-nocturne-op-32-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in A-flat major",
+     "key": "A-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-37",
+   "catalog": "Op. 37",
+   "catalogNumber": 37,
+   "title": "Two Nocturnes, Op. 37",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1838–1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 37"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-37-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in G minor",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-nocturne-op-37-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in G major",
+     "key": "G major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-48",
+   "catalog": "Op. 48",
+   "catalogNumber": 48,
+   "title": "Two Nocturnes, Op. 48",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1840–1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 48"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-48-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in C minor",
+     "key": "C minor"
+    },
+    {
+     "id": "chopin-nocturne-op-48-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in F-sharp minor",
+     "key": "F-sharp minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-55",
+   "catalog": "Op. 55",
+   "catalogNumber": 55,
+   "title": "Two Nocturnes, Op. 55",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1843–1844",
+   "published": "1844",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 55"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-55-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-nocturne-op-55-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in E-flat major",
+     "key": "E-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-62",
+   "catalog": "Op. 62",
+   "catalogNumber": 62,
+   "title": "Two Nocturnes, Op. 62",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1846",
+   "published": "1846",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 62"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-nocturne-op-62-m1",
+     "position": 1,
+     "title": "Nocturne no. 1 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-nocturne-op-62-m2",
+     "position": 2,
+     "title": "Nocturne no. 2 in E major",
+     "key": "E major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op-72-1",
+   "catalog": "Op. posth. 72/1",
+   "catalogNumber": 72,
+   "title": "Nocturne in E minor, Op. posth. 72 no. 1",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1827–1829",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 72/1"
+    },
+    {
+     "value": "WN 23"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-nocturne-b-49",
+   "catalog": "B. 49",
+   "catalogNumber": null,
+   "title": "Nocturne no. 20 in C-sharp minor",
+   "originalTitle": "Lento con gran espressione",
+   "key": "C-sharp minor",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1830",
+   "published": "1875",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 49"
+    },
+    {
+     "value": "KK IVa/16"
+    },
+    {
+     "value": "WN 37"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-nocturne-b-108",
+   "catalog": "B. 108",
+   "catalogNumber": null,
+   "title": "Nocturne no. 21 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1837",
+   "published": "1938",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 108"
+    },
+    {
+     "value": "KK IVb/8"
+    },
+    {
+     "value": "WN 62"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-nocturne-kk-anh-ia-6",
+   "catalog": "KK Anh. Ia/6",
+   "catalogNumber": null,
+   "title": "Nocturne in C-sharp minor (\"Nocturne oublié\")",
+   "originalTitle": "",
+   "key": "C-sharp minor",
+   "workType": "Nocturne",
+   "set": "nocturnes",
+   "instrumentation": "Piano",
+   "confidence": "disputed",
+   "publication": "without opus",
+   "composed": "",
+   "published": "",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "Spurious attribution; shown separately and never counted among the confirmed nocturnes.",
+   "identifiers": [
+    {
+     "value": "KK Anh. Ia/6"
+    },
+    {
+     "value": "A. 1/6"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-op-26",
+   "catalog": "Op. 26",
+   "catalogNumber": 26,
+   "title": "Two Polonaises, Op. 26",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833–1836",
+   "published": "1836",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 26"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-polonaise-op-26-m1",
+     "position": 1,
+     "title": "Polonaise no. 1 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-polonaise-op-26-m2",
+     "position": 2,
+     "title": "Polonaise no. 2 in E-flat minor",
+     "key": "E-flat minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-polonaise-op-40",
+   "catalog": "Op. 40",
+   "catalogNumber": 40,
+   "title": "Two Polonaises, Op. 40",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1838–1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 40"
+    }
+   ],
+   "artworkWorkId": "b81545eb-d8b3-360b-a5ca-3bb4ec2a7fd6",
+   "movements": [
+    {
+     "id": "chopin-polonaise-op-40-m1",
+     "position": 1,
+     "title": "Polonaise no. 1 in A major",
+     "key": "A major"
+    },
+    {
+     "id": "chopin-polonaise-op-40-m2",
+     "position": 2,
+     "title": "Polonaise no. 2 in C minor",
+     "key": "C minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-polonaise-op-44",
+   "catalog": "Op. 44",
+   "catalogNumber": 44,
+   "title": "Polonaise in F-sharp minor",
+   "originalTitle": "",
+   "key": "F-sharp minor",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1840–1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 44"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-op-53",
+   "catalog": "Op. 53",
+   "catalogNumber": 53,
+   "title": "Polonaise in A-flat major, \"Heroic\"",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1842–1843",
+   "published": "1843",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 53"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-fantaisie",
+   "catalog": "Op. 61",
+   "catalogNumber": 61,
+   "title": "Polonaise-Fantaisie in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1846",
+   "published": "1846",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 61"
+    }
+   ],
+   "artworkWorkId": "a077a0ca-ea1f-3d14-8cf5-e93b68f21fac",
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-op-71",
+   "catalog": "Op. posth. 71",
+   "catalogNumber": 71,
+   "title": "Three Polonaises, Op. posth. 71",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1825–1828",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 71"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-polonaise-op-71-m1",
+     "position": 1,
+     "title": "Polonaise no. 1 in D minor",
+     "key": "D minor"
+    },
+    {
+     "id": "chopin-polonaise-op-71-m2",
+     "position": 2,
+     "title": "Polonaise no. 2 in B-flat major",
+     "key": "B-flat major"
+    },
+    {
+     "id": "chopin-polonaise-op-71-m3",
+     "position": 3,
+     "title": "Polonaise no. 3 in F minor",
+     "key": "F minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-polonaise-b-1",
+   "catalog": "B. 1",
+   "catalogNumber": null,
+   "title": "Polonaise in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1817",
+   "published": "1817",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 1"
+    },
+    {
+     "value": "KK IIa/1"
+    },
+    {
+     "value": "WN 2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-kk-iva-3",
+   "catalog": "KK IVa/3",
+   "catalogNumber": null,
+   "title": "Polonaise in G-sharp minor",
+   "originalTitle": "",
+   "key": "G-sharp minor",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1822",
+   "published": "1864",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVa/3"
+    },
+    {
+     "value": "WN 4"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-kk-iva-8",
+   "catalog": "KK IVa/8",
+   "catalogNumber": null,
+   "title": "Polonaise in G-flat major",
+   "originalTitle": "",
+   "key": "G-flat major",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1829",
+   "published": "1870",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVa/8"
+    },
+    {
+     "value": "WN 35"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-kk-iva-5",
+   "catalog": "KK IVa/5",
+   "catalogNumber": null,
+   "title": "Polonaise in B-flat minor, \"Adieu à Guillaume Kolberg\"",
+   "originalTitle": "",
+   "key": "B-flat minor",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1826",
+   "published": "1879",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVa/5"
+    },
+    {
+     "value": "WN 10"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-kk-iva-2",
+   "catalog": "KK IVa/2",
+   "catalogNumber": null,
+   "title": "Polonaise in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1821",
+   "published": "1902",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVa/2"
+    },
+    {
+     "value": "WN 3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-polonaise-kk-iva-1",
+   "catalog": "KK IVa/1",
+   "catalogNumber": null,
+   "title": "Polonaise in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Polonaise",
+   "set": "polonaises",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1817",
+   "published": "1910",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVa/1"
+    },
+    {
+     "value": "WN 1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-preludes-op-28",
+   "catalog": "Op. 28",
+   "catalogNumber": 28,
+   "title": "24 Preludes, Op. 28",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Prelude",
+   "set": "preludes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1836–1839",
+   "published": "1839",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 28"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-preludes-op-28-m1",
+     "position": 1,
+     "title": "Prelude no. 1 in C major",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m2",
+     "position": 2,
+     "title": "Prelude no. 2 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m3",
+     "position": 3,
+     "title": "Prelude no. 3 in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m4",
+     "position": 4,
+     "title": "Prelude no. 4 in E minor",
+     "key": "E minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m5",
+     "position": 5,
+     "title": "Prelude no. 5 in D major",
+     "key": "D major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m6",
+     "position": 6,
+     "title": "Prelude no. 6 in B minor",
+     "key": "B minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m7",
+     "position": 7,
+     "title": "Prelude no. 7 in A major",
+     "key": "A major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m8",
+     "position": 8,
+     "title": "Prelude no. 8 in F-sharp minor",
+     "key": "F-sharp minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m9",
+     "position": 9,
+     "title": "Prelude no. 9 in E major",
+     "key": "E major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m10",
+     "position": 10,
+     "title": "Prelude no. 10 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m11",
+     "position": 11,
+     "title": "Prelude no. 11 in B major",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m12",
+     "position": 12,
+     "title": "Prelude no. 12 in G-sharp minor",
+     "key": "G-sharp minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m13",
+     "position": 13,
+     "title": "Prelude no. 13 in F-sharp major",
+     "key": "F-sharp major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m14",
+     "position": 14,
+     "title": "Prelude no. 14 in E-flat minor",
+     "key": "E-flat minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m15",
+     "position": 15,
+     "title": "Prelude no. 15 in D-flat major",
+     "key": "D-flat major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m16",
+     "position": 16,
+     "title": "Prelude no. 16 in B-flat minor",
+     "key": "B-flat minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m17",
+     "position": 17,
+     "title": "Prelude no. 17 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m18",
+     "position": 18,
+     "title": "Prelude no. 18 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m19",
+     "position": 19,
+     "title": "Prelude no. 19 in E-flat major",
+     "key": "E-flat major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m20",
+     "position": 20,
+     "title": "Prelude no. 20 in C minor",
+     "key": "C minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m21",
+     "position": 21,
+     "title": "Prelude no. 21 in B-flat major",
+     "key": "B-flat major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m22",
+     "position": 22,
+     "title": "Prelude no. 22 in G minor",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-preludes-op-28-m23",
+     "position": 23,
+     "title": "Prelude no. 23 in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-preludes-op-28-m24",
+     "position": 24,
+     "title": "Prelude no. 24 in D minor",
+     "key": "D minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-prelude-op-45",
+   "catalog": "Op. 45",
+   "catalogNumber": 45,
+   "title": "Prelude in C-sharp minor",
+   "originalTitle": "",
+   "key": "C-sharp minor",
+   "workType": "Prelude",
+   "set": "preludes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 45"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-prelude-b-86",
+   "catalog": "B. 86",
+   "catalogNumber": null,
+   "title": "Prelude no. 26 in A-flat major",
+   "originalTitle": "Presto con leggierezza",
+   "key": "A-flat major",
+   "workType": "Prelude",
+   "set": "preludes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1834",
+   "published": "1918",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 86"
+    },
+    {
+     "value": "KK IVb/7"
+    },
+    {
+     "value": "WN 44"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-prelude-devil",
+   "catalog": "KK Anh. Ia/7",
+   "catalogNumber": null,
+   "title": "Prelude in E-flat minor (\"The Devil's Trill\")",
+   "originalTitle": "",
+   "key": "E-flat minor",
+   "workType": "Prelude",
+   "set": "preludes",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1838–1839",
+   "published": "",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "An unfinished sketch; the completion is by Jeffrey Kallberg and is labelled as such.",
+   "identifiers": [
+    {
+     "value": "KK Anh. Ia/7"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-rondo-op-1",
+   "catalog": "Op. 1",
+   "catalogNumber": 1,
+   "title": "Rondo in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Rondo",
+   "set": "rondos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1825",
+   "published": "1825",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-rondo-a-la-mazur",
+   "catalog": "Op. 5",
+   "catalogNumber": 5,
+   "title": "Rondo à la mazur in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Rondo",
+   "set": "rondos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1826",
+   "published": "1826",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 5"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-rondo-op-16",
+   "catalog": "Op. 16",
+   "catalogNumber": 16,
+   "title": "Rondo in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Rondo",
+   "set": "rondos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 16"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-rondo-op-73",
+   "catalog": "Op. posth. 73",
+   "catalogNumber": 73,
+   "title": "Rondo in C major for two pianos",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Rondo",
+   "set": "rondos",
+   "instrumentation": "Two pianos",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1828",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 73"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-scherzo-1",
+   "catalog": "Op. 20",
+   "catalogNumber": 20,
+   "title": "Scherzo no. 1 in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Scherzo",
+   "set": "scherzos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1831–1835",
+   "published": "1835",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 20"
+    }
+   ],
+   "artworkWorkId": "64afd6ef-e9ee-3785-a9a3-ffbf0d935b0f",
+   "movements": []
+  },
+  {
+   "id": "chopin-scherzo-2",
+   "catalog": "Op. 31",
+   "catalogNumber": 31,
+   "title": "Scherzo no. 2 in B-flat minor",
+   "originalTitle": "",
+   "key": "B-flat minor",
+   "workType": "Scherzo",
+   "set": "scherzos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1836–1837",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 31"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-scherzo-3",
+   "catalog": "Op. 39",
+   "catalogNumber": 39,
+   "title": "Scherzo no. 3 in C-sharp minor",
+   "originalTitle": "",
+   "key": "C-sharp minor",
+   "workType": "Scherzo",
+   "set": "scherzos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1839–1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 39"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-scherzo-4",
+   "catalog": "Op. 54",
+   "catalogNumber": 54,
+   "title": "Scherzo no. 4 in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Scherzo",
+   "set": "scherzos",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1842–1843",
+   "published": "1843",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 54"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-sonata-1",
+   "catalog": "Op. posth. 4",
+   "catalogNumber": 4,
+   "title": "Piano Sonata no. 1 in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Sonata",
+   "set": "sonatas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1827–1828",
+   "published": "1851",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 4"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-sonata-1-m1",
+     "position": 1,
+     "title": "I. Allegro maestoso",
+     "key": "C minor"
+    },
+    {
+     "id": "chopin-sonata-1-m2",
+     "position": 2,
+     "title": "II. Menuetto",
+     "key": "C minor"
+    },
+    {
+     "id": "chopin-sonata-1-m3",
+     "position": 3,
+     "title": "III. Larghetto",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-sonata-1-m4",
+     "position": 4,
+     "title": "IV. Finale: Presto",
+     "key": "C minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-sonata-2",
+   "catalog": "Op. 35",
+   "catalogNumber": 35,
+   "title": "Piano Sonata no. 2 in B-flat minor, \"Funeral March\"",
+   "originalTitle": "",
+   "key": "B-flat minor",
+   "workType": "Sonata",
+   "set": "sonatas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1839–1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 35"
+    }
+   ],
+   "artworkWorkId": "7f3f7fdf-6a54-3f28-ba5c-765dbe3d689f",
+   "movements": [
+    {
+     "id": "chopin-sonata-2-m1",
+     "position": 1,
+     "title": "I. Grave – Doppio movimento",
+     "key": "B-flat minor"
+    },
+    {
+     "id": "chopin-sonata-2-m2",
+     "position": 2,
+     "title": "II. Scherzo",
+     "key": "E-flat minor"
+    },
+    {
+     "id": "chopin-sonata-2-m3",
+     "position": 3,
+     "title": "III. Marche funèbre: Lento",
+     "key": "B-flat minor"
+    },
+    {
+     "id": "chopin-sonata-2-m4",
+     "position": 4,
+     "title": "IV. Finale: Presto",
+     "key": "B-flat minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-sonata-3",
+   "catalog": "Op. 58",
+   "catalogNumber": 58,
+   "title": "Piano Sonata no. 3 in B minor",
+   "originalTitle": "",
+   "key": "B minor",
+   "workType": "Sonata",
+   "set": "sonatas",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1844–1845",
+   "published": "1845",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 58"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-sonata-3-m1",
+     "position": 1,
+     "title": "I. Allegro maestoso",
+     "key": "B minor"
+    },
+    {
+     "id": "chopin-sonata-3-m2",
+     "position": 2,
+     "title": "II. Scherzo: Molto vivace",
+     "key": "E-flat major"
+    },
+    {
+     "id": "chopin-sonata-3-m3",
+     "position": 3,
+     "title": "III. Largo",
+     "key": "B major"
+    },
+    {
+     "id": "chopin-sonata-3-m4",
+     "position": 4,
+     "title": "IV. Finale: Presto non tanto",
+     "key": "B minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-waltz-op-18",
+   "catalog": "Op. 18",
+   "catalogNumber": 18,
+   "title": "Grande valse brillante in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 18"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-op-34",
+   "catalog": "Op. 34",
+   "catalogNumber": 34,
+   "title": "Trois grandes valses brillantes, Op. 34",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1831–1838",
+   "published": "1838",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 34"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-waltz-op-34-m1",
+     "position": 1,
+     "title": "Waltz no. 1 in A-flat major",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-waltz-op-34-m2",
+     "position": 2,
+     "title": "Waltz no. 2 in A minor",
+     "key": "A minor"
+    },
+    {
+     "id": "chopin-waltz-op-34-m3",
+     "position": 3,
+     "title": "Waltz no. 3 in F major",
+     "key": "F major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-waltz-op-42",
+   "catalog": "Op. 42",
+   "catalogNumber": 42,
+   "title": "Waltz in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1840",
+   "published": "1840",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 42"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-op-64",
+   "catalog": "Op. 64",
+   "catalogNumber": 64,
+   "title": "Three Waltzes, Op. 64",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1846–1847",
+   "published": "1847",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 64"
+    }
+   ],
+   "artworkWorkId": "3ea59e6f-4d98-3ef2-93ed-b698fc38ada5",
+   "movements": [
+    {
+     "id": "chopin-waltz-op-64-m1",
+     "position": 1,
+     "title": "Waltz no. 1 in D-flat major, \"Minute\"",
+     "key": "D-flat major"
+    },
+    {
+     "id": "chopin-waltz-op-64-m2",
+     "position": 2,
+     "title": "Waltz no. 2 in C-sharp minor",
+     "key": "C-sharp minor"
+    },
+    {
+     "id": "chopin-waltz-op-64-m3",
+     "position": 3,
+     "title": "Waltz no. 3 in A-flat major",
+     "key": "A-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-waltz-op-69",
+   "catalog": "Op. posth. 69",
+   "catalogNumber": 69,
+   "title": "Two Waltzes, Op. posth. 69",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1829–1835",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 69"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-waltz-op-69-m1",
+     "position": 1,
+     "title": "Waltz no. 1 in A-flat major, \"L'Adieu\"",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-waltz-op-69-m2",
+     "position": 2,
+     "title": "Waltz no. 2 in B minor",
+     "key": "B minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-waltz-op-70",
+   "catalog": "Op. posth. 70",
+   "catalogNumber": 70,
+   "title": "Three Waltzes, Op. posth. 70",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1829–1841",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 70"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-waltz-op-70-m1",
+     "position": 1,
+     "title": "Waltz no. 1 in G-flat major",
+     "key": "G-flat major"
+    },
+    {
+     "id": "chopin-waltz-op-70-m2",
+     "position": 2,
+     "title": "Waltz no. 2 in F minor",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-waltz-op-70-m3",
+     "position": 3,
+     "title": "Waltz no. 3 in D-flat major",
+     "key": "D-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-waltz-b-56",
+   "catalog": "B. 56",
+   "catalogNumber": null,
+   "title": "Waltz in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1830",
+   "published": "1868",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 56"
+    },
+    {
+     "value": "KK IVa/15"
+    },
+    {
+     "value": "WN 29"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-b-44",
+   "catalog": "B. 44",
+   "catalogNumber": null,
+   "title": "Waltz in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "c. 1830",
+   "published": "1871–1872",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 44"
+    },
+    {
+     "value": "KK IVa/12"
+    },
+    {
+     "value": "WN 18"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-b-21",
+   "catalog": "B. 21",
+   "catalogNumber": null,
+   "title": "Waltz in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1827",
+   "published": "1902",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 21"
+    },
+    {
+     "value": "KK IVa/13"
+    },
+    {
+     "value": "WN 28"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-b-46",
+   "catalog": "B. 46",
+   "catalogNumber": null,
+   "title": "Waltz in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1827",
+   "published": "1902",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 46"
+    },
+    {
+     "value": "KK IVa/14"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-b-133",
+   "catalog": "B. 133",
+   "catalogNumber": null,
+   "title": "Sostenuto in E-flat major (Waltz)",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1840",
+   "published": "1955",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Sostenuto is usually classed as a waltz; it is labelled both ways.",
+   "identifiers": [
+    {
+     "value": "B. 133"
+    },
+    {
+     "value": "KK IVb/10"
+    },
+    {
+     "value": "WN 53"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-waltz-b-150",
+   "catalog": "B. 150",
+   "catalogNumber": null,
+   "title": "Waltz in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Waltz",
+   "set": "waltzes",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1843",
+   "published": "1955",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 150"
+    },
+    {
+     "value": "KK IVb/11"
+    },
+    {
+     "value": "WN 63"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-variations-op-12",
+   "catalog": "Op. 12",
+   "catalogNumber": 12,
+   "title": "Variations brillantes in B-flat major, Op. 12",
+   "originalTitle": "on \"Je vends des scapulaires\" from Hérold's Ludovic",
+   "key": "B-flat major",
+   "workType": "Variations",
+   "set": "variations",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 12"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-hexameron",
+   "catalog": "B. 113",
+   "catalogNumber": null,
+   "title": "Variation in E major for Hexameron",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Variation",
+   "set": "variations",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1837",
+   "published": "1839",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Variation no. 6 in the collaborative Hexameron on Bellini's march from I Puritani.",
+   "identifiers": [
+    {
+     "value": "B. 113"
+    },
+    {
+     "value": "KK IIb/2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-variations-irish",
+   "catalog": "KK IVa/6",
+   "catalogNumber": null,
+   "title": "Variations on an Irish National Air (incomplete)",
+   "originalTitle": "",
+   "key": "D minor",
+   "workType": "Variations",
+   "set": "variations",
+   "instrumentation": "Two pianos",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1826",
+   "published": "",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Pages for the second pianist are lost; the surviving music is not presented as complete.",
+   "identifiers": [
+    {
+     "value": "KK IVa/6"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-fantaisie-op-49",
+   "catalog": "Op. 49",
+   "catalogNumber": 49,
+   "title": "Fantaisie in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Fantasy",
+   "set": "fantasies",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 49"
+    }
+   ],
+   "artworkWorkId": "e6a65b61-366e-341b-94b0-d238f2a07b9d",
+   "movements": []
+  },
+  {
+   "id": "chopin-bolero",
+   "catalog": "Op. 19",
+   "catalogNumber": 19,
+   "title": "Boléro in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Boléro",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1833",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 19"
+    }
+   ],
+   "artworkWorkId": "06213b1a-2f3b-3414-8249-76851159f4d9",
+   "movements": []
+  },
+  {
+   "id": "chopin-tarantelle",
+   "catalog": "Op. 43",
+   "catalogNumber": 43,
+   "title": "Tarantelle in A-flat major",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Tarantelle",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 43"
+    }
+   ],
+   "artworkWorkId": "806d7cad-4c1e-3605-b3e6-82068c5bb033",
+   "movements": []
+  },
+  {
+   "id": "chopin-allegro-de-concert",
+   "catalog": "Op. 46",
+   "catalogNumber": 46,
+   "title": "Allegro de concert in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Concert allegro",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1832–1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 46"
+    }
+   ],
+   "artworkWorkId": "edb74458-f902-4c9a-82f0-a808aa5cf0f1",
+   "movements": []
+  },
+  {
+   "id": "chopin-berceuse",
+   "catalog": "Op. 57",
+   "catalogNumber": 57,
+   "title": "Berceuse in D-flat major",
+   "originalTitle": "",
+   "key": "D-flat major",
+   "workType": "Berceuse",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1844",
+   "published": "1844",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 57"
+    }
+   ],
+   "artworkWorkId": "d8c5d27a-04fc-3fe5-99f3-a3201c0428d8",
+   "movements": []
+  },
+  {
+   "id": "chopin-barcarolle",
+   "catalog": "Op. 60",
+   "catalogNumber": 60,
+   "title": "Barcarolle in F-sharp major",
+   "originalTitle": "",
+   "key": "F-sharp major",
+   "workType": "Barcarolle",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1845–1846",
+   "published": "1846",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 60"
+    }
+   ],
+   "artworkWorkId": "0d5d12d1-19d8-34fa-9c5d-61e118e4ff4c",
+   "movements": []
+  },
+  {
+   "id": "chopin-marche-funebre",
+   "catalog": "Op. posth. 72/2",
+   "catalogNumber": 72,
+   "title": "Marche funèbre in C minor",
+   "originalTitle": "",
+   "key": "C minor",
+   "workType": "Funeral march",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1827",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 72/2"
+    },
+    {
+     "value": "B. 20"
+    },
+    {
+     "value": "WN 9"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-ecossaises",
+   "catalog": "Op. posth. 72/3",
+   "catalogNumber": 72,
+   "title": "Three Écossaises, Op. posth. 72 no. 3",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Écossaise",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1826",
+   "published": "1855",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 72/3"
+    },
+    {
+     "value": "B. 12"
+    },
+    {
+     "value": "WN 13"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-ecossaises-m1",
+     "position": 1,
+     "title": "Écossaise no. 1 in D major",
+     "key": "D major"
+    },
+    {
+     "id": "chopin-ecossaises-m2",
+     "position": 2,
+     "title": "Écossaise no. 2 in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-ecossaises-m3",
+     "position": 3,
+     "title": "Écossaise no. 3 in D-flat major",
+     "key": "D-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-album-leaf",
+   "catalog": "B. 151",
+   "catalogNumber": null,
+   "title": "Album Leaf (Moderato) in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Album leaf",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1843",
+   "published": "1843",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 151"
+    },
+    {
+     "value": "KK IVb/12"
+    },
+    {
+     "value": "WN 56"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-cantabile",
+   "catalog": "B. 84",
+   "catalogNumber": null,
+   "title": "Cantabile in B-flat major",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Character piece",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1834",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 84"
+    },
+    {
+     "value": "KK IVb/6"
+    },
+    {
+     "value": "WN 43"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-largo",
+   "catalog": "B. 109",
+   "catalogNumber": null,
+   "title": "Largo in E-flat major",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Character piece",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1837",
+   "published": "1837",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "An arrangement of the Polish song Boże, coś Polskę.",
+   "identifiers": [
+    {
+     "value": "B. 109"
+    },
+    {
+     "value": "KK IVb/5"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-fugue-b-144",
+   "catalog": "B. 144",
+   "catalogNumber": null,
+   "title": "Fugue in A minor",
+   "originalTitle": "",
+   "key": "A minor",
+   "workType": "Fugue",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1841",
+   "published": "1841",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 144"
+    },
+    {
+     "value": "KK IVc/2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-canon-b-129b",
+   "catalog": "B. 129b",
+   "catalogNumber": null,
+   "title": "Canon in F minor (unfinished)",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Canon",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1839",
+   "published": "",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "An unfinished fragment; it is never presented as a completed work.",
+   "identifiers": [
+    {
+     "value": "B. 129b"
+    },
+    {
+     "value": "KK IVc/1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-galopp",
+   "catalog": "KK IVb/13",
+   "catalogNumber": null,
+   "title": "Galopp in A-flat major, \"Galop Marquis\"",
+   "originalTitle": "",
+   "key": "A-flat major",
+   "workType": "Galop",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1846",
+   "published": "1846",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "KK IVb/13"
+    },
+    {
+     "value": "WN 59"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-andantino-b-117",
+   "catalog": "B. 117",
+   "catalogNumber": null,
+   "title": "Andantino in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Character piece",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1837",
+   "published": "",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "A piano arrangement of the song Wiosna; marked as an arrangement, not an original piece.",
+   "identifiers": [
+    {
+     "value": "B. 117"
+    },
+    {
+     "value": "WN 52a"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-mazurek-dabrowskiego",
+   "catalog": "KK Ve/4",
+   "catalogNumber": null,
+   "title": "Mazurek Dąbrowskiego: harmonization",
+   "originalTitle": "",
+   "key": "B-flat major",
+   "workType": "Harmonization",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1835",
+   "published": "",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Only the refrain survives; it is presented as a fragment, never as a complete setting.",
+   "identifiers": [
+    {
+     "value": "KK Ve/4"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-allegretto-mazurek",
+   "catalog": "KK VIIb/7–8",
+   "catalogNumber": null,
+   "title": "Allegretto and Mazurka",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Folk setting",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "",
+   "published": "",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Folk-tune settings of uncertain status.",
+   "identifiers": [
+    {
+     "value": "KK VIIb/7–8"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-allegretto-mazurek-m1",
+     "position": 1,
+     "title": "Allegretto in A major",
+     "key": "A major"
+    },
+    {
+     "id": "chopin-allegretto-mazurek-m2",
+     "position": 2,
+     "title": "Mazurka in D minor",
+     "key": "D minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-prelude-andantino",
+   "catalog": "KK Anh. Ia/2–3",
+   "catalogNumber": null,
+   "title": "Prelude and Andantino animato",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Fragment",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "doubtful",
+   "publication": "without opus",
+   "composed": "",
+   "published": "",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "Doubtful fragments; kept separately so they never inflate the confirmed catalogue.",
+   "identifiers": [
+    {
+     "value": "KK Anh. Ia/2–3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-prelude-andantino-m1",
+     "position": 1,
+     "title": "Prelude in F major",
+     "key": "F major"
+    },
+    {
+     "id": "chopin-prelude-andantino-m2",
+     "position": 2,
+     "title": "Andantino animato in D minor",
+     "key": "D minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-bourrees",
+   "catalog": "B. 160b",
+   "catalogNumber": null,
+   "title": "Two Bourrées",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Bourrée",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1846–1848",
+   "published": "",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 160b"
+    },
+    {
+     "value": "KK VIIb/1–2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-bourrees-m1",
+     "position": 1,
+     "title": "Bourrée in G major",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-bourrees-m2",
+     "position": 2,
+     "title": "Bourrée in A major",
+     "key": "A major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-contredanse",
+   "catalog": "B. 17",
+   "catalogNumber": null,
+   "title": "Contredanse in G-flat major",
+   "originalTitle": "",
+   "key": "G-flat major",
+   "workType": "Contredanse",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "doubtful",
+   "publication": "without opus",
+   "composed": "1827",
+   "published": "",
+   "arrangement": false,
+   "doubtful": true,
+   "note": "Attribution is doubtful; kept separately from the confirmed works.",
+   "identifiers": [
+    {
+     "value": "B. 17"
+    },
+    {
+     "value": "KK Anh. Ia/4"
+    },
+    {
+     "value": "WN 27"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-casta-diva",
+   "catalog": "KK VIIa/1",
+   "catalogNumber": null,
+   "title": "Casta Diva: transcription of Bellini's aria",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Transcription",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1831",
+   "published": "",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "A transcription of Bellini's aria; it is marked as an arrangement, not an original composition.",
+   "identifiers": [
+    {
+     "value": "KK VIIa/1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-three-fugues",
+   "catalog": "KK VIIa/2",
+   "catalogNumber": null,
+   "title": "Three Fugues after Cherubini",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Fugue",
+   "set": "other-piano",
+   "instrumentation": "Piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "",
+   "published": "",
+   "arrangement": true,
+   "doubtful": false,
+   "note": "Counterpoint exercises after Cherubini's Cours de contrepoint et de fugue; marked as arrangements.",
+   "identifiers": [
+    {
+     "value": "KK VIIa/2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-concerto-1",
+   "catalog": "Op. 11",
+   "catalogNumber": 11,
+   "title": "Piano Concerto no. 1 in E minor",
+   "originalTitle": "",
+   "key": "E minor",
+   "workType": "Concerto",
+   "set": "concertos",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 11"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-concerto-1-m1",
+     "position": 1,
+     "title": "I. Allegro maestoso",
+     "key": "E minor"
+    },
+    {
+     "id": "chopin-concerto-1-m2",
+     "position": 2,
+     "title": "II. Romance: Larghetto",
+     "key": "E major"
+    },
+    {
+     "id": "chopin-concerto-1-m3",
+     "position": 3,
+     "title": "III. Rondo: Vivace",
+     "key": "E major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-concerto-2",
+   "catalog": "Op. 21",
+   "catalogNumber": 21,
+   "title": "Piano Concerto no. 2 in F minor",
+   "originalTitle": "",
+   "key": "F minor",
+   "workType": "Concerto",
+   "set": "concertos",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1829–1830",
+   "published": "1836",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 21"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-concerto-2-m1",
+     "position": 1,
+     "title": "I. Maestoso",
+     "key": "F minor"
+    },
+    {
+     "id": "chopin-concerto-2-m2",
+     "position": 2,
+     "title": "II. Larghetto",
+     "key": "A-flat major"
+    },
+    {
+     "id": "chopin-concerto-2-m3",
+     "position": 3,
+     "title": "III. Allegretto vivace",
+     "key": "F minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-variations-op-2",
+   "catalog": "Op. 2",
+   "catalogNumber": 2,
+   "title": "Variations on \"Là ci darem la mano\" in B-flat major",
+   "originalTitle": "on Mozart's Don Giovanni",
+   "key": "B-flat major",
+   "workType": "Variations",
+   "set": "concertante",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1827",
+   "published": "1830",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 2"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-variations-op-2-m1",
+     "position": 1,
+     "title": "Introduction",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m2",
+     "position": 2,
+     "title": "Theme",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m3",
+     "position": 3,
+     "title": "Variation I",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m4",
+     "position": 4,
+     "title": "Variation II",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m5",
+     "position": 5,
+     "title": "Variation III",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m6",
+     "position": 6,
+     "title": "Variation IV",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m7",
+     "position": 7,
+     "title": "Variation V",
+     "key": ""
+    },
+    {
+     "id": "chopin-variations-op-2-m8",
+     "position": 8,
+     "title": "Alla polacca",
+     "key": ""
+    }
+   ]
+  },
+  {
+   "id": "chopin-fantasy-polish-airs",
+   "catalog": "Op. 13",
+   "catalogNumber": 13,
+   "title": "Fantasy on Polish Airs in A major",
+   "originalTitle": "",
+   "key": "A major",
+   "workType": "Fantasy",
+   "set": "concertante",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1828",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 13"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-krakowiak",
+   "catalog": "Op. 14",
+   "catalogNumber": 14,
+   "title": "Rondo à la Krakowiak in F major",
+   "originalTitle": "",
+   "key": "F major",
+   "workType": "Rondo",
+   "set": "concertante",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1828",
+   "published": "1834",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 14"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-andante-spianato",
+   "catalog": "Op. 22",
+   "catalogNumber": 22,
+   "title": "Andante spianato and Grande polonaise brillante",
+   "originalTitle": "",
+   "key": "E-flat major",
+   "workType": "Concertante",
+   "set": "concertante",
+   "instrumentation": "Piano and orchestra",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1830–1834",
+   "published": "1836",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 22"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-andante-spianato-m1",
+     "position": 1,
+     "title": "Andante spianato",
+     "key": "G major"
+    },
+    {
+     "id": "chopin-andante-spianato-m2",
+     "position": 2,
+     "title": "Grande polonaise brillante",
+     "key": "E-flat major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-introduction-polonaise",
+   "catalog": "Op. 3",
+   "catalogNumber": 3,
+   "title": "Introduction and Polonaise brillante in C major",
+   "originalTitle": "",
+   "key": "C major",
+   "workType": "Chamber work",
+   "set": "chamber",
+   "instrumentation": "Cello and piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1829–1830",
+   "published": "1831",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 3"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-introduction-polonaise-m1",
+     "position": 1,
+     "title": "Introduction",
+     "key": "C major"
+    },
+    {
+     "id": "chopin-introduction-polonaise-m2",
+     "position": 2,
+     "title": "Polonaise brillante",
+     "key": "C major"
+    }
+   ]
+  },
+  {
+   "id": "chopin-piano-trio",
+   "catalog": "Op. 8",
+   "catalogNumber": 8,
+   "title": "Piano Trio in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Chamber work",
+   "set": "chamber",
+   "instrumentation": "Violin, cello and piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1829",
+   "published": "1830",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 8"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-piano-trio-m1",
+     "position": 1,
+     "title": "I. Allegro con fuoco",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-piano-trio-m2",
+     "position": 2,
+     "title": "II. Scherzo: Con moto",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-piano-trio-m3",
+     "position": 3,
+     "title": "III. Adagio sostenuto",
+     "key": "E-flat major"
+    },
+    {
+     "id": "chopin-piano-trio-m4",
+     "position": 4,
+     "title": "IV. Finale: Allegretto",
+     "key": "G minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-cello-sonata",
+   "catalog": "Op. 65",
+   "catalogNumber": 65,
+   "title": "Cello Sonata in G minor",
+   "originalTitle": "",
+   "key": "G minor",
+   "workType": "Chamber work",
+   "set": "chamber",
+   "instrumentation": "Cello and piano",
+   "confidence": "secure",
+   "publication": "lifetime",
+   "composed": "1845–1846",
+   "published": "1847",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. 65"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-cello-sonata-m1",
+     "position": 1,
+     "title": "I. Allegro moderato",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-cello-sonata-m2",
+     "position": 2,
+     "title": "II. Scherzo: Allegro con brio",
+     "key": "G minor"
+    },
+    {
+     "id": "chopin-cello-sonata-m3",
+     "position": 3,
+     "title": "III. Largo",
+     "key": "B-flat major"
+    },
+    {
+     "id": "chopin-cello-sonata-m4",
+     "position": 4,
+     "title": "IV. Finale: Allegro",
+     "key": "G minor"
+    }
+   ]
+  },
+  {
+   "id": "chopin-grand-duo",
+   "catalog": "B. 70",
+   "catalogNumber": null,
+   "title": "Grand Duo concertant in E major",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Chamber work",
+   "set": "chamber",
+   "instrumentation": "Cello and piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1832",
+   "published": "1833",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Written jointly with Auguste Franchomme on themes from Meyerbeer's Robert le diable.",
+   "identifiers": [
+    {
+     "value": "B. 70"
+    },
+    {
+     "value": "KK IIb/1"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-flute-variations",
+   "catalog": "B. 9",
+   "catalogNumber": null,
+   "title": "Variations in E major on \"Non più mesta\"",
+   "originalTitle": "",
+   "key": "E major",
+   "workType": "Chamber work",
+   "set": "chamber",
+   "instrumentation": "Flute and piano",
+   "confidence": "probable",
+   "publication": "without opus",
+   "composed": "1824",
+   "published": "1955",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "A youthful work on Rossini's La Cenerentola, published only in 1955.",
+   "identifiers": [
+    {
+     "value": "B. 9"
+    },
+    {
+     "value": "KK Anh. Ia/5"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-songs-op-74",
+   "catalog": "Op. posth. 74",
+   "catalogNumber": 74,
+   "title": "17 Polish Songs, Op. posth. 74",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Song",
+   "set": "songs",
+   "instrumentation": "Voice and piano",
+   "confidence": "secure",
+   "publication": "posthumous",
+   "composed": "1829–1847",
+   "published": "1857",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "Op. posth. 74"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": [
+    {
+     "id": "chopin-songs-op-74-m1",
+     "position": 1,
+     "title": "1. Życzenie (The Wish)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m2",
+     "position": 2,
+     "title": "2. Wiosna (Spring)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m3",
+     "position": 3,
+     "title": "3. Smutna rzeka (The Sad River)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m4",
+     "position": 4,
+     "title": "4. Hulanka (Merrymaking)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m5",
+     "position": 5,
+     "title": "5. Gdzie lubi (What She Likes)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m6",
+     "position": 6,
+     "title": "6. Precz z moich oczu! (Out of My Sight!)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m7",
+     "position": 7,
+     "title": "7. Poseł (The Messenger)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m8",
+     "position": 8,
+     "title": "8. Śliczny chłopiec (Handsome Lad)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m9",
+     "position": 9,
+     "title": "9. Z gór, gdzie dźwigali strasznych krzyżów brzemię (From the Mountains)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m10",
+     "position": 10,
+     "title": "10. Wojak (The Warrior)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m11",
+     "position": 11,
+     "title": "11. Dwojaki koniec (The Double-End)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m12",
+     "position": 12,
+     "title": "12. Moja pieszczotka (My Darling)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m13",
+     "position": 13,
+     "title": "13. Nie ma czego trzeba (I Want What I Have Not)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m14",
+     "position": 14,
+     "title": "14. Pierścień (The Ring)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m15",
+     "position": 15,
+     "title": "15. Narzeczony (The Bridegroom)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m16",
+     "position": 16,
+     "title": "16. Piosnka litewska (Lithuanian Song)",
+     "key": ""
+    },
+    {
+     "id": "chopin-songs-op-74-m17",
+     "position": 17,
+     "title": "17. Śpiew z mogiłki (Leaves are Falling, Hymn from the Tomb)",
+     "key": ""
+    }
+   ]
+  },
+  {
+   "id": "chopin-song-jakiez-kwiaty",
+   "catalog": "B. 39",
+   "catalogNumber": null,
+   "title": "Jakież kwiaty, jakie wianki (Mazur)",
+   "originalTitle": "",
+   "key": "G major",
+   "workType": "Song",
+   "set": "songs",
+   "instrumentation": "Voice and piano",
+   "confidence": "uncertain",
+   "publication": "without opus",
+   "composed": "1829",
+   "published": "1856",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "Only the voice part survives; no completion is presented as Chopin's.",
+   "identifiers": [
+    {
+     "value": "B. 39"
+    },
+    {
+     "value": "KK IVa/9"
+    },
+    {
+     "value": "WN 17a"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-song-czary",
+   "catalog": "B. 51",
+   "catalogNumber": null,
+   "title": "Czary (Enchantment)",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Song",
+   "set": "songs",
+   "instrumentation": "Voice and piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1830",
+   "published": "1910",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 51"
+    },
+    {
+     "value": "KK IVa/11"
+    },
+    {
+     "value": "WN 31"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  },
+  {
+   "id": "chopin-song-dumka",
+   "catalog": "B. 132",
+   "catalogNumber": null,
+   "title": "Dumka (Reverie)",
+   "originalTitle": "",
+   "key": "",
+   "workType": "Song",
+   "set": "songs",
+   "instrumentation": "Voice and piano",
+   "confidence": "secure",
+   "publication": "without opus",
+   "composed": "1840",
+   "published": "1910",
+   "arrangement": false,
+   "doubtful": false,
+   "note": "",
+   "identifiers": [
+    {
+     "value": "B. 132"
+    },
+    {
+     "value": "KK IVb/9"
+    }
+   ],
+   "artworkWorkId": null,
+   "movements": []
+  }
+ ],
+ "collections": [
+  {
+   "id": "hexameron",
+   "title": "Hexameron",
+   "fullTitle": "Hexaméron: Morceau de concert on the march from Bellini's I Puritani (1839)",
+   "year": 1839,
+   "description": "A collaborative concert piece: six composers each contributed a variation on Bellini's march, framed by Liszt. Chopin wrote the sixth variation, a study in chromatic runs and bravura that stands on its own in recital.",
+   "manuscript": "Published by Maurice Schlesinger, Paris, 1839.",
+   "sourceLabel": "Source",
+   "entries": [
+    {
+     "number": 1,
+     "title": "Introduction and Variation I",
+     "composer": "Franz Liszt",
+     "catalog": "Hexameron",
+     "confidence": "secure"
+    },
+    {
+     "number": 2,
+     "title": "Variation II",
+     "composer": "Sigismond Thalberg",
+     "catalog": "Hexameron",
+     "confidence": "secure"
+    },
+    {
+     "number": 3,
+     "title": "Variation III",
+     "composer": "Johann Peter Pixis",
+     "catalog": "Hexameron",
+     "confidence": "secure"
+    },
+    {
+     "number": 4,
+     "title": "Variation IV",
+     "composer": "Henri Herz",
+     "catalog": "Hexameron",
+     "confidence": "secure"
+    },
+    {
+     "number": 5,
+     "title": "Variation V",
+     "composer": "Carl Czerny",
+     "catalog": "Hexameron",
+     "confidence": "secure"
+    },
+    {
+     "number": 6,
+     "title": "Variation VI",
+     "composer": "Frédéric Chopin",
+     "catalog": "B. 113",
+     "confidence": "secure",
+     "workId": "chopin-hexameron"
+    }
+   ]
+  },
+  {
+   "id": "album-polish",
+   "title": "Album de pianistes polonais",
+   "fullTitle": "Album de pianistes polonais (Paris, 1841)",
+   "year": 1841,
+   "description": "An album of Polish pianists published in Paris, containing Chopin's Mazurka in A minor dedicated to Émile Gaillard alongside works by other Polish composers.",
+   "manuscript": "First edition, Paris, 1841.",
+   "sourceLabel": "Source",
+   "entries": [
+    {
+     "number": 1,
+     "title": "Mazurka in A minor, \"À Émile Gaillard\"",
+     "composer": "Frédéric Chopin",
+     "catalog": "B. 140",
+     "confidence": "secure",
+     "workId": "chopin-mazurka-b-140"
+    }
+   ]
+  },
+  {
+   "id": "six-morceaux",
+   "title": "Six morceaux de salon",
+   "fullTitle": "Six morceaux de salon (Paris, 1841)",
+   "year": 1841,
+   "description": "A Parisian salon album of six pieces; Chopin's contribution is the Mazurka in A minor known as Notre Temps.",
+   "manuscript": "First edition, Paris, 1841.",
+   "sourceLabel": "Source",
+   "entries": [
+    {
+     "number": 1,
+     "title": "Mazurka in A minor, \"Notre Temps\"",
+     "composer": "Frédéric Chopin",
+     "catalog": "B. 134",
+     "confidence": "secure",
+     "workId": "chopin-mazurka-b-134"
+    }
+   ]
+  },
+  {
+   "id": "posthumous-first-editions",
+   "title": "Posthumous first editions",
+   "fullTitle": "Works first published after Chopin's death (1855 and later)",
+   "year": 1855,
+   "description": "Works Chopin left unpublished, issued after his death. Their posthumous status is recorded on every entry and on the work page; they are never mixed into the lifetime publications.",
+   "manuscript": "First editions by Julian Fontana and later publishers.",
+   "sourceLabel": "Source",
+   "entries": [
+    {
+     "number": 1,
+     "title": "Fantaisie-Impromptu in C-sharp minor",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 66",
+     "confidence": "secure",
+     "workId": "chopin-fantaisie-impromptu"
+    },
+    {
+     "number": 2,
+     "title": "Nocturne in E minor, Op. posth. 72 no. 1",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 72/1",
+     "confidence": "secure",
+     "workId": "chopin-nocturne-op-72-1"
+    },
+    {
+     "number": 3,
+     "title": "Marche funèbre in C minor",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 72/2",
+     "confidence": "secure",
+     "workId": "chopin-marche-funebre"
+    },
+    {
+     "number": 4,
+     "title": "Three Écossaises, Op. posth. 72 no. 3",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 72/3",
+     "confidence": "secure",
+     "workId": "chopin-ecossaises"
+    },
+    {
+     "number": 5,
+     "title": "Mazurka in G major, Op. posth. 67 no. 1",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 67",
+     "confidence": "secure",
+     "workId": "chopin-mazurka-op-67"
+    },
+    {
+     "number": 6,
+     "title": "Polonaise in D minor, Op. posth. 71 no. 1",
+     "composer": "Frédéric Chopin",
+     "catalog": "Op. posth. 71",
+     "confidence": "secure",
+     "workId": "chopin-polonaise-op-71"
+    }
+   ],
+   "image": {
+    "asset": "catalogue/artwork/3fdac4f1-9077-3e58-a704-994e6ce3562a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fantaisie-impromptu_-_pour_piano_-_de_Fréd._Chopin_;_pub._sur_manuscrits_originaux..._par_Jules_Fontana._(Op._66)_-_btv1b10072747z_(01_of_12).jpg",
+    "license": "Public domain",
+    "attribution": "Chopin, Frédéric (1810-1849). Compositeur"
+   }
+  }
+ ],
+ "sources": [
+  "The Fryderyk Chopin Institute catalogue (chopin.nifc.pl)",
+  "Chopin National Edition (Wydanie Narodowe) and its WN numbering",
+  "Krystyna Kobylańska, Chopin: Thematisch-bibliographisches Werkverzeichnis (KK)",
+  "Maurice J. E. Brown, Chopin: An Index of His Works in Chronological Order (B.)",
+  "Wikipedia: List of compositions by Frédéric Chopin by genre and by opus number",
+  "IMSLP first-edition and manuscript records for the bundled artwork"
+ ],
+ "notes": [
+  "Publication state is explicit: lifetime, posthumous or without opus number.",
+  "Doubtful or disputed attributions carry confidence='doubtful'/'disputed' and doubtful=true.",
+  "Arrangements and transcriptions are marked arrangement=true and name their model.",
+  "Lost works are not invented as catalogue entries; only documented surviving music is listed.",
+  "A published opus set is one Work with its pieces as movements (for example the 24 Preludes)."
+ ]
+}

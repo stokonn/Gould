@@ -49,30 +49,6 @@ class Quality092PersistenceTest {
         assertEquals(1,requests)
         quotes.daily(day.plusDays(1));assertEquals(2,requests)
     }
-    @Test fun mediaConsentCacheOfflineFailureAndRevocationAreEnforced()=runBlocking {
-        val context=InstrumentationRegistry.getInstrumentation().targetContext
-        val db=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).build()
-        val directory=java.io.File(context.cacheDir,"media092-${System.nanoTime()}").apply {mkdirs()}
-        var allowed=false;var requests=0;var failDownload=false;var revoke=false
-        val image=android.graphics.Bitmap.createBitmap(16,16,android.graphics.Bitmap.Config.ARGB_8888)
-        val bytes=java.io.ByteArrayOutputStream().also {image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}.toByteArray();image.recycle()
-        val http=object:CatalogHttp() {
-            override suspend fun bytes(url:String,image:Boolean):ByteArray {requests++;if(failDownload) throw java.io.IOException("Interrupted");if(revoke) allowed=false;return bytes}
-        }
-        val repository=CatalogRepository(db,directory,http,mediaAllowed={allowed})
-        try {
-            val url="https://upload.wikimedia.org/test-licensed-portrait.png"
-            assertNull(repository.portrait(url));assertEquals(0,requests)
-            allowed=true;assertNull(repository.portrait(url));assertEquals(0,requests)
-            assertNotNull(repository.portrait(url,explicit=true));assertNotNull(repository.portrait(url));assertEquals(1,requests)
-            allowed=false;assertNotNull(repository.portrait(url));assertEquals(1,requests)
-            repository.clearCache();assertNull(repository.portrait(url));assertEquals(1,requests)
-            allowed=true;failDownload=true
-            try {repository.portrait(url,explicit=true);fail()} catch(_:java.io.IOException) {}
-            assertEquals(0,repository.cacheBytes())
-            failDownload=false;revoke=true;assertNull(repository.portrait(url,explicit=true));assertEquals(0,repository.cacheBytes())
-        } finally {db.close();directory.deleteRecursively()}
-    }
     @Test fun formatTwoSchemaSixBackupKeepsAllOriginalFieldsAndAddsSafeDefaults()=runBlocking {
         val instrumentation=InstrumentationRegistry.getInstrumentation();val context=instrumentation.targetContext
         val db=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).build()

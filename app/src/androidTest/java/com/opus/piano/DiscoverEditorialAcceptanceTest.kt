@@ -256,7 +256,7 @@ class DiscoverEditorialAcceptanceTest {
             val theme=mutableStateOf("Light")
             ActivityScenario.launch(MainActivity::class.java).use {scenario->
                 scenario.onActivity {activity->
-                    val catalog=CatalogViewModel(app.catalogRepository,SavedStateHandle())
+                    val catalog=CatalogViewModel(app.catalogRepository)
                     val experience=ExperienceViewModel(app.achievements,app.recordings)
                     val model=OpusViewModel(app.repository,SavedStateHandle(),app.practice,app.recording,app)
                     activity.viewModelStore.put("discover-catalog",catalog)
@@ -281,7 +281,7 @@ class DiscoverEditorialAcceptanceTest {
                                         }
                                         composable("piece") {
                                             val library by model.library.collectAsState()
-                                            CompositionScreen(null,pieceId,catalog,library,model,{controller.popBackStack()},{ _ -> },{ _, _ -> }) { _ -> }
+                                            CompositionScreen(pieceId ?: -1L, library, catalog, model, { controller.popBackStack() }, { _ -> }, { _, _ -> }) { _ -> }
                                         }
                                     }
                                 }

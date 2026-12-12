@@ -75,7 +75,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination?.route ?: Routes.PROFILE
-    ObserveConnectivity(catalog, current)
     var fullyDrawn by remember { mutableStateOf(false) }
     LaunchedEffect(library.loading) {
         if (!library.loading && !fullyDrawn) { (context as? android.app.Activity)?.reportFullyDrawn(); fullyDrawn = true }
@@ -95,7 +94,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
     var replay by remember { mutableStateOf(false) }
     val tourAnchors = remember { TourAnchorRegistry() }
     val tourViewModel: TourViewModel = viewModel()
-    val catalogNotice by catalog.notice.collectAsStateWithLifecycle()
     val experienceNotice by experience.notice.collectAsStateWithLifecycle()
     val catalogData by catalog.snapshot.collectAsStateWithLifecycle()
     val badges by experience.badges.collectAsStateWithLifecycle()
@@ -104,7 +102,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(profileNotice) { profileNotice?.let { snackbar.showSnackbar(it); profile.notice.value = null } }
     LaunchedEffect(message) { message?.let { snackbar.showSnackbar(it); model.dismissMessage() } }
-    LaunchedEffect(catalogNotice) { catalogNotice?.let { snackbar.showSnackbar(it); catalog.dismissNotice() } }
     LaunchedEffect(experienceNotice) { experienceNotice?.let { snackbar.showSnackbar(it); experience.dismissNotice() } }
     // Durable unlock popup: one themed popup per new award; deferred during active play/capture.
     val app = context.appContainer
@@ -197,22 +194,12 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
                 composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }
-                composable(Routes.DISCOVER) { DiscoverScreen({ nav.navigate("discover/entity/$it") }, { nav.navigate("piece/$it") }, { nav.navigate("catalog/work/$it") }, library, composerPage={nav.navigate("discover/entity/$it")}) }
                 composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}, profile=profile, openWork={nav.navigate("bach/work/$it")}, openCollection={nav.navigate("bach/collection/$it")}) }
-                composable(Routes.BACH_WORK) { route -> BachWorkScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}) }
-                composable(Routes.BACH_COLLECTION) { route -> BachCollectionScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("bach/work/$it")}) }
-                composable(Routes.CATALOG) { CatalogScreen(catalog, library, { nav.popBackStack() }, { nav.navigate(composerRoute(it)) }, { nav.navigate("catalog/work/$it") }, { nav.navigate("piece/$it") },profile=profile) }
-                composable(Routes.CATALOG_COMPOSER) { route -> ComposerScreen(route.arguments?.getString("id").orEmpty(), catalog, library, { nav.popBackStack() }, { nav.navigate("catalog/work/$it") },identity=profile) }
-                composable(Routes.CATALOG_WORK) { route ->
-                    CompositionScreen(route.arguments?.getString("id"), null, catalog, library, model, { nav.popBackStack() }, { nav.navigate(composerRoute(it)) }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
-                        model.practice.command {
-                            if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
-                        }
-                        nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
-                    }
-                }
+                // One curated Work detail and one collection screen serve every composer.
+                composable(Routes.BACH_WORK) { route -> CatalogueWorkScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.selectTopLevel(Routes.PRACTICE)}) }
+                composable(Routes.BACH_COLLECTION) { route -> CatalogueCollectionScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("bach/work/$it")}) }
                 composable(Routes.PIECE) { route ->
-                    CompositionScreen(null, route.arguments?.getString("id")?.toLongOrNull(), catalog, library, model, { nav.popBackStack() }, { nav.navigate(composerRoute(it)) }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(route.arguments?.getString("id")?.toLongOrNull() ?: -1L, library, catalog, model, { nav.popBackStack() }, { nav.navigate("discover/entity/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }
@@ -289,7 +276,6 @@ internal fun duration(millis: Long): String {
     val seconds = millis / 1000
     return "%02d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
 }
-private fun dayOf(timestamp: Long): LocalDate = Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate()
 @Composable internal fun SessionRow(session: PracticeSession, parts: List<SessionPart> = emptyList(), displayMillis: Long = session.durationMillis, untimed:Boolean=false) {
     var editNotes by remember { mutableStateOf(false) }
     if (editNotes) HistoricalReview(session, parts) { editNotes = false }
@@ -386,19 +372,6 @@ private fun dayOf(timestamp: Long): LocalDate = Instant.ofEpochMilli(timestamp).
     }
 }
 
-@Composable private fun PieceProgress(piece: Piece) {
-    val progress = when (piece.status) {
-        LearningStatus.PLANNED -> 0f
-        LearningStatus.LEARNING -> .33f
-        LearningStatus.POLISHING -> .67f
-        LearningStatus.READY -> 1f
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(L.s(R.string.msg_learning_stage_piece_status_label_3e17, (piece.status.label)), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
-        LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(3.dp), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.primary.copy(alpha = .12f))
-    }
-}
-
 @Composable private fun WeeklyActivity(sessions: List<PracticeSession>) {
     val today = LocalDate.now()
     val days = (6 downTo 0).map { today.minusDays(it.toLong()) }
@@ -426,29 +399,4 @@ private fun dayOf(timestamp: Long): LocalDate = Instant.ofEpochMilli(timestamp).
         }
         if (totals.all { it == 0L }) Text(L.s(R.string.msg_no_practice_recorded_this_week_yet_bf77), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-}
-
-@Composable private fun PracticeDial(timer: TimerState, motion: Boolean) {
-    val ink = MaterialTheme.colorScheme.primary
-    // Each revolution represents one minute; the session remains open ended.
-    val target = (timer.elapsed % 60000) / 60000f
-    val progress by animateFloatAsState(target, tween(if (motion && target > .01f) 200 else 0), label = "Practice minute")
-    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val diameter = minOf(maxWidth, 220.dp)
-        Box(Modifier.size(diameter).semantics(mergeDescendants = true) {
-            contentDescription = L.s(R.string.msg_practice_time_duration_timer_elapsed_if_time_2674, (duration(timer.elapsed)), (L.fixed(if (timer.running) "Running" else "Paused")))
-        }, contentAlignment = Alignment.Center) {
-            Canvas(Modifier.fillMaxSize().padding(8.dp)) {
-                drawCircle(ink.copy(alpha = .025f))
-                drawCircle(ink.copy(alpha = .12f), style = Stroke(2.dp.toPx()))
-                drawArc(ink, -90f, progress * 360f, false, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Outlined.Piano, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
-                BasicText(duration(timer.elapsed), modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineMedium.copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center), maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 42.sp))
-                Text(if (timer.running) L.s(R.string.msg_in_the_moment_6a2c) else if (timer.elapsed > 0) L.s(R.string.msg_take_a_breath_a71f) else L.s(R.string.msg_your_time_your_tempo_8196), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontSize = 9.sp)
-            }
-        }
-    }
-    Text(L.s(R.string.msg_one_revolution_one_minute_1c74), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

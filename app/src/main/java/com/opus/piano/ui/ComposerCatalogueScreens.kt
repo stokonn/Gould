@@ -85,11 +85,11 @@ internal fun movementStateLabel(status: LearningStatus): String = when (status) 
     }
 }
 
-/** Loads the reviewed catalogue off the main thread; a parse problem is shown, never faked. */
-@Composable internal fun rememberBachCatalogue(): BachCatalogue? {
+/** Loads every reviewed composer catalogue off the main thread; a parse problem is shown, never faked. */
+@Composable internal fun rememberComposerCatalogues(): ComposerCatalogues? {
     val context = LocalContext.current
-    val state by produceState<BachCatalogue?>(null) {
-        value = withContext(Dispatchers.IO) { runCatching { BachCatalogue.load(context) }.getOrNull() }
+    val state by produceState<ComposerCatalogues?>(null) {
+        value = withContext(Dispatchers.IO) { runCatching { ComposerCatalogues.load(context) }.getOrNull() }
     }
     return state
 }
@@ -98,8 +98,8 @@ internal fun movementStateLabel(status: LearningStatus): String = when (status) 
 // Composer profile content (below the unchanged existing hero header)
 // ---------------------------------------------------------------------------------------------
 
-internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
-    catalogue: BachCatalogue,
+internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueItems(
+    catalogue: ComposerCatalogue,
     language: String,
     openWork: (String) -> Unit,
     openCollection: (String) -> Unit,
@@ -127,11 +127,21 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
             }
         }
     }
-    item { EditorialSectionHeader(L.s(R.string.bach_collections), L.s(R.string.bach_collections_subtitle)) }
     item {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            catalogue.collections.forEach { collection ->
-                CollectionCard(collection, Modifier.weight(1f)) { openCollection(collection.id) }
+        EditorialSectionHeader(
+            L.s(R.string.bach_collections),
+            catalogue.collectionsSubtitle.ifBlank { L.s(R.string.bach_collections_subtitle) },
+        )
+    }
+    // Two per row keeps the cards readable with any number of collections; a single pair (Bach)
+    // renders exactly as before.
+    catalogue.collections.chunked(2).forEachIndexed { index, pair ->
+        item(key = "collections-$index") {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { collection ->
+                    CollectionCard(collection, catalogue.assetDir, Modifier.weight(1f)) { openCollection(collection.id) }
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }
@@ -160,11 +170,11 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
     }
 }
 
-@Composable private fun CollectionCard(collection: BachCollection, modifier: Modifier, open: () -> Unit) {
+@Composable private fun CollectionCard(collection: CuratedCollection, assetDir: String, modifier: Modifier, open: () -> Unit) {
     val context = LocalContext.current
     val bitmap by produceState<android.graphics.Bitmap?>(null, collection.id) {
         value = withContext(Dispatchers.IO) {
-            runCatching { context.assets.open(collection.image?.asset ?: "bach/${collection.id}.jpg").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
+            runCatching { context.assets.open(collection.image?.asset ?: "$assetDir/${collection.id}.jpg").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
         }
     }
     Surface(onClick = open, modifier = modifier, shape = MaterialTheme.shapes.medium,
@@ -186,7 +196,8 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
                 }
             }
             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(collection.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(collection.title, style = MaterialTheme.typography.titleSmall, maxLines = 2,
+                    minLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(L.s(R.string.bach_collection), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -194,13 +205,13 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
     }
 }
 
-@Composable private fun WorkCard(work: BachWork, modifier: Modifier, open: () -> Unit) {
+@Composable private fun WorkCard(work: CuratedWork, modifier: Modifier, open: () -> Unit) {
     Surface(onClick = open, modifier = modifier, shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surface,
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(work.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(work.bwv, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(work.catalogLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     if (work.movementCount > 0) L.s(R.string.bach_part_count, work.movementCount)
@@ -221,10 +232,15 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
 // Collection screen
 // ---------------------------------------------------------------------------------------------
 
-@Composable internal fun BachCollectionScreen(collectionId: String, back: () -> Unit, openWork: (String) -> Unit) {
-    val catalogue = rememberBachCatalogue()
-    if (catalogue == null) {
+@Composable internal fun CatalogueCollectionScreen(collectionId: String, back: () -> Unit, openWork: (String) -> Unit) {
+    val catalogues = rememberComposerCatalogues()
+    if (catalogues == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        return
+    }
+    val catalogue = catalogues.catalogueOfCollection(collectionId)
+    if (catalogue == null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(L.s(R.string.bach_collection_missing)) }
         return
     }
     val collection = catalogue.collection(collectionId)
@@ -240,7 +256,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
             val bitmap by produceState<android.graphics.Bitmap?>(null, collection.id) {
                 value = withContext(Dispatchers.IO) {
                     runCatching {
-                        ctx.assets.open(collection.image?.asset ?: "bach/${collection.id}.jpg").use {
+                        ctx.assets.open(collection.image?.asset ?: "${catalogue.assetDir}/${collection.id}.jpg").use {
                             android.graphics.BitmapFactory.decodeStream(it)
                         }
                     }.getOrNull()
@@ -261,7 +277,8 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
         item {
             Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(L.s(R.string.bach_manuscript), style = MaterialTheme.typography.labelSmall,
+                    Text(collection.sourceLabel.ifBlank { L.s(R.string.bach_manuscript) },
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary)
                     Text(collection.manuscript, style = MaterialTheme.typography.bodyMedium)
                     collection.image?.let { image ->
@@ -290,7 +307,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(entry.title, style = MaterialTheme.typography.bodyMedium)
-                        Text(listOf(entry.composer, entry.bwv).filter { it.isNotBlank() }.joinToString(" · "),
+                        Text(listOf(entry.composer, entry.catalog).filter { it.isNotBlank() }.joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -308,16 +325,17 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
 // Work detail: overview, progress and movement grid
 // ---------------------------------------------------------------------------------------------
 
-@Composable internal fun BachWorkScreen(workId: String, back: () -> Unit) {
-    val catalogue = rememberBachCatalogue()
+@Composable internal fun CatalogueWorkScreen(workId: String, back: () -> Unit, openStudio: () -> Unit = {}) {
+    val catalogues = rememberComposerCatalogues()
     val app = LocalContext.current.appContainer
     val scope = rememberCoroutineScope()
-    if (catalogue == null) {
+    if (catalogues == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    val work = catalogue.work(workId)
-    if (work == null) {
+    val catalogue = catalogues.catalogueOfWork(workId)
+    val work = catalogue?.work(workId)
+    if (catalogue == null || work == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(L.s(R.string.bach_work_missing)) }
         return
     }
@@ -353,7 +371,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
         }
         item {
             Text(work.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-            Text(listOf(catalogue.composer.name, work.bwv, work.key).filter { it.isNotBlank() }.joinToString(" · "),
+            Text(listOf(catalogue.composer.name, work.catalogLabel, work.key).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             set?.takeIf { it.title != work.title }?.let {
                 Text(it.title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -479,6 +497,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
                 catalogue = catalogue,
                 movements = app.movements,
                 onClose = { openMovement = null },
+                onAddToStudio = openStudio,
             )
         }
     }
@@ -493,7 +512,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.bachComposerItems(
     }
 }
 
-@Composable private fun MovementTile(movement: BachMovement, status: LearningStatus, modifier: Modifier, open: () -> Unit) {
+@Composable private fun MovementTile(movement: CuratedMovement, status: LearningStatus, modifier: Modifier, open: () -> Unit) {
     val color = movementStateColor(status)
     Surface(
         onClick = open,
@@ -538,15 +557,16 @@ private fun durationLabel(millis: Long): String {
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable private fun MovementPopup(
-    work: BachWork,
-    movement: BachMovement,
-    catalogue: BachCatalogue,
+    work: CuratedWork,
+    movement: CuratedMovement,
+    catalogue: ComposerCatalogue,
     movements: MovementRepository,
     onClose: () -> Unit,
+    onAddToStudio: () -> Unit,
 ) {
     val width = LocalConfiguration.current.screenWidthDp
     val content: @Composable () -> Unit = {
-        MovementPopupContent(work, movement, catalogue, movements, onClose)
+        MovementPopupContent(work, movement, catalogue, movements, onClose, onAddToStudio)
     }
     if (width >= 600) {
         Dialog(onDismissRequest = onClose) {
@@ -562,17 +582,18 @@ private fun durationLabel(millis: Long): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun MovementPopupContent(
-    work: BachWork,
-    movement: BachMovement,
-    catalogue: BachCatalogue,
+    work: CuratedWork,
+    movement: CuratedMovement,
+    catalogue: ComposerCatalogue,
     movements: MovementRepository,
     onClose: () -> Unit,
+    onAddToStudio: () -> Unit,
 ) {
+    val app = LocalContext.current.appContainer
     val progress by movements.progress(work.id).collectAsStateWithLifecycle(emptyList())
     val status = progress.firstOrNull { it.movementId == movement.id }?.status ?: LearningStatus.PLANNED
     val history by movements.sessions(movement.id).collectAsStateWithLifecycle(emptyList())
     val scope = rememberCoroutineScope()
-    val app = LocalContext.current.appContainer
     var editing by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
     val total = history.sumOf { it.durationMillis }
@@ -581,7 +602,7 @@ private fun durationLabel(millis: Long): String {
     Column(Modifier.fillMaxWidth().heightIn(max = 640.dp).verticalScroll(rememberScrollState())
         .padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(JournalSpace.medium)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(L.s(R.string.bach_work_reference, catalogue.set(work.set)?.title ?: work.title, work.bwv),
+            Text(L.s(R.string.bach_work_reference, catalogue.set(work.set)?.title ?: work.title, work.catalogLabel),
                 Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             StateBadge(status)
@@ -684,6 +705,17 @@ private fun durationLabel(millis: Long): String {
         JournalPrimaryButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
             Text(L.s(R.string.bach_add_practice))
         }
+        // Queues the same canonical Movement in Studio. It never creates a Repertoire entry or a
+        // second Work: the part references this Work and Movement id until the session completes.
+        JournalSecondaryButton(modifier = Modifier.fillMaxWidth(), onClick = {
+            scope.launch {
+                app.practice.queueMovement(work.id, work.title, movement.id, movement.title,
+                    catalogue.composer.name)
+                app.practice.notice.value = L.s(R.string.bach_added_to_studio)
+                onClose()
+                onAddToStudio()
+            }
+        }) { Text(L.s(R.string.bach_add_to_studio)) }
         if (editing) {
             JournalSecondaryButton(onClick = { editing = false }, modifier = Modifier.fillMaxWidth()) {
                 Text(L.s(R.string.bach_close))
@@ -715,20 +747,37 @@ private fun durationLabel(millis: Long): String {
     }
 }
 
+/**
+ * Duration is chosen by the user: the presets are shortcuts, never a fixed session length. Any
+ * whole number of minutes from 1 to 1440 can be entered, so a movement can be practised for as
+ * long or as short as the user actually played.
+ */
 @Composable private fun AddSessionDialog(onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
-    var minutes by remember { mutableIntStateOf(20) }
-    val presets = listOf(10, 15, 20, 30, 45, 60)
+    var text by remember { mutableStateOf("20") }
+    val minutes = text.toIntOrNull()?.takeIf { it in 1..1440 }
+    val presets = listOf(5, 10, 15, 20, 30, 45, 60)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(L.s(R.string.bach_add_practice)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(L.s(R.string.bach_practice_duration), style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { value -> text = value.filter(Char::isDigit).take(4) },
+                    singleLine = true,
+                    label = { Text(L.s(R.string.bach_practice_minutes)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    ),
+                    isError = minutes == null,
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     presets.forEach { preset ->
                         val selected = preset == minutes
                         Surface(
-                            onClick = { minutes = preset },
+                            onClick = { text = preset.toString() },
                             shape = RoundedCornerShape(50),
                             color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                         ) { Text(L.s(R.string.bach_minutes_short, preset), Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -738,9 +787,19 @@ private fun durationLabel(millis: Long): String {
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(minutes) }) { Text(L.s(R.string.bach_save_session)) }
+            TextButton(onClick = { minutes?.let(onConfirm) }, enabled = minutes != null) {
+                Text(L.s(R.string.bach_save_session))
+            }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L.s(R.string.bach_cancel)) } },
     )
 }
+
+// ---------------------------------------------------------------------------------------------
+// Compatibility entry point used by the Bach instrumentation test. It delegates to the
+// shared catalogue screen, so Bach and Chopin never run two parallel detail implementations.
+// ---------------------------------------------------------------------------------------------
+
+@Composable internal fun BachWorkScreen(workId: String, back: () -> Unit) = CatalogueWorkScreen(workId, back)
+
 

@@ -60,13 +60,12 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
     if (creditsOnClick) Surface(onClick = { if (entry != null) details = true }, modifier = modifier, shape = ComposerImageCorner,
         color = MaterialTheme.colorScheme.surfaceVariant) { content() }
     else Surface(modifier = modifier, shape = ComposerImageCorner, color = MaterialTheme.colorScheme.surfaceVariant) { content() }
-    if (details) PortraitCreditsDialog(artistName, null, entry) { details = false }
+    if (details) PortraitCreditsDialog(artistName, entry) { details = false }
 }
 
 /**
  * Rectangular composer image shared by the catalogue, the Favorite Artist card, the composer hero
- * header and work cards. The bundled, SHA-256 verified portrait is authoritative; downloaded
- * supplement portraits remain a fallback for composers outside the bundled set. A missing or
+ * header and work cards. The bundled, SHA-256 verified portrait is authoritative. A missing or
  * corrupt image falls back to a neutral person icon instead of a circular avatar or broken image.
  */
 @Composable internal fun ComposerPortrait(composer: CatalogComposer?, modifier: Modifier = Modifier.size(width=44.dp,height=54.dp),
@@ -74,24 +73,14 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
     /** Inside another clickable card the portrait must not capture the tap for its credits. */
     creditsOnClick: Boolean = true) {
     val app=LocalContext.current.appContainer
-    val consent by app.media.cellular.collectAsState()
-    var credit by remember(composer?.id) { mutableStateOf<com.opus.piano.data.Portrait?>(null) }
     var bundled by remember(composer?.id) { mutableStateOf<BundledPortraits.Entry?>(null) }
-    val bitmap by produceState<android.graphics.Bitmap?>(null,composer?.id,consent) {
+    val bitmap by produceState<android.graphics.Bitmap?>(null,composer?.id) {
         bundled = null
-        credit = null
         if(composer != null) {
             val local = try { withContext(Dispatchers.IO) { app.bundledPortraits.bitmap(composer.id) } }
                 catch(c:CancellationException) { throw c } catch(_:Exception) { null }
-            if (local != null) {
-                bundled = app.bundledPortraits.entry(composer.id)
-                value = local
-                return@produceState
-            }
-            try {
-                val portrait=app.catalogRepository.smallPortrait(composer);credit=portrait
-                value=portrait?.let { app.catalogRepository.portrait(it.url) }
-            } catch(c:CancellationException) { throw c } catch(_:Exception) { value=null }
+            if (local != null) bundled = app.bundledPortraits.entry(composer.id)
+            value = local
         }
     }
     var details by remember { mutableStateOf(false) }
@@ -99,15 +88,14 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
         if(bitmap!=null) Image(bitmap!!.asImageBitmap(),composer?.name,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize())
         else Icon(fallbackIcon, placeholderDescription ?: L.s(R.string.msg_portrait_unavailable_6f4e), Modifier.padding(8.dp))
     }
-    if(creditsOnClick) Surface(onClick={if(bundled!=null || credit!=null) details=true},modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) { content() }
+    if(creditsOnClick) Surface(onClick={if(bundled!=null) details=true},modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) { content() }
     else Surface(modifier=modifier,shape=ComposerImageCorner,color=MaterialTheme.colorScheme.surfaceVariant) { content() }
-    if(details) PortraitCreditsDialog(composer?.name.orEmpty(), credit, bundled) { details=false }
+    if(details) PortraitCreditsDialog(composer?.name.orEmpty(), bundled) { details=false }
 }
 
 /** The single provenance dialog for every portrait surface; never invents missing attribution. */
 @Composable private fun PortraitCreditsDialog(
     title: String?,
-    credit: com.opus.piano.data.Portrait?,
     bundled: BundledPortraits.Entry?,
     onDismiss: () -> Unit,
 ) {
@@ -116,10 +104,6 @@ internal val ComposerImageCorner = RoundedCornerShape(12.dp)
             bundled?.let { p ->
                 if (p.author.isNotBlank()) Text(p.author)
                 if (p.credit.isNotBlank()) Text(p.credit)
-                SourceLink(p.license, p.licenseUrl)
-                SourceLink(L.s(R.string.msg_portrait_source_wikimedia_commons_a86c), p.sourceUrl)
-            } ?: credit?.let { p ->
-                Text(p.artist); Text(p.credit)
                 SourceLink(p.license, p.licenseUrl)
                 SourceLink(L.s(R.string.msg_portrait_source_wikimedia_commons_a86c), p.sourceUrl)
             }

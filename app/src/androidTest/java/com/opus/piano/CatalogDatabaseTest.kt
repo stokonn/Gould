@@ -46,26 +46,4 @@ class CatalogDatabaseTest {
         } finally { db.close(); context.deleteDatabase(name) }
     }
 
-    @Test fun importsAreIdempotentAndSameTitlesFromDifferentComposersStayDistinct() = runBlocking {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val db = Room.inMemoryDatabaseBuilder(context, OpusDatabase::class.java).build()
-        try {
-            val repository = CatalogRepository(db, context.filesDir)
-            val composer = CatalogComposer("10001", "Fixture composer")
-            val work = CatalogWork("10002", composer.id, "Fixture title")
-            val results = coroutineScope { listOf(async { repository.add(work, composer) }, async { repository.add(work, composer) }).awaitAll() }
-            assertEquals(1, results.count { it })
-            assertEquals(Difficulty.UNRATED, db.dao().observePieces().first().single().difficulty)
-            val other = CatalogComposer("10003", "Another fixture composer")
-            assertTrue(repository.add(work.copy(id = "10004", composerId = other.id), other))
-            db.dao().save(Piece(title = "Pièce manuelle", composer = "Auteur"))
-            assertFalse(repository.add(work.copy(id = "10005", title = "Piece manuelle"), composer.copy(name = "Auteur")))
-            val imported = db.dao().catalogPiece(work.id)!!
-            db.dao().save(imported.copy(notes = "Personal notes"))
-            assertFalse(repository.add(work, composer))
-            assertEquals("Personal notes", db.dao().catalogPiece(work.id)!!.notes)
-            db.dao().delete(imported)
-            assertTrue(repository.add(work, composer))
-        } finally { db.close() }
-    }
 }

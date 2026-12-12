@@ -162,8 +162,6 @@
   <string name="msg_cannot_write_this_file_151a">Cannot write this file.</string>
   <string name="msg_card_style_f910">Card style</string>
   <string name="msg_catalogue_5a24">Catalogue</string>
-  <string name="msg_catalogue_metadata_open_opus_public_domain_c841">Catalogue metadata · Open Opus · public domain</string>
-  <string name="msg_catalogue_open_opus_public_domain_36b6">Catalogue: Open Opus · public domain</string>
   <string name="msg_catalogue_unavailable_showing_matching_saved_c21f">Catalogue unavailable. Showing matching saved items; connect to the internet to discover more.</string>
   <string name="msg_change_timing_mode_38a6">Change timing mode?</string>
   <string name="msg_choose_avatar_7fa8">Choose avatar</string>

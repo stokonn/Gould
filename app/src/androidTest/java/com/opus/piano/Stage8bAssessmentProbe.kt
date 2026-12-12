@@ -105,7 +105,7 @@ class Stage8bAssessmentProbe : AndroidJUnitRunner() {
                     manualProfile = profile
                     profile.finishOnboarding() // Only this new disposable emulator's synthetic local profile.
                     val model = OpusViewModel(app.repository, SavedStateHandle(), app.practice, app.recording, app)
-                    val catalog = CatalogViewModel(app.catalogRepository, SavedStateHandle())
+                    val catalog = CatalogViewModel(app.catalogRepository)
                     val experience = ExperienceViewModel(app.achievements, app.recordings)
                     val activityViewModel = com.opus.piano.ui.ActivityViewModel(app.activityRepository)
                     for ((key,value) in listOf("profile" to profile,"model" to model,"catalog" to catalog,"experience" to experience,"activity" to activityViewModel)) {

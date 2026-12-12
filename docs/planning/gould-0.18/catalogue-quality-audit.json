@@ -2,12 +2,12 @@
   "formatVersion": 1,
   "bundle": "app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz",
   "totals": {
-    "entities": 82096,
-    "works": 81996,
+    "entities": 82074,
+    "works": 81974,
     "artists": 100,
-    "composerCredits": 82049,
-    "aliases": 110204,
-    "externalIdentities": 82096
+    "composerCredits": 82027,
+    "aliases": 110125,
+    "externalIdentities": 82074
   },
   "integrity": {
     "problems": [],
@@ -18,8 +18,8 @@
     "records": 18
   },
   "catalogueNumberDuplicates": {
-    "groups": 1176,
-    "records": 12048,
+    "groups": 1175,
+    "records": 12045,
     "examples": [
       {
         "composers": [

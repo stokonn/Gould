@@ -61,19 +61,20 @@ import com.opus.piano.data.catalogue.practiceMovements
             runCatching { app.catalogueRepertoire.catalogueWorkIds(state.pieces.map { it.id }) }.getOrDefault(emptyMap())
         }
     }
-    // Curated Bach works are Repertoire entries too. Their row is the canonical Work: state and
-    // practice time are derived from its movements, and opening it goes to the one Work detail
-    // screen used by the composer profile — never a second, parallel detail.
-    val bach = rememberBachCatalogue()
+    // Curated works (Bach, Chopin, and any later composer sharing the same asset schema) are
+    // Repertoire entries too. Their row is the canonical Work: state and practice time are
+    // derived from its movements, and opening it goes to the one Work detail screen used by the
+    // composer profile — never a second, parallel detail.
+    val catalogues = rememberComposerCatalogues()
     val movementProgress by app.movements.allProgress().collectAsStateWithLifecycle(emptyList())
     val workTotals by app.movements.workPracticeTotals().collectAsStateWithLifecycle(emptyList())
     val workTotalsById = remember(workTotals) { workTotals.associateBy { it.workId } }
-    val bachWorksByPiece = remember(state.pieces, bach) {
-        state.pieces.mapNotNull { piece -> bach?.work(piece.catalogWorkId.orEmpty())?.let { piece.id to it } }.toMap()
+    val curatedWorksByPiece = remember(state.pieces, catalogues) {
+        state.pieces.mapNotNull { piece -> catalogues?.work(piece.catalogWorkId.orEmpty())?.let { piece.id to it } }.toMap()
     }
     val statusesByWork = remember(movementProgress) { movementProgress.groupBy { it.workId } }
-    val bachWorkStages = remember(bachWorksByPiece, statusesByWork) {
-        bachWorksByPiece.mapValues { (_, work) ->
+    val curatedWorkStages = remember(curatedWorksByPiece, statusesByWork) {
+        curatedWorksByPiece.mapValues { (_, work) ->
             val units = work.practiceMovements
             val states = statusesByWork[work.id].orEmpty()
                 .filter { row -> units.any { it.id == row.movementId } }.map { it.status }
@@ -84,15 +85,15 @@ import com.opus.piano.data.catalogue.practiceMovements
     val practiceTotals = state.summary.practiceTotals
     // Work entries take their practice recency from their movement sessions, so
     // "Recently practiced" orders them like every other repertoire entry.
-    val effectiveLastPractice = remember(lastPractice, bachWorksByPiece, workTotalsById) {
-        lastPractice + bachWorksByPiece.entries.mapNotNull { (pieceId, work) ->
+    val effectiveLastPractice = remember(lastPractice, curatedWorksByPiece, workTotalsById) {
+        lastPractice + curatedWorksByPiece.entries.mapNotNull { (pieceId, work) ->
             workTotalsById[work.id]?.lastCompletedAt?.let { pieceId to it }
         }.toMap()
     }
-    val pieces = remember(state.pieces, sort, effectiveLastPractice, stageFilter, bachWorkStages) {
+    val pieces = remember(state.pieces, sort, effectiveLastPractice, stageFilter, curatedWorkStages) {
         PracticeInsights.sorted(state.pieces, sort, effectiveLastPractice)
             .filter { piece ->
-                val stage = bachWorkStages[piece.id] ?: piece.status
+                val stage = curatedWorkStages[piece.id] ?: piece.status
                 stageFilter == null || stage.name == stageFilter
             }
     }
@@ -137,12 +138,13 @@ import com.opus.piano.data.catalogue.practiceMovements
             }
         }
         items(pieces, key = { it.id }) { piece ->
-            // A curated Bach work is one Repertoire entry: the canonical Work, its own artwork,
-            // its movement-derived state and its movement practice time.
-            val work = bachWorksByPiece[piece.id]
-            val stageStatus = work?.let { bachWorkStages[piece.id] } ?: piece.status
+            // A curated work is one Repertoire entry: the canonical Work, its own artwork, its
+            // movement-derived state and its movement practice time.
+            val work = curatedWorksByPiece[piece.id]
+            val workCatalogue = work?.let { catalogues?.catalogueOfWork(it.id) }
+            val stageStatus = work?.let { curatedWorkStages[piece.id] } ?: piece.status
             val rowTitle = work?.title ?: piece.title
-            val rowComposer = work?.let { bach?.composer?.name } ?: piece.composer
+            val rowComposer = workCatalogue?.composer?.name ?: piece.composer
             val rowTotal = work?.let { workTotalsById[it.id]?.total } ?: practiceTotals[piece.id]
             Surface(modifier = Modifier.animateItem().then(if (work != null) Modifier.testTag("repertoire-work") else Modifier), onClick = { if (work != null) openBachWork(work.id) else detail(piece.id) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = if(appearance.density=="Compact") 8.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -153,9 +155,9 @@ import com.opus.piano.data.catalogue.practiceMovements
                             null,
                             Modifier.size(width=44.dp,height=54.dp),fallbackToComposer=false,description=rowTitle)
                         PieceRowContent(rowTitle,rowComposer,
-                            (work?.bwv ?: works[piece.catalogWorkId]?.catalogLabel)?.takeIf { it.isNotBlank() && !catalogText(rowTitle).contains(catalogText(it)) }.orEmpty(),
+                            (work?.catalogLabel ?: works[piece.catalogWorkId]?.catalogLabel)?.takeIf { it.isNotBlank() && !catalogText(rowTitle).contains(catalogText(it)) }.orEmpty(),
                             Modifier.weight(1f),
-                            composerId=work?.let { com.opus.piano.data.catalogue.BachCatalogue.COMPOSER_ID } ?: works[linkedWorkIds[piece.id] ?: piece.catalogWorkId]?.composerId,
+                            composerId=workCatalogue?.composer?.id ?: works[linkedWorkIds[piece.id] ?: piece.catalogWorkId]?.composerId,
                             openComposer=composerPage)
                         Box {
                             var expanded by remember { mutableStateOf(false) }

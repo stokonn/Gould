@@ -162,8 +162,6 @@
   <string name="msg_cannot_write_this_file_151a">Do tohoto souboru nelze zapisovat.</string>
   <string name="msg_card_style_f910">Styl karet</string>
   <string name="msg_catalogue_5a24">Katalog</string>
-  <string name="msg_catalogue_metadata_open_opus_public_domain_c841">Katalog · Open Opus · veřejná doména</string>
-  <string name="msg_catalogue_open_opus_public_domain_36b6">Katalog: Open Opus · veřejná doména</string>
   <string name="msg_catalogue_unavailable_showing_matching_saved_c21f">Katalog není dostupný. Zobrazují se odpovídající uložené položky; další objevy vyžadují připojení.</string>
   <string name="msg_change_timing_mode_38a6">Změnit režim měření?</string>
   <string name="msg_choose_avatar_7fa8">Vybrat avatar</string>
