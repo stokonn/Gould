@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.activity.domain.ActivityCosmetics
 import com.opus.piano.data.*
+import com.opus.piano.preferences.AppearanceRules
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.*
@@ -93,50 +94,89 @@ import java.time.*
                 }
             }
         }
-        // Badges are identity, so they sit above the secondary statistics instead of below.
-        Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment=Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) {CompactSection(L.s(R.string.msg_badge_showcase_6868))}
-                IconButton(onClick={showcaseEdit=true}) {Icon(Icons.Outlined.Add,L.s(R.string.msg_badge_showcase_6868))}
-            }
-            if(showcased.isEmpty()) Text(L.s(R.string.showcase_collection_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(12.dp)) {showcased.forEach {badge->
-                Surface(onClick={badgeDetail(badge.definition.id)},modifier=Modifier.size(84.dp).semantics {contentDescription=badge.definition.localizedName+" · "+localDateTime(badge.unlockedAt ?: 0)},shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {MedalArtwork(badge,Modifier.padding(5.dp))}
-            }}
+        val appearance = LocalAppearance.current
+        val sections = AppearanceRules.visible(appearance.profileSections, appearance.hiddenProfile)
+        if (sections.isEmpty()) {
+            JournalSubtleCard { Text(L.s(R.string.appearance_layout_empty_profile), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
-        JournalCard {
-            val combined = cosmeticState.snapshot
-            val metrics=mapOf(
-                "time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.s(R.string.profile_total_practice)),
-                "pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.s(R.string.profile_repertoire_pieces)),
-                "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.s(R.string.profile_practice_sessions)),
-                "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.activity_current_streak)),
-                "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.activity_daily_streak)),
-            )
-            // Only two secondary statistics: the rest live in Activity or Settings.
-            BoxWithConstraints {
-                val columns=if(maxWidth<260.dp || fontScale>=1.8f) 1 else 2
-                Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    StatisticLayout.normalize(settings.statistics.split(',')).take(2).chunked(columns).forEach {row->
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {row.forEach {id->
-                            Surface(Modifier.weight(1f).fillMaxHeight().heightIn(min=76.dp),shape=MaterialTheme.shapes.small,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))) {
-                                Column(Modifier.fillMaxHeight().padding(horizontal=6.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-                                    Text(metrics.getValue(id).first,style=MaterialTheme.typography.bodyLarge.copy(fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold,fontFeatureSettings="tnum"),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                                    Text(metrics.getValue(id).second,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                                }
+        sections.forEach { section ->
+            when (section) {
+                // Badges are identity, so their default position stays above the statistics.
+                "badges" -> Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) {CompactSection(L.s(R.string.msg_badge_showcase_6868))}
+                        IconButton(onClick={showcaseEdit=true}) {Icon(Icons.Outlined.Add,L.s(R.string.msg_badge_showcase_6868))}
+                    }
+                    if(showcased.isEmpty()) Text(L.s(R.string.showcase_collection_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(12.dp)) {showcased.forEach {badge->
+                        Surface(onClick={badgeDetail(badge.definition.id)},modifier=Modifier.size(84.dp).semantics {contentDescription=badge.definition.localizedName+" · "+localDateTime(badge.unlockedAt ?: 0)},shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {MedalArtwork(badge,Modifier.padding(5.dp))}
+                    }}
+                }
+                "statistics" -> JournalCard {
+                    val combined = cosmeticState.snapshot
+                    val metrics=mapOf(
+                        "time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.s(R.string.profile_total_practice)),
+                        "pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.s(R.string.profile_repertoire_pieces)),
+                        "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.s(R.string.profile_practice_sessions)),
+                        "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.activity_current_streak)),
+                        "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.activity_daily_streak)),
+                    )
+                    // Only two secondary statistics: the rest live in Activity or Settings.
+                    BoxWithConstraints {
+                        val columns=if(maxWidth<260.dp || fontScale>=1.8f) 1 else 2
+                        Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                            StatisticLayout.normalize(settings.statistics.split(',')).take(2).chunked(columns).forEach {row->
+                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {row.forEach {id->
+                                    Surface(Modifier.weight(1f).fillMaxHeight().heightIn(min=76.dp),shape=MaterialTheme.shapes.small,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))) {
+                                        Column(Modifier.fillMaxHeight().padding(horizontal=6.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
+                                            Text(metrics.getValue(id).first,style=MaterialTheme.typography.bodyLarge.copy(fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold,fontFeatureSettings="tnum"),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                                            Text(metrics.getValue(id).second,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                                        }
+                                    }
+                                }}
                             }
-                        }}
+                        }
                     }
                 }
-            }
-        }
-        // "This week" is only shown for the actual current week; a finished week's summary
-        // would otherwise be labelled as this week. Counts use real plurals, not glue text.
-        cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
-            JournalCard {
-                Text(L.s(R.string.label_this_week), style = MaterialTheme.typography.titleSmall)
-                Text(weekSummary(weekly.sessions, weekly.minutes, weekly.activeDays), style = MaterialTheme.typography.bodyMedium)
-                Text(L.s(R.string.profile_last_week_line, L.quantity(R.plurals.sessions_count, weekly.previousSessions), weekly.previousMinutes, L.quantity(R.plurals.profile_active_days, weekly.previousActiveDays)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // "This week" is only shown for the actual current week; a finished week's summary
+                // would otherwise be labelled as this week. Counts use real plurals, not glue text.
+                "activity" -> cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
+                    JournalCard {
+                        Text(L.s(R.string.label_this_week), style = MaterialTheme.typography.titleSmall)
+                        Text(weekSummary(weekly.sessions, weekly.minutes, weekly.activeDays), style = MaterialTheme.typography.bodyMedium)
+                        Text(L.s(R.string.profile_last_week_line, L.quantity(R.plurals.sessions_count, weekly.previousSessions), weekly.previousMinutes, L.quantity(R.plurals.profile_active_days, weekly.previousActiveDays)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                "frequent" -> {
+                    val top = state.pieces.mapNotNull { piece -> state.summary.practiceTotals[piece.id]?.takeIf { it > 0 }?.let { piece to it } }
+                        .sortedWith(compareByDescending<Pair<Piece, Long>> { it.second }.thenBy { it.first.title }).take(3)
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CompactSection(L.s(R.string.msg_most_practiced_1b36))
+                        JournalCard {
+                            if (top.isEmpty()) Text(L.s(R.string.profile_most_practiced_empty), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            else top.forEachIndexed { index, (piece, millis) ->
+                                if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .4f))
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(piece.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        if (piece.composer.isNotBlank()) Text(piece.composer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    }
+                                    Text(localizedPracticeTime(millis), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                    }
+                }
+                "history" -> JournalCard(Modifier.clickable(role = Role.Button, onClick = history)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Icon(Icons.Outlined.History, null, tint = MaterialTheme.colorScheme.primary)
+                        Column(Modifier.weight(1f)) {
+                            Text(L.s(R.string.msg_session_history_d7e9), style = MaterialTheme.typography.titleSmall)
+                            Text(L.s(R.string.profile_practice_sessions), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Icon(Icons.Outlined.ChevronRight, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
             }
         }
         Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {

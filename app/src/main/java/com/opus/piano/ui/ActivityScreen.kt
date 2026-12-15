@@ -670,21 +670,28 @@ private fun intensityLabel(level: com.opus.piano.activity.domain.Intensity): Str
 }
 
 @Composable internal fun CosmeticCollectionScreen(model: ActivityViewModel, back: () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.fillMaxHeight().widthIn(max = 720.dp).fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                JournalBackButton(back, L.s(R.string.activity_cancel))
+                Text(L.s(R.string.activity_collection), style = MaterialTheme.typography.headlineMedium)
+            }
+            CosmeticCollectionContent(model, Modifier.fillMaxWidth().weight(1f))
+        }
+    }
+}
+
+/** Shared collection body reused by the standalone Activity route and the Appearance tab. */
+@Composable internal fun CosmeticCollectionContent(model: ActivityViewModel, modifier: Modifier = Modifier) {
     val state by model.state.collectAsStateWithLifecycle()
     val ownedIds = state.owned.map { it.cosmeticId }.toSet()
     val activeIds = state.loadout.map { it.cosmeticId }.toSet()
     var selectedId by remember(state.owned, state.loadout) {
         mutableStateOf(activeIds.firstOrNull { it in ownedIds } ?: state.owned.firstOrNull()?.cosmeticId)
     }
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.fillMaxHeight().widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                JournalBackButton(back, L.s(R.string.activity_cancel))
-                Text(L.s(R.string.activity_collection), style = MaterialTheme.typography.headlineMedium)
-            }
-            Text(L.s(R.string.activity_collection_unlock_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            CosmeticCollection(state.owned, state.loadout, selectedId, onSelect = { selectedId = it }, onApply = { cosmetic -> model.equip(cosmetic.category.name, cosmetic.id) })
-        }
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(L.s(R.string.activity_collection_unlock_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        CosmeticCollection(state.owned, state.loadout, selectedId, onSelect = { selectedId = it }, onApply = { cosmetic -> model.equip(cosmetic.category.name, cosmetic.id) })
     }
 }
 

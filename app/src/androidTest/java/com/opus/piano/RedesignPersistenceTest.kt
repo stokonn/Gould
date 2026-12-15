@@ -36,6 +36,25 @@ class RedesignPersistenceTest {
             assertEquals(123L,db.experienceDao().allUnlocks().single().unlockedAt)
         } finally { db.close() }
     }
+    @Test fun sectionOrderVisibilityAndMetricsPersistAcrossReopen()=runBlocking {
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        val isolated=context.createDeviceProtectedStorageContext()
+        val store=AppearanceStore(isolated)
+        store.edit { it.copy(
+            homeSections=listOf("statistics","recent"), hiddenHome=setOf("statistics"),
+            profileSections=listOf("history","badges","frequent","activity","statistics"), hiddenProfile=setOf("activity"),
+            metrics=listOf("sessions","pieces"),
+        ) }
+        withTimeout(5000) { store.state.first { it.hiddenHome.contains("statistics") } }
+        val reopened=AppearanceStore(isolated)
+        withTimeout(5000) { reopened.state.first { it.hiddenHome.contains("statistics") } }
+        val restored=reopened.state.value
+        assertEquals(listOf("statistics","recent"),restored.homeSections)
+        assertEquals(setOf("statistics"),restored.hiddenHome)
+        assertEquals(listOf("history","badges","frequent","activity","statistics"),restored.profileSections)
+        assertEquals(setOf("activity"),restored.hiddenProfile)
+        assertEquals(listOf("sessions","pieces"),restored.metrics)
+    }
     @Test fun czechPluralResourcesAndEnglishFallbackAreRealAndroidResources() {
         val context=InstrumentationRegistry.getInstrumentation().targetContext
         fun resources(tag:String)=context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) }).resources

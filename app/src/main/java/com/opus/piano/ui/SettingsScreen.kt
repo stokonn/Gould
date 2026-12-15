@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class,ExperimentalLayoutApi::class)
-@Composable internal fun SettingsScreen(profile: ProfileViewModel, model: OpusViewModel, onboarding: () -> Unit, back: () -> Unit) {
+@Composable internal fun SettingsScreen(profile: ProfileViewModel, model: OpusViewModel, onboarding: () -> Unit, back: () -> Unit, openAppearance: () -> Unit) {
     var page by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     androidx.activity.compose.BackHandler(page.isNotEmpty()) { page="" }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -71,7 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
                     CompactSection(L.s(heading))
                     JournalCard(padding=PaddingValues(2.dp)) {
                         names.forEachIndexed {i,name ->
-                            SettingsRow(if(name=="Google") L.s(R.string.google_account) else L.fixed(name),action={page=name},trailing={Text("›",color=MaterialTheme.colorScheme.primary)})
+                            SettingsRow(if(name=="Google") L.s(R.string.google_account) else L.fixed(name),action={if(name=="Appearance & Customize") openAppearance() else page=name},trailing={Text("›",color=MaterialTheme.colorScheme.primary)})
                             if(i<names.lastIndex) HorizontalDivider(Modifier.padding(horizontal=12.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
                         }
                     }
@@ -94,31 +94,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
                 }
             }
 
-            "Appearance & Customize" -> {
-        item { Panel {
-            SectionTitle(L.s(R.string.settings_theme))
-            listOf("System", "Light", "Dark").forEach { theme ->
-                Surface(modifier = Modifier.semantics { selected = settings.theme == theme; role = Role.RadioButton }, onClick = { if (!busy) profile.theme(theme) }, enabled = !busy) {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        RadioButton(settings.theme == theme, null); Spacer(Modifier.width(12.dp)); Text(if (theme == "System") L.s(R.string.msg_follow_system_1b16) else L.fixed(theme))
-                    }
-                }
-            }
-            Text(L.s(R.string.msg_text_size_and_motion_follow_android_accessib_8163), style = MaterialTheme.typography.bodySmall)
-        } }
-        item { Panel {
-            SectionTitle(L.s(R.string.msg_typography_f4be))
-            listOf("Editorial" to L.s(R.string.msg_goldberg_typography_6730), "System" to L.s(R.string.msg_system_font_53af)).forEach { (id, label) ->
-                Surface(onClick = { profile.typography(id) }, enabled = !busy, modifier = Modifier.semantics { selected = settings.typography == id; role = Role.RadioButton }) {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        RadioButton(settings.typography == id, null); Spacer(Modifier.width(12.dp)); Text(L.fixed(label))
-                    }
-                }
-            }
-            Text(L.s(R.string.msg_cormorant_garamond_headings_with_inter_text_21da), style = MaterialTheme.typography.bodySmall)
-        } }
-        item { CustomizePanel(profile) }
-            }
             "Language" -> item { Panel {
                 SectionTitle(L.s(R.string.msg_language_89b8))
                 val current=androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags()

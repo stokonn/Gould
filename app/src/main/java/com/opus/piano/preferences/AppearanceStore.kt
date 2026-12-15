@@ -9,7 +9,7 @@ import kotlinx.coroutines.sync.withLock
 /** Presentation-only state: cannot clear Room, journal notes, identity or notification consent. */
 data class Appearance(
     val accent: String = "Gold", val cards: String = "Soft",
-    val homeSections: List<String> = listOf("statistics","recent"), val hiddenHome: Set<String> = emptySet(),
+    val homeSections: List<String> = listOf("recent","statistics"), val hiddenHome: Set<String> = emptySet(),
     val metrics: List<String> = listOf("today","streak"),
     val profileSections: List<String> = listOf("statistics","activity","badges","frequent","history"), val hiddenProfile: Set<String> = emptySet(),
     val density: String = "Comfortable", val sort: String = "Recently practiced",
@@ -17,9 +17,10 @@ data class Appearance(
     val unlockedThemes: Set<String> = setOf("Gold")
 )
 object AppearanceRules {
-    val home = listOf("statistics","recent")
+    val home = listOf("recent","statistics")
     val profile = listOf("statistics","activity","badges","frequent","history")
     val metrics = listOf("today","week","month","streak","sessions","pieces")
+    val defaultMetrics = listOf("today","streak")
     val accents = listOf("Gold","Olive","Rose","Slate")
     val sorts = listOf("Recently practiced","Alphabetical","Composer","Recently added")
     fun read(prefs: android.content.SharedPreferences): Appearance {
@@ -54,6 +55,19 @@ object AppearanceRules {
     fun move(order: List<String>, id: String, delta: Int): List<String> {
         val index=order.indexOf(id);val target=index+delta
         return if (index<0 || target !in order.indices) order else order.toMutableList().apply { java.util.Collections.swap(this,index,target) }
+    }
+    /** Display order for a screen: stored order minus hidden ids, unknown ids already removed by normalize. */
+    fun visible(order: List<String>, hidden: Set<String>): List<String> = order.filterNot { it in hidden }
+    fun toggleHidden(hidden: Set<String>, id: String, hide: Boolean): Set<String> =
+        if (hide) hidden + id else hidden - id
+    /** Replaces one of the two metric slots without ever producing duplicates or an unknown id. */
+    fun replaceMetric(current: List<String>, index: Int, value: String): List<String> {
+        val base = order(current, metrics).take(2).toMutableList()
+        if (value !in metrics || index !in 0..1) return base
+        val other = if (index == 0) 1 else 0
+        if (base[other] == value) { val previous = base[index]; base[index] = value; base[other] = previous }
+        else base[index] = value
+        return order(base, metrics).take(2)
     }
 }
 class AppearanceStore(context: Context) {

@@ -185,7 +185,8 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                         activity = activity,
                     )
                 }
-                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }) { nav.popBackStack() } }
+                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }, back = { nav.popBackStack() }, openAppearance = { nav.navigate(Routes.APPEARANCE) }) }
+                composable(Routes.APPEARANCE) { AppearanceScreen(profile, activity, back = { nav.popBackStack() }) }
                 composable(Routes.PROFILE) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }

@@ -1244,4 +1244,23 @@
     <string name="bach_state_learning_short">Learning</string>
     <string name="bach_state_polishing_short">Polishing</string>
     <string name="bach_state_to_learn_short">To learn</string>
+    <string name="appearance_tab_themes">Themes</string>
+    <string name="appearance_tab_layout">Layout</string>
+    <string name="appearance_tab_cosmetics">Cosmetics</string>
+    <string name="layout_hidden_status">Hidden</string>
+    <string name="layout_visible_status">Visible</string>
+    <string name="layout_drag_handle">Drag to reorder %1$s</string>
+    <string name="layout_move_up">Move %1$s up</string>
+    <string name="layout_move_down">Move %1$s down</string>
+    <string name="layout_show_section">Show %1$s</string>
+    <string name="layout_hide_section">Hide %1$s</string>
+    <string name="layout_restore_defaults">Restore defaults</string>
+    <string name="layout_preview">Preview</string>
+    <string name="layout_no_sections">All sections are hidden.</string>
+    <string name="layout_drag_hint">Drag the handle or use the arrow buttons to change the order.</string>
+    <string name="layout_metrics_title">Visible statistics</string>
+    <string name="layout_metrics_hint">Choose the two statistics shown in the Home statistics section.</string>
+    <string name="profile_most_practiced_empty">No practice recorded yet.</string>
+    <string name="appearance_layout_empty_home">All Home sections are hidden. Turn them back on in Appearance.</string>
+    <string name="appearance_layout_empty_profile">All Profile sections are hidden. Turn them back on in Appearance.</string>
 </resources>

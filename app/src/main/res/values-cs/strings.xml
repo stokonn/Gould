@@ -1259,4 +1259,23 @@
     <string name="bach_state_learning_short">Rozprac.</string>
     <string name="bach_state_polishing_short">Dolaď.</string>
     <string name="bach_state_to_learn_short">Nezačato</string>
+    <string name="appearance_tab_themes">Motivy</string>
+    <string name="appearance_tab_layout">Rozložení</string>
+    <string name="appearance_tab_cosmetics">Kosmetika</string>
+    <string name="layout_hidden_status">Skryto</string>
+    <string name="layout_visible_status">Zobrazeno</string>
+    <string name="layout_drag_handle">Tažením změníte pořadí: %1$s</string>
+    <string name="layout_move_up">Posunout %1$s nahoru</string>
+    <string name="layout_move_down">Posunout %1$s dolů</string>
+    <string name="layout_show_section">Zobrazit %1$s</string>
+    <string name="layout_hide_section">Skrýt %1$s</string>
+    <string name="layout_restore_defaults">Obnovit výchozí</string>
+    <string name="layout_preview">Náhled</string>
+    <string name="layout_no_sections">Všechny sekce jsou skryté.</string>
+    <string name="layout_drag_hint">Pořadí změníte tažením za úchyt nebo tlačítky se šipkami.</string>
+    <string name="layout_metrics_title">Zobrazené statistiky</string>
+    <string name="layout_metrics_hint">Vyberte dvě statistiky zobrazené v sekci Statistiky na úvodní stránce.</string>
+    <string name="profile_most_practiced_empty">Zatím není zaznamenáno žádné cvičení.</string>
+    <string name="appearance_layout_empty_home">Všechny sekce úvodní stránky jsou skryté. Zapněte je zpět ve Vzhledu.</string>
+    <string name="appearance_layout_empty_profile">Všechny sekce profilu jsou skryté. Zapněte je zpět ve Vzhledu.</string>
 </resources>
