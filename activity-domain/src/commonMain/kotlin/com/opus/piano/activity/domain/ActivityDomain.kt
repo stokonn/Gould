@@ -116,29 +116,111 @@ fun dayStreak(
     workouts: List<Workout>,
     goals: List<WeeklyGoal> = emptyList(),
     betaWeekMondays: Set<Long> = emptySet(),
+): Int = dayStreakRuns(today, workouts, goals, betaWeekMondays).firstOrNull() ?: 0
+
+/** Longest run of credited calendar days, using exactly the same rules as [dayStreak].
+ *
+ * Achievements must never invent a second streak definition: the 7-day and 30-day awards
+ * (and their progress bars) are measured against this historical best, so a planned Day Off
+ * inside a successful or still-achievable week counts exactly as it does on the Activity screen.
+ * The scan starts at the newest day and walks back to the first recorded activity, so deleted
+ * sessions can only shrink historical progress until an award has been permanently earned. */
+fun longestDayStreak(
+    today: Long,
+    workouts: List<Workout>,
+    goals: List<WeeklyGoal> = emptyList(),
+    betaWeekMondays: Set<Long> = emptySet(),
+): Int = dayStreakRuns(today, workouts, goals, betaWeekMondays).maxOrNull() ?: 0
+
+/** Best number of Day Off days inside one completed week that met its goal.
+ *
+ * Only closed, non-Beta weeks qualify, so an open week can never earn a rest award early.
+ * A seven-session goal has no Day Off days and correctly yields 0. */
+fun bestRestDaysInSuccessfulWeek(
+    today: Long,
+    workouts: List<Workout>,
+    goals: List<WeeklyGoal> = emptyList(),
+    betaWeekMondays: Set<Long> = emptySet(),
 ): Int {
-    val activeDays = workouts.asSequence().map { it.epochDay }.filter { it <= today }.toSet()
-    if (activeDays.isEmpty()) return 0
+    val first = workouts.asSequence().map { it.epochDay }.filter { it <= today }.minOrNull() ?: return 0
+    var monday = mondayOf(first)
+    // Only a week strictly before the current Monday has closed; Sunday itself is still open.
+    val lastClosedMonday = mondayOf(today) - DAYS_PER_WEEK
+    var best = 0
+    while (monday <= lastClosedMonday) {
+        if (monday !in betaWeekMondays) {
+            val week = Week(monday, "UTC")
+            val goal = activeGoal(goals, monday)
+            if (goalMet(aggregate(workouts, week), goal)) {
+                best = maxOf(best, classifyWeek(week, goal, workouts).count { it.kind == DayKind.DAY_OFF })
+            }
+        }
+        monday += DAYS_PER_WEEK
+    }
+    return best
+}
+
+/** Practice days in the best return window after a break of at least [minimumGapDays].
+ *
+ * Only real activity days count (a Day Off is not a return to the instrument). The window is
+ * [windowDays] calendar days starting on the first practice day after the gap. */
+fun longestReturnPracticeDays(
+    today: Long,
+    workouts: List<Workout>,
+    minimumGapDays: Long = 14,
+    windowDays: Long = 14,
+): Int {
+    require(minimumGapDays > 0 && windowDays > 0)
+    val days = workouts.asSequence().map { it.epochDay }.filter { it <= today }.distinct().sorted().toList()
+    var best = 0
+    for (index in 1 until days.size) {
+        if (days[index] - days[index - 1] < minimumGapDays) continue
+        val start = days[index]
+        val count = days.asSequence().drop(index).takeWhile { it - start < windowDays }.count()
+        best = maxOf(best, count)
+    }
+    return best
+}
+
+/** All maximal credited runs, newest first. Shared by [dayStreak] and [longestDayStreak]. */
+private fun dayStreakRuns(
+    today: Long,
+    workouts: List<Workout>,
+    goals: List<WeeklyGoal>,
+    betaWeekMondays: Set<Long>,
+): List<Int> {
+    val relevant = workouts.asSequence().filter { it.epochDay <= today }.toList()
+    val activeDays = relevant.mapTo(mutableSetOf()) { it.epochDay }
+    if (activeDays.isEmpty()) return emptyList()
     val firstActive = activeDays.min()
-    // Today only counts once it carries activity; an unfinished day is not a rest day yet.
-    var cursor = if (today in activeDays) today else today - 1
-    var count = 0
-    while (cursor >= firstActive) {
-        if (cursor in activeDays) { count++; cursor--; continue }
-        if (goals.isEmpty()) break
+    // Weekly totals never change while scanning one snapshot, so compute them once.
+    val totalsByWeek = relevant.groupBy { mondayOf(it.epochDay) }.mapValues { (_, rows) ->
+        WeekTotals(rows.size, rows.fold(0L) { total, row -> saturatingAdd(total, row.durationMillis) } / 60_000L)
+    }
+    fun credited(cursor: Long): Boolean {
+        if (cursor in activeDays) return true
+        if (goals.isEmpty()) return false
         val monday = mondayOf(cursor)
-        if (monday in betaWeekMondays) { count++; cursor--; continue }
+        if (monday in betaWeekMondays) return true
         val week = Week(monday, "UTC")
         val goal = activeGoal(goals, monday)
-        val totals = aggregate(workouts, week)
+        val totals = totalsByWeek[monday] ?: WeekTotals(0, 0)
         // A date is a Day Off when its week already reached the goal, or when the still-open
         // current week can still reach it. A closed week below its goal breaks the run.
         val closed = week.sunday < today
         val stillAchievable = !closed && totals.sessions + (week.sunday - cursor + 1) >= goal.sessions
-        if (goalMet(totals, goal) || stillAchievable) { count++; cursor--; continue }
-        break
+        return goalMet(totals, goal) || stillAchievable
     }
-    return count
+    // Today only counts once it carries activity; an unfinished day is not a rest day yet.
+    var cursor = if (today in activeDays) today else today - 1
+    val runs = mutableListOf<Int>()
+    var run = 0
+    while (cursor >= firstActive) {
+        if (credited(cursor)) run++ else if (run > 0) { runs += run; run = 0 }
+        cursor--
+    }
+    if (run > 0) runs += run
+    return runs
 }
 
 /** Restore precedence for the user's Weekly Goal: a goal explicitly present in an imported backup

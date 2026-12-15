@@ -28,6 +28,16 @@ private fun AchievementDefinition.localized(index:Int):String {
         "musical_journal" -> intArrayOf(R.string.badge_musical_journal_name,R.string.badge_musical_journal_description,R.string.badge_musical_journal_requirement,R.string.badge_musical_journal_unit)
         "critical_listener" -> intArrayOf(R.string.badge_critical_listener_name,R.string.badge_critical_listener_description,R.string.badge_critical_listener_requirement,R.string.badge_critical_listener_unit)
         "founding_pianist" -> intArrayOf(R.string.badge_founding_pianist_name,R.string.badge_founding_pianist_description,R.string.badge_founding_pianist_requirement,R.string.badge_founding_pianist_unit)
+        "first_movement_ready" -> intArrayOf(R.string.badge_first_movement_ready_name,R.string.badge_first_movement_ready_description,R.string.badge_first_movement_ready_requirement,R.string.badge_first_movement_ready_unit)
+        "work_complete" -> intArrayOf(R.string.badge_work_complete_name,R.string.badge_work_complete_description,R.string.badge_work_complete_requirement,R.string.badge_work_complete_unit)
+        "work_cycle" -> intArrayOf(R.string.badge_work_cycle_name,R.string.badge_work_cycle_description,R.string.badge_work_cycle_requirement,R.string.badge_work_cycle_unit)
+        "repertoire_trio" -> intArrayOf(R.string.badge_repertoire_trio_name,R.string.badge_repertoire_trio_description,R.string.badge_repertoire_trio_requirement,R.string.badge_repertoire_trio_unit)
+        "repertoire_gardener" -> intArrayOf(R.string.badge_repertoire_gardener_name,R.string.badge_repertoire_gardener_description,R.string.badge_repertoire_gardener_requirement,R.string.badge_repertoire_gardener_unit)
+        "rest_well" -> intArrayOf(R.string.badge_rest_well_name,R.string.badge_rest_well_description,R.string.badge_rest_well_requirement,R.string.badge_rest_well_unit)
+        "gentle_return" -> intArrayOf(R.string.badge_gentle_return_name,R.string.badge_gentle_return_description,R.string.badge_gentle_return_requirement,R.string.badge_gentle_return_unit)
+        "hundred_sessions" -> intArrayOf(R.string.badge_hundred_sessions_name,R.string.badge_hundred_sessions_description,R.string.badge_hundred_sessions_requirement,R.string.badge_hundred_sessions_unit)
+        "bach_path" -> intArrayOf(R.string.badge_bach_path_name,R.string.badge_bach_path_description,R.string.badge_bach_path_requirement,R.string.badge_bach_path_unit)
+        "chopin_path" -> intArrayOf(R.string.badge_chopin_path_name,R.string.badge_chopin_path_description,R.string.badge_chopin_path_requirement,R.string.badge_chopin_path_unit)
         else -> return listOf(name,description,requirement,unit)[index]
     }
     return L.s(ids[index])

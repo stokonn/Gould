@@ -84,6 +84,7 @@ data class MovementSessionRow(
 interface MovementDao {
     @Query("SELECT * FROM movement_progress WHERE workId = :workId") fun observe(workId: String): Flow<List<MovementProgress>>
     @Query("SELECT * FROM movement_progress") fun observeAll(): Flow<List<MovementProgress>>
+    @Query("SELECT * FROM movement_progress") suspend fun allProgress(): List<MovementProgress>
     @Query("SELECT status FROM movement_progress WHERE movementId = :movementId") suspend fun status(movementId: String): LearningStatus?
     @Query("SELECT status FROM movement_progress WHERE workId = :workId") suspend fun statuses(workId: String): List<LearningStatus>
     /** Practice time of a whole work, summed from each linked movement's own credited time. */
@@ -93,6 +94,7 @@ interface MovementDao {
     @Upsert suspend fun save(progress: MovementProgress)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun link(link: MovementSessionLink): Long
     @Query("SELECT * FROM movement_session_links") suspend fun links(): List<MovementSessionLink>
+    @Query("SELECT * FROM movement_session_links") fun linksFlow(): Flow<List<MovementSessionLink>>
     @Query("SELECT s.id AS sessionId, s.completedAt, l.durationMillis AS durationMillis, s.practiceDay, s.sessionTitle " +
         "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId " +
         "WHERE l.movementId = :movementId ORDER BY s.completedAt DESC")

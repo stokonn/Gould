@@ -10,7 +10,7 @@ import java.time.ZoneId
 class ProfileMaintenanceTest {
     private val today = LocalDate.of(2026, 10, 16)
     private val zone = ZoneId.of("Europe/Prague")
-    private fun session(day: LocalDate, time: Long = 60000) = PracticeSession(pieceId = null, pieceTitle = "Practice", startedAt = 1, completedAt = day.atStartOfDay(zone).toInstant().toEpochMilli(), durationMillis = time, practiceDay = day.toString())
+    private fun session(day: LocalDate, time: Long = 60000) = PracticeSession(id = day.toEpochDay(), pieceId = null, pieceTitle = "Practice", startedAt = 1, completedAt = day.atStartOfDay(zone).toInstant().toEpochMilli(), durationMillis = time, practiceDay = day.toString())
     @Test fun periodBoundariesUsePersistedLocalDates() {
         val sessions = (0..400).map { session(today.minusDays(it.toLong())) } + session(today.plusDays(1))
         assertEquals(7, profilePeriod(sessions, "Week", today, zone).size)
@@ -20,18 +20,21 @@ class ProfileMaintenanceTest {
         val all = sessions + session(today.plusMonths(2))
         assertEquals(all.sumOf { it.durationMillis }, activityBins(all, "All time", today, zone).sumOf { it.second })
     }
+    private fun streak(sessions: List<PracticeSession>, manual: List<ManualActivityEntry> = emptyList(), on: LocalDate = today) =
+        currentActivityDayStreak(sessions, manual, emptyList(), emptySet(), on, zone.id)
+
     @Test fun currentStreakAllowsYesterdayButDoesNotInventDays() {
-        assertEquals(0, currentPracticeStreak(emptyList(), today, zone))
+        assertEquals(0, streak(emptyList()))
         val sessions = listOf(session(today.minusDays(1)), session(today.minusDays(2)), session(today.minusDays(2)), session(today.minusDays(4)))
-        assertEquals(2, currentPracticeStreak(sessions, today, zone))
-        assertEquals(3, currentPracticeStreak(sessions + session(today), today, zone))
-        assertEquals(0, currentPracticeStreak(listOf(session(today, 999)), today, zone))
+        assertEquals(2, streak(sessions))
+        assertEquals(3, streak(sessions + session(today)))
+        assertEquals(0, streak(listOf(session(today, 999))))
     }
     @Test fun currentStreakFallbackCountsManualActivityLikeTheActivitySnapshot() {
         val yesterday=today.minusDays(1)
         val manual=listOf(ManualActivityEntry("manual",yesterday.toString(),zone.id,15*60_000L,1))
-        assertEquals(1,currentPracticeStreak(emptyList(),today,zone,manual))
-        assertEquals(0,currentPracticeStreak(emptyList(),today.minusDays(2),zone,manual))
+        assertEquals(1,streak(emptyList(),manual))
+        assertEquals(0,streak(emptyList(),manual,today.minusDays(2)))
     }
     @Test fun formattingKeepsLongPracticeTotalsAndShortSessionsReadable() {
         assertEquals("0m", compactPracticeTime(0)); assertEquals("42s", compactPracticeTime(42000))

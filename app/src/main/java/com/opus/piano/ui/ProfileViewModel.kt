@@ -83,7 +83,16 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
         getApplication<Application>().contentResolver.openOutputStream(uri,"wt")?.bufferedWriter(Charsets.UTF_8)?.use { CsvExportRepository(db).export(it,parts) } ?: error(L.s(R.string.msg_cannot_write_export_0170))
         notice.value = L.s(R.string.msg_csv_exported_5f14)
     }
-    fun curious() = action { db.experienceDao().unlock(listOf(BadgeUnlock("curious_pianist",System.currentTimeMillis()))) }
+    fun curious() = action {
+        db.withTransaction {
+            // Only a genuinely new discovery queues a popup; repeated taps stay silent.
+            if (db.experienceDao().allUnlocks().none { it.achievementId == "curious_pianist" }) {
+                val at = System.currentTimeMillis()
+                db.experienceDao().unlock(listOf(BadgeUnlock("curious_pianist", at)))
+                db.studioDao().notice(BadgeNotice("curious_pianist", at))
+            }
+        }
+    }
     val notice = MutableStateFlow<String?>(null)
     val busy = MutableStateFlow(false)
     private val draftKey = "profile.edit.v1"
@@ -348,6 +357,9 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
             app.recording.whileIdle {
                 app.localPlayback.stopAndAwait(); app.metronome.stop()
                 app.catalogRepository.restoreJournal { backup.restore(raw) }
+                // Imported history can complete a streak/milestone; persist that evaluation now
+                // instead of waiting for the badges screen to be opened again.
+                app.achievements.evaluate()
             }
         }; pending = null; preview.value = null; notice.value = L.s(R.string.msg_backup_restored_52ad)
     }

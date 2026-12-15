@@ -36,6 +36,9 @@ data class ActivitySnapshot(
 class ActivityRepository(
     private val db: OpusDatabase,
     private val onDayStreak: ((Int) -> Unit)? = null,
+    /** Optional so the repository stays usable in isolated fixtures; production passes the
+     *  application AchievementStore so goal/rest-day changes persist unlocks promptly. */
+    private val achievements: AchievementStore? = null,
 ) {
     private val refreshMutex = Mutex()
     val goals: Flow<List<ActivityWeeklyGoal>> get() = db.activityDao().goals()
@@ -71,6 +74,9 @@ class ActivityRepository(
         val firstUse = LocalDate.parse(settings.firstUseDay)
         val goals = db.activityDao().allGoals().map { WeeklyGoal(LocalDate.parse(it.effectiveMonday).toEpochDay(), it.requiredSessions, it.minutesGoal) }
         evaluateRewards(firstUse, monday(today), goals, workouts(today, zone.id), now)
+        // A Day Off can complete a streak award on a day with no new session, so the daily/weekly
+        // refresh (and every manual-activity change that triggers it) must persist achievements.
+        achievements?.evaluate()
         snapshot(today, zone, now)
     }
 

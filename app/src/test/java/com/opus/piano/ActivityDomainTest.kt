@@ -3,7 +3,7 @@ package com.opus.piano
 import com.opus.piano.activity.domain.*
 import com.opus.piano.data.AchievementEngine
 import com.opus.piano.data.PracticeSession
-import com.opus.piano.data.currentPracticeStreak
+import com.opus.piano.data.currentActivityDayStreak
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.LocalDate
@@ -106,7 +106,7 @@ class ActivityDomainTest {
             session("2026-11-13", 20)
         )
         val existingDays = sessions.map { AchievementEngine.recordedDay(it, zone) }.toSet()
-        assertEquals(2, currentPracticeStreak(sessions, LocalDate.parse("2026-11-10"), zone))
+        assertEquals(2, currentActivityDayStreak(sessions, emptyList(), emptyList(), emptySet(), LocalDate.parse("2026-11-10"), zone.id))
         val originalDailyMinutes = sessions.groupBy { AchievementEngine.recordedDay(it, zone) }
             .mapValues { (_, rows) -> rows.sumOf { it.durationMillis } / 60_000L }
         val mapped = sessions.mapIndexed { index, row ->
@@ -122,7 +122,7 @@ class ActivityDomainTest {
     }
 
     private fun session(day: String, minutes: Long) = PracticeSession(
-        pieceId = null, pieceTitle = "Free practice", startedAt = d(day) * 86_400_000L,
+        id = d(day) * 1000 + minutes, pieceId = null, pieceTitle = "Free practice", startedAt = d(day) * 86_400_000L,
         completedAt = d(day) * 86_400_000L + minutes * 60_000L, durationMillis = minutes * 60_000L,
         practiceDay = day, practiceZone = "Europe/Prague"
     )

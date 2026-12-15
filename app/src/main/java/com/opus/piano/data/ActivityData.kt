@@ -61,6 +61,7 @@ interface ActivityDao {
     @Upsert suspend fun saveGoal(value: ActivityWeeklyGoal)
 
     @Query("SELECT * FROM activity_weeks ORDER BY monday") suspend fun weeks(): List<ActivityWeekRecord>
+    @Query("SELECT * FROM activity_weeks ORDER BY monday") fun weeksFlow(): Flow<List<ActivityWeekRecord>>
     @Query("SELECT * FROM activity_weeks WHERE monday=:monday LIMIT 1") suspend fun week(monday: String): ActivityWeekRecord?
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun observeWeek(value: ActivityWeekRecord): Long
 
