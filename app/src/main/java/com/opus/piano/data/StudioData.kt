@@ -64,6 +64,8 @@ interface StudioDao {
     suspend fun audioPartPreviews(ids: List<String>, previewLimit: Int = 6): List<LocalAudioPart>
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun event(value: AchievementEvent): Long
     @Query("SELECT * FROM achievement_events ORDER BY occurredAt,eventKey") suspend fun events(): List<AchievementEvent>
+    /** Reactive event feed so a verified playback/save updates achievement progress immediately. */
+    @Query("SELECT * FROM achievement_events ORDER BY occurredAt,eventKey") fun eventsFlow(): Flow<List<AchievementEvent>>
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun notice(value: BadgeNotice)
     @Query("SELECT * FROM badge_notices WHERE acknowledgedAt=0 ORDER BY unlockedAt,achievementId") fun pendingNotices(): Flow<List<BadgeNotice>>
     @Query("UPDATE badge_notices SET acknowledgedAt=:at WHERE achievementId=:id AND acknowledgedAt=0") suspend fun acknowledge(id: String, at: Long)

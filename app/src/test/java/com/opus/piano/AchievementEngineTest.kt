@@ -50,8 +50,14 @@ class AchievementEngineTest {
         // Studio-dependent badges require their own qualifying events; filter them from the
         // "all existing badges earnable" assertion and verify them separately.
         val studioBadges = setOf("first_take", "recording_artist", "versatile_pianist", "musical_journal", "critical_listener", "founding_pianist")
+        // 0.19 expansion badges need movement/catalogue inputs that this legacy fixture does not
+        // model; AchievementExpansionTest verifies them separately.
+        val expansionBadges = setOf("first_movement_ready", "work_complete", "work_cycle", "repertoire_trio", "repertoire_gardener", "rest_well", "gentle_return", "hundred_sessions", "bach_path", "chopin_path")
         val eligibleNow = eligible(measured)
-        assertEquals(AchievementRegistry.definitions.filter { it.metric != AchievementMetric.DISCOVERY && it.id !in studioBadges }.map { it.id }.toSet(), eligibleNow.filter { it !in studioBadges }.toSet())
+        assertEquals(
+            AchievementRegistry.definitions.filter { it.metric != AchievementMetric.DISCOVERY && it.id !in studioBadges && it.id !in expansionBadges }.map { it.id }.toSet(),
+            eligibleNow.filter { it !in studioBadges && it !in expansionBadges }.toSet(),
+        )
         assertTrue("first_take" in eligibleNow)
         assertTrue("critical_listener" in eligibleNow)
         assertTrue("founding_pianist" in eligibleNow)

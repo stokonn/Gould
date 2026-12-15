@@ -3,12 +3,17 @@ package com.opus.piano.data
 import java.time.*
 
 object PracticeInsights {
-    fun metric(id:String,pieces:List<Piece>,sessions:List<PracticeSession>,today:LocalDate,zone:ZoneId):Long {
+    fun metric(
+        id:String,pieces:List<Piece>,sessions:List<PracticeSession>,today:LocalDate,zone:ZoneId,
+        manualEntries:List<ManualActivityEntry> = emptyList(),
+        goals:List<ActivityWeeklyGoal> = emptyList(),
+        betaWeekMondays:Set<String> = emptySet(),
+    ):Long {
         val valid=sessions.filter(AchievementEngine::valid)
         return when(id) {
             "pieces" -> pieces.size.toLong()
             "sessions" -> valid.size.toLong()
-            "streak" -> currentPracticeStreak(valid,today,zone).toLong()
+            "streak" -> currentActivityDayStreak(sessions,manualEntries,goals,betaWeekMondays,today,zone.id).toLong()
             else -> {
                 val from=when(id) { "week" -> today.minusDays((today.dayOfWeek.value-1).toLong());"month" -> today.withDayOfMonth(1);else -> today }
                 valid.filter { AchievementEngine.recordedDay(it,zone) in from..today }.sumOf { it.durationMillis }

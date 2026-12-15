@@ -26,6 +26,29 @@ QA is unexecuted by policy; release signing is unavailable because the configure
 keystore certificate does not match the trusted fingerprint. No commit or push
 was made.
 
+## Achievement audit — December 13, 2026
+
+The full achievement audit and its evidence are in
+[`docs/maintenance/ACHIEVEMENT-AUDIT.md`](../maintenance/ACHIEVEMENT-AUDIT.md). The 7-day and
+30-day badges were measuring a different streak than Activity and theme unlocks: they required a
+valid session on every calendar day and ignored qualifying Day Off days. Both now use the canonical
+`longestDayStreak` rule (weekly goals, Day Off, manual activity, Beta weeks), and badge progress is
+reactive to goal/manual/event changes. Manual-activity and goal changes, playback evidence and
+backup restore now persist evaluations; the discovery badge queues its missing notice. No schema,
+backup-format, application-id, version or signing change was made.
+
+The top 10 expansion proposals were then implemented, bringing the registry to 33 achievements:
+First Movement Ready, Work Complete, Work Cycle, Repertoire Trio, Repertoire Gardener, Rest Well,
+Gentle Return, One Hundred Sessions, Bach's Path and Chopin's Path. They read existing movement,
+repertoire, session and activity data only; Work Complete/Work Cycle use curated movement totals
+injected from the bundled catalogue. The legacy `currentPracticeStreak` helper was removed and
+`PracticeInsights` now uses the canonical Day streak.
+
+Executed: FAST PASS (34 s), 497 JVM tests / 0 failures, 112 Python tests, lint 0 errors / 157
+warnings, debug + instrumentation compilation + unsigned R8 release build success. The two new
+device persistence tests were compiled only. The remaining 20 proposals stay documented but
+unimplemented. Changes are uncommitted working-tree edits on `main` at `e4b3e64` plus this audit.
+
 ## Backend retirement — November 25, 2026
 
 The owner decided that Gould is an **Android-first, local-first application**:

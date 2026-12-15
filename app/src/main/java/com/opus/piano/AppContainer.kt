@@ -9,6 +9,7 @@ import com.opus.piano.data.OpusRepository
 import com.opus.piano.data.PracticeRepository
 import com.opus.piano.data.CatalogRepository
 import com.opus.piano.data.RecordingRepository
+import com.opus.piano.data.catalogue.practiceMovements
 import com.opus.piano.identity.GoogleIdentity
 import com.opus.piano.preferences.AppearanceStore
 import com.opus.piano.preferences.MediaPreferences
@@ -33,9 +34,17 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val identity by lazy { GoogleIdentity(app, database) }
     val media by lazy { MediaPreferences(app) }
     val appearance by lazy { AppearanceStore(app) }
-    val achievements by lazy { AchievementStore(database) }
+    /** Read-only curated movement totals; loaded once off the main thread on first evaluation. */
+    private val curatedMovementTotals by lazy {
+        runCatching {
+            com.opus.piano.data.catalogue.ComposerCatalogues.load(app).all
+                .flatMap { it.works }
+                .associate { it.id to it.practiceMovements.size }
+        }.getOrDefault(emptyMap())
+    }
+    val achievements by lazy { AchievementStore(database, workMovementTotals = { curatedMovementTotals }) }
     /// Theme ownership is recorded from the one shared Day streak the Activity projection derives.
-    val activityRepository by lazy { ActivityRepository(database, onDayStreak = { streak -> appearance.recordStreakUnlocks(streak) }) }
+    val activityRepository by lazy { ActivityRepository(database, onDayStreak = { streak -> appearance.recordStreakUnlocks(streak) }, achievements = achievements) }
     val repository by lazy { OpusRepository(database, achievements) }
     val movements by lazy { com.opus.piano.data.MovementRepository(database, repository) }
     val recordings by lazy { RecordingRepository(database) }
