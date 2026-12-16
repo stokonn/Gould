@@ -39,7 +39,7 @@ internal fun JournalNavigationBar(
     onSelect: (String) -> Unit,
     onLabelLayout: ((String, TextLayoutResult) -> Unit)? = null,
 ) {
-    Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
+    Surface(color = LocalJournalSemantics.current.navigationSurface, tonalElevation = 0.dp) {
         Row(
             Modifier.fillMaxWidth().windowInsetsPadding(NavigationBarDefaults.windowInsets)
                 .height(IntrinsicSize.Min).selectableGroup(),

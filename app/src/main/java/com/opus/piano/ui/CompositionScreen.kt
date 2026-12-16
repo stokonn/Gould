@@ -105,7 +105,7 @@ import kotlinx.coroutines.withContext
             if (!overview.isNullOrBlank()) item { Text(overview, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             if (!personal.notes.isNullOrBlank()) item { Text(personal.notes, style = MaterialTheme.typography.bodyMedium) }
             item {
-                Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+                JournalCardSurface {
                     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(L.s(R.string.msg_my_practice_0448), style = MaterialTheme.typography.titleSmall)
                         Text("${localizedPracticeTime(sessions.sumOf { it.durationMillis })} · ${L.quantity(R.plurals.sessions_count, sessions.size)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
@@ -115,7 +115,7 @@ import kotlinx.coroutines.withContext
                 }
             }
             item {
-                Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+                JournalCardSurface {
                     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(L.s(R.string.msg_your_practice_e682), style = MaterialTheme.typography.titleSmall)
                         Choice(L.s(R.string.msg_learning_status_30b8), LearningStatus.entries.map { it.label }, personal.status.label) { label -> model.save(personal.copy(status = LearningStatus.entries.first { it.label == label })) {} }

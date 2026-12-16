@@ -11,6 +11,7 @@ internal object Routes {
     const val BADGES = "BADGES"
     const val WRAPPED = "WRAPPED"
     const val SETTINGS = "settings"
+    const val APPEARANCE = "appearance"
     const val COSMETICS = "COSMETICS"
     const val PIECE = "piece/{id}"
     const val RECORDINGS = "recordings/{key}"
@@ -28,7 +29,7 @@ internal const val PROFILE_ROUTE = Routes.PROFILE
 internal const val SETTINGS_ROUTE = Routes.SETTINGS
 
 internal fun selectedTab(route: String): String = when {
-    route == SETTINGS_ROUTE || route == PROFILE_ROUTE -> PROFILE_ROUTE
+    route == SETTINGS_ROUTE || route == PROFILE_ROUTE || route == Routes.APPEARANCE -> PROFILE_ROUTE
     route == Routes.COSMETICS -> PROFILE_ROUTE
     // Persisted back stacks may still carry the retired Discover/catalog route ids.
     route == "DISCOVER" || route.startsWith("discover/") -> Routes.REPERTOIRE

@@ -25,18 +25,17 @@ import kotlinx.coroutines.withContext
 @Composable internal fun NatureQuoteCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val open = LocalAppearance.current.cards == "Open"
-    val landscape by produceState<ImageBitmap?>(null, context, resources, open) {
+    val surface = journalCardTokens().fill
+    val landscape by produceState<ImageBitmap?>(null, context, resources) {
         value = withContext(Dispatchers.IO) {
             val highContrast = Build.VERSION.SDK_INT >= 34 &&
                 (context.getSystemService(UiModeManager::class.java)?.contrast ?: 0f) > .5f
-            if (open || highContrast) null else runCatching {
+            if (highContrast) null else runCatching {
                 BitmapFactory.decodeResource(resources, R.drawable.quote_nature,
                     BitmapFactory.Options().apply { inSampleSize = 2; inScaled = false })?.asImageBitmap()
             }.getOrNull()
         }
     }
-    val surface = MaterialTheme.colorScheme.surface
     val dark = surface.luminance() < .5f
     JournalCard(modifier, padding = PaddingValues(0.dp)) {
         Box(Modifier.fillMaxWidth()) {

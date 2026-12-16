@@ -185,7 +185,8 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                         activity = activity,
                     )
                 }
-                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }) { nav.popBackStack() } }
+                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }, back = { nav.popBackStack() }, openAppearance = { nav.navigate(Routes.APPEARANCE) }) }
+                composable(Routes.APPEARANCE) { AppearanceScreen(profile, activity, back = { nav.popBackStack() }) }
                 composable(Routes.PROFILE) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
@@ -282,9 +283,9 @@ internal fun duration(millis: Long): String {
     val title = session.sessionTitle.ifBlank { if (parts.isNotEmpty()) parts.filter { it.durationMillis > 0 || it.notes.isNotBlank() }
         .joinToString(" · ") { it.displayTitle }.ifBlank { session.pieceTitle }
         else if (session.pieceId == null && session.pieceTitle == "Free practice") L.fixed("Free practice") else session.pieceTitle }
-    Surface(onClick = { editNotes = true }, modifier = Modifier.fillMaxWidth().semantics {
+    JournalCardSurface(onClick = { editNotes = true }, modifier = Modifier.fillMaxWidth().semantics {
         contentDescription = L.s(R.string.msg_review_edit_session_notes_c195)
-    }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+    }) {
         Row(Modifier.heightIn(min = 56.dp).padding(12.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(Icons.Outlined.MusicNote, null, tint = MaterialTheme.colorScheme.primary)

@@ -592,7 +592,7 @@ private fun toggleSelection(selected:List<String>,value:String):List<String> =
 /** One row of the "Available offline" section; pieceId links personal repertoire, workId a cached catalogue work. */
 private class OfflineRow(val title:String,val composer:String,val meta:String,val pieceId:Long?,val workId:String,val composerRef:com.opus.piano.data.CatalogComposer?)
 @Composable private fun OfflineRowCard(row:OfflineRow,onClick:()->Unit) {
-    Surface(onClick=onClick,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+    JournalCardSurface(onClick=onClick) {
         Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             ComposerPortrait(row.composerRef)
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
@@ -606,7 +606,7 @@ private class OfflineRow(val title:String,val composer:String,val meta:String,va
     }
 }
 @Composable private fun RecentCard(entity:CatalogueEntity,workType:String?,titleHeight: androidx.compose.ui.unit.Dp,open:()->Unit,remove:()->Unit) {
-    Surface(onClick=open,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+    JournalCardSurface(onClick=open) {
         Column(Modifier.width(150.dp)) {
             Box(Modifier.fillMaxWidth().height(88.dp)) {
                 Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.surfaceVariant) {Icon(categoryIcon(entity.kind),null,Modifier.fillMaxSize().padding(26.dp),tint=MaterialTheme.colorScheme.primary)}
@@ -637,7 +637,7 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
  * canonical id. Names without a resolved id stay plain text, so nothing guesses identity.
  */
 @Composable internal fun CatalogueRow(entity:CatalogueEntity,workType:String?=null,info:CatalogueRowInfo?=null,openComposer:((String)->Unit)?=null,onClick:()->Unit) {
-    Surface(onClick=onClick,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+    JournalCardSurface(onClick=onClick) {
         Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             if(entity.kind=="artist") BundledComposerAvatar(entity.id)
             // A composition row shows that composition's own artwork, keyed by its catalogue id.
@@ -870,7 +870,7 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 items(groups.indices.toList(),key={"assertion-group:$it"}) {index->
                     val group=groups[index]
                     val expanded=index in expandedEvidence
-                    Surface(shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+                    JournalCardSurface {
                         Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             Text(fieldLabel(group.field),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                             val value=if(group.evidence.none {it.rights.reviewState=="approved"})L.s(R.string.discover_blocked) else when(group.field) {

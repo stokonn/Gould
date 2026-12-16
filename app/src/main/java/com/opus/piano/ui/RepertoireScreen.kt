@@ -146,7 +146,7 @@ import com.opus.piano.data.catalogue.practiceMovements
             val rowTitle = work?.title ?: piece.title
             val rowComposer = workCatalogue?.composer?.name ?: piece.composer
             val rowTotal = work?.let { workTotalsById[it.id]?.total } ?: practiceTotals[piece.id]
-            Surface(modifier = Modifier.animateItem().then(if (work != null) Modifier.testTag("repertoire-work") else Modifier), onClick = { if (work != null) openBachWork(work.id) else detail(piece.id) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface) {
+            JournalCardSurface(modifier = Modifier.animateItem().then(if (work != null) Modifier.testTag("repertoire-work") else Modifier), onClick = { if (work != null) openBachWork(work.id) else detail(piece.id) }) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = if(appearance.density=="Compact") 8.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                         // A saved composition shows its own licensed artwork (resolved by the work's

@@ -40,10 +40,15 @@ class PortablePreferences(private val context:Context,private val namespace:Stri
     }
     companion object {
         fun validLocale(tag:String)=tag.isEmpty() || tag.matches(Regex("(?:cs|en)(?:-[A-Z]{2})?"))
-        fun encode(a:Appearance)=JSONObject().put("accent",a.accent).put("cards",a.cards).put("homeSections",JSONArray(a.homeSections))
+        fun encode(a:Appearance):JSONObject {
+            val accent=AppearanceRules.canonicalAccent(a.accent) ?: "Gold"
+            val cards=AppearanceRules.canonicalCardStyle(a.cards) ?: AppearanceRules.DEFAULT_CARD_STYLE
+            val unlocked=a.unlockedThemes.mapNotNull(AppearanceRules::canonicalAccent).filter { it in AppearanceRules.accents }.toSet()
+            return JSONObject().put("accent",accent).put("cards",cards).put("homeSections",JSONArray(a.homeSections))
             .put("hiddenHome",JSONArray(a.hiddenHome.toList().sorted())).put("metrics",JSONArray(a.metrics)).put("profileSections",JSONArray(a.profileSections))
             .put("hiddenProfile",JSONArray(a.hiddenProfile.toList().sorted())).put("density",a.density).put("sort",a.sort)
-            .put("unlockedThemes",JSONArray(a.unlockedThemes.sorted()))
+            .put("unlockedThemes",JSONArray(unlocked.sorted()))
+        }
         fun validate(o:JSONObject):Appearance {
             BackupJson.keys(o,setOf("appearance","locale","previousMeteredConsent"));require(o.get("previousMeteredConsent") is Boolean && validLocale(o.getString("locale")))
             val a=o.getJSONObject("appearance")
@@ -56,15 +61,20 @@ class PortablePreferences(private val context:Context,private val namespace:Stri
                 val values=(0 until array.length()).map {array.getString(it)}
                 require(values.distinct()==values && values.all {it in allowed} && (!complete || values.toSet()==allowed.toSet()));return values
             }
-            require(a.getString("accent") in AppearanceRules.accents && a.getString("cards") in listOf("Soft","Outline","Open"))
+            val accent=AppearanceRules.canonicalAccent(a.getString("accent"))
+            val cards=AppearanceRules.canonicalCardStyle(a.getString("cards"))
+            require(accent != null && accent in AppearanceRules.accents && cards != null)
             require(a.getString("density") in listOf("Compact","Comfortable") && a.getString("sort") in AppearanceRules.sorts)
             val metrics=list("metrics",AppearanceRules.metrics);require(metrics.size==2)
             val unlocked=if(withUnlocks) {
                 val array=a.getJSONArray("unlockedThemes");require(array.length()<=AppearanceRules.accents.size)
                 val values=(0 until array.length()).map {array.getString(it)}
-                require(values.distinct()==values && values.all {it in AppearanceRules.accents});(values+"Gold").toSet()
-            } else (setOf("Gold")+a.getString("accent"))
-            return Appearance(a.getString("accent"),a.getString("cards"),list("homeSections",AppearanceRules.home,true),list("hiddenHome",AppearanceRules.home).toSet(),metrics,
+                require(values.distinct()==values)
+                val canonical=values.map { AppearanceRules.canonicalAccent(it) }
+                require(canonical.all { it != null && it in AppearanceRules.accents })
+                (canonical.filterNotNull()+"Gold").toSet()
+            } else (setOf("Gold")+requireNotNull(accent))
+            return Appearance(requireNotNull(accent),requireNotNull(cards),list("homeSections",AppearanceRules.home,true),list("hiddenHome",AppearanceRules.home).toSet(),metrics,
                 list("profileSections",AppearanceRules.profile,true),list("hiddenProfile",AppearanceRules.profile).toSet(),a.getString("density"),a.getString("sort"),unlocked)
         }
         fun writeAppearance(p:android.content.SharedPreferences,a:Appearance) = AppearanceRules.write(p,a)

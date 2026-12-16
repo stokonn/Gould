@@ -70,6 +70,7 @@ import kotlinx.coroutines.withContext
         }
     }
     val image=bitmap
+    val semantics=LocalJournalSemantics.current
     if(image!=null) {
         BoxWithConstraints(modifier.fillMaxWidth()) {
             val heroHeight=(maxWidth*0.54f).coerceIn(210.dp,320.dp)
@@ -77,14 +78,14 @@ import kotlinx.coroutines.withContext
                 Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.surfaceVariant) {
                     Image(image.asImageBitmap(),L.s(R.string.stage7a_portrait_of_artist,name),contentScale=ContentScale.Crop)
                 }
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent,.45f to Color(0x33000000),1f to Color(0xC0000000))))
+                                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent,.45f to semantics.scrimSoft,1f to semantics.scrimStrong)))
                 Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
                     // The star sits on the name's last line, so a wrapped name never leaves it floating.
                     Row(verticalAlignment=Alignment.Bottom,horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {
-                        Text(name,Modifier.weight(1f),style=MaterialTheme.typography.headlineLarge,color=Color.White,maxLines=3,overflow=TextOverflow.Ellipsis)
-                        onToggleFavorite?.let {ComposerFavoriteButton(artistId.orEmpty(),name,favorite,{_,_->it()},tint=Color.White,container=Color(0x4D000000))}
+                        Text(name,Modifier.weight(1f),style=MaterialTheme.typography.headlineLarge,color=semantics.onScrim,maxLines=3,overflow=TextOverflow.Ellipsis)
+                        onToggleFavorite?.let {ComposerFavoriteButton(artistId.orEmpty(),name,favorite,{_,_->it()},tint=semantics.onScrim,container=semantics.scrimSoft) }
                     }
-                    subtitle?.takeIf {it.isNotBlank()}?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=Color(0xE6FFFFFF),maxLines=2,overflow=TextOverflow.Ellipsis)}
+                    subtitle?.takeIf {it.isNotBlank()}?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=semantics.onScrim.copy(alpha=.90f),maxLines=2,overflow=TextOverflow.Ellipsis)}
                 }
             }
         }
@@ -113,16 +114,17 @@ import kotlinx.coroutines.withContext
     val byId=artists.associateBy {it.id}
     val saved=favorites.mapNotNull {byId[it.composerId]}
     if(saved.isEmpty()) return
+    val semantics=LocalJournalSemantics.current
     Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
         CompactSection(L.s(R.string.ui010_favorite_composers))
         LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             items(saved,key={it.id}) {artist->
-                Surface(onClick={open(artist.id)},shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+                JournalCardSurface(onClick={open(artist.id)}) {
                     Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                         Box {
                             ArtistPortrait(artist.id,artist.title,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
                             // Overlaid on the portrait so the shortcut stays compact at any width.
-                            ComposerFavoriteButton(artist.id,artist.title,true,toggle,tint=Color.White,container=Color(0x59000000),
+                            ComposerFavoriteButton(artist.id,artist.title,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
                                 modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
                         }
                         Text(artist.title,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)
@@ -137,15 +139,16 @@ import kotlinx.coroutines.withContext
     val composers=favorites.mapNotNull {favorite->catalog.composers.find {it.id==favorite.composerId}}
     // No favorites, no section: the screen never reserves space for an empty shortcut row.
     if(composers.isEmpty()) return
+    val semantics=LocalJournalSemantics.current
     Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
         CompactSection(L.s(R.string.ui010_favorite_composers))
         LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             items(composers,key={it.id}) {composer->
-                Surface(onClick={open(composer.id)},shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+                JournalCardSurface(onClick={open(composer.id)}) {
                     Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                         Box {
                             ComposerPortrait(composer,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
-                            ComposerFavoriteButton(composer,true,toggle,tint=Color.White,container=Color(0x59000000),
+                            ComposerFavoriteButton(composer,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
                                 modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
                         }
                         Text(composer.name,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)

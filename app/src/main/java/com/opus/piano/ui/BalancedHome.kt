@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -26,6 +27,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.data.*
+import com.opus.piano.preferences.AppearanceRules
 import java.time.*
 
 /**
@@ -78,6 +80,8 @@ import java.time.*
     val streakDays = snapshot?.dailyStreak ?: 0
     val streakWeeks = snapshot?.currentWeeklyStreak ?: 0
     val currentWeek = activityState.currentWeekSnapshot(today)
+    val appearance = LocalAppearance.current
+    val sections = AppearanceRules.visible(appearance.homeSections, appearance.hiddenHome)
     JournalViewport {
         TourAnchor("home") {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -95,82 +99,97 @@ import java.time.*
             }
         }
 
-        JournalHeroCard {
-            Text(L.s(R.string.home_continue_eyebrow), style = MaterialTheme.typography.labelSmall,
-                color = LocalJournalSemantics.current.action)
-            val piece = lastPracticed
-            if (piece != null) {
-                Row(verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    CompositionArtwork(heroArtworkId, null,
-                        Modifier.size(width = 64.dp, height = 78.dp), fallbackToComposer = false,
-                        description = piece.first.title)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(piece.first.title, style = MaterialTheme.typography.headlineSmall,
-                            maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        if (piece.first.composer.isNotBlank()) Text(piece.first.composer,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis)
-                        val total = library.summary.practiceTotals[piece.first.id] ?: 0L
-                        val day = Instant.ofEpochMilli(piece.second).atZone(ZoneId.systemDefault()).toLocalDate()
-                        Text(L.s(R.string.home_last_practiced, formatDate(day), localizedPracticeTime(total)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis)
+        if (sections.isEmpty()) {
+            JournalSubtleCard {
+                Text(L.s(R.string.appearance_layout_empty_home), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        sections.forEach { section ->
+            when (section) {
+                "recent" -> {
+                    JournalHeroCard {
+                        Text(L.s(R.string.home_continue_eyebrow), style = MaterialTheme.typography.labelSmall,
+                            color = LocalJournalSemantics.current.action)
+                        val piece = lastPracticed
+                        if (piece != null) {
+                            Row(verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                CompositionArtwork(heroArtworkId, null,
+                                    Modifier.size(width = 64.dp, height = 78.dp), fallbackToComposer = false,
+                                    description = piece.first.title)
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(piece.first.title, style = MaterialTheme.typography.headlineSmall,
+                                        maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                    if (piece.first.composer.isNotBlank()) Text(piece.first.composer,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis)
+                                    val total = library.summary.practiceTotals[piece.first.id] ?: 0L
+                                    val day = Instant.ofEpochMilli(piece.second).atZone(ZoneId.systemDefault()).toLocalDate()
+                                    Text(L.s(R.string.home_last_practiced, formatDate(day), localizedPracticeTime(total)),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                            JournalPrimaryButton(onClick = { startPractice(piece.first) }, modifier = Modifier.fillMaxWidth()) {
+                                Icon(Icons.Outlined.PlayArrow, null)
+                                Spacer(Modifier.width(6.dp))
+                                Text(L.s(R.string.home_continue_action))
+                            }
+                        } else {
+                            Text(L.s(R.string.home_continue_empty_title), style = MaterialTheme.typography.titleLarge)
+                            Text(L.s(R.string.home_continue_empty_body), style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            JournalPrimaryButton(onClick = browseRepertoire, modifier = Modifier.fillMaxWidth()) {
+                                Icon(Icons.Outlined.LibraryMusic, null)
+                                Spacer(Modifier.width(6.dp))
+                                Text(L.s(R.string.home_browse_repertoire))
+                            }
+                        }
                     }
                 }
-                JournalPrimaryButton(onClick = { startPractice(piece.first) }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.PlayArrow, null)
-                    Spacer(Modifier.width(6.dp))
-                    Text(L.s(R.string.home_continue_action))
-                }
-            } else {
-                Text(L.s(R.string.home_continue_empty_title), style = MaterialTheme.typography.titleLarge)
-                Text(L.s(R.string.home_continue_empty_body), style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                JournalPrimaryButton(onClick = browseRepertoire, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.LibraryMusic, null)
-                    Spacer(Modifier.width(6.dp))
-                    Text(L.s(R.string.home_browse_repertoire))
+                "statistics" -> {
+                    val zone = ZoneId.systemDefault()
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        appearance.metrics.forEach { metricId ->
+                            val value = when (metricId) {
+                                "today" -> localizedPracticeTime(snapshot?.todayDurationMillis
+                                    ?: PracticeInsights.metric("today", library.pieces, library.sessions, today, zone))
+                                "week" -> localizedPracticeTime(PracticeInsights.metric("week", library.pieces, library.sessions, today, zone))
+                                "month" -> localizedPracticeTime(PracticeInsights.metric("month", library.pieces, library.sessions, today, zone))
+                                "streak" -> L.quantity(R.plurals.days_count,
+                                    snapshot?.dailyStreak ?: PracticeInsights.metric("streak", library.pieces, library.sessions, today, zone).toInt())
+                                "sessions" -> L.quantity(R.plurals.sessions_count,
+                                    PracticeInsights.metric("sessions", library.pieces, library.sessions, today, zone).toInt())
+                                "pieces" -> L.quantity(R.plurals.pieces_count, library.pieces.size)
+                                else -> ""
+                            }
+                            val accent = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.primary
+                            JournalSubtleCard(Modifier.weight(1f).fillMaxHeight()) {
+                                Row(verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(metricIcon(metricId), null, Modifier.size(18.dp), tint = accent)
+                                    Text(metricLabel(metricId), style = MaterialTheme.typography.bodySmall,
+                                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                }
+                                JournalNumberText(value,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    color = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 2)
+                                // "0 weeks" alone never says what is being counted; keep the unit self-describing.
+                                if (metricId == "streak") Text(L.quantity(R.plurals.activity_week_streak_in_row, streakWeeks),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        // Today + continuity. A streak number never appears without its unit.
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            JournalSubtleCard(Modifier.weight(1f).fillMaxHeight()) {
-                Row(verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Outlined.CalendarToday, null, Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.primary)
-                    Text(L.s(R.string.today_practice), style = MaterialTheme.typography.bodySmall,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                JournalNumberText(
-                    localizedPracticeTime(snapshot?.todayDurationMillis
-                        ?: PracticeInsights.metric("today", library.pieces, library.sessions, today, ZoneId.systemDefault())),
-                    style = MaterialTheme.typography.headlineSmall, maxLines = 2,
-                )
-            }
-            JournalSubtleCard(Modifier.weight(1f).fillMaxHeight()) {
-                Row(verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Outlined.LocalFireDepartment, null, Modifier.size(18.dp),
-                        tint = LocalJournalSemantics.current.streak)
-                    Text(L.s(R.string.activity_daily_streak), style = MaterialTheme.typography.bodySmall,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                JournalNumberText(L.quantity(R.plurals.days_count, streakDays),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = LocalJournalSemantics.current.streak, maxLines = 2)
-                // "0 weeks" alone never says what is being counted; keep the unit self-describing.
-                Text(L.quantity(R.plurals.activity_week_streak_in_row, streakWeeks),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-            }
-        }
-
+        if (sections.isNotEmpty()) {
         currentWeek?.let { summary ->
             val goal = summary.goal
             val totals = summary.totals
@@ -192,7 +211,7 @@ import java.time.*
                     progress = { (totals.sessions.toFloat() / goal.sessions).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth(),
                     color = if (met) LocalJournalSemantics.current.success else MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant)
+                    trackColor = LocalJournalSemantics.current.controlTrack)
                 goal.minutes?.let { target ->
                     Text(L.quantityFormat(R.plurals.activity_minutes_progress, target, totals.minutes, target),
                         style = MaterialTheme.typography.bodySmall,
@@ -223,6 +242,7 @@ import java.time.*
                 }
             }
         }
+        }
     }
     if (quoteExpanded) AlertDialog(onDismissRequest = { quoteExpanded = false },
         title = { Text(L.s(R.string.daily_quote)) },
@@ -233,4 +253,14 @@ import java.time.*
             }
         },
         confirmButton = { JournalTextButton(onClick = { quoteExpanded = false }) { Text(L.s(R.string.msg_close_bbfa)) } })
+}
+
+private fun metricIcon(id: String): ImageVector = when (id) {
+    "today" -> Icons.Outlined.CalendarToday
+    "week" -> Icons.Outlined.DateRange
+    "month" -> Icons.Outlined.CalendarMonth
+    "streak" -> Icons.Outlined.LocalFireDepartment
+    "sessions" -> Icons.Outlined.Timer
+    "pieces" -> Icons.Outlined.LibraryMusic
+    else -> Icons.Outlined.Insights
 }

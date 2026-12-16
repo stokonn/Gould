@@ -54,15 +54,16 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** Semantic movement-state colours: independent of the selected accent, legible in both palettes. */
-@Composable internal fun movementStateColor(status: LearningStatus): Color = when (status) {
-    LearningStatus.PLANNED -> MaterialTheme.colorScheme.onSurfaceVariant
-    LearningStatus.LEARNING -> if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFFE9C58A) else Color(0xFF8A5A1E)
-    LearningStatus.POLISHING -> if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFFA8C7E0) else Color(0xFF3D5E7C)
-    LearningStatus.READY -> if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFF8FD3A8) else Color(0xFF2F6B45)
+/** Semantic movement-state colours: independent of the selected theme accent, legible in every palette. */
+@Composable internal fun movementStateColor(status: LearningStatus): Color {
+    val semantics = LocalJournalSemantics.current
+    return when (status) {
+        LearningStatus.PLANNED -> semantics.learningPlanned
+        LearningStatus.LEARNING -> semantics.learningLearning
+        LearningStatus.POLISHING -> semantics.learningPolishing
+        LearningStatus.READY -> semantics.learningReady
+    }
 }
-
-private fun Color.luminance(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue
 
 internal fun movementStateShortLabel(status: LearningStatus): String = when (status) {
     LearningStatus.PLANNED -> L.s(R.string.bach_state_to_learn_short)
@@ -115,7 +116,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
         }
     }
     item {
-        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+        JournalCardSurface {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 catalogue.composer.essentials.forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -177,8 +178,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
             runCatching { context.assets.open(collection.image?.asset ?: "$assetDir/${collection.id}.jpg").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
         }
     }
-    Surface(onClick = open, modifier = modifier, shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surface) {
+    JournalCardSurface(onClick = open, modifier = modifier) {
         Column {
             Box(Modifier.fillMaxWidth().height(150.dp)) {
                 if (bitmap != null) {
@@ -206,9 +206,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
 }
 
 @Composable private fun WorkCard(work: CuratedWork, modifier: Modifier, open: () -> Unit) {
-    Surface(onClick = open, modifier = modifier, shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+    JournalCardSurface(onClick = open, modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(work.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(work.catalogLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -275,7 +273,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
         }
         item { Text(collection.description, style = MaterialTheme.typography.bodyMedium) }
         item {
-            Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+            JournalCardSurface {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(collection.sourceLabel.ifBlank { L.s(R.string.bach_manuscript) },
                         style = MaterialTheme.typography.labelSmall,
@@ -292,10 +290,8 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
         }
         items(collection.entries) { entry ->
             val open = entry.workId
-            Surface(
+            JournalCardSurface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
                 onClick = if (open != null) ({ openWork(open) }) else ({ }),
                 enabled = open != null,
             ) {
@@ -429,7 +425,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
                     progress = { if (summary.total == 0) 0f else summary.started.toFloat() / summary.total },
                     modifier = Modifier.fillMaxWidth().height(6.dp),
                     color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.primary.copy(alpha = .14f),
+                    trackColor = LocalJournalSemantics.current.controlTrack,
                 )
             }
         }
@@ -456,9 +452,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
         item {
             val selected = units.firstOrNull { it.id == openMovement } ?: units.first()
             val status = progress.firstOrNull { it.movementId == selected.id }?.status ?: LearningStatus.PLANNED
-            Surface(onClick = { openMovement = selected.id }, modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface) {
+            JournalCardSurface(onClick = { openMovement = selected.id }, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(selected.title, style = MaterialTheme.typography.titleSmall)

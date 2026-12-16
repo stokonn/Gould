@@ -221,6 +221,7 @@ import java.io.File
                             Text("${duration(playback.position)} / ${duration(playback.duration)}",style = MaterialTheme.typography.bodySmall)
                             Slider(value = playback.position.toFloat().coerceIn(0f,playback.duration.toFloat()),
                                 onValueChange = { player.seek(it.toLong()) },valueRange = 0f..playback.duration.toFloat(),
+                                colors = journalSliderColors(),
                                 modifier = Modifier.semantics { contentDescription = L.s(R.string.studio_seek) })
                         }
                         if (playback.blockedByCapture) Text(L.s(R.string.studio_playback_capture_blocked),color=MaterialTheme.colorScheme.error)

@@ -45,7 +45,8 @@ class WidgetSnapshotStore(context: Context) {
         val theme = json.getString("theme"); require(theme in listOf("System", "Light", "Dark"))
         val typography = json.getString("typography"); require(typography in listOf("Editorial", "System"))
         val accent = json.getString("accent"); require(accent in com.opus.piano.preferences.AppearanceRules.accents)
-        val cards = json.getString("cards"); require(cards in listOf("Soft", "Outline", "Open"))
+        val cards = com.opus.piano.preferences.AppearanceRules.canonicalCardStyle(json.getString("cards"))
+            ?: com.opus.piano.preferences.AppearanceRules.DEFAULT_CARD_STYLE
         val zone = json.getString("zone"); ZoneId.of(zone)
         val created = integer("generated"); require(created > 0)
         require(json.get("title") is String && json.get("free") is Boolean)
@@ -58,7 +59,9 @@ class WidgetSnapshotStore(context: Context) {
             .put("yearDays", JSONArray(snapshot.year.days)).put("yearSessions", snapshot.year.sessions)
             .put("practice", snapshot.practice.mode)
             .put("title", snapshot.practice.title).put("free", snapshot.practice.freePractice)
-            .put("theme", snapshot.theme).put("typography", snapshot.typography).put("accent", snapshot.accent).put("cards", snapshot.cards)
+            .put("theme", snapshot.theme).put("typography", snapshot.typography).put("accent", snapshot.accent)
+            .put("cards", com.opus.piano.preferences.AppearanceRules.canonicalCardStyle(snapshot.cards)
+                ?: com.opus.piano.preferences.AppearanceRules.DEFAULT_CARD_STYLE)
         check(prefs.edit().putString("display", raw.toString()).commit())
     }
 }

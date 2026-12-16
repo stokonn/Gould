@@ -84,7 +84,7 @@ import kotlinx.coroutines.CancellationException
             when (entry) {
                 is PracticeHistoryEntry -> SessionRow(entry.session)
                 is ManualHistoryEntry -> {
-                    Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .4f))) {
+                    JournalCardSurface {
                         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.EditNote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
                             Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
