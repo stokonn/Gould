@@ -82,7 +82,8 @@ internal fun GuidedTourHost(
     BackHandler { scope.launch { persist(seen.value, false, true); done() } }
 
     Box(Modifier.fillMaxSize().zIndex(10f).onGloballyPositioned { registry.updateOverlayOrigin(it.positionInRoot()) }) {
-        Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = .46f)) }
+        val scrim = LocalJournalSemantics.current.scrim.copy(alpha = .46f)
+        Canvas(Modifier.fillMaxSize()) { drawRect(scrim) }
         registry.bounds[step.id]?.let { rect ->
             val density = LocalDensity.current
             Box(Modifier.offset(with(density) { (rect.left - registry.overlayOrigin.x).toDp() }, with(density) { (rect.top - registry.overlayOrigin.y).toDp() })

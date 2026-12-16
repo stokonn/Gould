@@ -81,7 +81,7 @@ private fun localDate(timestamp: Long): String = DateTimeFormatter.ofLocalizedDa
         }
         if (matches.isEmpty() && badges.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { Panel { Text(L.s(R.string.msg_no_achievements_in_this_selection_yet_5a00), color = MaterialTheme.colorScheme.onSurfaceVariant) } }
         items(matches, key = { it.definition.id }) { badge ->
-            Surface(onClick = { detail(badge.definition.id) }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+            JournalCardSurface(onClick = { detail(badge.definition.id) }) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     MedalArtwork(badge,Modifier.size(100.dp))
                     Box(Modifier.fillMaxWidth().height(titleHeight),contentAlignment=Alignment.Center) {
@@ -113,7 +113,7 @@ private fun localDate(timestamp: Long): String = DateTimeFormatter.ofLocalizedDa
         SectionTitle(L.s(R.string.msg_recently_unlocked_4c22))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(recent, key = { it.definition.id }) { badge ->
-                Surface(onClick = { detail(badge.definition.id) }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+                JournalCardSurface(onClick = { detail(badge.definition.id) }) {
                     Row(Modifier.width(250.dp).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         MedalArtwork(badge, Modifier.size(64.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {

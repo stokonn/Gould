@@ -211,7 +211,7 @@ import java.time.*
                     progress = { (totals.sessions.toFloat() / goal.sessions).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth(),
                     color = if (met) LocalJournalSemantics.current.success else MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant)
+                    trackColor = LocalJournalSemantics.current.controlTrack)
                 goal.minutes?.let { target ->
                     Text(L.quantityFormat(R.plurals.activity_minutes_progress, target, totals.minutes, target),
                         style = MaterialTheme.typography.bodySmall,

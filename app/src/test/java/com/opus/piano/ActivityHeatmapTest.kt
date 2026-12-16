@@ -25,9 +25,10 @@ import java.time.LocalDate
  * unclassified days neutral. A missing session alone is never evidence of a missed day.
  */
 class ActivityHeatmapTest {
-    private val background = Color(0xFF0B0D0E)
-    private val surfaceVariant = Color(0xFF242829)
-    private val accent = Color(0xFFB4BF95)
+    private val palette = com.opus.piano.ui.themePalette(true, "Olive")
+    private val background = palette.background
+    private val surfaceVariant = palette.surfaceVariant
+    private val accent = palette.primary.primary
     private val rest = Color(0xFF35291A)
     private val missed = Color(0xFFB65C63)
 

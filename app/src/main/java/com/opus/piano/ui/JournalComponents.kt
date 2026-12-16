@@ -12,6 +12,7 @@ import com.opus.piano.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,12 +41,43 @@ import androidx.compose.ui.unit.dp
 }
 @Composable internal fun defaultActionButtonColors(): ButtonColors {
     val semantic = LocalJournalSemantics.current
-    return ButtonDefaults.buttonColors(containerColor = semantic.action, contentColor = semantic.onAction)
+    return ButtonDefaults.buttonColors(
+        containerColor = semantic.action, contentColor = semantic.onAction,
+        disabledContainerColor = semantic.disabledContainer, disabledContentColor = semantic.disabledContent,
+    )
 }
-@Composable internal fun JournalSecondaryButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=ButtonDefaults.outlinedButtonColors(),contentPadding:PaddingValues=ButtonDefaults.ContentPadding,content:@Composable RowScope.()->Unit) {
+@Composable internal fun secondaryButtonColors(): ButtonColors {
+    val semantic = LocalJournalSemantics.current
+    return ButtonDefaults.outlinedButtonColors(
+        contentColor = MaterialTheme.colorScheme.primary,
+        disabledContentColor = semantic.disabledContent,
+        disabledContainerColor = semantic.disabledContainer,
+    )
+}
+@Composable internal fun textButtonColors(): ButtonColors {
+    val semantic = LocalJournalSemantics.current
+    return ButtonDefaults.textButtonColors(
+        contentColor = MaterialTheme.colorScheme.primary,
+        disabledContentColor = semantic.disabledContent,
+    )
+}
+@Composable internal fun journalSliderColors(): SliderColors {
+    val semantic = LocalJournalSemantics.current
+    return SliderDefaults.colors(
+        thumbColor = MaterialTheme.colorScheme.primary,
+        activeTrackColor = MaterialTheme.colorScheme.primary,
+        activeTickColor = MaterialTheme.colorScheme.onPrimary,
+        inactiveTrackColor = semantic.controlTrack,
+        inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        disabledThumbColor = semantic.disabledContent,
+        disabledActiveTrackColor = semantic.disabledContainer,
+        disabledInactiveTrackColor = semantic.disabledContainer,
+    )
+}
+@Composable internal fun JournalSecondaryButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=secondaryButtonColors(),contentPadding:PaddingValues=ButtonDefaults.ContentPadding,content:@Composable RowScope.()->Unit) {
     OutlinedButton(onClick,modifier.heightIn(min=48.dp),enabled,shape=androidx.compose.foundation.shape.RoundedCornerShape(14.dp),colors=colors,contentPadding=contentPadding,content=content)
 }
-@Composable internal fun JournalTextButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=ButtonDefaults.textButtonColors(),contentPadding:PaddingValues=ButtonDefaults.TextButtonContentPadding,content:@Composable RowScope.()->Unit) {
+@Composable internal fun JournalTextButton(onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,colors:ButtonColors=textButtonColors(),contentPadding:PaddingValues=ButtonDefaults.TextButtonContentPadding,content:@Composable RowScope.()->Unit) {
     TextButton(onClick,modifier.heightIn(min=48.dp),enabled,shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),colors=colors,contentPadding=contentPadding,content=content)
 }
 
@@ -73,9 +105,20 @@ import androidx.compose.ui.unit.dp
     padding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 20.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, accent.copy(alpha = .35f)), tonalElevation = 0.dp) {
+    val tokens = journalCardTokens()
+    val border = when (tokens.kind) {
+        CardStyleKind.ELEVATED -> BorderStroke(1.dp, accent.copy(alpha = .35f))
+        CardStyleKind.FLAT -> null
+        CardStyleKind.OUTLINED -> tokens.border
+    }
+    Surface(
+        modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = tokens.fill,
+        border = border,
+        tonalElevation = 0.dp,
+        shadowElevation = tokens.shadowElevation,
+    ) {
         Box {
             StaffLines(Modifier.matchParentSize(), accent)
             Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
@@ -83,14 +126,21 @@ import androidx.compose.ui.unit.dp
     }
 }
 
-/** Supporting card: no border, a quieter container, so secondary information recedes. */
+/** Supporting card: a quieter container that follows the selected card style's depth/frame policy. */
 @Composable internal fun JournalSubtleCard(
     modifier: Modifier = Modifier,
     padding: PaddingValues = PaddingValues(14.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp) {
+    val tokens = journalCardTokens()
+    Surface(
+        modifier.fillMaxWidth(),
+        shape = tokens.shape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = tokens.subtleBorder,
+        tonalElevation = 0.dp,
+        shadowElevation = tokens.subtleShadowElevation,
+    ) {
         Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
 }
@@ -112,11 +162,50 @@ import androidx.compose.ui.unit.dp
 
 /** The reference panel treatment, derived entirely from active theme/card preferences. */
 @Composable internal fun JournalCard(modifier:Modifier=Modifier,padding:PaddingValues=PaddingValues(14.dp),content:@Composable ColumnScope.()->Unit) {
-    val style=LocalAppearance.current.cards
-    Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface,
-        border=if(style=="Open") null else BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=if(style=="Outline") 1f else .45f)),
-        tonalElevation=0.dp,shadowElevation=if(style=="Subtle") 1.dp else 0.dp) {
-        Column(Modifier.padding(padding),verticalArrangement=Arrangement.spacedBy(10.dp),content=content)
+    val tokens = journalCardTokens()
+    Surface(
+        modifier.fillMaxWidth(),
+        shape = tokens.shape,
+        color = tokens.fill,
+        border = tokens.border,
+        tonalElevation = 0.dp,
+        shadowElevation = tokens.shadowElevation,
+    ) {
+        Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(tokens.verticalSpacing), content = content)
+    }
+}
+
+/** Card-like surface for direct usages that are containers, not controls, dialogs or navigation. */
+@Composable internal fun JournalCardSurface(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
+    style: String = LocalAppearance.current.cards,
+    content: @Composable () -> Unit,
+) {
+    val tokens = journalCardTokens(style)
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            shape = tokens.shape,
+            color = tokens.fill,
+            border = tokens.border,
+            tonalElevation = 0.dp,
+            shadowElevation = tokens.shadowElevation,
+            content = content,
+        )
+    } else {
+        Surface(
+            modifier = modifier,
+            shape = tokens.shape,
+            color = tokens.fill,
+            border = tokens.border,
+            tonalElevation = 0.dp,
+            shadowElevation = tokens.shadowElevation,
+            content = content,
+        )
     }
 }
 @Composable internal fun EditorialHeader(title:String,subtitle:String="",back:(()->Unit)?=null,actions:@Composable RowScope.()->Unit={}) {

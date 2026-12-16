@@ -93,7 +93,6 @@ import java.util.Locale
         Text(L.s(R.string.activity_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
-        val graphAccent = state.loadout.firstOrNull { it.category == "GRAPH" }?.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Color(it.color.toInt()) }
         val rewardUiState = state.cosmeticRewardState(today)
         // Only the actual current week may be rendered. A snapshot left over from a finished week
         // (or a refresh that has not landed yet) is not a "this week" summary.
@@ -114,10 +113,12 @@ import java.util.Locale
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(L.quantityFormat(R.plurals.activity_sessions_progress, summary.goal.sessions, summary.totals.sessions, summary.goal.sessions), style = MaterialTheme.typography.titleMedium)
                     LinearProgressIndicator(progress = { (summary.totals.sessions.toFloat() / summary.goal.sessions).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(),
-                        color = if (met) LocalJournalSemantics.current.success else graphAccent ?: MaterialTheme.colorScheme.primary)
+                        color = if (met) LocalJournalSemantics.current.success else MaterialTheme.colorScheme.primary,
+                        trackColor = LocalJournalSemantics.current.controlTrack)
                     Text(if (minutesTarget == null) L.quantity(R.plurals.minutes_count, summary.totals.minutes) else L.quantityFormat(R.plurals.activity_minutes_progress, minutesTarget, summary.totals.minutes, minutesTarget), style = MaterialTheme.typography.titleMedium)
                     minutesTarget?.let { target -> LinearProgressIndicator(progress = { (summary.totals.minutes.toFloat() / target).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(),
-                        color = if (met) LocalJournalSemantics.current.success else graphAccent ?: MaterialTheme.colorScheme.secondary) }
+                        color = if (met) LocalJournalSemantics.current.success else MaterialTheme.colorScheme.secondary,
+                        trackColor = LocalJournalSemantics.current.controlTrack) }
                     if (met) Text(L.s(R.string.activity_goal_met), style = MaterialTheme.typography.labelMedium, color = LocalJournalSemantics.current.success)
                     else {
                         if (remainingSessions > 0) Text(L.quantity(R.plurals.activity_goal_waiting, remainingSessions),
@@ -221,8 +222,7 @@ import java.util.Locale
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEachIndexed { columnIndex, (label, value) ->
                             val index = rowIndex * 2 + columnIndex
-                            Surface(onClick = { selectedStat = index }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 88.dp), shape = MaterialTheme.shapes.medium,
-                                color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))) {
+                            JournalCardSurface(onClick = { selectedStat = index }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 88.dp)) {
                                 Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center) {
                                     Text(value, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold))
                                     Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -260,7 +260,7 @@ import java.util.Locale
                     is PracticeHistoryEntry -> SessionRow(historyEntry.session)
                     is ManualHistoryEntry -> {
                         val entry = historyEntry.entry
-                        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .4f))) {
+                        JournalCardSurface {
                             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Outlined.EditNote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
                                 Column(Modifier.weight(1f).padding(vertical = 10.dp)) {

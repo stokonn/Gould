@@ -30,9 +30,12 @@ val LocalAppearance = androidx.compose.runtime.staticCompositionLocalOf { com.op
  * - [action] — primary actions and the currently selected important emphasis.
  *
  * [success] and [streak] are fixed so their meaning survives every theme. [action] follows the
- * active accent family (Gold, Olive, Rose, Slate): it is theme-dependent UI, so it must never stay
- * pink when another theme is selected. Each pair is legible in its own mode, so no screen has to
- * pick colours by hand.
+ * active theme's primary accent family (Nocturne Ivory, Forest Practice, Midnight Conservatoire,
+ * Burgundy Salon): it is theme-dependent UI, so it must never inherit baseline pink/violet roles.
+ * Each pair is legible in its own mode, so no screen has to pick colours by hand.
+ *
+ * The extra surface/scrim/learning roles extend the same semantic layer for screens that previously
+ * carried local colour literals (composer scrims, learning states, controls, borders).
  */
 data class JournalSemantics(
     val success: Color,
@@ -46,23 +49,62 @@ data class JournalSemantics(
     val onAction: Color,
     val actionContainer: Color,
     val onActionContainer: Color,
+    val accentMuted: Color,
+    val accentCool: Color,
+    val card: Color,
+    val elevatedSurface: Color,
+    val dialogSurface: Color,
+    val navigationSurface: Color,
+    val divider: Color,
+    val controlTrack: Color,
+    val selectedContainer: Color,
+    val onSelectedContainer: Color,
+    val disabledContent: Color,
+    val disabledContainer: Color,
+    val learningPlanned: Color,
+    val learningLearning: Color,
+    val learningPolishing: Color,
+    val learningReady: Color,
+    val scrim: Color,
+    val scrimSoft: Color,
+    val scrimStrong: Color,
+    val onScrim: Color,
 )
 
-/** The action pair always comes from the selected accent family, never from a fixed pink. */
+/** The action pair always comes from the selected theme's accent family, never from a fixed pink. */
 internal fun journalSemantics(dark: Boolean, appearance: com.opus.piano.preferences.Appearance): JournalSemantics {
-    val accent = accentPalette(dark, appearance.accent)
+    val palette = ThemeCatalog.palette(dark, appearance.accent)
+    val accent = palette.primary
     return if (dark) JournalSemantics(
         success = Color(0xFF7FC79B), successContainer = Color(0xFF1B3527), onSuccess = Color(0xFF08130D),
         streak = Color(0xFFE2A757), streakContainer = Color(0xFF35291A),
         miss = ActivityColors.miss,
         action = accent.primary, onAction = accent.onPrimary,
         actionContainer = accent.container, onActionContainer = accent.onContainer,
+        accentMuted = palette.secondary.primary, accentCool = palette.tertiary.primary,
+        card = palette.cardSurface, elevatedSurface = palette.elevatedSurface,
+        dialogSurface = palette.dialogSurface, navigationSurface = palette.navigationSurface,
+        divider = palette.divider, controlTrack = palette.controlTrack,
+        selectedContainer = palette.selectedContainer, onSelectedContainer = palette.onSelectedContainer,
+        disabledContent = palette.disabledContent, disabledContainer = palette.disabledContainer,
+        learningPlanned = palette.onSurfaceVariant,
+        learningLearning = Color(0xFFE9C58A), learningPolishing = Color(0xFFA8C7E0), learningReady = Color(0xFF8FD3A8),
+        scrim = palette.scrim, scrimSoft = palette.scrimSoft, scrimStrong = palette.scrimStrong, onScrim = palette.onScrim,
     ) else JournalSemantics(
         success = Color(0xFF2E6B46), successContainer = Color(0xFFDCEADF), onSuccess = Color.White,
         streak = Color(0xFF8A5A16), streakContainer = Color(0xFFF3E4C9),
         miss = ActivityColors.miss,
         action = accent.primary, onAction = accent.onPrimary,
         actionContainer = accent.container, onActionContainer = accent.onContainer,
+        accentMuted = palette.secondary.primary, accentCool = palette.tertiary.primary,
+        card = palette.cardSurface, elevatedSurface = palette.elevatedSurface,
+        dialogSurface = palette.dialogSurface, navigationSurface = palette.navigationSurface,
+        divider = palette.divider, controlTrack = palette.controlTrack,
+        selectedContainer = palette.selectedContainer, onSelectedContainer = palette.onSelectedContainer,
+        disabledContent = palette.disabledContent, disabledContainer = palette.disabledContainer,
+        learningPlanned = palette.onSurfaceVariant,
+        learningLearning = Color(0xFF8A5A1E), learningPolishing = Color(0xFF3D5E7C), learningReady = Color(0xFF2F6B45),
+        scrim = palette.scrim, scrimSoft = palette.scrimSoft, scrimStrong = palette.scrimStrong, onScrim = palette.onScrim,
     )
 }
 internal val JournalDarkSemantics = journalSemantics(true, com.opus.piano.preferences.Appearance())
@@ -107,7 +149,7 @@ private fun journalTypography(system: Boolean): Typography {
     ) {
         MaterialTheme(colorScheme=journalColors(dark, appearance),
             typography=androidx.compose.runtime.remember(typography) { journalTypography(typography=="System") },
-            shapes=Shapes(small=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),medium=androidx.compose.foundation.shape.RoundedCornerShape(if(appearance.cards=="Open") 0.dp else 14.dp),large=androidx.compose.foundation.shape.RoundedCornerShape(20.dp)),content=content)
+            shapes=Shapes(small=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),medium=androidx.compose.foundation.shape.RoundedCornerShape(14.dp),large=androidx.compose.foundation.shape.RoundedCornerShape(20.dp)),content=content)
     }
 }
 

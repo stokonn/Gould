@@ -3,16 +3,19 @@ package com.opus.piano
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.opus.piano.preferences.Appearance
 import com.opus.piano.ui.ActivityViewModel
+import com.opus.piano.ui.AppearanceScreen
 import com.opus.piano.ui.BalancedHome
 import com.opus.piano.ui.LibraryState
 import com.opus.piano.ui.OpusTheme
 import com.opus.piano.ui.ProfileScreen
 import com.opus.piano.ui.ProfileViewModel
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,7 +40,28 @@ class AppearanceLayoutUiTest {
         compose.onNodeWithText(label(R.string.profile_repertoire_pieces)).assertIsDisplayed()
         compose.onNodeWithText(label(R.string.profile_practice_sessions)).assertIsDisplayed()
         compose.onNodeWithText(label(R.string.label_today)).assertDoesNotExist()
-        compose.onNodeWithText(label(R.string.home_continue_action)).assertIsDisplayed()
+        compose.onNodeWithText(label(R.string.home_browse_repertoire)).assertIsDisplayed()
+    }
+
+    @Test fun themeGalleryShowsAllFourCompleteThemes() {
+        val activity = compose.activity
+        val profile = ProfileViewModel(activity.application, SavedStateHandle())
+        val activityVm = ActivityViewModel(activity.appContainer.activityRepository)
+        activity.setContent {
+            OpusTheme("Light", appearance = Appearance(
+                accent = "Gold",
+                unlockedThemes = setOf("Gold", "Olive", "Slate", "Rose"),
+            )) {
+                AppearanceScreen(profile, activityVm) {}
+            }
+        }
+        listOf(
+            R.string.theme_nocturne_ivory,
+            R.string.theme_forest_practice,
+            R.string.theme_midnight_conservatoire,
+            R.string.theme_burgundy_salon,
+        ).forEach { compose.onNodeWithText(label(it)).assertExists() }
+        assertTrue(compose.onAllNodesWithText(label(R.string.theme_preview_selected)).fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test fun homeShowsEmptyStateWhenAllSectionsAreHidden() {

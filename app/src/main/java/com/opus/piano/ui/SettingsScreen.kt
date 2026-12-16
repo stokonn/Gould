@@ -106,7 +106,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
                 Row { Switch(settings.smartEnabled,profile::smartPreference,modifier=Modifier.semantics { contentDescription=L.fixed("Smart Practice") });Text(L.s(R.string.msg_enable_smart_practice_eae0),Modifier.padding(12.dp)) }
                 var sensitivity by remember(settings.sensitivity) { mutableFloatStateOf(settings.sensitivity.toFloat()) }
                 Text(L.s(R.string.msg_sensitivity_sensitivity_toint_cd78, (sensitivity.toInt())))
-                Slider(sensitivity,{sensitivity=it},onValueChangeFinished={profile.smartSettings(sensitivity.toInt(),settings.pauseSeconds)},valueRange=0f..100f)
+                Slider(sensitivity,{sensitivity=it},onValueChangeFinished={profile.smartSettings(sensitivity.toInt(),settings.pauseSeconds)},valueRange=0f..100f,colors=journalSliderColors())
                 Choice(L.s(R.string.msg_auto_pause_35c6),(2..30).map { L.s(R.string.msg_it_seconds_cde9, (it)) },L.s(R.string.msg_settings_pauseseconds_seconds_5d01, (settings.pauseSeconds))) { profile.smartSettings(settings.sensitivity,it.substringBefore(' ').toInt()) }
                 Text(L.s(R.string.msg_experimental_piano_like_activity_detection_r_19fb))
             } }

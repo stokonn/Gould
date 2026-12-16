@@ -5,9 +5,13 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import com.opus.piano.preferences.Appearance
 import com.opus.piano.preferences.AppearanceRules
+import com.opus.piano.ui.ThemeCatalog
 import com.opus.piano.ui.accentPalette
 import com.opus.piano.ui.journalColors
 import com.opus.piano.ui.journalSemantics
+import com.opus.piano.ui.secondaryAccentPalette
+import com.opus.piano.ui.tertiaryAccentPalette
+import com.opus.piano.ui.themePalette
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -15,23 +19,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Every selectable theme must own the complete accent family, including the roles Material 3
- * otherwise leaves at its baseline. The baseline `tertiary` is pink (#EFB8C8 dark / #7D5260
- * light), which is why parts of the UI stayed pink under Gold, Olive and Slate. Only Rose may be
- * pink; every other theme must be free of inherited pink/rose roles.
+ * Every selectable theme must own its complete accent family and surface palette, including the
+ * roles Material 3 otherwise leaves at its baseline. The baseline `tertiary` is pink (#EFB8C8
+ * dark / #7D5260 light); no theme may inherit those roles or a baseline container.
  */
 class ThemeAccentTest {
     private val themes = AppearanceRules.accents
     private val baselineDark = darkColorScheme()
     private val baselineLight = lightColorScheme()
 
-    /** A colour is pink when red and blue both sit clearly above green. */
-    private fun isPink(color: Color): Boolean {
+    private fun isGenericPink(color: Color): Boolean {
         fun channel(value: Float) = (value * 255f).toInt()
         val r = channel(color.red)
         val g = channel(color.green)
         val b = channel(color.blue)
-        return r > g + 20 && b > g + 8
+        return r > g + 20 && b > g + 20
     }
 
     private fun accentRoles(dark: Boolean, accent: String): List<Pair<String, Color>> {
@@ -39,73 +41,86 @@ class ThemeAccentTest {
         return listOf(
             "primary" to scheme.primary, "onPrimary" to scheme.onPrimary,
             "primaryContainer" to scheme.primaryContainer, "onPrimaryContainer" to scheme.onPrimaryContainer,
-            "secondary" to scheme.secondary, "secondaryContainer" to scheme.secondaryContainer,
-            "tertiary" to scheme.tertiary, "tertiaryContainer" to scheme.tertiaryContainer,
+            "secondary" to scheme.secondary, "onSecondary" to scheme.onSecondary,
+            "secondaryContainer" to scheme.secondaryContainer,
+            "tertiary" to scheme.tertiary, "onTertiary" to scheme.onTertiary,
+            "tertiaryContainer" to scheme.tertiaryContainer,
             "inversePrimary" to scheme.inversePrimary,
         )
     }
 
-    @Test fun everyThemeExposesItsOwnPrimaryPalette() {
+    @Test fun everyThemeExposesItsOwnPrimarySecondaryAndTertiaryPalette() {
         listOf(true, false).forEach { dark ->
             val primaries = themes.map { journalColors(dark, Appearance(accent = it)).primary }
-            assertEquals("each accent must be distinct in dark=$dark", themes.size, primaries.distinct().size)
+            val secondaries = themes.map { journalColors(dark, Appearance(accent = it)).secondary }
+            assertEquals("each theme must have a distinct primary in dark=$dark", themes.size, primaries.distinct().size)
+            assertEquals("each theme must have a distinct secondary in dark=$dark", themes.size, secondaries.distinct().size)
             themes.forEach { accent ->
                 val scheme = journalColors(dark, Appearance(accent = accent))
-                val expected = accentPalette(dark, accent)
-                assertEquals(expected.primary, scheme.primary)
-                assertEquals(expected.container, scheme.primaryContainer)
-                assertEquals(expected.primary, scheme.secondary)
-                assertEquals(expected.primary, scheme.tertiary)
-                assertEquals(expected.container, scheme.tertiaryContainer)
-                assertEquals(expected.primary, scheme.inversePrimary)
+                val primary = accentPalette(dark, accent)
+                val secondary = secondaryAccentPalette(dark, accent)
+                val tertiary = tertiaryAccentPalette(dark, accent)
+                val palette = themePalette(dark, accent)
+                assertEquals(primary, palette.primary)
+                assertEquals(secondary, palette.secondary)
+                assertEquals(tertiary, palette.tertiary)
+                assertEquals(primary.primary, scheme.primary)
+                assertEquals(primary.onPrimary, scheme.onPrimary)
+                assertEquals(primary.container, scheme.primaryContainer)
+                assertEquals(primary.onContainer, scheme.onPrimaryContainer)
+                assertEquals(secondary.primary, scheme.secondary)
+                assertEquals(secondary.onPrimary, scheme.onSecondary)
+                assertEquals(secondary.container, scheme.secondaryContainer)
+                assertEquals(secondary.onContainer, scheme.onSecondaryContainer)
+                assertEquals(tertiary.primary, scheme.tertiary)
+                assertEquals(tertiary.onPrimary, scheme.onTertiary)
+                assertEquals(tertiary.container, scheme.tertiaryContainer)
+                assertEquals(tertiary.onContainer, scheme.onTertiaryContainer)
+                assertEquals(primary.container, scheme.inversePrimary)
+                assertNotEquals("secondary is a real second accent", primary.primary, secondary.primary)
+                assertNotEquals("tertiary is a real third accent", primary.primary, tertiary.primary)
+                assertNotEquals("secondary and tertiary differ", secondary.primary, tertiary.primary)
             }
         }
     }
 
-    @Test fun goldKeepsTheEditorialBrassFamily() {
+    @Test fun nocturneIvoryKeepsTheEditorialBrassAccent() {
         val dark = journalColors(dark = true, appearance = Appearance(accent = "Gold"))
         val light = journalColors(dark = false, appearance = Appearance(accent = "Gold"))
         assertEquals(Color(0xFFE9C58A), dark.primary)
         assertEquals(Color(0xFF393024), dark.primaryContainer)
         assertEquals(Color(0xFF825E2C), light.primary)
         assertEquals(Color(0xFFEFE1CC), light.primaryContainer)
+        assertEquals(R.string.theme_nocturne_ivory, ThemeCatalog.definition("Gold").nameRes)
     }
 
-    @Test fun roseStaysRose() {
+    @Test fun burgundySalonUsesRestrainedWineRatherThanGenericPink() {
         val dark = journalColors(dark = true, appearance = Appearance(accent = "Rose"))
         val light = journalColors(dark = false, appearance = Appearance(accent = "Rose"))
-        assertEquals(Color(0xFFD6A3AE), dark.primary)
-        assertEquals(Color(0xFF8C4D5B), light.primary)
-        assertTrue("Rose is the one theme that may be pink", isPink(dark.primary))
+        assertEquals(Color(0xFFD9A6AE), dark.primary)
+        assertEquals(Color(0xFF6E2C3A), light.primary)
+        assertFalse("Burgundy's primary is a restrained wine rose, not generic pink", isGenericPink(dark.primary))
+        assertFalse("Burgundy's light primary is wine, not pink", isGenericPink(light.primary))
+        // The surface family itself is wine-tinted, not the shared ivory ramp.
+        assertNotEquals(journalColors(true, Appearance(accent = "Gold")).background, dark.background)
+        assertNotEquals(journalColors(false, Appearance(accent = "Gold")).background, light.background)
     }
 
-    @Test fun oliveAndSlateCarryNoPinkAccentRoles() {
-        listOf(true, false).forEach { dark ->
-            listOf("Olive", "Slate").forEach { accent ->
-                accentRoles(dark, accent).forEach { (role, color) ->
-                    assertFalse("$accent/$role must not be pink (dark=$dark): $color", isPink(color))
-                }
-            }
-        }
-    }
-
-    @Test fun nonRoseThemesHaveNoInheritedMaterial3PinkOrVioletRoles() {
-        val baselineRoles = listOf(baselineDark.tertiary, baselineDark.tertiaryContainer, baselineDark.primaryContainer)
+    @Test fun allThemesCarryNoInheritedMaterial3PinkOrVioletRoles() {
         listOf(true, false).forEach { dark ->
             val baseline = if (dark) baselineDark else baselineLight
-            themes.filter { it != "Rose" }.forEach { accent ->
-                val scheme = journalColors(dark, Appearance(accent = accent))
-                listOf(scheme.tertiary, scheme.tertiaryContainer, scheme.primaryContainer,
-                    scheme.secondaryContainer, scheme.inversePrimary).forEach { role ->
-                    assertNotEquals("$accent inherited an unset M3 role", baseline.tertiary, role)
-                    assertNotEquals("$accent inherited an unset M3 container", baseline.tertiaryContainer, role)
-                    assertNotEquals("$accent inherited an unset M3 container", baseline.primaryContainer, role)
-                    assertFalse("$accent has a pink role $role", isPink(role) && role != scheme.primary)
+            themes.forEach { accent ->
+                accentRoles(dark, accent).forEach { (role, color) ->
+                    assertNotEquals("$accent/$role inherited baseline tertiary", baseline.tertiary, color)
+                    assertNotEquals("$accent/$role inherited baseline tertiaryContainer", baseline.tertiaryContainer, color)
+                    assertNotEquals("$accent/$role inherited baseline primaryContainer", baseline.primaryContainer, color)
+                    assertFalse("$accent/$role is a generic pink", isGenericPink(color))
                 }
+                val scheme = journalColors(dark, Appearance(accent = accent))
+                assertNotEquals(baseline.surfaceContainer, scheme.surfaceContainer)
+                assertNotEquals(baseline.surfaceContainerHigh, scheme.surfaceContainerHigh)
             }
         }
-        // sanity: the evidence constants are the baseline roles that used to leak through
-        assertTrue(baselineRoles.isNotEmpty())
     }
 
     @Test fun primaryActionsFollowTheSelectedTheme() {
@@ -118,7 +133,8 @@ class ThemeAccentTest {
                 assertEquals("$accent onAction", scheme.onPrimary, semantic.onAction)
                 assertEquals("$accent actionContainer", scheme.primaryContainer, semantic.actionContainer)
                 assertEquals("$accent onActionContainer", scheme.onPrimaryContainer, semantic.onActionContainer)
-                if (accent != "Rose") assertFalse("$accent action must not be pink", isPink(semantic.action))
+                assertEquals("$accent cool accent", scheme.tertiary, semantic.accentCool)
+                assertEquals("$accent muted accent", scheme.secondary, semantic.accentMuted)
             }
         }
     }
@@ -143,26 +159,45 @@ class ThemeAccentTest {
                 assertTrue("missed days must stay red in $accent", miss.red > miss.green && miss.red > miss.blue)
                 assertNotEquals("missed days must not use M3's pale error container",
                     if (dark) baselineDark.errorContainer else baselineLight.errorContainer, miss)
+                val scheme = journalColors(dark, Appearance(accent = accent))
+                assertNotEquals("theme accent must not look like a missed day", miss, scheme.primary)
+                assertNotEquals("theme secondary must not look like a missed day", miss, scheme.secondary)
             }
         }
     }
 
-    @Test fun dialogsAndMenusUseTheThemeSurfacesInEveryAccent() {
-        val gold = journalColors(dark = true, appearance = Appearance(accent = "Gold"))
-        themes.forEach { accent ->
-            val scheme = journalColors(dark = true, appearance = Appearance(accent = accent))
-            // AlertDialog/DropdownMenu/bottom sheets paint these containers, never `primary`.
-            assertEquals(gold.surfaceContainer, scheme.surfaceContainer)
-            assertEquals(gold.surfaceContainerHigh, scheme.surfaceContainerHigh)
-            assertEquals(gold.surfaceContainerHighest, scheme.surfaceContainerHighest)
-            assertEquals(gold.onSurface, scheme.onSurface)
-            assertNotEquals(Color(0xFF211F26), scheme.surfaceContainer)
+    @Test fun dialogsAndMenusUseTheSelectedThemesOwnSurfaces() {
+        listOf(true, false).forEach { dark ->
+            val schemes = themes.associateWith { journalColors(dark, Appearance(accent = it)) }
+            assertEquals("each theme owns a distinct dialog/container surface", themes.size,
+                schemes.values.map { it.surfaceContainerHigh }.distinct().size)
+            assertEquals("each theme owns a distinct page background", themes.size,
+                schemes.values.map { it.background }.distinct().size)
+            themes.forEach { accent ->
+                val scheme = schemes.getValue(accent)
+                val palette = themePalette(dark, accent)
+                assertEquals(palette.dialogSurface, scheme.surfaceContainerHigh)
+                assertEquals(palette.navigationSurface, scheme.surfaceContainerLow)
+                assertEquals(palette.elevatedSurface, scheme.surfaceContainerHigh)
+                assertEquals(palette.divider, scheme.outlineVariant)
+                assertNotEquals(Color(0xFF211F26), scheme.surfaceContainer)
+                assertNotEquals(Color(0xFFF3EDF7), scheme.surfaceContainer)
+            }
         }
     }
 
-    @Test fun unknownAccentFallsBackToGold() {
-        val fallback = journalColors(dark = true, appearance = Appearance(accent = "Unknown"))
-        val gold = journalColors(dark = true, appearance = Appearance(accent = "Gold"))
-        assertEquals(gold.primary, fallback.primary)
+    @Test fun unknownAndAliasAccentsResolveSafely() {
+        listOf(true, false).forEach { dark ->
+            assertEquals(themePalette(dark, "Gold"), themePalette(dark, "Unknown"))
+            assertEquals(themePalette(dark, "Gold"), themePalette(dark, "NocturneIvory"))
+            assertEquals(themePalette(dark, "Olive"), themePalette(dark, "ForestPractice"))
+            assertEquals(themePalette(dark, "Slate"), themePalette(dark, "MidnightConservatoire"))
+            assertEquals(themePalette(dark, "Rose"), themePalette(dark, "BurgundySalon"))
+            val nocturne = journalColors(dark, Appearance(accent = "Gold"))
+            val unknown = journalColors(dark, Appearance(accent = "Unknown"))
+            assertEquals(nocturne.primary, unknown.primary)
+            assertEquals(nocturne.background, unknown.background)
+            assertEquals(nocturne.surfaceContainerHigh, unknown.surfaceContainerHigh)
+        }
     }
 }

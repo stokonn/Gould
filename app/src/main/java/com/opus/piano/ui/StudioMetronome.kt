@@ -34,7 +34,8 @@ import com.opus.piano.i18n.L
                     Icon(Icons.Outlined.Remove,L.s(R.string.studio_less_tempo))
                 }
                 Slider(value = state.bpm.toFloat(), onValueChange = { controller.configure(it.toInt(),state.beats) },
-                    valueRange = 40f..240f, modifier = Modifier.weight(1f).semantics { contentDescription = L.s(R.string.studio_tempo,state.bpm) })
+                    valueRange = 40f..240f, colors = journalSliderColors(),
+                    modifier = Modifier.weight(1f).semantics { contentDescription = L.s(R.string.studio_tempo,state.bpm) })
                 IconButton(onClick = { controller.configure(state.bpm+5,state.beats) }, enabled = state.bpm < 240) {
                     Icon(Icons.Outlined.Add,L.s(R.string.studio_more_tempo))
                 }

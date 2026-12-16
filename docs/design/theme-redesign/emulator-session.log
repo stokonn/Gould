@@ -1,0 +1,116 @@
+== boot disposable AVD gould018-verify (API 36) ==
+booted emulator-5554 at ~27s
+emulator guard ok: serial=emulator-5554 ro.kernel.qemu=1 model=sdk_gphone64_x86_64
+== install debug APK ==
+Performing Streamed Install
+Success
+== first launch: dismiss guided tour ==
+Night mode: no
+tapped 'Skip tour' at 540 1832
+skipped tour via button
+tour dismissed
+== capture all four themes, light and dark ==
+Night mode: no
+prefs set accent=Gold unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-nocturne-ivory-light.png (346714 bytes)
+prefs set accent=Olive unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-forest-practice-light.png (367030 bytes)
+prefs set accent=Slate unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-midnight-conservatoire-light.png (366907 bytes)
+prefs set accent=Rose unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-burgundy-salon-light.png (367598 bytes)
+Night mode: yes
+prefs set accent=Gold unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-nocturne-ivory-dark.png (376261 bytes)
+prefs set accent=Olive unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-forest-practice-dark.png (374528 bytes)
+prefs set accent=Slate unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-midnight-conservatoire-dark.png (376635 bytes)
+prefs set accent=Rose unlocked=Gold,Olive,Rose,Slate
+captured docs/design/theme-redesign/screenshots/home-burgundy-salon-dark.png (375411 bytes)
+== capture theme gallery (light and dark) ==
+Night mode: no
+prefs set accent=Gold unlocked=Gold,Olive,Rose,Slate
+tapped 'Profile' at 972 2232
+tapped 'Settings' at 964 233
+tapped 'Appearance & Customize' at 323 821
+captured docs/design/theme-redesign/screenshots/gallery-light-top.png (199041 bytes)
+captured docs/design/theme-redesign/screenshots/gallery-light-bottom.png (196671 bytes)
+Night mode: yes
+prefs set accent=Gold unlocked=Gold,Olive,Rose,Slate
+tapped 'Profile' at 972 2232
+tapped 'Settings' at 964 233
+tapped 'Appearance & Customize' at 323 821
+captured docs/design/theme-redesign/screenshots/gallery-dark-top.png (198252 bytes)
+captured docs/design/theme-redesign/screenshots/gallery-dark-bottom.png (196477 bytes)
+== instrumentation: RedesignPersistenceTest + AppearanceLayoutUiTest ==
+Performing Streamed Install
+Success
+
+com.opus.piano.RedesignPersistenceTest:
+Error in initializationError(com.opus.piano.RedesignPersistenceTest):
+java.lang.RuntimeException: Failed to instantiate test runner class androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
+
+
+	at androidx.test.ext.junit.runners.AndroidJUnit4.throwInitializationError(AndroidJUnit4.java:129)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:121)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:82)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.<init>(AndroidJUnit4.java:56)
+	... 14 trimmed
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.newInstance0(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:112)
+	... 17 more
+Caused by: org.junit.runners.model.InvalidTestClassError: Invalid test class 'com.opus.piano.RedesignPersistenceTest':
+  1. Method allFourThemeSelectionsPersistAcrossStoreRecreation() should be void
+	at org.junit.runners.ParentRunner.validate(ParentRunner.java:525)
+	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:92)
+	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:55)
+	... 20 more
+
+com.opus.piano.AppearanceLayoutUiTest:
+Error in homeUsesSelectedMetricsAndStoredSectionOrder(com.opus.piano.AppearanceLayoutUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Practice now' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.opus.piano.AppearanceLayoutUiTest.homeUsesSelectedMetricsAndStoredSectionOrder(AppearanceLayoutUiTest.kt:40)
+..
+
+Time: 3.865
+There were 2 failures:
+1) initializationError(com.opus.piano.RedesignPersistenceTest)
+java.lang.RuntimeException: Failed to instantiate test runner class androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
+
+
+	at androidx.test.ext.junit.runners.AndroidJUnit4.throwInitializationError(AndroidJUnit4.java:129)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:121)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:82)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.<init>(AndroidJUnit4.java:56)
+	... 14 trimmed
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.newInstance0(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:112)
+	... 17 more
+Caused by: org.junit.runners.model.InvalidTestClassError: Invalid test class 'com.opus.piano.RedesignPersistenceTest':
+  1. Method allFourThemeSelectionsPersistAcrossStoreRecreation() should be void
+	at org.junit.runners.ParentRunner.validate(ParentRunner.java:525)
+	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:92)
+	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:55)
+	... 20 more
+2) homeUsesSelectedMetricsAndStoredSectionOrder(com.opus.piano.AppearanceLayoutUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Practice now' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.opus.piano.AppearanceLayoutUiTest.homeUsesSelectedMetricsAndStoredSectionOrder(AppearanceLayoutUiTest.kt:40)
+
+FAILURES!!!
+Tests run: 4,  Failures: 2
+
+
+instrumentation exit=0
+INSTRUMENTATION_NOT_OK
+== session complete ==

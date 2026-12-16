@@ -71,7 +71,7 @@ import com.opus.piano.data.compactPracticeTime
 /** Shared Library/Discover metadata card; stacks for narrow screens and large type. */
 @Composable internal fun EditorialMetadata(cells:List<Pair<String,String>>) {
     if(cells.isEmpty())return
-    Surface(shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface) {
+    JournalCardSurface {
         BoxWithConstraints {
             val stacked=maxWidth<340.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.15f
             @Composable fun Cell(value:String,label:String,modifier:Modifier) {
@@ -96,7 +96,7 @@ import com.opus.piano.data.compactPracticeTime
 }
 
 @Composable internal fun EditorialDisclosure(title:String,expanded:Boolean,toggle:()->Unit) {
-    Surface(onClick=toggle,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface,
+    JournalCardSurface(onClick=toggle,
         modifier=Modifier.fillMaxWidth().semantics {stateDescription=L.s(if(expanded)R.string.discover_expanded else R.string.discover_collapsed)}) {
         Row(Modifier.padding(12.dp).heightIn(min=24.dp),verticalAlignment=Alignment.CenterVertically) {
             Text(title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)

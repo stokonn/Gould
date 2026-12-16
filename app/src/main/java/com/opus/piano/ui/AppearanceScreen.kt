@@ -71,7 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             }
             Text(L.s(R.string.msg_text_size_and_motion_follow_android_accessib_8163), style = MaterialTheme.typography.bodySmall)
         }
-        CustomizePanel(profile)
+        CustomizePanel(profile, settings, busy)
     }
 }
 
