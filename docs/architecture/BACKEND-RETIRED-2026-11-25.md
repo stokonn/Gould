@@ -55,8 +55,8 @@ repository.
 
 | Workflow | Role |
 | --- | --- |
-| `quality.yml` (`host-quality`) | mandatory Gradle gate (clean assemble + JVM tests + instrumentation compilation + lint) plus migrations, backup fixtures, localization, history/paging, UI literals, agent policy, backend-retirement guard, publication-workflow policy, catalogue checks and unit suites |
-| `stage5-emulator.yml` | optional, `workflow_dispatch` only: full instrumentation suite on one disposable API 37 emulator and the API 36 acceptance subset (in-place upgrade, network transport assertions, Data Saver, process-death integrity, startup timing) |
+| `quality.yml` (`host-quality`) | mandatory Gradle gate (clean assemble + app and `:activity-domain` JVM tests + instrumentation compilation + lint) plus the shared `scripts/check_static.sh` checks (migrations, backup fixtures, localization, history/paging, UI literals, agent policy, backend-retirement guard, publication-workflow policy, catalogue checks and unit suites) |
+| `emulator-verification.yml` | optional, `workflow_dispatch` only: full instrumentation suite on one disposable API 37 emulator and the API 36 acceptance subset (in-place upgrade, network transport assertions, Data Saver, process-death integrity, startup timing) |
 | `ios-cloud-build.yml` | Kotlin Multiplatform / iOS build and persistence tests |
 
 The former `synthetic-postgres` and `administration-safety` required checks

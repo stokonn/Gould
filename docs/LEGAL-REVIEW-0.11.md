@@ -131,7 +131,7 @@ been verified for this account. No support request or message was sent to a prov
 Reviewed draft [PR #39](https://github.com/stokonn/Goldberg/pull/39), head
 `3cdd34f62c54f607ad5182f54f3ec0283f229ce2`, without merging it. Its safe operational
 proposals, source checks and outstanding owner/reviewer decisions are reconciled
-in [the operations review](planning/goldberg-0.11/stage-6/PRIVACY-LAUNCH-OPERATIONS-REVIEW-2026-10-27.md).
+in the operations review (archived; historical reference removed).
 The proposed routine-support-email deletion period of 90 days is **not adopted**,
 implemented or a provider-log retention setting. It does not change the current
 notice. Candidate legal bases remain candidates. No age, private identity or legal

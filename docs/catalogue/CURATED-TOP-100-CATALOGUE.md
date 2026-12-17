@@ -28,7 +28,7 @@ composers who are no longer on the list were removed.
 
 - Composer identities and works come from the **MusicBrainz web service** (`/ws/2`), retrieved
   2026-12-05, with the required `User-Agent` and one request per second. Responses are cached in
-  `build/curated-018/cache`, so a rebuild does not re-query the service.
+  `build/curated-catalogue/cache`, so a rebuild does not re-query the service.
 - MusicBrainz data is **CC0-1.0**; the bundle's `sources`/`rights` rows and manifest record the
   provider, retrieval date, dataset SHA-256 and licence.
 - Works are those where MusicBrainz records a **`composer` artist-work relationship** for the

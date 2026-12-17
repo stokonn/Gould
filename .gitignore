@@ -4,7 +4,7 @@ local.properties
 **/build/
 /.gould-015-diagnostics/
 # Gould 0.15 local isolated build/verification trees and preserved APK evidence
-# (kept on disk; never committed — see docs/planning/gould-0.15/RELEASE-VERIFICATION.md).
+# (kept on disk; never committed; historical verification evidence is retained under docs/).
 /.gould-015-*/
 # Gould 0.18 preserved signed release APK evidence (kept on disk; never committed).
 /.gould-018-*/
@@ -23,6 +23,7 @@ __pycache__/
 # (CI checks the same path out via actions/checkout) and Stage 5 evidence,
 # including locally archived run copies (stage5-ci-results-<run>/).
 /baseline-src/
+/emulator-ci-results*/
 /stage5-ci-results*/
 
 

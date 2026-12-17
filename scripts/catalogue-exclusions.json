@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "purpose": "High-confidence records removed from the shipped catalogue by scripts/build_curated_bundle.py. Every entry is an audit finding from docs/planning/gould-0.18/catalogue-quality-audit.json: only confidence 'high' records that name no identifiable composition (MusicBrainz '[unknown work by X]' placeholder entities) may appear here. Medium- and low-confidence candidates are retained in the catalogue and listed in the audit report for review; they must never be added to this file without new evidence.",
-  "audit": "docs/planning/gould-0.18/catalogue-quality-audit.json",
+  "purpose": "High-confidence records removed from the shipped catalogue by scripts/build_curated_bundle.py. Every entry is an audit finding from docs/catalogue/catalogue-quality-audit.json: only confidence 'high' records that name no identifiable composition (MusicBrainz '[unknown work by X]' placeholder entities) may appear here. Medium- and low-confidence candidates are retained in the catalogue and listed in the audit report for review; they must never be added to this file without new evidence.",
+  "audit": "docs/catalogue/catalogue-quality-audit.json",
   "excluded": [
     {
       "id": "a086a8ee-0d20-4db2-a501-b5ed9847f708",

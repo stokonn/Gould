@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "purpose": "Superseded Chopin records removed from the shipped MusicBrainz bundle by scripts/build_curated_bundle.py because the curated Chopin catalogue (app/src/main/assets/chopin/chopin-catalogue.json) presents the same work. Artwork-referenced records, movements, arrangements and uncertain works are never listed here.",
-  "audit": "docs/planning/gould-0.18/CHOPIN-CATALOGUE-AUDIT.json",
+  "audit": "docs/catalogue/CHOPIN-CATALOGUE-AUDIT.json",
   "canonical": "app/src/main/assets/chopin/chopin-catalogue.json",
   "superseded": [
     {

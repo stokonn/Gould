@@ -4,7 +4,7 @@ Owner explicitly starts Phase1 only: architecture/review/planning, complete v2
 specification and all14 references mandatory; stop for approval before Phase2.
 Exactly two main phases; one complete implementation stage. General permanent
 policy wording and unresolved product-rule details are proposed in
-[the complete plan](../planning/gould-0.12/ARCHITECTURE-AND-PLAN.md), not approved
+the complete plan (archived; historical reference removed), not approved
 by the agent. Both Android widgets are mandatory. Keep private PNGs local.
 Preserve `created by stokonn with love <3` exactly. Existing release/data/phone
 controls continue. Older0.11 decisions below retain their historical provenance.
@@ -64,7 +64,7 @@ Remaining gaps:final integrated/official-version/signed-release artifact accepta
 
 created by stokonn with love <3
 
-[Detailed commands,evidence,reproduction andlimits](../planning/goldberg-0.11/stage-8/INDEPENDENT-ANDROID-VERIFICATION.md).
+Detailed commands,evidence,reproduction andlimits (archived; historical reference removed).
 
 ---
 
@@ -76,7 +76,7 @@ Use one merged48dp Switch row owner and a noninteractive visual indicator;retain
 
 CI1pointer rejection explicitly targeted SystemUI StatusBar in an unsafe isolated test layout. Correct safeDrawing padding and add a pointer-center/inset assertion;keep all other assertions. Local3casePASS preceded one meaningful CI2 dispatch. Do not erase failed attempts,wrong initial class/selected-tab assumptions or source provenance. Actual TalkBack focus is verified;optional double-tap injection/audible speech remain unverified. No unchanged quality rerun after test-only correction;final docs receipt skips redundant CI.
 
-No DB/schema/backup/practice/backend/contract/version changes or Stage6 gate closure. Cloud56ff724 remains independent/hosted NO-GO;G1–G9/G11,C4,6.0f/live OPEN. No main/cloud/physical phone/deploy/release. Next recommend separately scoped Stage8D contract/consumer readiness,then approved source adoption/combined data/upgrade acceptance. [Current report](../planning/goldberg-0.11/stage-8/8C-TARGETED-UI-CORRECTIONS.md).
+No DB/schema/backup/practice/backend/contract/version changes or Stage6 gate closure. Cloud56ff724 remains independent/hosted NO-GO;G1–G9/G11,C4,6.0f/live OPEN. No main/cloud/physical phone/deploy/release. Next recommend separately scoped Stage8D contract/consumer readiness,then approved source adoption/combined data/upgrade acceptance. Current report (archived; historical reference removed).
 
 created by stokonn with love <3
 
@@ -100,7 +100,7 @@ Purpose/scope: reconcile accepted7A documentation, audit mainCI/13 Stage 6 overl
 - [x] Evidence verifier,Python compilation,production-preservation and whitespace checks PASS. No new JUnit/full CI/lint/data-suite execution claimed; no audible speech/motion/full3h-reboot/live integration acceptance.
 - [x] Source `394b6b58b2adcb0eb07b4f873161bbd7cc70ed3c` ordinary-pushed and remote SHA exact; [authoritative Issue checkpoint](https://github.com/stokonn/Goldberg/issues/31#issuecomment-6391483885), Issue OPEN / Project In Progress synchronized/read back. Final documentation receipt follows without changing runtime evidence.
 
-[Full commands/results/limitations and next milestone](../planning/goldberg-0.11/stage-8/8B-TECHNICAL-VERIFICATION.md); [all 13risk resolutions](../planning/goldberg-0.11/stage-8/INTEGRATION-SEQUENCE.md). No production correction, networking activation, Android/backend combination, main merge, deploy or release.
+Full commands/results/limitations and next milestone (archived; historical reference removed); all 13risk resolutions (archived; historical reference removed). No production correction, networking activation, Android/backend combination, main merge, deploy or release.
 
 Next: retain published bounded evidence; seek separate Stage8C scope for targeted row semantics/responsive labels/scaffold-window correction and affected before/after regressions. Stage6 G1–G9/G11,C4,6.0f/public-version/real-policy/live/production dependencies remain OPEN. Trusted-signer seeded0.11upgrade/version selection and broader release gates remain pending.
 
@@ -118,7 +118,7 @@ Verified8A documentation/preservation milestone: [Issue31 checkpoint](https://gi
 
 **Stage7 Android client/synthetic acceptance COMPLETE and owner-approved. Stage8A preparation packet PREPARED; Stage8 integration/release acceptance remains PENDING/BLOCKED.** Current authorized scope: documentation, read-only inventories and separate worktree creation only. No source integration or live adoption is authorized.
 
-Worktree `/home/stokonn/Projects/Goldberg-Stage8`, branch `feature/goldberg-0.11-stage-8`, preparation base `4c6a91d600ad18455a280f941f89740694d5afa0`. All15 prior worktrees/53 cached refs and fresh remote heads/tags/Issue31 comments were inspected first. Stage7A's sole unique acceptance commit is documentation-only; Stage6 diverges54/78 with13 potential path overlaps; main diverges81/11. [Readiness packet](../planning/goldberg-0.11/stage-8/README.md), integration sequence, release checklist, accessibility assessments, Stage6 ledger and20-row verification matrix are prepared. Existing Stage7 evidence/PMP remains in its owning worktree; no copying, deletion or reset.
+Worktree `/home/stokonn/Projects/Goldberg-Stage8`, branch `feature/goldberg-0.11-stage-8`, preparation base `4c6a91d600ad18455a280f941f89740694d5afa0`. All15 prior worktrees/53 cached refs and fresh remote heads/tags/Issue31 comments were inspected first. Stage7A's sole unique acceptance commit is documentation-only; Stage6 diverges54/78 with13 potential path overlaps; main diverges81/11. Readiness packet (archived; historical reference removed), integration sequence, release checklist, accessibility assessments, Stage6 ledger and20-row verification matrix are prepared. Existing Stage7 evidence/PMP remains in its owning worktree; no copying, deletion or reset.
 
 Stage6 G1–G9/G11,C4,6.0f, Android/backend live integration and all production authorization gates remain OPEN. G10 is closed for disabled transport/actions only. Duplicate Settings TalkBack stops, large-font bottom-tab truncation and scaffold contrast remain NOT FIXED, awaiting explicit Stage8 release assessment. Speech/motion/exhaustive accessibility/real three-hour-reboot delivery remain UNVERIFIED. X10 remains under its existing Gould0.12 deferral.
 
@@ -290,7 +290,7 @@ above.
         Spike code was **not merged** into the planning branch or `main`.
         Report: `spikes/bff-c2/results/SUMMARY.md` (on the spike branch).
       - **C3 DOCUMENTARY REVIEW COMPLETE (documentation-only) →
-        [stage-6/C3-EDGE-PRIVACY-REVIEW.md](../planning/goldberg-0.11/stage-6/C3-EDGE-PRIVACY-REVIEW.md):**
+        stage-6/C3-EDGE-PRIVACY-REVIEW.md (archived; historical reference removed):**
         primary-source review of Cloudflare Free (global edge in 330+ cities,
         metadata processed in US/EU core data centers, Workers Logs
         default-on with 3-day Free retention, DPA v6.4 incorporated by

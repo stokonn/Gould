@@ -1,5 +1,5 @@
 name: Gould Android emulator verification
-# Tasks 5.10 (instrumentation) and 5.11 (emulator acceptance subset) on a
+# Instrumentation and emulator acceptance subset on a
 # GitHub-hosted Linux runner with KVM acceleration (hardware-accelerated
 # Android virtualization, GitHub Changelog 2024-04-02).
 #
@@ -27,9 +27,9 @@ name: Gould Android emulator verification
 #     runs `input keyevent 82`
 #     immediately after sys.boot_completed without waiting for system services
 #     (upstream ReactiveCircus/android-emulator-runner#432 and #489; fix PR #495
-#     is not in v2.38.0; observed in run 43246507990 job 5.10) - and the
+#     is not in v2.38.0; observed in run 43246507990 job instrumentation) - and the
 #     system-service-not-yet-published install abort (StorageManager NPE /
-#     Broken pipe, observed in run 43243176345 job 5.10 and locally on API 37)
+#     Broken pipe, observed in run 43243176345 job instrumentation and locally on API 37)
 #     without ever retrying a run that produced results. A genuine test/harness
 #     failure fails both the first attempt and the final outcome gate.
 #   - Every adb use inside the scripts resolves and exports a single explicit
@@ -59,7 +59,7 @@ name: Gould Android emulator verification
 #     APK really carries the trusted certificate, and the release gate asserts
 #     the new release APK carries the same certificate (transitive proof).
 #
-# Coverage honesty (task 5.11 matrix):
+# Coverage honesty:
 #   - Covered here (state-asserted, not just logged): seeded in-place upgrade
 #     from a v0.10.1 debug rebuild (script-asserted table/schema equality,
 #     PRAGMA integrity/foreign-key checks, preference hashes); Wi-Fi ->
@@ -73,7 +73,7 @@ name: Gould Android emulator verification
 #     mid-stream (in-app UI flow), low-disk conditions, screenshot visual
 #     inspection, and real bundle-transfer network/disk costs (require a
 #     reachable provider host). Record those results in
-#     docs/ai/VERIFICATION.md before claiming 5.11.
+#     docs/VERIFICATION-MATRIX.md before claiming emulator acceptance.
 on:
   workflow_dispatch:
     inputs:
@@ -88,12 +88,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: stage5-emulator-${{ github.ref }}
+  group: emulator-verification-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  stage5-instrumentation:
+  instrumentation:
     if: inputs.verification_scope != 'acceptance'
-    name: "5.10 instrumentation — Android 17 / API 37.0 emulator"
+    name: "Instrumentation — Android 17 / API 37.0 emulator"
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -105,17 +105,17 @@ jobs:
           persist-credentials: false
       - name: Record verified source commit
         run: |
-          mkdir -p stage5-ci-results
+          mkdir -p emulator-ci-results
           CHECKED_OUT="$(git rev-parse HEAD)"
           {
             echo "github.sha: $GITHUB_SHA"
             echo "github.ref: $GITHUB_REF"
             echo "checkout HEAD: $CHECKED_OUT"
-          } | tee stage5-ci-results/source-commit.txt
+          } | tee emulator-ci-results/source-commit.txt
           if [ "$CHECKED_OUT" != "$GITHUB_SHA" ]; then
             echo "ERROR: checked-out commit does not match the dispatched commit"; exit 1
           fi
-          df -h / | tee stage5-ci-results/disk-usage.txt
+          df -h / | tee emulator-ci-results/disk-usage.txt
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -132,7 +132,7 @@ jobs:
       - name: Ensure cmdline-tools >= 23 before AVD creation (API 37 target fix)
         run: |
           # Root cause of the API 37 crash-loop failures (run 43246507990 job
-          # 5.10; reproduced locally): cmdline-tools < 22 cannot parse the dotted
+          # instrumentation; reproduced locally): cmdline-tools < 22 cannot parse the dotted
           # API level "37.0" - avdmanager exits 0 but writes target=android-0
           # into the AVD .ini, gfxstream is misconfigured and the guest
           # surfaceflinger aborts in mapper.ranchu.so
@@ -200,21 +200,21 @@ jobs:
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_6
-          avd-name: stage5-ci
+          avd-name: emulator-ci
           disable-animations: true
           # API37 swiftshader_indirect has repeatedly crashed graphics/system_server
           # on hosted runners. swangle is the previously accepted software ANGLE path.
           emulator-options: -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -no-snapshot
-          script: printf '%s\n' "$GITHUB_SHA" > stage5-ci-results/instrumentation-script-started.txt && bash scripts/ci_android_instrumentation.sh
+          script: printf '%s\n' "$GITHUB_SHA" > emulator-ci-results/instrumentation-script-started.txt && bash scripts/ci_android_instrumentation.sh
       - name: Decide whether an infrastructure retry is required
         id: instrumentation-retry
         if: steps.instrumentation-attempt1.outcome == 'failure'
         run: |
-          mkdir -p stage5-ci-results
+          mkdir -p emulator-ci-results
           # First reject any XML test/failure/error/skip evidence, including
           # malformed or invalid-count XML. Without evidence, retry only on a
           # positive pre-script abort or explicit service-readiness timeout.
-          if python3 - <<'PYEOF' > stage5-ci-results/attempt1-evidence.txt
+          if python3 - <<'PYEOF' > emulator-ci-results/attempt1-evidence.txt
           import glob
           import sys
           import xml.etree.ElementTree as ET
@@ -261,10 +261,10 @@ jobs:
             echo "retry=false" >> "$GITHUB_OUTPUT"
           else
             RETRY=false
-            if [ ! -f stage5-ci-results/instrumentation-script-started.txt ]; then
+            if [ ! -f emulator-ci-results/instrumentation-script-started.txt ]; then
               echo "Emulator action failed before the instrumentation script marker; this is a pre-script infrastructure failure."
               RETRY=true
-            elif [ -f stage5-ci-results/services-not-ready-logcat.txt ] && [ ! -f stage5-ci-results/services-ready.txt ]; then
+            elif [ -f emulator-ci-results/services-not-ready-logcat.txt ] && [ ! -f emulator-ci-results/services-ready.txt ]; then
               echo "The readiness gate recorded a service timeout before readiness; this is an infrastructure failure."
               RETRY=true
             else
@@ -272,10 +272,10 @@ jobs:
             fi
             if [ "$RETRY" = true ]; then
               echo "Preserving attempt 1 evidence, then retrying once."
-              mkdir -p stage5-ci-results/attempt1
-              find stage5-ci-results -maxdepth 1 -type f -exec mv -t stage5-ci-results/attempt1/ {} + 2>/dev/null || true
-              if [ -f stage5-ci-results/attempt1/source-commit.txt ]; then
-                cp stage5-ci-results/attempt1/source-commit.txt stage5-ci-results/
+              mkdir -p emulator-ci-results/attempt1
+              find emulator-ci-results -maxdepth 1 -type f -exec mv -t emulator-ci-results/attempt1/ {} + 2>/dev/null || true
+              if [ -f emulator-ci-results/attempt1/source-commit.txt ]; then
+                cp emulator-ci-results/attempt1/source-commit.txt emulator-ci-results/
               fi
             fi
             echo "retry=$RETRY" >> "$GITHUB_OUTPUT"
@@ -290,12 +290,12 @@ jobs:
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_6
-          avd-name: stage5-ci
+          avd-name: emulator-ci
           disable-animations: true
           # API37 swiftshader_indirect has repeatedly crashed graphics/system_server
           # on hosted runners. swangle is the previously accepted software ANGLE path.
           emulator-options: -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -no-snapshot
-          script: printf '%s\n' "$GITHUB_SHA" > stage5-ci-results/instrumentation-script-started.txt && bash scripts/ci_android_instrumentation.sh
+          script: printf '%s\n' "$GITHUB_SHA" > emulator-ci-results/instrumentation-script-started.txt && bash scripts/ci_android_instrumentation.sh
       - name: Summarize and enforce instrumentation results
         if: always()
         id: instrumentation-summary
@@ -303,7 +303,7 @@ jobs:
           FINAL_OUTCOME: ${{ steps.instrumentation-attempt2.outcome == 'skipped' && steps.instrumentation-attempt1.outcome || steps.instrumentation-attempt2.outcome }}
         run: |
           RC=0
-          python3 - > stage5-ci-results/instrumentation-counts.txt <<'PYEOF' || RC=$?
+          python3 - > emulator-ci-results/instrumentation-counts.txt <<'PYEOF' || RC=$?
           import glob
           import os
           import sys
@@ -333,24 +333,24 @@ jobs:
               sys.exit(1)
           print('PASS: instrumentation executed with zero failures/errors.')
           PYEOF
-          cat stage5-ci-results/instrumentation-counts.txt
-          cat stage5-ci-results/instrumentation-counts.txt >> "$GITHUB_STEP_SUMMARY" || true
+          cat emulator-ci-results/instrumentation-counts.txt
+          cat emulator-ci-results/instrumentation-counts.txt >> "$GITHUB_STEP_SUMMARY" || true
           exit "$RC"
       - name: Upload instrumentation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: stage5-instrumentation-results
+          name: emulator-instrumentation-results
           path: |
             app/build/outputs/androidTest-results/connected/**
             app/build/reports/androidTests/**
-            stage5-ci-results/**
+            emulator-ci-results/**
           if-no-files-found: warn
           retention-days: 30
 
-  stage5-acceptance:
+  acceptance:
     if: inputs.verification_scope != 'simplifier'
-    name: "5.11 acceptance subset — API 36 emulator"
+    name: "Acceptance subset — API 36 emulator"
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -359,17 +359,17 @@ jobs:
           persist-credentials: false
       - name: Record verified source commit
         run: |
-          mkdir -p stage5-ci-results
+          mkdir -p emulator-ci-results
           CHECKED_OUT="$(git rev-parse HEAD)"
           {
             echo "github.sha: $GITHUB_SHA"
             echo "github.ref: $GITHUB_REF"
             echo "checkout HEAD: $CHECKED_OUT"
-          } | tee stage5-ci-results/source-commit.txt
+          } | tee emulator-ci-results/source-commit.txt
           if [ "$CHECKED_OUT" != "$GITHUB_SHA" ]; then
             echo "ERROR: checked-out commit does not match the dispatched commit"; exit 1
           fi
-          df -h / | tee stage5-ci-results/disk-usage.txt
+          df -h / | tee emulator-ci-results/disk-usage.txt
       - name: Verify connectivity assertion parser and upgrade table expectations
         run: |
           python3 scripts/test_emulator_network_assertion.py
@@ -395,7 +395,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Ensure cmdline-tools >= 23 before AVD creation (API 37 target fix)
         run: |
-          # Same cmdline-tools guarantee as job 5.10: the pinned
+          # Same cmdline-tools guarantee as job instrumentation: the pinned
           # android-emulator-runner v2.38.0 creates the acceptance AVD with
           # cmdline-tools/latest/bin/avdmanager, and revision < 22 silently
           # writes target=android-0 for the dotted API level "37.0"
@@ -459,7 +459,7 @@ jobs:
           # Run 39503450845: all three digests came back MISSING because the
           # previous digest_of discarded apksigner's streams/exit codes
           # (2>/dev/null). Now every raw stdout/stderr/exit code is captured to
-          # stage5-ci-results/ (uploaded as evidence) and echoed to the step log.
+          # emulator-ci-results/ (uploaded as evidence) and echoed to the step log.
           # The certificate-identity assertions below are UNCHANGED and strict.
           APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)"
           {
@@ -473,21 +473,21 @@ jobs:
             echo "XDG_CONFIG_HOME: ${XDG_CONFIG_HOME:-<unset>}"
             echo "debug keystores used by the two builds:"
             find "$HOME" "${ANDROID_USER_HOME:-$HOME}" -maxdepth 3 -name 'debug.keystore' 2>/dev/null | sort -u || true
-          } | tee stage5-ci-results/signing-environment.txt
-          : > stage5-ci-results/apksigner-exit-codes.txt
+          } | tee emulator-ci-results/signing-environment.txt
+          : > emulator-ci-results/apksigner-exit-codes.txt
           digest_of() {
             local apk="$1" name="$2" rc digest
             set +e
-            "$APKSIGNER" verify --print-certs "$apk" > "stage5-ci-results/apksigner-$name.log" 2> "stage5-ci-results/apksigner-$name.err"
+            "$APKSIGNER" verify --print-certs "$apk" > "emulator-ci-results/apksigner-$name.log" 2> "emulator-ci-results/apksigner-$name.err"
             rc=$?
             set -e
-            echo "$name apksigner exit=$rc" >> stage5-ci-results/apksigner-exit-codes.txt
+            echo "$name apksigner exit=$rc" >> emulator-ci-results/apksigner-exit-codes.txt
             {
               echo "== apksigner verify --print-certs [$name] exit=$rc"
-              echo "--- stdout (stage5-ci-results/apksigner-$name.log):"
-              cat "stage5-ci-results/apksigner-$name.log"
-              echo "--- stderr (stage5-ci-results/apksigner-$name.err):"
-              cat "stage5-ci-results/apksigner-$name.err"
+              echo "--- stdout (emulator-ci-results/apksigner-$name.log):"
+              cat "emulator-ci-results/apksigner-$name.log"
+              echo "--- stderr (emulator-ci-results/apksigner-$name.err):"
+              cat "emulator-ci-results/apksigner-$name.err"
             } >&2
             # Root cause of run 39503450845 MISSING digests: apksigner's print
             # format changed in build-tools 37.0.0 (preinstalled on the runner,
@@ -495,14 +495,14 @@ jobs:
             # digest:' to 'V2 Signer: certificate SHA-256 digest:' (verified
             # locally: both versions report the same digest, only labels differ).
             # Parse both formats and require exactly one distinct signer digest.
-            digest="$(sed -n 's/^.*certificate SHA-256 digest: //p' "stage5-ci-results/apksigner-$name.log" | sort -u)"
+            digest="$(sed -n 's/^.*certificate SHA-256 digest: //p' "emulator-ci-results/apksigner-$name.log" | sort -u)"
             if [ "$(printf '%s\n' "$digest" | grep -c '^.' || true)" -gt 1 ]; then
               echo "ERROR [$name]: multiple distinct signer certificate digests found:" >&2
               printf '%s\n' "$digest" >&2
               digest=""
             fi
             if [ -z "$digest" ]; then
-              digest="$(sed -n 's/^.*certificate SHA-256 digest: //p' "stage5-ci-results/apksigner-$name.err" | sort -u)"
+              digest="$(sed -n 's/^.*certificate SHA-256 digest: //p' "emulator-ci-results/apksigner-$name.err" | sort -u)"
               [ -z "$digest" ] || echo "NOTE [$name]: certificate digest was found on stderr, not stdout" >&2
             fi
             printf '%s' "$digest"
@@ -517,19 +517,19 @@ jobs:
             echo "v0.10.1 debug-rebuild certificate SHA-256: ${BASELINE:-MISSING}"
             echo "candidate certificate SHA-256: ${CANDIDATE:-MISSING}"
             echo "apksigner exit codes:"
-            cat stage5-ci-results/apksigner-exit-codes.txt
-          } | tee stage5-ci-results/signing-evidence.txt
+            cat emulator-ci-results/apksigner-exit-codes.txt
+          } | tee emulator-ci-results/signing-evidence.txt
           FAIL=""
-          if grep -qv "exit=0" stage5-ci-results/apksigner-exit-codes.txt; then
+          if grep -qv "exit=0" emulator-ci-results/apksigner-exit-codes.txt; then
             FAIL="$FAIL ERROR: apksigner exited non-zero for at least one APK (see apksigner-exit-codes.txt and apksigner-*.log/.err)."
           fi
           if [ -z "$RELEASE" ]; then
-            FAIL="$FAIL ERROR: no certificate digest could be parsed from the release APK apksigner output (raw streams preserved in stage5-ci-results/apksigner-release.*)."
+            FAIL="$FAIL ERROR: no certificate digest could be parsed from the release APK apksigner output (raw streams preserved in emulator-ci-results/apksigner-release.*)."
           elif [ "$RELEASE" != "$TRUSTED" ]; then
             FAIL="$FAIL ERROR: downloaded 0.10.1 release APK carries certificate $RELEASE, not the trusted $TRUSTED."
           fi
           if [ -z "$BASELINE" ] || [ -z "$CANDIDATE" ]; then
-            FAIL="$FAIL ERROR: no certificate digest parsed for the in-place upgrade pair (raw streams preserved in stage5-ci-results/apksigner-baseline.* / apksigner-candidate.*)."
+            FAIL="$FAIL ERROR: no certificate digest parsed for the in-place upgrade pair (raw streams preserved in emulator-ci-results/apksigner-baseline.* / apksigner-candidate.*)."
           elif [ "$BASELINE" != "$CANDIDATE" ]; then
             FAIL="$FAIL ERROR: in-place upgrade baseline ($BASELINE) and candidate ($CANDIDATE) are not signed with the same runner key."
           fi
@@ -544,7 +544,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          avd-name: stage5-ci
+          avd-name: emulator-ci
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: bash scripts/ci_android_acceptance.sh
@@ -552,16 +552,16 @@ jobs:
         id: acceptance-retry
         if: steps.acceptance-attempt1.outcome == 'failure'
         run: |
-          mkdir -p stage5-ci-results
-          if [ -f stage5-ci-results/services-ready.txt ]; then
+          mkdir -p emulator-ci-results
+          if [ -f emulator-ci-results/services-ready.txt ]; then
             echo "The acceptance script reached system-service readiness; its failure is not a boot/service race - no retry."
             echo "retry=false" >> "$GITHUB_OUTPUT"
           else
             echo "The acceptance script never reached system-service readiness (boot race or service wedge); preserving attempt 1 evidence, then retrying once."
-            mkdir -p stage5-ci-results/attempt1
-            find stage5-ci-results -maxdepth 1 -type f -exec mv -t stage5-ci-results/attempt1/ {} + 2>/dev/null || true
-            if [ -f stage5-ci-results/attempt1/source-commit.txt ]; then
-              cp stage5-ci-results/attempt1/source-commit.txt stage5-ci-results/
+            mkdir -p emulator-ci-results/attempt1
+            find emulator-ci-results -maxdepth 1 -type f -exec mv -t emulator-ci-results/attempt1/ {} + 2>/dev/null || true
+            if [ -f emulator-ci-results/attempt1/source-commit.txt ]; then
+              cp emulator-ci-results/attempt1/source-commit.txt emulator-ci-results/
             fi
             echo "retry=true" >> "$GITHUB_OUTPUT"
           fi
@@ -575,7 +575,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          avd-name: stage5-ci
+          avd-name: emulator-ci
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: bash scripts/ci_android_acceptance.sh
@@ -590,26 +590,26 @@ jobs:
             echo "FAIL: final acceptance attempt outcome is '$FINAL_OUTCOME'."
             RC=1
           fi
-          if [ ! -f stage5-ci-results/upgrade/result.json ]; then
+          if [ ! -f emulator-ci-results/upgrade/result.json ]; then
             echo "FAIL: upgrade verification result.json is missing (acceptance did not complete)."
             RC=1
           fi
           if [ "$RC" -eq 0 ]; then
             echo "PASS: acceptance attempt completed (upgrade result present)."
-            cat stage5-ci-results/upgrade/result.json
+            cat emulator-ci-results/upgrade/result.json
           fi
           exit "$RC"
       - name: Upload acceptance evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: stage5-acceptance-results
+          name: emulator-acceptance-results
           path: |
-            stage5-ci-results/**
+            emulator-ci-results/**
           if-no-files-found: warn
           retention-days: 30
 # This workflow never publishes APKs and never uses production signing
 # credentials: debug APKs are signed only with the runner's temporary debug
 # keystore. CI-built APKs are verification artifacts, not releases.
-# Stage 5 remains IN PROGRESS until all mandatory checks pass with executed
-# evidence recorded in docs/ai/VERIFICATION.md (AGENTS.md publication gates).
+# Record executed evidence in docs/VERIFICATION-MATRIX.md / docs/verification/verification-audit.jsonl
+# and keep publication and owner physical-device gates governed by AGENTS.md.

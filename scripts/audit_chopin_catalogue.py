@@ -39,12 +39,14 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
-ROOT = Path("app/src/main/assets")
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "app/src/main/assets"
 CHOPIN = ROOT / "chopin" / "chopin-catalogue.json"
 BUNDLE = ROOT / "catalogue" / "musicbrainz-core-20261205" / "catalogue.dbz"
 ARTWORK = ROOT / "catalogue" / "artwork" / "manifest.json"
-SUPERSEDED = Path("scripts/chopin-superseded.json")
-REPORT = Path("docs/planning/gould-0.18/CHOPIN-CATALOGUE-AUDIT.json")
+SUPERSEDED = REPO / "scripts/chopin-superseded.json"
+REPORT_REL = Path("docs/catalogue/CHOPIN-CATALOGUE-AUDIT.json")
+REPORT = REPO / REPORT_REL
 CHOPIN_MBID = "09ff1fe8-d61c-4b98-bb82-18487c74d7b7"
 
 OPUS = re.compile(r"\bop(?:us)?\.?\s*(?:posth\.?\s*)?(\d+)(?:\s*/\s*(\d+))?", re.IGNORECASE)
@@ -221,8 +223,8 @@ def run_audit(bundle_path, write_superseded=False):
                        "(app/src/main/assets/chopin/chopin-catalogue.json) presents the same work. "
                        "Artwork-referenced records, movements, arrangements and uncertain works are "
                        "never listed here.",
-            "audit": str(REPORT),
-            "canonical": str(CHOPIN),
+            "audit": str(REPORT_REL),
+            "canonical": "app/src/main/assets/chopin/chopin-catalogue.json",
             "superseded": superseded,
         }
         SUPERSEDED.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -277,7 +279,7 @@ def main():
         "supersededBundledDuplicates": report["superseded"]["count"],
         "protectedRecords": len(report["protected"]),
         "retainedOutsideCuratedScope": report["retained"]["outsideCuratedScopeOrNotDirectDuplicates"],
-        "report": str(REPORT),
+        "report": str(REPORT_REL),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.check:

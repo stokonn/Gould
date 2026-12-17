@@ -45,12 +45,14 @@ import sqlite3
 import tempfile
 from pathlib import Path
 
-ROOT = Path("app/src/main/assets")
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "app/src/main/assets"
 BACH = ROOT / "bach" / "bach-catalogue.json"
 BUNDLE = ROOT / "catalogue" / "musicbrainz-core-20261205" / "catalogue.dbz"
 ARTWORK = ROOT / "catalogue" / "artwork" / "manifest.json"
-SUPERSEDED = Path("scripts/bach-superseded.json")
-REPORT = Path("docs/planning/gould-0.18/BACH-CATALOGUE-AUDIT.json")
+SUPERSEDED = REPO / "scripts/bach-superseded.json"
+REPORT_REL = Path("docs/catalogue/BACH-CATALOGUE-AUDIT.json")
+REPORT = REPO / REPORT_REL
 BACH_MBID = "24f1766e-9635-4d58-a4d4-9413f9f98a4c"
 
 BWV_TOKEN = re.compile(r"\bBWV\s*(\d+[a-z]?)\b", re.IGNORECASE)
@@ -199,8 +201,8 @@ def run_audit(bundle_path, write_superseded=False):
                        "(app/src/main/assets/bach/bach-catalogue.json) presents the same work. "
                        "Artwork-referenced records, Anna Magdalena Notebook works and works by "
                        "other composers are never listed here.",
-            "audit": str(REPORT),
-            "canonical": str(BACH),
+            "audit": str(REPORT_REL),
+            "canonical": "app/src/main/assets/bach/bach-catalogue.json",
             "superseded": superseded,
         }
         SUPERSEDED.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -248,7 +250,7 @@ def main():
         "protectedNotebookRecords": len(report["protected"]["notebook"]),
         "retainedOutsideCanonicalScope": report["retained"]["outsideCanonicalScope"],
         "retainedNotebookWorks": report["retained"]["notebookWorks"],
-        "report": str(REPORT),
+        "report": str(REPORT_REL),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.check:

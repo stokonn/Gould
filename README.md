@@ -53,7 +53,7 @@ Gould brings the practical parts of piano practice together without turning your
   </tr>
 </table>
 
-<sub>Screenshots of the Gould 0.18 interface, using fictional demo data. See the [0.18 capture evidence](docs/wiki/images/gould-0.18/CAPTURE-EVIDENCE.md) and [visual QA](docs/planning/gould-0.18/VISUAL-QA.md) for provenance and limitations.</sub>
+<sub>Screenshots of the Gould 0.18 interface, using fictional demo data. See the [0.18 capture evidence](docs/wiki/images/gould-0.18/CAPTURE-EVIDENCE.md) and [verification status](docs/wiki/Verification.md) for provenance and limitations.</sub>
 
 ## Get Gould
 
@@ -86,8 +86,9 @@ For developers:
 
 - Start with [AGENTS.md](AGENTS.md) for repository and release-safety rules, and the [Developer Guide](docs/wiki/Developer-Guide.md) for architecture.
 - Use **JDK 17 or newer** (a local JDK 25 runtime is supported), the **Android SDK 37 platform** and the committed Gradle wrapper.
-- The current source uses a shared, data-driven composer catalogue to render curated Bach and Chopin profiles through the same Work and Movement screens. Room (`opus.db`) remains the Android personal database, alongside the JVM-targeted Kotlin Multiplatform domain module. See [the 0.18 release notes](docs/releases/GOULD-0.18.md) and [Chopin catalogue notes](docs/planning/gould-0.18/CHOPIN-CATALOGUE.md).
-- Gould **0.13 Project Renaissance** remains available as an earlier [pre-release](https://github.com/stokonn/Gould/releases/tag/v0.13). See its [release notes](docs/releases/GOULD-0.13.md), [release readiness](docs/planning/gould-0.13/RELEASE-READINESS.md), and the [English screenshot capture plan](docs/planning/gould-0.13/README-SCREENSHOT-CAPTURE.md).
+- The current source uses a shared, data-driven composer catalogue to render curated Bach and Chopin profiles through the same Work and Movement screens. Room (`opus.db`) remains the Android personal database, alongside the JVM-targeted Kotlin Multiplatform domain module. See [the 0.18 release notes](docs/releases/GOULD-0.18.md), [Chopin catalogue notes](docs/catalogue/CHOPIN-CATALOGUE.md) and [catalogue provenance](docs/catalogue/).
+- Gould **0.13 Project Renaissance** remains available as an earlier [pre-release](https://github.com/stokonn/Gould/releases/tag/v0.13). See its [release notes](docs/releases/GOULD-0.13.md).
+- Verify changes with `scripts/verify-fast.sh`, `scripts/verify-integration.sh` or `scripts/verify-release.sh`; the decision matrix is [docs/VERIFICATION-MATRIX.md](docs/VERIFICATION-MATRIX.md) and evidence is recorded in `docs/verification/verification-audit.jsonl`.
 - Source compilation and CI are not substitutes for on-device, upgrade or release-signing acceptance. Published releases undergo separate checks.
 
 [Changelog](CHANGELOG.md) · [Third-party licences and credits](docs/LICENSES.md) · [Signing guidance](docs/SIGNING.md) · [Wiki](https://github.com/stokonn/Gould/wiki)

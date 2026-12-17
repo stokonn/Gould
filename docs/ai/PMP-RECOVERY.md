@@ -52,8 +52,8 @@ production deployment, merge or release.
 
 Canonical continuation: [STATE.md](STATE.md), [HANDOFF.md](HANDOFF.md),
 [VERIFICATION.md](VERIFICATION.md),
-[Stage 7B checklist](../planning/goldberg-0.11/stage-7/stage-7b/CHECKLIST.md),
-[acceptance packet](../planning/goldberg-0.11/stage-7/stage-7b/ACCEPTANCE.md), and
+Stage 7B checklist (`../planning/goldberg-0.11/stage-7/stage-7b/CHECKLIST.md`),
+acceptance packet (`../planning/goldberg-0.11/stage-7/stage-7b/ACCEPTANCE.md`), and
 [verified checkpoint](https://github.com/stokonn/Goldberg/issues/31#issuecomment-6362810877).
 Historical Stage 5 instructions remain history, not the current resumption target.
 

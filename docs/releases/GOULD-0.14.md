@@ -33,7 +33,7 @@ Raising minSdk to 30 means Android 8–10 devices on Gould 0.13 will not be elig
 - Final-source unsigned R8 `assembleRelease` passed. It produced package `com.opus.piano`, code 16 / `0.14.0-dev`, minSdk 30, targetSdk 37; artifact SHA-256 `4d9e407a28d4c9d48e8865b3bf3723b8d60a1d38652db827257db53c4976d7fb`. It is unsigned and is not a releasable artifact. Trusted signature, in-place upgrade, screenshots and visual emulator inspection remain pending. GitHub CLI authentication is invalid, so remote tracking, push, PR, merge and prerelease steps remain pending.
 - Final-source mandatory RELEASE tier passed in 328 seconds: clean debug build, 403 JVM tests, Android instrumentation APK compilation, lint, and five policy checks. Instrumentation methods were not run.
 
-See the [0.14 stage checklist](../planning/gould-0.14/STAGE-CHECKLIST.md) and [architecture note](../architecture/GOULD-0.14.md) for detailed status. This document must be revised to final user-facing release notes only after every release gate passes.
+See the 0.14 stage checklist (archived; historical reference removed) and [architecture note](../architecture/GOULD-0.14.md) for detailed status. This document must be revised to final user-facing release notes only after every release gate passes.
 
 ## November 14, 2026 — manual-test defect follow-up
 
@@ -63,7 +63,7 @@ The previous APK was separately preserved at
 
 This is an internal review artifact, not a published release. Signed upgrade
 verification against the published baseline, launcher widget activity refresh,
-and broader visual review remain unverified. See the [stage checklist](../planning/gould-0.14/STAGE-CHECKLIST.md)
+and broader visual review remain unverified. See the stage checklist (archived; historical reference removed)
 for exact commands, results, and limitations. No Git or publication operation
 occurred.
 

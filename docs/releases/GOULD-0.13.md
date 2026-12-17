@@ -22,6 +22,6 @@ Gould installation. Export a backup before updating. Android 8.0+ is required.
 - The application ID, database identity and signing certificate remain
   compatible with Gould 0.12.
 - Detailed verification is recorded in
-  [the 0.13 release-readiness checklist](../planning/gould-0.13/RELEASE-READINESS.md).
+  the 0.13 release-readiness checklist (archived; historical reference removed).
 
 created by stokonn with love <3

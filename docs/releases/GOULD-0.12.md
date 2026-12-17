@@ -51,24 +51,24 @@ first; do not uninstall to work around a signing mismatch.
   and dates, repertoire, recovery archive, paused draft bytes and appearance
   preferences retained; schema 11, integrity `ok`, foreign keys pass, no
   manufactured audio/events, personal-catalogue bridge intact
-  ([evidence](../planning/gould-0.12/verification/trusted-upgrade-011-to-012.json)).
+  (evidence (archived; historical reference removed)).
 - **Performance PASS**: matched 30-sample startup A/B on the same
   emulator/fixture/renderer — 0.11 median 1623 ms vs 0.12 median 1587 ms
   (no regression, both below the 1980 ms investigation threshold); idle PSS
   64584–66715 KiB vs the 143471 KiB threshold; frame percentiles improved
   (p90 1400 vs 2000 ms); storage shows no abnormal growth
-  ([evidence](../planning/gould-0.12/verification/performance-gate.json)).
+  (evidence (archived; historical reference removed)).
 - **Release artifact gates PASS**: clean `assembleRelease` + `lintRelease` with
   the preserved 0.11 signing init script, non-debuggable, versionCode 14 /
   versionName 0.12, permission set byte-identical to published 0.11, ZIP
   integrity, v2 signature parity, packaged artwork checks, zero secret patterns,
   no keystore material and all 15 private design references absent
-  ([evidence](../planning/gould-0.12/verification/release-artifact-gate.json)).
+  (evidence (archived; historical reference removed)).
 - **Security/privacy/licensing PASS**: manifest delta limited to app category,
   string label and two exported=false widget receivers; `allowBackup=false`
   retained; no dependency changes; bundled legal/OFL/Apache notices and font/art
   hashes verified
-  ([evidence](../planning/gould-0.12/verification/security-privacy-licensing-gate.json)).
+  (evidence (archived; historical reference removed)).
 - The owner personally verified the three Samsung blockers (metronome media
   routing, Tux ASCII rendering, Library Previous alignment) on his Galaxy A55 —
   owner-reported manual acceptance recorded in

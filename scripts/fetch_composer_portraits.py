@@ -230,12 +230,12 @@ def load_manifest(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("build/curated-018/dataset.json"))
+    parser.add_argument("--dataset", type=Path, default=Path("build/curated-catalogue/dataset.json"))
     parser.add_argument("--portraits", type=Path, default=Path("app/src/main/assets/catalogue/portraits"))
     parser.add_argument("--manifest", type=Path,
                         default=Path("app/src/main/assets/catalogue/portraits/manifest.json"))
-    parser.add_argument("--cache", type=Path, default=Path("build/curated-018/portrait-cache"))
-    parser.add_argument("--report", type=Path, default=Path("build/curated-018/portrait-report.json"))
+    parser.add_argument("--cache", type=Path, default=Path("build/curated-catalogue/portrait-cache"))
+    parser.add_argument("--report", type=Path, default=Path("build/curated-catalogue/portrait-report.json"))
     parser.add_argument("--refresh", action="store_true",
                         help="re-fetch every composer even when the bundled file still matches")
     args = parser.parse_args()
