@@ -43,13 +43,13 @@ Gould brings the practical parts of piano practice together without turning your
 <table>
   <tr>
     <th align="center">Home</th>
-    <th align="center">Practice Studio</th>
+    <th align="center">Activity</th>
     <th align="center">Profile</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/wiki/images/home-gould-0.18.png" width="220" alt="Gould Home in English"></td>
-    <td align="center"><img src="docs/wiki/images/studio-gould-0.18.png" width="220" alt="Gould Practice Studio in English"></td>
-    <td align="center"><img src="docs/wiki/images/profile-gould-0.18.png" width="220" alt="Gould Profile in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/home-burgundy-salon-elevated-dark.png" width="250" alt="Gould Home in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/activity-burgundy-salon-elevated-dark.png" width="250" alt="Gould Practice Studio in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/profile-burgundy-salon-elevated-dark.png" width="250" alt="Gould Profile in English"></td>
   </tr>
 </table>
 
