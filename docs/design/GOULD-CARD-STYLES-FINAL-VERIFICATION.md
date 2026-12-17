@@ -102,6 +102,6 @@ The APK was built from the current feature worktree after the preview fix and af
 
 - **Branch:** `feature/appearance-layout-system`
 - **HEAD:** `f192042c8c50cd59a67ae5585662366c99050fb8`
-- **Working tree:** existing Appearance redesign, card-style implementation, audit documents and screenshots remain preserved; this verification added `docs/design/GOULD-CARD-STYLES-FINAL-VERIFICATION.md` and `docs/design/card-style-final-verification/screenshots/` (144 PNGs). The verification scripts also appended audit lines to `docs/planning/gould-0.18/verification-audit.jsonl`.
+- **Working tree:** existing Appearance redesign, card-style implementation, audit documents and screenshots remain preserved; this verification added `docs/design/GOULD-CARD-STYLES-FINAL-VERIFICATION.md` and `docs/design/card-style-final-verification/screenshots/` (144 PNGs). The verification scripts also appended audit lines to the then-active release audit trail (historical run; current runs append to `docs/verification/verification-audit.jsonl`).
 - **No commit, push, merge, rebase, tag or publication occurred.**
 - No changes were made to the application ID, version, signing identity, Room schema or backup format.

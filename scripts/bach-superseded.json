@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "purpose": "Superseded Bach records removed from the shipped MusicBrainz bundle by scripts/build_curated_bundle.py because the curated Bach catalogue (app/src/main/assets/bach/bach-catalogue.json) presents the same work. Artwork-referenced records, Anna Magdalena Notebook works and works by other composers are never listed here.",
-  "audit": "docs/planning/gould-0.18/BACH-CATALOGUE-AUDIT.json",
+  "audit": "docs/catalogue/BACH-CATALOGUE-AUDIT.json",
   "canonical": "app/src/main/assets/bach/bach-catalogue.json",
   "superseded": [
     {

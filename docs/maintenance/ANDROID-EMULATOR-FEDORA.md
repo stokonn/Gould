@@ -164,7 +164,7 @@ permissive or add an unscoped policy rule.
   afterward `adb devices -l` had no devices and no QEMU/ADB wait process remained.
 
 Remaining 0.14 work is tracked in
-[`../planning/gould-0.14/STAGE-CHECKLIST.md`](../planning/gould-0.14/STAGE-CHECKLIST.md).
+`../planning/gould-0.14/STAGE-CHECKLIST.md`.
 This local recovery did not run the full instrumentation suite, signed build,
 in-place upgrade, actual launcher placement/resize journey, or release gates.
 Cosmetic ownership/apply was verified at the Room repository boundary; direct

@@ -99,7 +99,7 @@ or backup format change.
 
 ### Phase 6 — Documentation and evidence
 - [x] Evidence written to
-  `docs/planning/gould-0.18/COMPACT-CATALOGUE-AND-PORTRAITS.md`.
+  `docs/catalogue/COMPACT-CATALOGUE-AND-PORTRAITS.md`.
 - [x] This stage checklist created.
 - [x] Verification matrix created (`VERIFICATION-MATRIX.md`).
 - [ ] GitHub Issue/Project synchronization (blocked: no device/owner action
@@ -337,7 +337,7 @@ as evidence here.
   title page, 1802), Debussy (Clair de lune, 1905), Chopin (Nocturne op. 9 no. 2), Satie (Gymnopédie
   no. 1 autograph) and Bach (WTC I Prelude BWV 846 autograph), all from Wikimedia Commons with the
   file page, author and public-domain statement recorded per asset in
-  [the provenance record](COMPOSITION-ARTWORK-PROVENANCE.md). They map to **7 canonical** catalogue
+  [the provenance record](../../catalogue/COMPOSITION-ARTWORK-PROVENANCE.md). They map to **7 canonical** catalogue
   work entities (duplicate MusicBrainz entities of the same composition); the other **96,417**
   compositions keep the neutral placeholder because no verified per-work image exists. Nothing was
   fabricated and no composer portrait is used as a cover. Eight earlier ids that MusicBrainz stores
@@ -399,8 +399,8 @@ cost and the two decisions left to the owner (bundle SQLite statistics; artwork 
 The counts in this section date from 2026-12-04. The artwork manifest has since been expanded by
 the coverage workstream below; the current totals are **75 assets mapped to 76 canonical works**
 (coverage 76/82,890 = 0.0917%) as recorded in
-[COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) and
-[artwork-coverage-report.json](artwork-coverage-report.json). Everything else in this section
+[COMPOSITION-ARTWORK-PROVENANCE.md](../../catalogue/COMPOSITION-ARTWORK-PROVENANCE.md) and
+[artwork-coverage-report.json](../../catalogue/artwork-coverage-report.json). Everything else in this section
 (mapping rules, optimisation, tests, scaling, the emulator rendering gap) still applies.
 
 ### Composition artwork — verification gap (reported, not waived)
@@ -521,7 +521,7 @@ backups, repertoire/favorites/history/user compositions untouched.
 
 - [x] Structured audit script `scripts/audit_canonical_catalogue.py` producing
   KEEP/MERGE/EXCLUDE decisions with evidence and High/Medium/Low confidence; report at
-  `docs/planning/gould-0.18/catalogue-quality-audit.json`.
+  `docs/catalogue/catalogue-quality-audit.json`.
 - [x] High-confidence exclusions applied only: **6 MusicBrainz placeholder works** excluded
   (`scripts/catalogue-exclusions.json`); bundle rebuilt offline from the cached snapshot
   (`--snapshot 20261205-012900 --retrieved-at 2026-12-05T01:29:00Z`) and re-pinned
@@ -548,13 +548,13 @@ backups, repertoire/favorites/history/user compositions untouched.
 - [x] Coverage **18/82,890 = 0.0217% → 76/82,890 = 0.0917%**. The 75% target (62,168 works) is
   **not attainable**: the catalogue is dominated by still-in-copyright twentieth-century works and
   Commons holds no work-specific image for most pieces. Gap reported honestly (62,092 works) in
-  [artwork-coverage-report.json](artwork-coverage-report.json); no coverage was faked.
+  [artwork-coverage-report.json](../../catalogue/artwork-coverage-report.json); no coverage was faked.
 - [x] Full provenance chain re-verified end-to-end: **76/76 shipped assets match a fresh
   download + re-encode of their recorded Commons file, 0 failed**.
 - [x] Regression tests added: `scripts/test_audit_canonical_catalogue.py` +
   `scripts/test_composition_artwork.py` — **25 tests, all pass**, wired into `quality.yml`;
   `verify-fast.sh` detail string now includes `canonical-audit`.
-- [x] Docs: [COMPOSITION-ARTWORK-PROVENANCE.md](COMPOSITION-ARTWORK-PROVENANCE.md) rewritten with
+- [x] Docs: [COMPOSITION-ARTWORK-PROVENANCE.md](../../catalogue/COMPOSITION-ARTWORK-PROVENANCE.md) rewritten with
   all 75 asset rows (stale 96,424-work baseline corrected to 82,890) and the selection/rejection
   rules; this checklist and the coverage report updated.
 
@@ -629,7 +629,7 @@ Purpose: finish the owner-reviewed interface polish on top of the merged
 Purpose: implement the owner-requested Bach catalogue and composer-profile
 experience, with a reusable Work → Movement hierarchy and per-movement learning
 state, from the references in `docs/bachprofile/`. Details and provenance are in
-[BACH-CATALOGUE.md](BACH-CATALOGUE.md).
+[BACH-CATALOGUE.md](../../catalogue/BACH-CATALOGUE.md).
 
 - [x] Curated manifest with 200 works, 400 movements, Notebook 1722 and 1725 as
   separate collections and 53 collection entries; generator, checker and 12 data
@@ -667,7 +667,7 @@ datasets and remove only the superseded duplicates.
 (new reviewed list), `scripts/build_curated_bundle.py`,
 `scripts/audit_canonical_catalogue.py`, `scripts/curated-catalogue-pin.json`,
 the rebuilt `musicbrainz-core-20261205/{catalogue.dbz,manifest.json}`, and
-`BACH-CATALOGUE-AUDIT.md`. No app source, Room schema, migration, backup format
+`docs/catalogue/BACH-CATALOGUE-AUDIT.md`. No app source, Room schema, migration, backup format
 or user database change.
 
 - [x] Comparison of all 6,318 bundled Bach works with the canonical 200: 899 share
@@ -733,7 +733,7 @@ Rose and Slate in light and dark; row and work detail inspected in Gold light/da
 eight rows. Not executed: owner physical-device acceptance (owner-only).
 
 **Status.** Complete in source on `gould-0.18-ui-fixes`, pending commit/merge and the
-prerelease build described in `REPERTOIRE-WORK-INTEGRATION.md`.
+prerelease build described in `docs/catalogue/REPERTOIRE-WORK-INTEGRATION.md`.
 
 created by stokonn with love <3
 

@@ -1,7 +1,0 @@
-
-com.opus.piano.RedesignPersistenceTest:....
-com.opus.piano.AppearanceLayoutUiTest:....
-
-Time: 9.903
-
-OK (8 tests)

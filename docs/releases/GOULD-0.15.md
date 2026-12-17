@@ -16,7 +16,7 @@ certificate SHA-256
 **Owner release authorization (2026-11-16):** the owner explicitly
 authorized completing and publishing Gould 0.15 as a GitHub prerelease
 **despite the unresolved Google SDK licensing questions** documented in
-[the dependency licensing audit](../planning/gould-0.15/GOOGLE-DEPENDENCY-LICENSING-AUDIT.md)
+the dependency licensing audit (archived; historical reference removed)
 (verdict: *LEGAL REVIEW REQUIRED*). That authorization is recorded
 transparently; it does **not** resolve the licensing questions, does not
 grant any permission that Google has not granted, and does not change the
@@ -45,7 +45,7 @@ do not uninstall or clear its data to work around a signing/version warning.
 - **Offline catalogue:** Gould includes a curated set of 100 composers,
   105,032 works, and 105,421 composer relationships from the verified
   MusicBrainz Core snapshot `20261114-002230`. MusicBrainz Core data is CC0.
-  [Provenance, extraction, and license boundary](../planning/gould-0.15/provenance-evidence/FINAL-PROVENANCE-REPORT.md).
+  Provenance, extraction, and license boundary (archived; historical reference removed).
 - **Online catalogue search:** when the user enables online catalogue search,
   the active public search provider is MusicBrainz Core. Local results appear
   offline; online results are added through the existing rate-limited,

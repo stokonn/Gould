@@ -501,18 +501,18 @@ def package(source: Path, target: Path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("build/curated-018/dataset.json"))
+    parser.add_argument("--dataset", type=Path, default=Path("build/curated-catalogue/dataset.json"))
     parser.add_argument("--selection", type=Path,
                         default=Path("app/src/main/assets/catalogue/classical-composers.json"))
     parser.add_argument("--schema", type=Path,
                         default=Path("app/schemas/com.opus.piano.data.catalogue.CatalogueDatabase/2.json"))
     parser.add_argument("--portraits", type=Path,
                         default=Path("app/src/main/assets/catalogue/portraits/manifest.json"))
-    parser.add_argument("--output", type=Path, default=Path("build/curated-018/bundle"))
+    parser.add_argument("--output", type=Path, default=Path("build/curated-catalogue/bundle"))
     parser.add_argument("--snapshot", default=time.strftime("%Y%m%d-%H%M%S", time.gmtime()))
     parser.add_argument("--source-url", default="https://musicbrainz.org/ws/2")
     parser.add_argument("--retrieved-at", default=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
-    parser.add_argument("--report", type=Path, default=Path("build/curated-018/validation-report.json"))
+    parser.add_argument("--report", type=Path, default=Path("build/curated-catalogue/validation-report.json"))
     parser.add_argument("--exclusions", type=Path, default=EXCLUSIONS_PATH,
                         help="reviewed high-confidence cleanup file (scripts/catalogue-exclusions.json)")
     parser.add_argument("--supersede", type=Path, default=SUPERSEDED_PATH,

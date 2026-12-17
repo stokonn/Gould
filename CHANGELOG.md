@@ -7,7 +7,7 @@
 - Fix five defects found in visual QA: reward preview/grant mismatch, missing Home hero artwork, an unlabelled weekly streak, Studio label casing and a wrapped claim-dialog button.
 - Targets Android 11 (minSdk 30), versionCode 18 and versionName `0.18.0`; application ID, database identity, backup compatibility and signing identity are unchanged.
 - Verified on 2026-12-10: RELEASE host gate passed (161 s at merged commit `4be2d8d`); FAST and INTEGRATION passed; 448 JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors; 12/12 Bach movement/Repertoire instrumentation tests passed on a disposable API 36 emulator; visual QA covered Gold, Olive, Rose and Slate in light and dark. The signed release APK (`Gould-0.18.0-release.apk`, SHA-256 `70e77ef8234146712168cd7210c933fb9f71281487e38a2b8e0a9688a524d8a6`, 54,023,327 bytes) is not debuggable, not testOnly and uses the trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`. Published as a GitHub **pre-release**, not Stable; owner physical-device acceptance remains unexecuted.
-- [Release notes](docs/releases/GOULD-0.18.md) · [Repertoire work integration](docs/planning/gould-0.18/REPERTOIRE-WORK-INTEGRATION.md) · [Bach catalogue audit](docs/planning/gould-0.18/BACH-CATALOGUE-AUDIT.md) · [visual QA](docs/planning/gould-0.18/VISUAL-QA.md).
+- [Release notes](docs/releases/GOULD-0.18.md) · Repertoire work integration (archived; historical reference removed) · Bach catalogue audit (archived; historical reference removed) · visual QA (archived; historical reference removed).
 
 ## Gould 0.15.0 — pre-release
 
@@ -17,7 +17,7 @@
 - Redesign the Library with full-width equal Repertoire/Catalogue tabs and give Artist pages scoped search, deterministic sorting and work-type/period filters.
 - Add guided onboarding and safer export/recovery for unfinished community drafts; a successful Activity week now consistently requires both configured weekly goals.
 - Targets Android 11 (minSdk 30), compile/target API 37, versionCode 17 and versionName `0.15.0-dev` (the owner-tested build's metadata).
-- The signed, non-debuggable APK is distributed as a GitHub pre-release, not Stable. The published artifact is the exact APK the owner tested on a Samsung Galaxy A55; Android instrumentation was compiled but not executed. The Google dependency licensing question remains unresolved and is transparently recorded — see [the licensing audit](docs/planning/gould-0.15/GOOGLE-DEPENDENCY-LICENSING-AUDIT.md) and the owner's release authorization in [docs/LICENSES.md](docs/LICENSES.md).
+- The signed, non-debuggable APK is distributed as a GitHub pre-release, not Stable. The published artifact is the exact APK the owner tested on a Samsung Galaxy A55; Android instrumentation was compiled but not executed. The Google dependency licensing question remains unresolved and is transparently recorded — see the licensing audit (archived; historical reference removed) and the owner's release authorization in [docs/LICENSES.md](docs/LICENSES.md).
 - [Release notes and verification](docs/releases/GOULD-0.15.md) · [GitHub pre-release](https://github.com/stokonn/Gould/releases/tag/v0.15.0).
 
 ## Gould 0.14.0 — pre-release
@@ -84,7 +84,7 @@ real-user collection remain disabled. See docs/releases/GOLDBERG-0.11-rc.1.md.
 - Preserve package/signing identity, schema 8, backup format 4 and measured session accounting.
 - Correct optional-Google privacy notices and record licensing/privacy applicability findings.
 - Prepare the planning-only 0.11 Database Update proposal.
-- [Release notes](docs/RELEASE-0.10.1.md) · [verification](docs/VERIFICATION-0.10.1.md).
+- Release notes (archived; historical reference removed) · verification (archived; historical reference removed).
 
 # Goldberg 0.10 — The Definitive UI/UX Redesign
 
@@ -93,7 +93,7 @@ real-user collection remain disabled. See docs/releases/GOLDBERG-0.11-rc.1.md.
 - Additive schema 8 and backup format 4 retain import compatibility with formats 1–3.
 - 72 JVM tests and 36 executed emulator instrumentation tests pass; migration, backup, history and localization checks pass. Lint has zero errors and 78 warnings.
 - Google sign-in, name/avatar import with consent, manual override preservation, restart, sign-out/account switching and local-data preservation passed owner-reported manual verification on a Samsung Galaxy A55. Codex did not test on a physical phone. The owner waived screenshot review; small visual differences are tracked for possible 0.10.1 refinement.
-- Full notes and limitations: [release notes](docs/RELEASE-0.10.md) and [verification](docs/VERIFICATION-0.10.md).
+- Full notes and limitations: release notes (archived; historical reference removed) and verification (archived; historical reference removed).
 
 # 0.9.2 — Final Redesign
 
@@ -130,7 +130,7 @@ Verified with 70 JVM tests, 31 executed emulator tests and host data/localizatio
 - Introduce the original adaptive Classic Minimal Piano icon, night artwork and monochrome themed icon.
 - Retain application ID, compatible signing identity, Room schema 6, migration graph and supported format-1/format-2 backups.
 - Verify 52 JVM tests, clean APK/test compilation, lint (zero errors), host migration/legacy fixture/localization checks and the actual published 0.8 signing certificate. On-device checks remain unverified and disclosed for this beta.
-- Details: [release notes](docs/RELEASE-0.9.md), [verification](docs/VERIFICATION-0.9.md).
+- Details: release notes (archived; historical reference removed), verification (archived; historical reference removed).
 
 # 0.8.0 Beta — Smart Practice
 
@@ -166,7 +166,7 @@ Verified with 70 JVM tests, 31 executed emulator tests and host data/localizatio
 - Cache per-session part grouping for history and retain lightweight lazy lists.
 - Keep schema 4, backup format 1, application ID, database and signing configuration unchanged; increment version code to 4.
 - Add JVM coverage for period/streak/formatting/tab ownership/showcase behavior and instrumentation for real navigation and 0.6.0-format backup/theme compatibility.
-- Full release description: [docs/RELEASE-0.6.1.md](docs/RELEASE-0.6.1.md).
+- Full release description: docs/RELEASE-0.6.1.md (archived; historical reference removed).
 
 ## Goldberg 0.6.0 — A New Era
 

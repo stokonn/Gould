@@ -31,16 +31,17 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
-ROOT = Path("app/src/main/assets/catalogue")
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "app/src/main/assets/catalogue"
 BUNDLE_DIR = ROOT / "musicbrainz-core-20261205"
 BUNDLE = BUNDLE_DIR / "catalogue.dbz"
-EXCLUSIONS = Path("scripts/catalogue-exclusions.json")
+EXCLUSIONS = REPO / "scripts/catalogue-exclusions.json"
 # Bach records replaced by the curated Bach catalogue; see scripts/audit_bach_catalogue.py.
-SUPERSEDED = Path("scripts/bach-superseded.json")
-BACH_CATALOGUE = Path("app/src/main/assets/bach/bach-catalogue.json")
+SUPERSEDED = REPO / "scripts/bach-superseded.json"
+BACH_CATALOGUE = REPO / "app/src/main/assets/bach/bach-catalogue.json"
 # Source dataset the curated bundle is rebuilt from; present in a rebuild checkout only.
-DATASET = Path("build/curated-018/dataset.json")
-DEFAULT_REPORT = Path("docs/planning/gould-0.18/catalogue-quality-audit.json")
+DATASET = REPO / "build/curated-catalogue/dataset.json"
+DEFAULT_REPORT = Path("docs/catalogue/catalogue-quality-audit.json")
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 # MusicBrainz uses "[unknown work by X]" exclusively as a placeholder entity for works that
@@ -330,7 +331,7 @@ def run_audit(db_path: Path, report_path: Path | None) -> dict:
 
         report = {
             "formatVersion": 1,
-            "bundle": str(BUNDLE),
+            "bundle": "app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz",
             "totals": totals,
             "integrity": {"problems": problems, "ok": not problems},
             "duplicates": duplicate_summary,
@@ -419,14 +420,16 @@ def check(db_path: Path, report: dict) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=BUNDLE)
-    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT,
+                        help="report path, relative to the repository root")
     parser.add_argument("--check", action="store_true",
                         help="exit non-zero when an invariant or a HIGH-confidence record fails")
     args = parser.parse_args()
 
     db = extract_bundle(args.bundle)
+    report_path = args.report if args.report.is_absolute() else REPO / args.report
     try:
-        report = run_audit(db, args.report)
+        report = run_audit(db, report_path)
     finally:
         shutil.rmtree(db.parent, ignore_errors=True)
 

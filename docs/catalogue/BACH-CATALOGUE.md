@@ -1,8 +1,9 @@
 # Bach catalogue, composer profiles and work movements
 
 Owner-requested feature (2026-12-09) developed on top of `f6102f9` on branch
-`gould-0.18-ui-fixes`. The three reference screens are in `docs/bachprofile/`
-(Czech UI): composer page, work detail and the movement popup.
+`gould-0.18-ui-fixes`. The three owner-provided reference screens (Czech UI: composer page, work
+detail and the movement popup) are kept in private owner records and are not
+published in the repository.
 
 ## Scope
 

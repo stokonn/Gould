@@ -57,7 +57,7 @@ Rebuild command (same reviewed snapshot as the shipped bundle):
 python3 scripts/build_curated_bundle.py \
   --snapshot 20261205-012900 --retrieved-at 2026-12-05T01:29:00Z
 python3 scripts/package_musicbrainz_catalogue.py \
-  build/curated-018/bundle/catalogue.db \
+  build/curated-catalogue/bundle/catalogue.db \
   app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz
 python3 scripts/check_curated_catalogue.py --write-pin
 ```

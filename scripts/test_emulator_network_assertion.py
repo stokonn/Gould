@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class NetworkAssertionTest(unittest.TestCase):
     def check_dump(self, text, expected, succeeds):
         shell = (ROOT / 'scripts/ci_android_acceptance.sh').read_text()
-        marker = "cat > stage5-ci-results/assert_default_network.py <<'PYEOF'\n"
+        marker = "cat > emulator-ci-results/assert_default_network.py <<'PYEOF'\n"
         code = shell.split(marker, 1)[1].split('\nPYEOF', 1)[0]
         with tempfile.TemporaryDirectory() as work:
             script, dump = Path(work) / 'assert.py', Path(work) / 'dump.txt'

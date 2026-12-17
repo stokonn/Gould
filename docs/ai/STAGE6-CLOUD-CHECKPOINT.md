@@ -380,7 +380,7 @@ credential delivery and actual hosted runtime remain unresolved. Pi/SD operation
 backup automation deferred;production collection/license/privacy gates remain.
 
 Detailed living tasks and next steps:
-[final integration record](../planning/goldberg-0.11/stage-6/FINAL-INTEGRATION-2026-10-25.md).
+final integration record (`../planning/goldberg-0.11/stage-6/FINAL-INTEGRATION-2026-10-25.md`).
 Issue31 OPEN/Goldberg Development In Progress;G10 disabled;6.0f/6.17 unchecked.
 Current source changes uncommitted. No main merge,release or physical-device use.
 

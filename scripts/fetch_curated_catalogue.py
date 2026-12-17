@@ -289,8 +289,8 @@ def work_aliases(client: Client, mbid, wanted: set):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=Path("build/curated-018/cache"))
-    parser.add_argument("--output", type=Path, default=Path("build/curated-018/dataset.json"))
+    parser.add_argument("--cache", type=Path, default=Path("build/curated-catalogue/cache"))
+    parser.add_argument("--output", type=Path, default=Path("build/curated-catalogue/dataset.json"))
     parser.add_argument("--selection", type=Path,
                         default=Path("app/src/main/assets/catalogue/classical-composers.json"))
     parser.add_argument("--reviewed", type=Path, default=Path("scripts/curated-composer-mbids.json"),

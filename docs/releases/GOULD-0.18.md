@@ -79,8 +79,8 @@ Do not uninstall or clear app data to work around a signing warning.
 - Achievement/statistics coverage for movement-only Bach work practice follows the existing
   journal rules; movement sessions count as normal practice sessions.
 
-See [Repertoire work integration](../planning/gould-0.18/REPERTOIRE-WORK-INTEGRATION.md),
-[Bach catalogue audit](../planning/gould-0.18/BACH-CATALOGUE-AUDIT.md) and
+See [Repertoire work integration](../catalogue/REPERTOIRE-WORK-INTEGRATION.md),
+[Bach catalogue audit](../catalogue/BACH-CATALOGUE-AUDIT.md) and
 [visual QA](../planning/gould-0.18/VISUAL-QA.md).
 
 created by stokonn with love <3

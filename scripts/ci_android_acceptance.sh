@@ -15,10 +15,10 @@
 # product checks and are unchanged.
 set -euo pipefail
 SERIAL="emulator-5554"
-mkdir -p stage5-ci-results
+mkdir -p emulator-ci-results
 # First-action marker: proves the script actually started. The workflow retries
 # exactly once (infrastructure only) when system services were never reached.
-date -u +'%Y-%m-%dT%H:%M:%SZ' > stage5-ci-results/script-started.txt
+date -u +'%Y-%m-%dT%H:%M:%SZ' > emulator-ci-results/script-started.txt
 ATTACHED="$(adb -s "$SERIAL" devices | awk '$2=="device"' | wc -l)"
 if [ "$ATTACHED" -ne 1 ]; then echo "ERROR: expected exactly one attached device, found $ATTACHED"; adb -s "$SERIAL" devices; exit 1; fi
 QEMU="$(adb -s "$SERIAL" shell getprop ro.kernel.qemu | tr -d '\r')"
@@ -27,10 +27,10 @@ if [ "$QEMU" != "1" ]; then echo "ERROR: $SERIAL is not a verified emulator (ro.
 # verifier and app launches depend on (the pinned action only gates on
 # sys.boot_completed; see scripts/ci_wait_for_system_services.sh).
 source "$(dirname "${BASH_SOURCE[0]}")/ci_wait_for_system_services.sh"
-wait_for_system_services "$SERIAL" stage5-ci-results
+wait_for_system_services "$SERIAL" emulator-ci-results
 export ANDROID_SERIAL="$SERIAL"
 echo "Running acceptance subset on verified emulator $SERIAL"
-trap 'adb -s "$SERIAL" logcat -d > stage5-ci-results/logcat.txt 2>/dev/null || true' EXIT
+trap 'adb -s "$SERIAL" logcat -d > emulator-ci-results/logcat.txt 2>/dev/null || true' EXIT
 # (a) Seeded in-place upgrade from the debug rebuild of the exact v0.10.1
 #     tag (same runner debug keystore as the candidate, so signatures
 #     match). The helper asserts baseline schema, version and per-table
@@ -40,13 +40,13 @@ python3 scripts/verify_emulator_upgrade.py \
   --baseline baseline-src/app/build/outputs/apk/debug/app-debug.apk \
   --baseline-version 0.10.1 --baseline-schema 8 --expected-schema 13 \
   --candidate app/build/outputs/apk/debug/app-debug.apk \
-  --output stage5-ci-results/upgrade \
+  --output emulator-ci-results/upgrade \
   --seed-disposable --offline --startup-runs 5
 # (b) Wi-Fi -> mobile default-network transition and Data Saver, with real
 #     state assertions (not just collected logs). The upgrade helper ran
 #     with --offline (wifi AND mobile data disabled), so both are restored
 #     before asserting the transition.
-cat > stage5-ci-results/assert_default_network.py <<'PYEOF'
+cat > emulator-ci-results/assert_default_network.py <<'PYEOF'
 import re
 import sys
 
@@ -88,9 +88,9 @@ PYEOF
 wait_for_transport() {
   local expected="$1" deadline=$((SECONDS + 60))
   while [ "$SECONDS" -lt "$deadline" ]; do
-    adb -s "$SERIAL" shell dumpsys connectivity > stage5-ci-results/connectivity-dump.txt 2>/dev/null || true
-    if python3 stage5-ci-results/assert_default_network.py "$expected" stage5-ci-results/connectivity-dump.txt >>stage5-ci-results/network-evidence.txt 2>&1; then
-      sed -n 's/.*Active default network: /active default network: /p' stage5-ci-results/connectivity-dump.txt | head -n1
+    adb -s "$SERIAL" shell dumpsys connectivity > emulator-ci-results/connectivity-dump.txt 2>/dev/null || true
+    if python3 emulator-ci-results/assert_default_network.py "$expected" emulator-ci-results/connectivity-dump.txt >>emulator-ci-results/network-evidence.txt 2>&1; then
+      sed -n 's/.*Active default network: /active default network: /p' emulator-ci-results/connectivity-dump.txt | head -n1
       return 0
     fi
     sleep 4
@@ -124,18 +124,18 @@ wait_for_transport() {
   DS_GET="$(adb -s "$SERIAL" shell cmd netpolicy get restrict-background | tr -d '\r')"
   echo "cmd netpolicy get restrict-background: $DS_GET"
   [ "$DS_GET" = "Restrict background status: enabled" ] || { echo "FATAL: Data Saver not enabled (readback: $DS_GET)"; exit 1; }
-  adb -s "$SERIAL" shell dumpsys netpolicy > stage5-ci-results/netpolicy-enabled.txt
-  grep -E "Restrict background: true" stage5-ci-results/netpolicy-enabled.txt || { echo "FATAL: dumpsys netpolicy does not report Restrict background: true"; exit 1; }
+  adb -s "$SERIAL" shell dumpsys netpolicy > emulator-ci-results/netpolicy-enabled.txt
+  grep -E "Restrict background: true" emulator-ci-results/netpolicy-enabled.txt || { echo "FATAL: dumpsys netpolicy does not report Restrict background: true"; exit 1; }
   echo "== Data Saver disable with state readback =="
   adb -s "$SERIAL" shell cmd netpolicy set restrict-background false
   sleep 2
   DS_GET="$(adb -s "$SERIAL" shell cmd netpolicy get restrict-background | tr -d '\r')"
   echo "cmd netpolicy get restrict-background: $DS_GET"
   [ "$DS_GET" = "Restrict background status: disabled" ] || { echo "FATAL: Data Saver not disabled (readback: $DS_GET)"; exit 1; }
-  adb -s "$SERIAL" shell dumpsys netpolicy > stage5-ci-results/netpolicy-disabled.txt
-  grep -E "Restrict background: false" stage5-ci-results/netpolicy-disabled.txt || { echo "FATAL: dumpsys netpolicy does not report Restrict background: false"; exit 1; }
+  adb -s "$SERIAL" shell dumpsys netpolicy > emulator-ci-results/netpolicy-disabled.txt
+  grep -E "Restrict background: false" emulator-ci-results/netpolicy-disabled.txt || { echo "FATAL: dumpsys netpolicy does not report Restrict background: false"; exit 1; }
   echo "OK: Data Saver toggled with verified state readback"
-} | tee stage5-ci-results/network-evidence.txt
+} | tee emulator-ci-results/network-evidence.txt
 # (c) Real process death + cold restart with database integrity check.
 adb -s "$SERIAL" shell am start -W -n com.opus.piano/.MainActivity
 sleep 5
@@ -145,21 +145,21 @@ test -z "$(adb -s "$SERIAL" shell pidof com.opus.piano | tr -d '\r')"
 adb -s "$SERIAL" shell am start -W -n com.opus.piano/.MainActivity
 sleep 5
 test -n "$(adb -s "$SERIAL" shell pidof com.opus.piano | tr -d '\r')"
-adb -s "$SERIAL" shell run-as com.opus.piano ls databases | tee stage5-ci-results/process-death-db.txt
-mkdir -p stage5-ci-results/db-after-restart
+adb -s "$SERIAL" shell run-as com.opus.piano ls databases | tee emulator-ci-results/process-death-db.txt
+mkdir -p emulator-ci-results/db-after-restart
 for SUFFIX in '' '-wal' '-shm'; do
-  adb -s "$SERIAL" exec-out run-as com.opus.piano cat databases/opus.db$SUFFIX > stage5-ci-results/db-after-restart/opus.db$SUFFIX 2>/dev/null || rm -f stage5-ci-results/db-after-restart/opus.db$SUFFIX
+  adb -s "$SERIAL" exec-out run-as com.opus.piano cat databases/opus.db$SUFFIX > emulator-ci-results/db-after-restart/opus.db$SUFFIX 2>/dev/null || rm -f emulator-ci-results/db-after-restart/opus.db$SUFFIX
 done
-test -s stage5-ci-results/db-after-restart/opus.db
-INTEGRITY="$(sqlite3 stage5-ci-results/db-after-restart/opus.db 'PRAGMA integrity_check;')"
-echo "PRAGMA integrity_check: $INTEGRITY" | tee stage5-ci-results/process-death-integrity.txt
+test -s emulator-ci-results/db-after-restart/opus.db
+INTEGRITY="$(sqlite3 emulator-ci-results/db-after-restart/opus.db 'PRAGMA integrity_check;')"
+echo "PRAGMA integrity_check: $INTEGRITY" | tee emulator-ci-results/process-death-integrity.txt
 [ "$INTEGRITY" = "ok" ] || { echo "FATAL: database integrity_check failed"; exit 1; }
-FK_VIOLATIONS="$(sqlite3 stage5-ci-results/db-after-restart/opus.db 'PRAGMA foreign_key_check;')"
-echo "PRAGMA foreign_key_check violations: ${FK_VIOLATIONS:-none}" | tee -a stage5-ci-results/process-death-integrity.txt
+FK_VIOLATIONS="$(sqlite3 emulator-ci-results/db-after-restart/opus.db 'PRAGMA foreign_key_check;')"
+echo "PRAGMA foreign_key_check violations: ${FK_VIOLATIONS:-none}" | tee -a emulator-ci-results/process-death-integrity.txt
 [ -z "$FK_VIOLATIONS" ] || { echo "FATAL: foreign_key_check reported violations"; exit 1; }
-SCHEMA="$(sqlite3 stage5-ci-results/db-after-restart/opus.db 'PRAGMA user_version;')"
-echo "PRAGMA user_version: $SCHEMA" | tee -a stage5-ci-results/process-death-integrity.txt
+SCHEMA="$(sqlite3 emulator-ci-results/db-after-restart/opus.db 'PRAGMA user_version;')"
+echo "PRAGMA user_version: $SCHEMA" | tee -a emulator-ci-results/process-death-integrity.txt
 [ "$SCHEMA" = "13" ] || { echo "FATAL: unexpected schema version $SCHEMA after restart (expected 13)"; exit 1; }
 echo "OK: post-restart database passed integrity, foreign-key and schema checks"
 # (d) Startup cost measurement (5 warm cold-process launches).
-bash scripts/measure-startup.sh "$SERIAL" 5 | tee stage5-ci-results/startup-measurement.txt
+bash scripts/measure-startup.sh "$SERIAL" 5 | tee emulator-ci-results/startup-measurement.txt

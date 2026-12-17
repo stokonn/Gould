@@ -13,9 +13,9 @@ Capture source: the 0.18.0 build installed on the disposable emulator
   resolution during visual QA. The files published here are the condensed
   **560 px wide JPEG** set produced for documentation; they are derived from the
   same captures, not separate runs.
-- The full-resolution PNG evidence set and the defect log are kept in the repository at
-  `docs/planning/gould-0.18/visual-qa-final/` and
-  `docs/planning/gould-0.18/VISUAL-QA.md`.
+- The full-resolution PNG evidence set and the defect log are preserved in the repository at
+  `docs/planning/gould-0.18/visual-qa-final/` and the dated
+  [visual QA report](../../../planning/gould-0.18/VISUAL-QA.md).
 - Data is synthetic and fictional: one work (`Ballade no. 4 in F minor, op. 52` by
   Frédéric Chopin), a minimal local practice history, the default local profile name
   ("Pianist" / "Pianisto") and no account, photo, recording, note, token or other
@@ -46,6 +46,6 @@ Capture source: the 0.18.0 build installed on the disposable emulator
 
 Images are licensed as documentation of the Gould application; the displayed
 composition artwork is public domain (see
-`docs/planning/gould-0.18/COMPOSITION-ARTWORK-PROVENANCE.md`).
+`docs/catalogue/COMPOSITION-ARTWORK-PROVENANCE.md`).
 
 created by stokonn with love <3

@@ -7,7 +7,7 @@
 #
 # Usage:
 #   scripts/verify-fast.sh                     # compile + all JVM tests + static checks
-#   scripts/verify-fast.sh --tests <pattern>   # compile + focused JVM tests only
+#   scripts/verify-fast.sh --tests <pattern>   # compile + focused app JVM tests
 #   FAST_STATIC=skip scripts/verify-fast.sh    # compile + JVM tests, skip python checks
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,6 +17,7 @@ fi
 
 TEST_FILTER=()
 if [[ "${1:-}" == "--tests" ]]; then
+  [[ $# -ge 2 ]] || { echo "Usage: scripts/verify-fast.sh --tests <pattern>" >&2; exit 2; }
   TEST_FILTER=(--tests "$2")
   shift 2
 fi
@@ -31,33 +32,26 @@ fail() {
   exit 1
 }
 
-# 1. Affected-module compilation (single-module project: :app Kotlin/Compose/KSP).
+# 1. Affected-module compilation.
 echo "== FAST: compileDebugKotlin =="
 ./gradlew :app:compileDebugKotlin --max-workers=1 --no-parallel "$@" || fail
 detail_parts+=("compileDebugKotlin")
 
-# 2. JVM unit tests (full suite by default; focused with --tests).
+# 2. JVM unit tests (full suites by default; focused with --tests).
 echo "== FAST: testDebugUnitTest ${TEST_FILTER[*]:-} =="
 ./gradlew :app:testDebugUnitTest --max-workers=1 --no-parallel "${TEST_FILTER[@]}" || fail
 detail_parts+=("testDebugUnitTest${TEST_FILTER[*]:+ (${TEST_FILTER[*]})}")
+if [[ ${#TEST_FILTER[@]} -eq 0 ]]; then
+  echo "== FAST: :activity-domain:jvmTest =="
+  ./gradlew :activity-domain:jvmTest --max-workers=1 --no-parallel || fail
+  detail_parts+=("activity-domain:jvmTest")
+fi
 
 # 3. Fast static checks (pure Python against source; seconds, no Android runtime).
 if [[ "${FAST_STATIC:-run}" != "skip" ]]; then
   echo "== FAST: static checks =="
-  python3 scripts/check_localization.py || fail
-  python3 scripts/check_migrations.py || fail
-  python3 scripts/check_backup_fixtures.py || fail
-  python3 scripts/check_history_paging.py || fail
-  python3 scripts/check_ui_literals.py || fail
-  python3 scripts/check_curated_catalogue.py || fail
-  python3 scripts/check_curated_composers.py || fail
-  python3 scripts/audit_canonical_catalogue.py --check || fail
-  python3 scripts/check_gould_bach_catalogue.py || fail
-  python3 scripts/audit_bach_catalogue.py --check || fail
-  python3 scripts/audit_chopin_catalogue.py --check || fail
-  python3 scripts/check_gould_chopin_catalogue.py || fail
-  python3 -m unittest discover -s scripts -p 'test_gould_chopin_catalogue.py' || fail
-  detail_parts+=("static:localization+migrations+backup+history+ui-literals+curated-catalogue+curated-composers+canonical-audit+bach-catalogue+bach-audit+chopin-catalogue+chopin-audit")
+  scripts/check_static.sh || fail
+  detail_parts+=("static:check_static.sh")
 fi
 
 elapsed=$(($(date +%s) - start))

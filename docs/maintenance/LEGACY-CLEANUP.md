@@ -1,6 +1,6 @@
 # Legacy Cleanup & Repository Maintenance
 
-Current portability continuation: [October 27 handoff](../ai/GOULD-PORTABILITY-CHECKPOINT.md) and [Linux transfer instructions](PORTABILITY.md). The owner authorized this continuation after the historical stop checkpoint.
+Current portability continuation: October 27 handoff (archived; historical reference removed) and Linux transfer instructions (archived; historical reference removed). The owner authorized this continuation after the historical stop checkpoint.
 
 This is Goldberg's living, version-independent maintenance record. Read it with root AGENTS.md before development or maintenance. Append dated findings and verification; do not create a competing cleanup policy or a fresh version-specific ledger for every release.
 
@@ -118,7 +118,7 @@ Purpose: remove only independently verified obsolete development artifacts, reta
 - [x] Removed 71 source-equivalent Python bytecode files. Unchanged tracked source was checked against each worktree HEAD, regenerated code objects compared without executing modules, and current file-use checks performed. Five unmatched candidates were retained.
 - [x] Removed six merged, unused local branches with `git branch -d`: Stage 6 planning, Stage 1/2 planning and Stage 3A/3B/4. All original heads remain reachable. Git refused normal deletion of `ci/stage5-emulator-verification`; it remains untouched. No force deletion, remote deletion, tag change or history rewrite occurred.
 - [x] Verified `git fsck --full` (exit 0), original owner-file hashes/current source HEAD, exact unchanged tag/remaining-ref identities, Stable APK hash and existing Phase 2 backup checksums. Seventeen worktrees and 27 local branches remain.
-- [x] Added [the retained-work consolidation index](PRE012-CONSOLIDATION.md). Committed content is already accessible through the shared `Opus/.git`; no unfinished code or private evidence was copied into Stable.
+- [x] Added the retained-work consolidation index (archived; historical reference removed). Committed content is already accessible through the shared `Opus/.git`; no unfinished code or private evidence was copied into Stable.
 - [ ] Switching/updating the active primary checkout is deferred: shells, tmux and agents still use its older Stage 5 state. Catalogue, Stage 7A, Stage 7B, Stage 8, Cloud and C2 also have live process dependencies.
 - [ ] Remaining untracked/ignored/private evidence, large AVDs, dumps and dependency caches stay in place where unique-data or recovery questions remain. No extra backup was created and no signing material, user data or standalone PianoApp Opus was touched.
 
@@ -194,15 +194,15 @@ Final runner cf:false/telemetry:false prevents another lookup.
 
 ### 2026-10-25 — bounded Stage 8 Discover repair
 
-The isolated `fix/goldberg-0.11-discover-ux` branch consolidates Library/Discover metadata rendering into the shared responsive `EditorialMetadata` component. Only the duplicated active layout is replaced; no historical source evidence, schema, migration, backup format, release artifact or unrelated asset is removed. This is part of the authorized UX repair, not substantial legacy cleanup or release publication. Source-bound verification is maintained in [the Stage 8 Discover checkpoint](../planning/goldberg-0.11/stage-8/discover-repair/CHECKPOINT.md); do not infer native execution from host compilation.
+The isolated `fix/goldberg-0.11-discover-ux` branch consolidates Library/Discover metadata rendering into the shared responsive `EditorialMetadata` component. Only the duplicated active layout is replaced; no historical source evidence, schema, migration, backup format, release artifact or unrelated asset is removed. This is part of the authorized UX repair, not substantial legacy cleanup or release publication. Source-bound verification is maintained in the Stage 8 Discover checkpoint (archived; historical reference removed); do not infer native execution from host compilation.
 
 ## October 27, 2026 — host-accepted final consolidation retirement
 
-The owner completed the aggregate host gate: 19/19 checks passed at 0ffebeb, 348 JVM tests/zero failures/errors/skips, Android/lint/artifact and synthetic backend/security/encrypted-backup acceptance passed; every one of 9,574 recorded source hashes was independently matched. After the owner confirmed historical sessions/services were saved and closed or relocated, nine worktrees were retired with ordinary Git commands, original commits/owner files/private records preserved by hash. No force, reset, clean, feature implementation or release publication occurred. One obsolete five-tab screenshot workflow was removed; essential quality/backend/emulator gates and byte-exact historical quality pins remain. See [executed record](HOST-ACCEPTED-CLEANUP.md). Seven external worktrees remain for unresolved private/historical artifact disposition; GitHub administrative mutations remain blocked by this executor’s network/capabilities, not by the cleared host test gate.
+The owner completed the aggregate host gate: 19/19 checks passed at 0ffebeb, 348 JVM tests/zero failures/errors/skips, Android/lint/artifact and synthetic backend/security/encrypted-backup acceptance passed; every one of 9,574 recorded source hashes was independently matched. After the owner confirmed historical sessions/services were saved and closed or relocated, nine worktrees were retired with ordinary Git commands, original commits/owner files/private records preserved by hash. No force, reset, clean, feature implementation or release publication occurred. One obsolete five-tab screenshot workflow was removed; essential quality/backend/emulator gates and byte-exact historical quality pins remain. See executed record (archived; historical reference removed). Seven external worktrees remain for unresolved private/historical artifact disposition; GitHub administrative mutations remain blocked by this executor’s network/capabilities, not by the cleared host test gate.
 
 ### 2026-10-27 — bounded administration safety review
 
-The owner-provided independent OpenCode source review identified four controller guard defects and missing CI execution. [ADMIN-SAFETY-REVIEW.md](ADMIN-SAFETY-REVIEW.md) preserves provenance, applicability, dispositions and re-review instructions. Corrections on `maintenance/admin-safety-review` disable unsafe branch retirement, bind the actual Git push destination, block ambiguous workflows before mutations, preserve unique per-run receipts and add independent regression CI. No cleanup operation, source/backend feature, release, identifier or signing change was performed. Maintenance remains incomplete pending independent re-review, approval and historical private-data custody.
+The owner-provided independent OpenCode source review identified four controller guard defects and missing CI execution. ADMIN-SAFETY-REVIEW.md (archived; historical reference removed) preserves provenance, applicability, dispositions and re-review instructions. Corrections on `maintenance/admin-safety-review` disable unsafe branch retirement, bind the actual Git push destination, block ambiguous workflows before mutations, preserve unique per-run receipts and add independent regression CI. No cleanup operation, source/backend feature, release, identifier or signing change was performed. Maintenance remains incomplete pending independent re-review, approval and historical private-data custody.
 
 Second independent review confirmed the four original controller fixes at `2c6eb18`; a further required-active-registration preflight correction and missing/disabled regressions pass 26 local administration tests. The post-operation check and all workflow definitions remain unchanged. Third read-only host review is required with the owner-specified model; no main merge or cleanup operation is authorized by this checkpoint.
 
@@ -242,8 +242,7 @@ no AVD was deleted, no package installed, and host KVM/SELinux configuration was
 not changed. Host `/dev/kvm` is readable/writable and `emulator -accel-check`
 passes; sandbox-hidden KVM/ADB access was not misattributed to the Fedora host.
 The repeatable start/readiness/instrumentation/shutdown gate and evidence are in
-[`ANDROID-EMULATOR-FEDORA.md`](ANDROID-EMULATOR-FEDORA.md) and
-[`run-gould014-emulator-verification.sh`](../../scripts/run-gould014-emulator-verification.sh).
+`run-gould014-emulator-verification.sh` (archived; historical reference removed).
 The focused API 37 runtime batch passed 21 instrumentation tests after correcting
 three test-fixture expectations and adding cosmetic Apply persistence coverage;
 the batch also passed responsive navigation/accessibility checks across 32
@@ -631,3 +630,69 @@ no emulator state was left behind. Instrumentation compiled only.
 | Release APK (unsigned) | `app/build/outputs/apk/release/app-release-unsigned.apk`, 48,583,176 bytes, SHA-256 `1c683df45a37befa8e223217f30d3abd8d71d4c23606a869dfc318b8a2fec46a`, `com.opus.piano` 0.18.0 (code 18), no `debuggable`/`testOnly` attributes |
 | Instrumentation execution | NOT EXECUTED (no usable emulator; APK compiled) |
 | `git diff --check` | clean |
+
+## 2026-12-17 — repository cleanup and version-independent tooling
+
+Purpose: remove obsolete development harnesses and historical clutter, make
+verification/CI tooling version-independent, and restore clean documentation
+references without touching user data, schemas, backup fixtures, catalogue
+assets, application ID, signing identity or iOS app code.
+
+- Removed obsolete Stage 8 harness scripts (`scripts/stage8/`, `scripts/stage8c/`,
+  `scripts/community-local/`), the `Stage8bAssessmentProbe` runner switch and its
+  synthetic recorder class; kept the active `Stage8cUiRegressionTest` (current UI
+  tests use its navigation/theme helpers) and restored the
+  `Stage8IndependentPreservationTest` and `Stage8RestoreRetryTest` preservation
+  probes. Removed old catalogue generators (`catalogue_generator.py`,
+  `generate_musicbrainz_catalogue.py`, `check_musicbrainz_catalogue.py`),
+  version-specific icon/emulator scripts and the tracked `.gould-015` Gradle
+  init script and obsolete `.gitattributes` rules (all referenced deleted docs).
+- Consolidated shared pure-Python checks into `scripts/check_static.sh`, used by
+  `quality.yml` and all verification tiers (`verify-fast.sh`,
+  `verify-integration.sh`, `verify-release.sh`); added
+  `:activity-domain:jvmTest` to CI and all JVM verification commands; renamed
+  the optional emulator workflow/output to `emulator-verification.yml` /
+  `emulator-ci-results`.
+- Reimplemented the deleted Stage 3B fixture validation as the maintained,
+  version-independent `scripts/check_portable_v5_fixtures.py` (same checksum,
+  schema, foreign-key, payload-hash and UUID guarantees). Verified it passes on
+  the three committed fixtures.
+- Redesigned `scripts/verify-audit.py`: no `ACTIVE_VERSION`; records app
+  version/versionCode parsed from `app/build.gradle.kts`, commit, timestamp,
+  tier, status, detail and source/tool fingerprints (including androidTest and
+  static-check scripts) in the stable `docs/verification/verification-audit.jsonl`.
+  Stable-mode detection accepts Gradle/environment property injection and local
+  `gradle.properties`. Catalogue audits and provenance now use `docs/catalogue/`
+  with repo-root-relative paths; catalogue working output is generically
+  `build/curated-catalogue/`; verification matrix moved to
+  `docs/VERIFICATION-MATRIX.md`.
+- Preserved historical checkpoint, verification, audit and security records under
+  `docs/ai`, `docs/planning`, `docs/verification` and `docs/maintenance` rather
+  than deleting them; removed stale design-iteration screenshots/logs, old wiki
+  version pages and obsolete generated clutter; rewrote the current Wiki pages
+  and Developer Guide to describe the current architecture and published 0.18.0 /
+  unreleased 0.19-dev state; preserved the final card-style verification report
+  and all 144 screenshots, release notes, legal/licensing records, schemas,
+  backup fixtures and catalogue assets.
+- Phase 2 corrections: restored historical evidence and deleted preservation
+  tests, repaired AGENTS policy wording, broken/stale documentation references,
+  workflow/audit helpers and the integration-tier static-check gap; verified
+  all workflow script references exist, schemas/backups/main source/iOS and
+  signing configuration are unchanged, and repaired 117 pre-existing archived
+  links to historical paths absent from the repository by rendering them as
+  plain code references (zero broken local Markdown links remain).
+
+Verification (executed in the isolated cleanup worktree, dirty base `21d1ffa`):
+
+| Check | Result |
+|---|---|
+| `scripts/verify-fast.sh` | PASS, 15 s; compile, app and activity-domain JVM tests, static checks |
+| `scripts/verify-integration.sh` | PASS, 36 s; full JVM suites, shared static checks, lint, `assembleDebugAndroidTest` |
+| `scripts/verify-release.sh` | PASS, 28 s clean policy gate + all static checks |
+| App JVM tests | 516 tests, 0 failures/errors/skipped (parsed XML) |
+| Activity-domain JVM tests | 63 tests, 0 failures/errors/skipped (parsed XML) |
+| Python checks/tests | `check_static.sh` PASS; 100 Python tests PASS; migrations, historical and portable v5 backup fixtures, localization, history, UI literals, policy/admin/publication guards, curated/canonical/Bach/Chopin audits PASS |
+| Lint | PASS (`lintDebug`; no errors) |
+| Debug and unsigned release assemblies | `assembleDebug`, `assembleDebugAndroidTest` and `assembleRelease` BUILD SUCCESSFUL |
+| Instrumentation execution | NOT EXECUTED (not required for acceptance; compilation only) |
+| Signing/publication | NOT PERFORMED; owner gates remain unchanged |

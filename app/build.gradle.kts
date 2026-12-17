@@ -9,7 +9,15 @@ plugins {
 android {
     namespace = "com.opus.piano"
     compileSdk = 37
-    defaultConfig { applicationId = "com.opus.piano"; minSdk = 30; targetSdk = 37; versionCode = 19; versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.19.0" else "0.19.0-dev"; testInstrumentationRunner = if (providers.gradleProperty("goldbergStage8Probe").orNull == "true") "com.opus.piano.Stage8bAssessmentProbe" else "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig {
+        applicationId = "com.opus.piano"
+        minSdk = 30
+        targetSdk = 37
+        // Single logical location for the application version.
+        versionCode = 19
+        versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.19.0" else "0.19.0-dev"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
     buildFeatures { compose = true }
     androidResources { noCompress += "dbz" }
     bundle { language { enableSplit = false } }
