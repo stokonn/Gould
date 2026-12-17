@@ -47,9 +47,9 @@ Gould brings the practical parts of piano practice together without turning your
     <th align="center">Profile</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/home-burgundy-salon-elevated-dark.png" width="220" alt="Gould Home in English"></td>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/activity-burgundy-salon-elevated-dark.png" width="220" alt="Gould Practice Studio in English"></td>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/profile-burgundy-salon-elevated-dark.png" width="220" alt="Gould Profile in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/home-burgundy-salon-elevated-dark.png" width="250" alt="Gould Home in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/activity-burgundy-salon-elevated-dark.png" width="250" alt="Gould Practice Studio in English"></td>
+    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/profile-burgundy-salon-elevated-dark.png" width="250" alt="Gould Profile in English"></td>
   </tr>
 </table>
 
