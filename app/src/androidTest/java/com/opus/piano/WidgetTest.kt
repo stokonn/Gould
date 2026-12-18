@@ -132,7 +132,7 @@ class WidgetTest {
     }
     @Test fun widgetRegistrationsAndImmutablePerInstanceActivityIntentsAreCorrect() {
         val names = AppWidgetManager.getInstance(context).installedProviders.filter { it.provider.packageName == context.packageName }
-        assertEquals(setOf(QuickPracticeWidget::class.java.name, WeeklyActivityWidget::class.java.name), names.map { it.provider.className }.toSet())
+        assertEquals(setOf(QuickPracticeWidget::class.java.name, TodayPracticeWidget::class.java.name, WeeklyActivityWidget::class.java.name), names.map { it.provider.className }.toSet())
         assertTrue(names.all { it.widgetCategory and android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN != 0 })
         val first = WidgetRenderer.openIntent(context, "quick", 31)
         val other = WidgetRenderer.openIntent(context, "quick", 32)
@@ -140,6 +140,42 @@ class WidgetTest {
         assertNotEquals(first, other); assertNotEquals(first, weekly)
         if (Build.VERSION.SDK_INT >= 31) { assertTrue(first.isImmutable); assertTrue(first.isActivity) }
         assertEquals(context.packageName, first.creatorPackage)
+        val targetIntent = WidgetRenderer.widgetIntent(context, "quick", 31, "studio",
+            WidgetContinue("piece", "Prelude", "Bach", pieceId = 7))
+        assertEquals("studio", targetIntent.getStringExtra("widgetDestination"))
+        assertTrue(targetIntent.getBooleanExtra("practice", false))
+        assertEquals(7L, targetIntent.getLongExtra("widgetPieceId", -1))
+        val movementIntent = WidgetRenderer.widgetIntent(context, "quick", 31, "studio",
+            WidgetContinue("movement", "Menuet", "Suite · Bach", workId = "w1", movementId = "w1-m1"))
+        assertEquals("w1", movementIntent.getStringExtra("widgetWorkId"))
+        assertEquals("w1-m1", movementIntent.getStringExtra("widgetMovementId"))
+        val activityIntent = WidgetRenderer.widgetIntent(context, "today", 31, "activity")
+        assertEquals("activity", activityIntent.getStringExtra("widgetDestination"))
+        assertFalse(activityIntent.getBooleanExtra("practice", false))
+    }
+    @Test fun versionTwoCacheReadsAsCompatibleSnapshotWithoutTodayOrGoal() = cache { store, prefs ->
+        store.write(snapshot())
+        val legacy = JSONObject(prefs.getString("display", null)!!).put("version", 2)
+            .put("today", JSONObject.NULL).put("goal", JSONObject.NULL).put("continue", JSONObject.NULL)
+        assertTrue(prefs.edit().putString("display", legacy.toString()).commit())
+        val read = store.read()
+        assertNotNull(read)
+        assertNull(read!!.today); assertNull(read.goal); assertNull(read.continueTarget)
+        assertEquals(7, read.week.sessions)
+    }
+    @Test fun todayWidgetRendersRealActivityAndGoalTextWithoutExpandedChrome() {
+        instrumentation.runOnMainSync {
+            val now = LocalDate.now()
+            val data = snapshot().copy(practice = WidgetPractice("ready", "", false),
+                today = WidgetDay(now, 25 * 60_000L, 2),
+                goal = WidgetGoal(3, 60, 2, 25, false))
+            for ((width, height) in listOf(110f to 70f, 150f to 160f, 280f to 180f)) {
+                val view = WidgetRenderer.view(context, data, WidgetKind.TODAY, 15, width, height).apply(context, FrameLayout(context))
+                assertTrue(view.contentDescription.isNotBlank())
+                assertTrue(view.findViewById<TextView>(R.id.widget_value).text.isNotBlank())
+                assertTrue(view.findViewById<TextView>(R.id.widget_context).text.isNotBlank())
+            }
+        }
     }
     @Test fun boundedDaoProjectionPreservesRecordedDatesAndDoesNotCountExpandedParts() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, OpusDatabase::class.java).build()

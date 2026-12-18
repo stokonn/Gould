@@ -12,7 +12,7 @@ Gould is a local-first Android music practice journal for repertoire, sessions, 
 - **Practice Studio** — track manual sessions, use experimental Smart Practice, add notes, switch pieces, queue movements and use the metronome.
 - **Local recordings** — record deliberately from Record → Stop, then replay, export or recover saved takes.
 - **Progress & achievements** — follow weekly activity, statistics, streaks, weekly rewards and earned badges.
-- **Home-screen widgets** — Quick Practice and Weekly Activity bring your journal to the launcher without automatically starting the microphone or timer.
+- **Home-screen widgets** — Continue Practice, Today's Practice and Weekly Activity bring your journal and weekly goal to the launcher without automatically starting the microphone or timer.
 - **Backups & control** — export and restore portable journal backups, with a separate option for audio files.
 
 The current source (versionName `0.19.0-dev`) additionally contains the card-style

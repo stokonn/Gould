@@ -50,7 +50,6 @@
   <string name="label_microphone_unavailable">Mikrofon není dostupný</string>
   <string name="label_mixed">Smíšené</string>
   <string name="label_month">Měsíc</string>
-  <string name="label_monthly_reflections">Měsíční ohlédnutí</string>
   <string name="label_movements">Věty</string>
   <string name="label_my_practice">Moje cvičení</string>
   <string name="label_name">Název</string>
@@ -78,7 +77,6 @@
   <string name="label_recently_unlocked">Naposledy získané</string>
   <string name="label_reminders">Připomínky</string>
   <string name="label_repertoire">Repertoár</string>
-  <string name="label_repertoire_highlights">To nejlepší z repertoáru</string>
   <string name="label_repertoire_pieces">Skladby v repertoáru</string>
   <string name="label_review">Shrnutí</string>
   <string name="label_running">Probíhá</string>
@@ -101,21 +99,17 @@
   <string name="label_unlocked">získáno</string>
   <string name="label_week">Týden</string>
   <string name="label_works">Skladby</string>
-  <string name="label_wrapped">Ohlédnutí</string>
   <string name="label_year">Rok</string>
   <string name="label_you_have_an_unfinished_session"> Máte rozpracované cvičení.</string>
-  <string name="label_your_music_your_story">Vaše hudba.\nVáš příběh.</string>
   <string name="label_your_musical_journal">Váš hudební deník</string>
   <string name="label_your_repertoire">Váš repertoár</string>
   <string name="label_your_time_at_the_piano">Váš čas u klavíru</string>
-  <string name="label_your_year_at_the_piano">Váš rok u klavíru</string>
   <string name="msg_a_curious_prelude_20f9">Zvědavé preludium</string>
   <string name="msg_a_life_in_music_9319">Život v hudbě</string>
   <string name="msg_a_little_harpsichord_hidden_in_your_journal_fb49">Malé cembalo ukryté ve vašem deníku.</string>
   <string name="msg_a_little_time_at_the_piano_4104">Chvíle u klavíru</string>
   <string name="msg_a_moment_to_reflect_6277">CHVÍLE K ZAMYŠLENÍ</string>
   <string name="msg_a_new_beginning_a8c8">Nový začátek</string>
-  <string name="msg_a_reflection_in_numbers_d5d7">OHLÉDNUTÍ V ČÍSLECH</string>
   <string name="msg_a_reliable_birth_year_is_needed_to_verify_th_e648">K ověření životopisu je nutný spolehlivý rok narození. Obnovte údaje po připojení.</string>
   <string name="msg_accent_color_e495">Barva zvýraznění</string>
   <string name="msg_achievements_could_not_be_loaded_try_again_3d6d">Odznaky nelze načíst. Zkuste to znovu.</string>
@@ -129,7 +123,7 @@
   <string name="msg_adding_ffb2">Přidávání…</string>
   <string name="msg_already_in_repertoire_eac8">Již v repertoáru</string>
   <string name="msg_an_internet_connection_is_needed_for_your_fi_eb85">První procházení katalogu vyžaduje připojení k internetu.</string>
-  <string name="msg_appearance_41de">Vzhled</string>
+  <string name="settings_appearance">Vzhled</string>
   <string name="msg_around_02d_02d_daily_android_may_delay_deliv_c459">Denně kolem %1$02d:%2$02d. Android může doručení zpozdit.</string>
   <string name="msg_article_history_authors_89e1">Historie článku a autoři</string>
   <string name="msg_audio_is_busy_close_and_retry_when_other_aud_bd42">Zvuk používá jiná aplikace. Zavřete cembalo a zkuste to později.</string>
@@ -139,7 +133,7 @@
   <string name="msg_back_b52b">Zpět</string>
   <string name="msg_backup_exceeds_32_mib_046e">Záloha přesahuje 32 MiB.</string>
   <string name="msg_backup_exported_6f92">Záloha byla exportována.</string>
-  <string name="msg_backup_restore_3bdd">Záloha a obnova</string>
+  <string name="settings_backup_restore">Záloha a obnova</string>
   <string name="msg_backup_restored_52ad">Záloha byla obnovena.</string>
   <string name="msg_badge_definition_rarity_label_engraved_badge_d417">Medaile %1$s: %2$s, %3$s</string>
   <string name="msg_badge_showcase_6868">Vitrína odznaků</string>
@@ -150,7 +144,7 @@
   <string name="msg_biography_wikipedia_contributors_0d3b">Životopis · přispěvatelé Wikipedie</string>
   <string name="msg_birthplace_citizenship_it_4edb">Rodiště / občanství · %1$s</string>
   <string name="msg_born_profile_birth_ifblank_null_composer_bir_2f27">Narození · %1$s</string>
-  <string name="msg_cache_management_d246">Mezipaměť</string>
+  <string name="settings_cache_management">Mezipaměť</string>
   <string name="msg_cancel_77df">Zrušit</string>
   <string name="msg_cannot_read_this_file_8312">Soubor nelze přečíst.</string>
   <string name="msg_cannot_start_microphone_while_goldberg_is_no_ee1e">Mikrofon nelze spustit mimo otevřený Gould nebo bez oprávnění.</string>
@@ -168,7 +162,6 @@
   <string name="msg_close_bbfa">Zavřít</string>
   <string name="msg_close_harpsichord_2db2">Zavřít cembalo</string>
   <string name="msg_collection_30c5">Sbírka</string>
-  <string name="msg_coming_in_a_future_movement_ed7e">PŘIPRAVUJEME</string>
   <string name="msg_composer_5cf5">Skladatel *</string>
   <string name="msg_composer_identity_uses_catalogue_ids_or_exac_7961">Skladatele určujeme pomocí katalogových ID nebo přesných známých celých jmen u ručních záznamů. Samotná nejednoznačná příjmení se nepočítají.</string>
   <string name="msg_composers_707f">Skladatelé</string>
@@ -188,7 +181,6 @@
   <string name="msg_current_avatar_8634">Aktuální avatar</string>
   <string name="msg_current_recorded_progress_0454">Aktuálně zaznamenaný postup</string>
   <string name="msg_current_streak_2ff8">Aktuální série</string>
-  <string name="msg_day_format_datetimeformatter_ofpattern_eeee_a1cb">%1$s: %2$s min cvičení</string>
   <string name="msg_default_avatar_400b">Výchozí avatar</string>
   <string name="msg_delete_f6fd">Smazat</string>
   <string name="msg_delete_piece_1c9a">Smazat skladbu?</string>
@@ -219,11 +211,10 @@
   <string name="msg_english_649d">English</string>
   <string name="msg_english_wikipedia_introduction_unchanged_10f1">Úvod z anglické Wikipedie beze změn.</string>
   <string name="msg_era_composer_epoch_ifblank_not_supplied_6765">Období · %1$s</string>
-  <string name="msg_every_return_to_the_piano_counts_125f">Každý návrat ke klavíru se počítá.</string>
   <string name="msg_experimental_piano_like_activity_detection_r_19fb">Experimentální rozpoznávání hraní probíhá místně. Přesnost ovlivňují řeč, nahrávky i tiché pasáže. Poslech pokračuje při zamčené obrazovce, dokud je služba mikrofonu aktivní. Analýza je dočasná. Zvuk se ukládá pouze po výslovné volbě Nahrát zvuk; žádná nahrávka se automaticky neodesílá.</string>
   <string name="msg_explore_composer_e4ca">Prozkoumat skladatele</string>
   <string name="msg_explore_works_size_loaded_works_c20f">Procházet načtené skladby (%1$s)</string>
-  <string name="msg_export_backup_6043">Exportovat zálohu</string>
+  <string name="settings_export_backup">Exportovat zálohu</string>
   <string name="msg_export_piece_times_csv_bfc9">Exportovat doby skladeb do CSV</string>
   <string name="msg_export_sessions_csv_688a">Exportovat cvičení do CSV</string>
   <string name="msg_file_is_too_large_3801">Soubor je příliš velký.</string>
@@ -232,9 +223,8 @@
   <string name="msg_finish_review_04ae">Dokončit a zhodnotit</string>
   <string name="msg_first_statistic_d223">První údaj</string>
   <string name="msg_follow_system_1b16">Podle systému</string>
-  <string name="msg_for_now_make_music_your_practice_sessions_ar_474c">Teď je čas na hudbu. Vaše cvičení už se ukládají pro další cestu.</string>
-  <string name="msg_format_1_backups_from_0_6_and_0_7_remain_imp_8590">Exportované zálohy nejsou šifrované.</string>
-  <string name="msg_free_practice_524f">Volné cvičení</string>
+  <string name="settings_export_unencrypted">Exportované zálohy nejsou šifrované.</string>
+  <string name="studio_free_practice">Volné cvičení</string>
   <string name="msg_from_your_repertoire_f345">Z vašeho repertoáru</string>
   <string name="msg_full_detail_is_unavailable_showing_saved_inf_b632">Úplné podrobnosti nejsou dostupné. Zobrazují se uložené údaje.</string>
   <string name="msg_generated_searches_not_verified_recordings_a_0e42">Jde o vyhledávání, nikoli ověřené nahrávky. Dostupnost a přístup určuje příslušná služba.</string>
@@ -249,7 +239,7 @@
   <string name="msg_identity_dates_wikidata_cc0_f066">Identita a data · Wikidata · CC0</string>
   <string name="msg_if_i_timer_active_else_p_title_duration_p_du_9c1d">%1$s%2$s · %3$s</string>
   <string name="msg_image_unavailable_ad4c">Obrázek není dostupný.</string>
-  <string name="msg_import_backup_1b40">Importovat zálohu</string>
+  <string name="settings_import_backup">Importovat zálohu</string>
   <string name="msg_in_repertoire_b185">V repertoáru</string>
   <string name="msg_in_the_moment_6a2c">V PŘÍTOMNÉM OKAMŽIKU</string>
   <string name="msg_incomplete_backup_bf05">Neúplná záloha.</string>
@@ -271,9 +261,9 @@
   <string name="msg_invalid_unlock_date_c907">Neplatné datum získání odznaku.</string>
   <string name="msg_it_seconds_cde9">%1$s s</string>
   <string name="msg_keep_466f">Ponechat</string>
-  <string name="msg_keep_a_local_copy_of_your_journal_profile_an_8f6d">Obnovení nahradí uložená data. Nejdříve exportujte zálohu.</string>
+  <string name="settings_restore_warning">Obnovení nahradí uložená data. Nejdříve exportujte zálohu.</string>
   <string name="msg_keep_piece_c264">Ponechat skladbu</string>
-  <string name="msg_language_89b8">Jazyk</string>
+  <string name="settings_language">Jazyk</string>
   <string name="msg_learning_stage_piece_status_label_3e17">Fáze studia · %1$s</string>
   <string name="msg_learning_status_30b8">Stav studia</string>
   <string name="msg_listen_during_practice_cc91">Poslouchat při cvičení?</string>
@@ -309,7 +299,6 @@
   <string name="msg_no_application_can_open_this_link_f62f">Žádná aplikace nemůže tento odkaz otevřít.</string>
   <string name="msg_no_matching_compositions_391a">Žádné odpovídající skladby</string>
   <string name="msg_no_matching_music_97fe">Žádná odpovídající hudba</string>
-  <string name="msg_no_practice_recorded_this_week_yet_bf77">Tento týden zatím není zaznamenáno žádné cvičení.</string>
   <string name="msg_no_sessions_yet_your_practice_will_appear_he_37e7">Zatím žádná cvičení. Zde se objeví vaše historie.</string>
   <string name="msg_no_verified_biography_is_available_8fab">Ověřený životopis není k dispozici.</string>
   <string name="msg_no_verified_movement_list_is_supplied_by_the_d571">Katalog neposkytuje ověřený seznam vět. Noty najdete v části Zdroje a studium; názvy ani pořadí vět neodvozujeme z názvu skladby.</string>
@@ -331,7 +320,7 @@
   <string name="msg_permanently_earned_4658">TRVALE ZÍSKÁNO</string>
   <string name="msg_permission_is_requested_only_when_needed_mic_95eb">O oprávnění žádáme jen podle potřeby. Mikrofon se zpracovává místně i při zamčení. Zvolený poskytovatel dokumentů může zálohy či exporty odesílat. Katalogové služby dostávají vyhledávací dotazy, nikdy zvuk ani poznámky.</string>
   <string name="msg_piece_notes_for_this_session_3a65">Poznámky ke skladbě v tomto cvičení</string>
-  <string name="msg_pieces_in_this_session_6dbf">Skladby v tomto cvičení</string>
+  <string name="studio_pieces_in_this_session">Skladby v tomto cvičení</string>
   <string name="msg_portrait_displayed_as_an_editorial_crop_cdaf">Portrét je zobrazen s redakčním ořezem.</string>
   <string name="msg_portrait_source_wikimedia_commons_a86c">Zdroj portrétu · Wikimedia Commons</string>
   <string name="msg_portrait_unavailable_6f4e">Portrét není dostupný</string>
@@ -346,9 +335,8 @@
   <string name="msg_practice_sessions_60c7">Počet cvičení</string>
   <string name="msg_practice_time_duration_timer_elapsed_if_time_2674">Doba cvičení %1$s. %2$s</string>
   <string name="msg_preferred_interpretation_4800">Oblíbená interpretace</string>
-  <string name="msg_preview_monthly_and_yearly_reflections_are_c_bbc8">Náhled · měsíční a roční ohlédnutí přijdou později.</string>
   <string name="msg_privacy_licenses_2fee">Soukromí a licence</string>
-  <string name="msg_privacy_permissions_d558">Soukromí a oprávnění</string>
+  <string name="settings_privacy_permissions">Soukromí a oprávnění</string>
   <string name="msg_profile_avatar_1671">Profilový avatar</string>
   <string name="msg_profile_layout_5879">Rozložení profilu</string>
   <string name="msg_progress_uses_your_longest_recorded_streak_m_0e50">Postup vychází z nejdelší denní série, stejné série jako v Aktivitě. Volné dny v týdnu, který splnil týdenní cíl nebo jej ještě může splnit, se počítají jako dny série, takže plánovaný odpočinek sérii nepřeruší. Více cvičení v jednom dni se počítá jednou; každé cvičení si uchovává kalendářní den a časové pásmo dokončení.</string>
@@ -356,7 +344,6 @@
   <string name="msg_read_more_ad08">Číst dále</string>
   <string name="msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7">%1$s · %2$s</string>
   <string name="msg_recently_unlocked_4c22">Nově získané</string>
-  <string name="msg_recorded_on_this_device_960b">ZAZNAMENÁNO V TOMTO ZAŘÍZENÍ</string>
   <string name="msg_recording_or_score_url_c590">URL nahrávky nebo not</string>
   <string name="msg_recording_title_ifblank_preferred_interpreta_0716">  %1$s</string>
   <string name="msg_recovering_your_practice_e75c">Obnovení cvičení…</string>
@@ -405,14 +392,14 @@
   <string name="msg_separate_utf_8_reports_prevent_repeated_sess_ce91">Exportujte časy cvičení a skladeb do CSV. CSV není záloha.</string>
   <string name="msg_session_has_too_many_timing_changes_finish_t_5101">Cvičení má příliš mnoho časových změn. Před pokračováním jej dokončete.</string>
   <string name="msg_session_history_d7e9">Historie cvičení</string>
-  <string name="msg_session_notes_a84f">Poznámky ke cvičení</string>
+  <string name="studio_session_notes">Poznámky ke cvičení</string>
   <string name="msg_session_saved_1cd0">Cvičení uloženo.</string>
   <string name="msg_session_time_does_not_match_piece_times_2ac7">Doba cvičení neodpovídá součtu dob skladeb.</string>
-  <string name="msg_settings_c7f7">Nastavení</string>
+  <string name="settings_title">Nastavení</string>
   <string name="msg_settings_pauseseconds_seconds_5d01">%1$s s</string>
   <string name="msg_show_more_works_matches_size_limit_remaining_2020">Další skladby (zbývá %1$s)</string>
   <string name="msg_show_older_sessions_97d8">Starší cvičení</string>
-  <string name="msg_smart_practice_1d73">Chytré cvičení</string>
+  <string name="studio_smart_practice">Chytré cvičení</string>
   <string name="msg_smart_practice_experimental_34d8">Chytré cvičení · experimentální</string>
   <string name="msg_smart_practice_interrupted_open_practice_to_3170">Chytré cvičení přerušeno. Otevřete Cvičení a pokračujte nebo použijte ruční časovač.</string>
   <string name="msg_some_works_share_a_title_check_the_composer_a406">Některé skladby mají stejný název. Před přidáním zkontrolujte skladatele a katalogové číslo.</string>
@@ -423,7 +410,7 @@
   <string name="msg_sources_credits_874b">Zdroje a poděkování</string>
   <string name="msg_sources_study_bfcb">Zdroje a studium</string>
   <string name="msg_start_practice_ae1b">Začít cvičit</string>
-  <string name="msg_statistics_export_f996">Export statistik</string>
+  <string name="settings_statistics_export">Export statistik</string>
   <string name="msg_status_bae7">Stav</string>
   <string name="msg_suggestions_saved_new_discoveries_6c53">NÁVRHY · ULOŽENÉ I NOVÉ OBJEVY</string>
   <string name="msg_summary_n_nall_current_saved_data_will_be_re_4d42">%1$s\n\nDeník bude nahrazen. Před nahrazením se zachová úplná místní kopie i původní data pro obnovu. Importované cvičení zůstane pozastavené.%2$s</string>
@@ -436,8 +423,6 @@
   <string name="msg_the_composition_53cf">Skladba</string>
   <string name="msg_the_curious_pianist_play_a_note_f25f">Zvídavý klavírista · zahrajte tón</string>
   <string name="msg_the_external_recording_or_score_is_unaffecte_f26a">Externí nahrávka ani noty se nezmění.</string>
-  <string name="msg_the_hours_become_nsomething_beautiful_83f3">Hodiny se mění\nv něco krásného.</string>
-  <string name="msg_the_past_seven_days_584c">Posledních sedm dní</string>
   <string name="msg_the_permanent_collection_1719">TRVALÁ SBÍRKA</string>
   <string name="msg_the_source_could_not_complete_the_request_0279">Zdroj nemohl dokončit požadavek.</string>
   <string name="msg_this_achievement_is_not_in_the_current_colle_a8c7">Tento odznak není v aktuální sbírce.</string>
@@ -455,7 +440,6 @@
   <string name="msg_to_unlock_6d3e">K ZÍSKÁNÍ</string>
   <string name="msg_too_many_records_8725">Příliš mnoho záznamů.</string>
   <string name="msg_total_practice_a63c">Celková doba cvičení</string>
-  <string name="msg_totals_sum_60000_min_cb8a">%1$s min</string>
   <string name="msg_try_a_different_title_composer_or_catalogue_16ea">Zkuste jiný název, skladatele nebo katalogové číslo. Stejný název může mít více skladeb.</string>
   <string name="msg_try_again_042c">Zkusit znovu</string>
   <string name="msg_typography_f4be">Písmo</string>
@@ -604,7 +588,6 @@
   <string name="added_repertoire">Přidáno do repertoáru.</string>
   <string name="already_repertoire">Tato skladba už je v repertoáru.</string>
   <string name="composer_unavailable">Tento skladatel není v zařízení dostupný.</string>
-  <string name="future_wrapped">Ohlédnutí za časem u klavíru. Měsíční a roční přehledy připravujeme.</string>
   <string name="works_loaded">Načtené skladby</string>
   <string name="catalogued_works">Katalogové skladby</string>
   <string name="key_source_title">Tónina · uvedená v názvu zdroje</string>
@@ -724,6 +707,15 @@
     <string name="ui101_no_measured_piece">Toto cvičení nemá měřenou skladbu. Přidejte poznámku ke cvičení; repertoárové poznámky zůstávají v Knihovně.</string>
     <string name="ui101_done">Hotovo</string>
     <string name="ui101_version">Verze %1$s</string>
+    <string name="update_check">Zkontrolovat aktualizace</string>
+    <string name="update_checking">Kontroluji aktualizace…</string>
+    <string name="update_note">Pouze ruční kontrola. Gould nestahuje ani neinstaluje APK.</string>
+    <string name="update_up_to_date">Máte nejnovější verzi (%1$s).</string>
+    <string name="update_available_title">Dostupná aktualizace: %1$s</string>
+    <string name="update_available_body">Nainstalováno: %1$s. Nové vydání: %2$s.</string>
+    <string name="update_view_release">Zobrazit vydání na GitHubu</string>
+    <string name="update_offline">Nepodařilo se spojit s GitHubem. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="update_error">Nepodařilo se ověřit informace o aktualizaci. Zkuste to později.</string>
     <string name="ui101_preview">Náhled</string>
 <string name="ui101_pieces_count">Hrané skladby: %1$d</string>
 <string name="ui101_link_note_hint">Poznámka k dodatečně přidané skladbě se uloží s jejím názvem do poznámky ke cvičení. Čas cvičení se nezmění.</string>
@@ -758,11 +750,11 @@
     <string name="discover_no_media">Nedostupné vztahy a média nejsou zobrazena. Metadata katalogu neposkytují licenci na zvuk, noty ani texty písní.</string>
     <string name="discover_all">Vše</string>
     <string name="discover_works">Díla</string>
-    <string name="discover_artists">Umělci</string>
+    <string name="discover_artists">Skladatelé</string>
     <string name="discover_albums">Alba</string>
     <string name="discover_work">Skladba</string>
     <string name="discover_arrangement">Úprava</string>
-    <string name="discover_artist">Interpret</string>
+    <string name="discover_artist">Skladatel</string>
     <string name="discover_album">Rodina alb</string>
     <string name="discover_release">Vydání / edice</string>
     <string name="discover_recording">Nahrávka</string>
@@ -805,7 +797,7 @@
     <string name="artist_sort_curated">Výchozí</string>
     <string name="artist_sort_title_az">Název A–Z</string>
     <string name="artist_sort_title_za">Název Z–A</string>
-    <string name="discover_artist_works">Díla tohoto umělce</string>
+    <string name="discover_artist_works">Díla tohoto skladatele</string>
     <string name="discover_artist_works_scope">Pouze díla z veřejného katalogu</string>
     <string name="discover_artist_works_empty">Žádná díla těmto filtrům neodpovídají.</string>
     <string name="discover_work_type">Typ díla</string>
@@ -1008,7 +1000,8 @@
     <string name="profile_draft_retry">Zkusit obnovu znovu</string>
     <string name="profile_draft_export">Exportovat původní koncept</string>
     <string name="widget_open_studio">Otevřít Studio</string>
-    <string name="widget_quick_title">Rychlé cvičení</string>
+    <string name="widget_quick_title">Pokračovat ve cvičení</string>
+    <string name="widget_today_title">Dnešní cvičení</string>
     <string name="widget_weekly_title">Týdenní aktivita</string>
     <string name="widget_year_title">Letos</string>
     <string name="widget_no_value">—</string>
@@ -1018,6 +1011,14 @@
     <string name="widget_draft">Nedokončené cvičení · zkontrolujte ve Studiu</string>
     <string name="widget_review">Cvičení je připraveno ke kontrole</string>
     <string name="widget_recovery">Obnova cvičení vyžaduje pozornost</string>
+    <string name="widget_continue_label">Pokračovat</string>
+    <string name="widget_continue_empty_body">Vyberte skladbu nebo větu ve Studiu</string>
+    <string name="widget_continue_details">Naposledy %1$s · celkem %2$s</string>
+    <string name="widget_continue_unavailable">Tento cíl cvičení již není dostupný.</string>
+    <string name="widget_today_empty">Dnes zatím žádné cvičení</string>
+    <string name="widget_goal_sessions">Týdenní cíl: %1$s z %2$s cvičení</string>
+    <string name="widget_goal_minutes">Týdenní cíl: %1$s z %2$s cvičení · %3$s z %4$s min</string>
+    <string name="widget_goal_met">Týdenní cíl splněn</string>
     <string name="widget_verified">Ověřeno %1$s</string>
     <string name="widget_stale">Naposledy ověřeno %1$s · může být neaktuální</string>
     <string name="widget_week_of">Týden od %1$s</string>
@@ -1025,6 +1026,7 @@
     <string name="widget_details">%1$s · %2$s</string>
     <string name="widget_hours_short">%1$s h</string>
     <string name="widget_accessibility">%1$s. %2$s. %3$s. Otevře Studio bez spuštění nebo obnovení cvičení.</string>
+    <string name="widget_accessibility_activity">%1$s. %2$s. %3$s. Otevře Aktivitu.</string>
 
     <!-- Gould 0.12 Studio controls -->
     <string name="studio_metronome">Metronom</string>

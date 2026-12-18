@@ -9,7 +9,6 @@ internal object Routes {
     const val ACTIVITY = "ACTIVITY"
     const val PRACTICE = "PRACTICE"
     const val BADGES = "BADGES"
-    const val WRAPPED = "WRAPPED"
     const val SETTINGS = "settings"
     const val APPEARANCE = "appearance"
     const val COSMETICS = "COSMETICS"

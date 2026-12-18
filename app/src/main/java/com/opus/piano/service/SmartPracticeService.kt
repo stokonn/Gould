@@ -61,7 +61,7 @@ class SmartPracticeService : Service() {
         }
         try {
             val manager = getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(NotificationChannel(CHANNEL,L.s(R.string.msg_smart_practice_1d73),NotificationManager.IMPORTANCE_LOW))
+            manager.createNotificationChannel(NotificationChannel(CHANNEL,L.s(R.string.studio_smart_practice),NotificationManager.IMPORTANCE_LOW))
             ServiceCompat.startForeground(this,ID,notification("Starting microphone"),ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
             capture = scope.launch {
                 try {

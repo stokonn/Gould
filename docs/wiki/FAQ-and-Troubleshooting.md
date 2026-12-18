@@ -31,7 +31,7 @@ Discover and the visible administration entry are hidden in the current release 
 
 **Does Pause stop a take?** Practice Pause freezes credit. Explicit recording continues through silence until Stop recording or Finish & Review. Reopening the app after interruption does not restart capture; inspect Previous for explicit recovery.
 
-**Can a widget start recording?** No. Widget taps only open the existing Studio state. Start or resume practice and recording explicitly in the app.
+**Can a widget start recording?** No. Widget taps only open the existing Studio state or Activity. Continue may select a saved piece or curated movement, but it never starts the timer or microphone; start or resume practice and recording explicitly in the app.
 
 created by stokonn with love <3
 

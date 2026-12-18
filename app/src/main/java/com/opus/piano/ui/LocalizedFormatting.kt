@@ -12,4 +12,4 @@ internal fun localizedPracticeTime(millis:Long):String {
         else -> L.s(R.string.second_short,millis/1000)
     }
 }
-internal val SessionPart.displayTitle get()=if(pieceId==null && catalogWorkId==null && title=="Free practice") L.s(R.string.msg_free_practice_524f) else title
+internal val SessionPart.displayTitle get()=if(pieceId==null && catalogWorkId==null && title=="Free practice") L.s(R.string.studio_free_practice) else title

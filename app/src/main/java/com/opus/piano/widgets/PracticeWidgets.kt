@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 
 abstract class PracticeWidget : AppWidgetProvider() {
     /** Which provider this is, so a resize can re-render it with its own layout. */
-    protected abstract val quick: Boolean
+    protected abstract val kind: WidgetKind
 
     private fun refresh(context: Context, resizedId: Int? = null, options: Bundle? = null) {
         // Install an explicit safe tap immediately. The framework's XML-only initial
@@ -26,7 +26,7 @@ abstract class PracticeWidget : AppWidgetProvider() {
                 // Content must adapt to the dimensions the launcher actually gave this instance,
                 // not only to the representative sizes used during the resize gesture.
                 if (resizedId != null && options != null) {
-                    WidgetRenderer.renderInstance(context, resizedId, quick, snapshot, options)
+                    WidgetRenderer.renderInstance(context, resizedId, kind, snapshot, options)
                 }
                 WidgetRefresh.observe(context.applicationContext, context.appContainer)
                 WidgetRefresh.request(context)
@@ -50,8 +50,11 @@ abstract class PracticeWidget : AppWidgetProvider() {
 }
 
 class QuickPracticeWidget : PracticeWidget() {
-    override val quick get() = true
+    override val kind get() = WidgetKind.CONTINUE
+}
+class TodayPracticeWidget : PracticeWidget() {
+    override val kind get() = WidgetKind.TODAY
 }
 class WeeklyActivityWidget : PracticeWidget() {
-    override val quick get() = false
+    override val kind get() = WidgetKind.WEEKLY
 }

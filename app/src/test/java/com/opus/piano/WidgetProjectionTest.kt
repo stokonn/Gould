@@ -31,6 +31,7 @@ class WidgetProjectionTest {
         assertTrue(widgetObservedTables.containsAll(setOf(
             "activity_settings", "activity_weekly_goals", "activity_weeks",
             "manual_activity_entries", "activity_reward_grants", "cosmetic_ownership", "cosmetic_loadout",
+            "movement_session_links", "movement_progress",
         )))
     }
     private val prague = ZoneId.of("Europe/Prague")
@@ -278,5 +279,77 @@ class WidgetProjectionTest {
             LocalDate.parse("2026-11-16"),
             widgetMonday(Instant.ofEpochMilli(instant).atZone(ZoneId.of("UTC")).toLocalDate()),
         )
+    }
+
+    @Test fun todayWidgetUsesOnlyValidCurrentDayPracticeAndManualActivity() {
+        val manualToday = ManualActivityEntry("manual-today", today.toString(), prague.id, 30_000, 1)
+        val manualYesterday = ManualActivityEntry("manual-yesterday", "2026-10-28", prague.id, 90_000, 2)
+        val invalid = row(today.toString(), 999)
+        val day = widgetDay(
+            listOf(row(today.toString(), 12_000), row("2026-10-28", 44_000), invalid),
+            today, prague, listOf(manualToday, manualYesterday),
+        )
+        assertEquals(today, day.date)
+        assertEquals(42_000L, day.durationMillis)
+        assertEquals(2, day.sessions)
+        assertNull(widgetCurrentDay(day, today.plusDays(1)))
+        assertEquals(day, widgetCurrentDay(day, today))
+    }
+
+    @Test fun weeklyGoalUsesActiveActivityGoalRulesAndNeverReportsEarlyCompletion() {
+        val monday = widgetMonday(today)
+        val sessions = listOf(row("2026-10-26", 20 * 60_000L), row("2026-10-27", 11 * 60_000L))
+        val week = widgetWeek(sessions, today, prague)
+        val goal = widgetGoal(listOf(ActivityWeeklyGoal(monday.toString(), requiredSessions = 2, minutesGoal = 30)), monday, week)
+        assertEquals(2, goal.sessionsTarget)
+        assertEquals(30, goal.minutesTarget)
+        assertEquals(2, goal.sessions)
+        assertEquals(31L, goal.minutes)
+        assertTrue(goal.met)
+        assertEquals(0, goal.remainingSessions)
+        assertEquals(0L, goal.remainingMinutes)
+
+        val defaultGoal = widgetGoal(emptyList(), monday, week)
+        assertEquals(3, defaultGoal.sessionsTarget)
+        assertNull(defaultGoal.minutesTarget)
+        assertFalse(defaultGoal.met)
+        assertEquals(1, defaultGoal.remainingSessions)
+        assertNull(defaultGoal.remainingMinutes)
+    }
+
+    @Test fun continueWidgetUsesLatestValidPieceOrCuratedMovementAndRejectsDeadTargets() {
+        val pieces = listOf(Piece(7, "Prelude", "Bach"))
+        val pieceSession = PracticeSession(id = 1, pieceId = 7, pieceTitle = "Prelude", startedAt = 40_000,
+            completedAt = 100_000, durationMillis = 60_000, practiceDay = today.toString())
+        val pieceTarget = widgetContinueTarget(pieces, listOf(pieceSession), emptyList())
+        assertNotNull(pieceTarget)
+        assertEquals("piece", pieceTarget!!.kind)
+        assertEquals(7L, pieceTarget.pieceId)
+        assertEquals("Prelude", pieceTarget.title)
+        assertEquals(PracticeLaunchTarget(pieceId = 7), pieceTarget.toLaunchTarget())
+
+        val movementSession = PracticeSession(id = 2, pieceId = null, pieceTitle = "Menuet", startedAt = 140_000,
+            completedAt = 200_000, durationMillis = 60_000, practiceDay = today.toString())
+        val links = listOf(MovementSessionLink(sessionId = 2, movementId = "w1-m1", workId = "w1", durationMillis = 60_000))
+        val movement = widgetContinueTarget(emptyList(), listOf(movementSession), emptyList(), links) { workId, movementId ->
+            if (workId == "w1" && movementId == "w1-m1") WidgetMovementInfo("Menuet", "Suite", "Bach") else null
+        }
+        assertNotNull(movement)
+        assertEquals("movement", movement!!.kind)
+        assertEquals("Menuet", movement.title)
+        assertEquals("Suite · Bach", movement.subtitle)
+        assertEquals(PracticeLaunchTarget(workId = "w1", movementId = "w1-m1"), movement.toLaunchTarget())
+
+        assertNull(widgetContinueTarget(emptyList(), listOf(movementSession), emptyList(), links) { _, _ -> null })
+        assertNull(widgetContinueTarget(emptyList(), emptyList(), emptyList()))
+    }
+
+    @Test fun widgetLaunchExtrasAcceptOnlyOneWellFormedSavedOrCuratedTarget() {
+        assertEquals(PracticeLaunchTarget(pieceId = 7), widgetLaunchTarget(7, null, null))
+        assertEquals(PracticeLaunchTarget(pieceId = 7), widgetLaunchTarget(7, "w1", "w1-m1"))
+        assertEquals(PracticeLaunchTarget(workId = "w1", movementId = "w1-m1"), widgetLaunchTarget(0, "w1", "w1-m1"))
+        assertNull(widgetLaunchTarget(null, "w1", ""))
+        assertNull(widgetLaunchTarget(-2, null, null))
+        assertNull(widgetLaunchTarget(null, "w".repeat(201), "m1"))
     }
 }

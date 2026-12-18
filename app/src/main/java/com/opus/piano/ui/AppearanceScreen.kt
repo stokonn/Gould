@@ -26,7 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
     var tab by rememberSaveable { mutableIntStateOf(0) }
     BackHandler(onBack = back)
     Column(Modifier.fillMaxSize()) {
-        CatalogBack(L.s(R.string.msg_appearance_41de)) { back() }
+        CatalogBack(L.s(R.string.settings_appearance)) { back() }
         ScrollableTabRow(
             tab,
             containerColor = MaterialTheme.colorScheme.background,

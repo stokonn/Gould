@@ -36,7 +36,7 @@ Historical Goldberg 0.10.1 backup behavior: portable journal/profile/settings da
 
 Google identity is optional. Credential Manager + Google ID use the public Web client ID supplied by the owner. On the 0.10 candidate, the owner reports successful sign-in, display-name/avatar import after consent, nickname/avatar override preservation, authenticated restart, sign-out, account switching and local-data preservation on a Samsung Galaxy A55. This is owner-reported manual verification, not Codex physical-device testing. Local profiles remain fully usable. No client secret belongs in the APK. Sign-out retains journal and local profile data. This is not cloud synchronization. See [official Credential Manager guidance](https://developer.android.com/identity/sign-in/credential-manager-siwg).
 
-About centers the installed app icon/version and provides Introduction, GitHub and Privacy & licenses actions with a narrow-screen fallback. About retains the seven-tap Bach's Secret activation with its connected thirteen-note keyboard and a separate logo-long-press terminal easter egg. Neither requires downloaded artwork.
+About centers the installed app icon/version and provides a manual Check for updates action, Introduction, GitHub and Privacy & licenses actions with a narrow-screen fallback. The update check contacts only the official GitHub releases API on demand, reports up to date/available/offline/error, and opens the release page in a browser; it never downloads or installs an APK. About retains the seven-tap Bach's Secret activation with its connected thirteen-note keyboard and a separate logo-long-press terminal easter egg. Neither requires downloaded artwork.
 
 [Home](Home) · [FAQ](FAQ-and-Troubleshooting)
 

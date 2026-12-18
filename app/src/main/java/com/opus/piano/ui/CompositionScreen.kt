@@ -101,7 +101,7 @@ import kotlinx.coroutines.withContext
                 if (cells.isNotEmpty()) EditorialMetadata(cells)
             }
             val overview = work?.originalTitle ?: legacyWork?.subtitle
-            if (!overview.isNullOrBlank() || !personal.notes.isNullOrBlank()) item { EditorialSectionHeader(L.fixed("Overview")) }
+            if (!overview.isNullOrBlank() || !personal.notes.isNullOrBlank()) item { EditorialSectionHeader(L.s(R.string.label_overview)) }
             if (!overview.isNullOrBlank()) item { Text(overview, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             if (!personal.notes.isNullOrBlank()) item { Text(personal.notes, style = MaterialTheme.typography.bodyMedium) }
             item {

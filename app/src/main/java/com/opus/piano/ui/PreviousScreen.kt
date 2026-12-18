@@ -183,7 +183,7 @@ import java.io.File
                     Text(audio.title.ifBlank { L.s(R.string.msg_recording_title) },style = MaterialTheme.typography.titleMedium)
                     if (audio.composer.isNotBlank()) Text(audio.composer,style = MaterialTheme.typography.bodySmall)
                     if (associations.isNotEmpty()) Text(L.s(R.string.studio_recorded_pieces,
-                        associations.take(5).map { if(it.pieceKey=="free") L.s(R.string.msg_free_practice_524f) else it.title }.distinct().joinToString(" · ") + if(associations.size>5) " …" else ""),style=MaterialTheme.typography.bodySmall)
+                        associations.take(5).map { if(it.pieceKey=="free") L.s(R.string.studio_free_practice) else it.title }.distinct().joinToString(" · ") + if(associations.size>5) " …" else ""),style=MaterialTheme.typography.bodySmall)
                     session?.let { related -> JournalTextButton(onClick = { player.pause(); reviewId = related.id }) { Text(L.s(R.string.studio_view_practice)) } }
                     Text(localDateTime(audio.createdAt),style = MaterialTheme.typography.bodySmall,color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (audio.durationMillis > 0) Text(duration(audio.durationMillis),style = MaterialTheme.typography.labelMedium)

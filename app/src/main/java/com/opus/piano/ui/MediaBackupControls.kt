@@ -89,7 +89,7 @@ import kotlinx.coroutines.*
                     catch (_: Exception) { failed = true }
                     finally { busy = false }
                 }
-            }) { Text(L.s(R.string.msg_import_backup_1b40)) } },
+            }) { Text(L.s(R.string.settings_import_backup)) } },
             dismissButton = { JournalTextButton(enabled = !busy,onClick = { selected = null }) { Text(L.s(R.string.msg_cancel_77df)) } })
     }
 }

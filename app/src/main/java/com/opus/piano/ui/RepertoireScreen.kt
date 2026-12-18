@@ -116,7 +116,7 @@ import com.opus.piano.data.catalogue.practiceMovements
             }
         }
         if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage,
-            embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters)
+            embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters, openCuratedWork=openBachWork)
         else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         if (favoriteComposers.isNotEmpty() && composerPage != null && profile != null) item(key = "favorite-composers") {
             CatalogueFavoriteComposerRow(catalogueArtists, favoriteComposers, composerPage) { id, selected -> profile.favoriteComposer(id, selected) }

@@ -22,6 +22,7 @@ native SwiftUI app in `iosApp/`. There is no first-party backend.
 | Bundled catalogue | `data/catalogue/` | Canonical catalogue: schema-2 entity store (`LocalCatalogueStore`, `DiscoverRepository`), curated composer catalogues (`ComposerCatalogue`), Work/Movement screens, portraits/artwork, provider adapters. |
 | Offline bundles | `data/offline/` | Consented, resumable catalogue-bundle downloads and installation. |
 | Identity, reminders, widgets | `identity/`, `reminders/`, `widgets/`, `service/`, `audio/` | Credential Manager profile, notification rescheduling, launcher widgets, foreground capture, playback. |
+| Manual update check | `update/`, `ui/UpdateViewModel.kt` | Pure version parser/selector and injectable HTTPS transport for the official GitHub releases endpoint; manual Settings → About action only, no APK download or install. |
 | Local contribution drafts | `data/drafts/` | Device-local draft storage and archive export/import. Nothing leaves the device; the production transport is disabled. |
 
 **Data flow.** Compose screens observe ViewModels; ViewModels call repositories;

@@ -33,6 +33,18 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_practice_widget" />
         </receiver>
+        <receiver android:name=".widgets.TodayPracticeWidget" android:exported="false" android:label="@string/widget_today_title" android:icon="@mipmap/ic_goldberg">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_practice_widget" />
+        </receiver>
         <receiver android:name=".widgets.WeeklyActivityWidget" android:exported="false" android:label="@string/widget_weekly_title" android:icon="@mipmap/ic_goldberg">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

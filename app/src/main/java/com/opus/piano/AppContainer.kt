@@ -24,6 +24,8 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val context: Context get() = app
     val practiceRequest = kotlinx.coroutines.flow.MutableStateFlow("")
     val openPractice = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val openActivity = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val openPracticeTarget = kotlinx.coroutines.flow.MutableStateFlow<com.opus.piano.data.PracticeLaunchTarget?>(null)
     val database by lazy {
         Room.databaseBuilder(app, OpusDatabase::class.java, "opus.db")
             .addMigrations(*OpusDatabase.ALL_MIGRATIONS)

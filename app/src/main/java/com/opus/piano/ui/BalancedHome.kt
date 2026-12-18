@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.data.*
+import com.opus.piano.data.catalogue.practiceMovements
 import com.opus.piano.preferences.AppearanceRules
 import java.time.*
 
@@ -44,6 +45,7 @@ import java.time.*
     history: () -> Unit,
     browseRepertoire: () -> Unit,
     activity: ActivityViewModel,
+    startMovement: (workId: String, workTitle: String, movementId: String, movementTitle: String, composer: String) -> Unit = { _, _, _, _, _ -> },
 ) {
     val activityState by activity.state.collectAsStateWithLifecycle()
     val app = LocalContext.current.appContainer
@@ -56,21 +58,26 @@ import java.time.*
     val quote by produceState(QuoteLibrary.forDay(today), today) { value = app.quotes.daily(today) }
     var quoteExpanded by remember { mutableStateOf(false) }
     val fontScale = LocalDensity.current.fontScale
-    // The hero is the most recently practised *composition*; free practice has no piece to resume.
-    val lastPracticed by remember(library.pieces, library.summary.lastPractice) {
-        derivedStateOf {
-            val pieces = library.pieces.associateBy { it.id }
-            library.summary.lastPractice.entries
-                .filter { it.key != null && pieces.containsKey(it.key) }
-                .maxByOrNull { it.value }
-                ?.let { entry -> pieces[entry.key]?.let { piece -> piece to entry.value } }
+    val catalogues = rememberComposerCatalogues()
+    val movementLinks by app.movements.sessionLinks().collectAsStateWithLifecycle(emptyList())
+    // One shared history for repertoire pieces and curated movements; free practice has no
+    // piece or movement to resume. Missing catalogue references are skipped by the resolver.
+    val continueTarget = remember(library.pieces, library.sessions, library.parts, movementLinks, catalogues) {
+        PracticeInsights.latestPractice(library.pieces, library.sessions, library.parts, movementLinks) { workId, movementId ->
+            catalogues?.work(workId)?.practiceMovements?.any { it.id == movementId } == true
         }
     }
+    val pieceTarget = continueTarget as? ContinueTarget.PiecePractice
+    val movementTarget = continueTarget as? ContinueTarget.MovementPractice
+    val movementWork = movementTarget?.let { target -> catalogues?.work(target.workId) }
+    val movement = movementTarget?.let { target -> movementWork?.practiceMovements?.firstOrNull { it.id == target.movementId } }
+    val movementComposer = movementTarget?.let { target -> catalogues?.catalogueOfWork(target.workId)?.composer?.name.orEmpty() }.orEmpty()
+    val heroReady = pieceTarget != null || (movementTarget != null && movementWork != null && movement != null)
     // A catalogue-added piece keeps its identity in the durable link registry instead of the
     // legacy column, so the hero resolves artwork exactly as the Library does. Without this the
     // same saved piece showed its own artwork in Library and a placeholder on Home.
-    val heroArtworkId by produceState(lastPracticed?.first?.catalogWorkId, lastPracticed?.first?.id) {
-        val piece = lastPracticed?.first
+    val heroArtworkId by produceState(pieceTarget?.piece?.catalogWorkId, pieceTarget?.piece?.id) {
+        val piece = pieceTarget?.piece
         value = piece?.let { saved ->
             runCatching { app.catalogueRepertoire.catalogueWorkIds(listOf(saved.id))[saved.id] }
                 .getOrNull() ?: saved.catalogWorkId
@@ -111,29 +118,39 @@ import java.time.*
                     JournalHeroCard {
                         Text(L.s(R.string.home_continue_eyebrow), style = MaterialTheme.typography.labelSmall,
                             color = LocalJournalSemantics.current.action)
-                        val piece = lastPracticed
-                        if (piece != null) {
+                        val target = continueTarget
+                        if (target != null && heroReady) {
+                            val title = pieceTarget?.piece?.title ?: movement!!.title
+                            val subtitle = pieceTarget?.piece?.composer
+                                ?: listOfNotNull(movementWork?.title, movementComposer.takeIf { it.isNotBlank() }).joinToString(" · ")
+                            val artworkId = pieceTarget?.let { heroArtworkId } ?: movementWork?.artworkWorkId
                             Row(verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                CompositionArtwork(heroArtworkId, null,
+                                CompositionArtwork(artworkId, null,
                                     Modifier.size(width = 64.dp, height = 78.dp), fallbackToComposer = false,
-                                    description = piece.first.title)
+                                    description = pieceTarget?.piece?.title ?: movementWork?.title.orEmpty())
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(piece.first.title, style = MaterialTheme.typography.headlineSmall,
+                                    Text(title, style = MaterialTheme.typography.headlineSmall,
                                         maxLines = 3, overflow = TextOverflow.Ellipsis)
-                                    if (piece.first.composer.isNotBlank()) Text(piece.first.composer,
+                                    if (subtitle.isNotBlank()) Text(subtitle,
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
                                         overflow = TextOverflow.Ellipsis)
-                                    val total = library.summary.practiceTotals[piece.first.id] ?: 0L
-                                    val day = Instant.ofEpochMilli(piece.second).atZone(ZoneId.systemDefault()).toLocalDate()
+                                    val total = target.totalMillis
+                                    val day = Instant.ofEpochMilli(target.completedAt).atZone(ZoneId.systemDefault()).toLocalDate()
                                     Text(L.s(R.string.home_last_practiced, formatDate(day), localizedPracticeTime(total)),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
                                         overflow = TextOverflow.Ellipsis)
                                 }
                             }
-                            JournalPrimaryButton(onClick = { startPractice(piece.first) }, modifier = Modifier.fillMaxWidth()) {
+                            JournalPrimaryButton(onClick = {
+                                if (pieceTarget != null) startPractice(pieceTarget.piece)
+                                else if (movementTarget != null && movementWork != null && movement != null) {
+                                    startMovement(movementTarget.workId, movementWork.title, movementTarget.movementId,
+                                        movement.title, movementComposer)
+                                }
+                            }, modifier = Modifier.fillMaxWidth()) {
                                 Icon(Icons.Outlined.PlayArrow, null)
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.s(R.string.home_continue_action))
