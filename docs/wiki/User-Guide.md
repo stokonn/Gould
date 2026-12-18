@@ -62,7 +62,7 @@ Profile presents the badge showcase above two centered statistics, followed by t
 
 Existing badges and unlock dates are retained. Six new badges use persisted practice, notes, verified recording and listening evidence. Unlock notices queue in the app and defer during active practice. Their View Badge action opens the corresponding badge.
 
-Add Quick Practice and Weekly Activity from the Android launcher widget picker. Both open Studio without starting a timer or microphone. Quick Practice reflects the current or interrupted draft. Weekly Activity uses credited practice on Monday–Sunday local calendar days, with compact and expanded layouts. An unavailable or stale snapshot is labelled; it is not a newly verified zero. The widgets work from local data without online catalogue consent.
+Add Continue Practice, Today's Practice and Weekly Activity from the Android launcher widget picker. None starts a timer or microphone. Continue Practice shows the current, draft, review or recovery state unchanged; when ready, it points to the latest piece or curated movement and selects it in Studio without starting capture. Today's Practice opens Activity and shows today's credited time and sessions. Weekly Activity opens Activity and adds current-week goal progress to its Monday–Sunday heatmap, with compact and expanded layouts. An unavailable or stale snapshot is labelled; it is not a newly verified zero. The widgets work from local data without online catalogue consent.
 
 created by stokonn with love <3
 

@@ -20,12 +20,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class,ExperimentalLayoutApi::class)
 @Composable internal fun SettingsScreen(profile: ProfileViewModel, model: OpusViewModel, onboarding: () -> Unit, back: () -> Unit, openAppearance: () -> Unit) {
     var page by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     androidx.activity.compose.BackHandler(page.isNotEmpty()) { page="" }
     val context = androidx.compose.ui.platform.LocalContext.current
+    val updateModel: UpdateViewModel = viewModel(factory = viewModelFactory {
+        initializer { UpdateViewModel(context.applicationContext as android.app.Application) }
+    })
+    val updateState by updateModel.state.collectAsStateWithLifecycle()
     val local by profile.local.collectAsStateWithLifecycle()
     val app=context.appContainer
     val scope=rememberCoroutineScope()
@@ -57,13 +64,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
     LaunchedEffect(Unit) { profile.measureCache() }
     replaceIdentity?.let {kind -> AlertDialog(onDismissRequest={replaceIdentity=null},title={Text(L.s(if(kind=="name") R.string.ui010_google_name else R.string.ui010_google_photo))},text={Text(L.s(R.string.ui010_identity_confirm))},confirmButton={JournalTextButton(onClick={if(kind=="name") profile.useGoogleName() else profile.replaceGooglePhoto();replaceIdentity=null}) {Text(L.s(R.string.ui010_apply))}},dismissButton={JournalTextButton(onClick={replaceIdentity=null}) {Text(L.s(R.string.ui010_keep_local))}})}
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { if(page.isEmpty()) TourAnchor("settings") { CatalogBack(L.s(R.string.msg_settings_c7f7)) { back() } }
+        item { if(page.isEmpty()) TourAnchor("settings") { CatalogBack(L.s(R.string.settings_title)) { back() } }
             else CatalogBack(page) { page="" } }
         if(page.isEmpty()) {
             listOf(
                 R.string.google_account to listOf("Google"),
-                R.string.msg_appearance_41de to listOf("Appearance & Customize","Language"),
-                R.string.msg_smart_practice_1d73 to listOf("Smart Practice","Reminders"),
+                R.string.settings_appearance to listOf("Appearance & Customize","Language"),
+                R.string.studio_smart_practice to listOf("Smart Practice","Reminders"),
                 R.string.ui010_data_storage to listOf("Data & Storage","Privacy & Permissions"),
                 R.string.ui010_about_app to listOf("About")
             ).forEach { (heading,names) -> item {
@@ -95,15 +102,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             }
 
             "Language" -> item { Panel {
-                SectionTitle(L.s(R.string.msg_language_89b8))
+                SectionTitle(L.s(R.string.settings_language))
                 val current=androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags()
                 listOf("" to L.s(R.string.msg_follow_system_1b16),"cs" to L.s(R.string.msg_e_tina_a56c),"en" to L.s(R.string.msg_english_649d)).forEach { (tag,label) ->
                     JournalTextButton(onClick={scope.launch {app.portablePreferences.selectLocale(tag)}}) { RadioButton(current==tag,null);Text(L.fixed(label)) }
                 }
             } }
             "Smart Practice" -> item { Panel {
-                SectionTitle(L.s(R.string.msg_smart_practice_1d73))
-                Row { Switch(settings.smartEnabled,profile::smartPreference,modifier=Modifier.semantics { contentDescription=L.fixed("Smart Practice") });Text(L.s(R.string.msg_enable_smart_practice_eae0),Modifier.padding(12.dp)) }
+                SectionTitle(L.s(R.string.studio_smart_practice))
+                Row { Switch(settings.smartEnabled,profile::smartPreference,modifier=Modifier.semantics { contentDescription=L.s(R.string.studio_smart_practice) });Text(L.s(R.string.msg_enable_smart_practice_eae0),Modifier.padding(12.dp)) }
                 var sensitivity by remember(settings.sensitivity) { mutableFloatStateOf(settings.sensitivity.toFloat()) }
                 Text(L.s(R.string.msg_sensitivity_sensitivity_toint_cd78, (sensitivity.toInt())))
                 Slider(sensitivity,{sensitivity=it},onValueChangeFinished={profile.smartSettings(sensitivity.toInt(),settings.pauseSeconds)},valueRange=0f..100f,colors=journalSliderColors())
@@ -150,7 +157,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             }}) {Text(L.s(R.string.discover_clear_history))}
         } }
         item { Panel {
-            SectionTitle(L.s(R.string.msg_cache_management_d246))
+            SectionTitle(L.s(R.string.settings_cache_management))
             Text(usage?.let { L.s(R.string.msg_disposable_downloads_1f_mib_0ce1).format(it / 1048576.0) } ?: L.s(R.string.msg_measuring_downloaded_cache_2599))
             Text(L.s(R.string.msg_clearing_removes_downloaded_images_and_respo_ebd8), style = MaterialTheme.typography.bodySmall)
             JournalSecondaryButton(onClick = profile::clearCache, enabled = !busy) { Text(L.s(R.string.msg_clear_cache_5221)) }
@@ -161,22 +168,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             JournalSecondaryButton(onClick={draftExport.launch("Gould-draft-archive.json")},enabled=!busy) { Text(L.s(R.string.draft_archive_export)) }
         } }
         item { Panel {
-            SectionTitle(L.s(R.string.msg_backup_restore_3bdd))
+            SectionTitle(L.s(R.string.settings_backup_restore))
             Text(L.s(R.string.studio_backup_audio_excluded),style=MaterialTheme.typography.bodySmall)
-            Text(L.s(R.string.msg_keep_a_local_copy_of_your_journal_profile_an_8f6d))
-            JournalPrimaryButton(onClick = { export.launch("Gould-backup.json") }, enabled = !busy) { Text(L.s(R.string.msg_export_backup_6043)) }
-            JournalSecondaryButton(onClick = { restore.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy) { Text(L.s(R.string.msg_import_backup_1b40)) }
+            Text(L.s(R.string.settings_restore_warning))
+            JournalPrimaryButton(onClick = { export.launch("Gould-backup.json") }, enabled = !busy) { Text(L.s(R.string.settings_export_backup)) }
+            JournalSecondaryButton(onClick = { restore.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy) { Text(L.s(R.string.settings_import_backup)) }
             MediaBackupControls()
             Text(L.s(R.string.backup_v5_note))
             if(restoreState?.status=="pending") {
                 Text(L.s(R.string.backup_v5_pending))
                 JournalSecondaryButton(onClick=profile::retryRestoreSettings,enabled=!busy){Text(L.s(R.string.backup_v5_retry))}
             }
-            Text(L.s(R.string.msg_format_1_backups_from_0_6_and_0_7_remain_imp_8590), style = MaterialTheme.typography.bodySmall)
+            Text(L.s(R.string.settings_export_unencrypted), style = MaterialTheme.typography.bodySmall)
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         } }
         item { Panel {
-            SectionTitle(L.s(R.string.msg_statistics_export_f996))
+            SectionTitle(L.s(R.string.settings_statistics_export))
             Text(L.s(R.string.msg_separate_utf_8_reports_prevent_repeated_sess_ce91))
             JournalSecondaryButton(onClick = { sessionCsv.launch("Gould-sessions.csv") }, enabled = !busy) { Text(L.s(R.string.msg_export_sessions_csv_688a)) }
             JournalSecondaryButton(onClick = { partCsv.launch("Gould-pieces.csv") }, enabled = !busy) { Text(L.s(R.string.msg_export_piece_times_csv_bfc9)) }
@@ -184,7 +191,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
             }
             "Privacy & Permissions" -> item { Panel {
                 Text(L.s(R.string.google_identity_only),style=MaterialTheme.typography.bodySmall)
-                SectionTitle(L.s(R.string.msg_privacy_permissions_d558))
+                SectionTitle(L.s(R.string.settings_privacy_permissions))
                 val mic=androidx.core.content.ContextCompat.checkSelfPermission(context,android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED
                 val notificationsAllowed=androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
                 Text(if(mic) L.s(R.string.msg_microphone_permission_granted_e72e) else L.s(R.string.msg_microphone_permission_not_granted_4124))
@@ -209,13 +216,31 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
                     else { secret=true; profile.curious() }
                 }
             }) { Text(L.s(R.string.ui101_version,remember {context.packageManager.getPackageInfo(context.packageName,0).versionName.orEmpty()})) }
+            Column(Modifier.fillMaxWidth(),horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                JournalSecondaryButton(enabled = updateState !is UpdateUiState.Loading, onClick = updateModel::check) {
+                    Text(L.s(if (updateState is UpdateUiState.Loading) R.string.update_checking else R.string.update_check))
+                }
+                Text(L.s(R.string.update_note),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                when (val state = updateState) {
+                    UpdateUiState.Idle, UpdateUiState.Loading -> Unit
+                    is UpdateUiState.UpToDate -> Text(L.s(R.string.update_up_to_date, state.version),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                    is UpdateUiState.Available -> {
+                        Text(L.s(R.string.update_available_title, state.update.releaseTag),style=MaterialTheme.typography.titleMedium,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                        Text(L.s(R.string.update_available_body, state.update.installedVersion, state.update.releaseTag),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                        val uri=androidx.compose.ui.platform.LocalUriHandler.current
+                        JournalSecondaryButton(onClick={runCatching { uri.openUri(state.update.releaseUrl) }}) { Text(L.s(R.string.update_view_release)) }
+                    }
+                    UpdateUiState.Offline -> Text(L.s(R.string.update_offline),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                    UpdateUiState.Error -> Text(L.s(R.string.update_error),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                }
+            }
             Text(L.s(R.string.ui010_home_support),style=MaterialTheme.typography.titleLarge,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
             BoxWithConstraints {
                 val stacked=maxWidth<340.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.15f
                 val actions:@Composable ()->Unit={
                     JournalSecondaryButton(onClick=onboarding,modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_revisit_introduction_caf0),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
                     val uri=androidx.compose.ui.platform.LocalUriHandler.current
-                    JournalSecondaryButton(onClick={try {uri.openUri("https://github.com/stokonn/Goldberg")} catch(_:android.content.ActivityNotFoundException) {}},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text("GitHub")}
+                    JournalSecondaryButton(onClick={try {uri.openUri("https://github.com/stokonn/Gould")} catch(_:android.content.ActivityNotFoundException) {}},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text("GitHub")}
                     JournalSecondaryButton(onClick={legal=true},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_privacy_licenses_2fee),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
                 }
                 if(stacked) Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {actions()}

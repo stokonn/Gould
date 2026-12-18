@@ -86,14 +86,24 @@ internal fun movementStateLabel(status: LearningStatus): String = when (status) 
     }
 }
 
-/** Loads every reviewed composer catalogue off the main thread; a parse problem is shown, never faked. */
-@Composable internal fun rememberComposerCatalogues(): ComposerCatalogues? {
+internal data class ComposerCatalogueLoad(val loading: Boolean, val catalogues: ComposerCatalogues?)
+
+/**
+ * Distinguishes an in-flight asset read from a completed failure, so Discover can wait before
+ * choosing between a curated composer page and the generic MusicBrainz artist page.
+ */
+@Composable internal fun rememberComposerCatalogueLoad(): ComposerCatalogueLoad {
     val context = LocalContext.current
-    val state by produceState<ComposerCatalogues?>(null) {
-        value = withContext(Dispatchers.IO) { runCatching { ComposerCatalogues.load(context) }.getOrNull() }
+    val state by produceState(ComposerCatalogueLoad(true, null)) {
+        value = ComposerCatalogueLoad(true, null)
+        val loaded = withContext(Dispatchers.IO) { runCatching { ComposerCatalogues.load(context) }.getOrNull() }
+        value = ComposerCatalogueLoad(false, loaded)
     }
     return state
 }
+
+/** Loads every reviewed composer catalogue off the main thread; a parse problem is shown, never faked. */
+@Composable internal fun rememberComposerCatalogues(): ComposerCatalogues? = rememberComposerCatalogueLoad().catalogues
 
 // ---------------------------------------------------------------------------------------------
 // Composer profile content (below the unchanged existing hero header)

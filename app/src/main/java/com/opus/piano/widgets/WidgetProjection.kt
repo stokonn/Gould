@@ -1,8 +1,18 @@
 package com.opus.piano.widgets
 
+import com.opus.piano.activity.domain.WeekTotals
+import com.opus.piano.activity.domain.WeeklyGoal
+import com.opus.piano.activity.domain.activeGoal
+import com.opus.piano.activity.domain.goalMet
 import com.opus.piano.data.AchievementEngine
+import com.opus.piano.data.ActivityWeeklyGoal
+import com.opus.piano.data.ContinueTarget
 import com.opus.piano.data.ManualActivityEntry
+import com.opus.piano.data.MovementSessionLink
+import com.opus.piano.data.Piece
+import com.opus.piano.data.PracticeInsights
 import com.opus.piano.data.PracticeSession
+import com.opus.piano.data.SessionPart
 import com.opus.piano.practice.PracticeState
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -56,6 +66,119 @@ fun widgetIntensityBucket(durationMillis: Long, weeklyMaximumMillis: Long): Int 
 
 fun widgetMonday(day: LocalDate): LocalDate = day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 fun widgetNextMidnight(now: ZonedDateTime): ZonedDateTime = now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
+
+/** One local calendar day's credited practice, used by the Today widget. */
+data class WidgetDay(val date: LocalDate, val durationMillis: Long, val sessions: Int) {
+    init { require(durationMillis >= 0 && sessions >= 0) }
+}
+
+/** Current-week practice against the active weekly goal; no goal is invented or altered here. */
+data class WidgetGoal(
+    val sessionsTarget: Int,
+    val minutesTarget: Int?,
+    val sessions: Int,
+    val minutes: Long,
+    val met: Boolean,
+) {
+    init { require(sessionsTarget in 1..7 && (minutesTarget == null || minutesTarget > 0) && sessions >= 0 && minutes >= 0) }
+
+    val remainingSessions: Int get() = (sessionsTarget - sessions).coerceAtLeast(0)
+    val remainingMinutes: Long? get() = minutesTarget?.let { (it - minutes).coerceAtLeast(0) }
+}
+
+/** Display-only description of a curated movement; the snapshot stores only its IDs and labels. */
+data class WidgetMovementInfo(val title: String, val workTitle: String, val composer: String)
+
+/** The latest valid piece or curated-movement target; free practice has no target to resume. */
+data class WidgetContinue(
+    val kind: String,
+    val title: String,
+    val subtitle: String = "",
+    val pieceId: Long? = null,
+    val workId: String? = null,
+    val movementId: String? = null,
+    val totalMillis: Long = 0,
+    val lastSessionMillis: Long = 0,
+) {
+    init {
+        require(kind in setOf("piece", "movement"))
+        require(title.isNotBlank() && totalMillis >= 0 && lastSessionMillis >= 0)
+        if (kind == "piece") require(pieceId != null && pieceId > 0)
+        else require(!workId.isNullOrBlank() && !movementId.isNullOrBlank())
+    }
+}
+
+/** Aggregate real practice and manual activity for one local day. */
+fun widgetDay(
+    sessions: List<PracticeSession>,
+    today: LocalDate,
+    zone: ZoneId,
+    manualEntries: List<ManualActivityEntry> = emptyList(),
+): WidgetDay {
+    var duration = 0L
+    var count = 0
+    sessions.forEach { session ->
+        require(session.durationMillis >= 0)
+        if (!AchievementEngine.valid(session)) return@forEach
+        if (AchievementEngine.recordedDay(session, zone) == today) {
+            duration = Math.addExact(duration, session.durationMillis)
+            count++
+        }
+    }
+    manualEntries.forEach { entry ->
+        val day = runCatching { LocalDate.parse(entry.activityDay) }.getOrNull() ?: return@forEach
+        if (day == today) {
+            duration = Math.addExact(duration, entry.durationMillis)
+            count++
+        }
+    }
+    return WidgetDay(today, duration, count)
+}
+
+/** Derive the current week's goal from the same Activity rules used by the Activity screen. */
+fun widgetGoal(goals: List<ActivityWeeklyGoal>, monday: LocalDate, week: WidgetWeek): WidgetGoal {
+    require(widgetMonday(monday) == monday)
+    val domainGoals = goals.map {
+        WeeklyGoal(LocalDate.parse(it.effectiveMonday).toEpochDay(), it.requiredSessions, it.minutesGoal)
+    }
+    val active = activeGoal(domainGoals, monday.toEpochDay())
+    val minutes = week.total / 60_000L
+    val totals = WeekTotals(week.sessions, minutes)
+    return WidgetGoal(active.sessions, active.minutes, week.sessions, minutes, goalMet(totals, active))
+}
+
+/**
+ * Resolve the single latest valid practice target from the shared journal projection. Missing
+ * catalogue references are rejected by [resolveMovement], which makes the resolver fall back
+ * to the next valid target instead of exposing a dead widget tap.
+ */
+fun widgetContinueTarget(
+    pieces: List<Piece>,
+    sessions: List<PracticeSession>,
+    parts: List<SessionPart>,
+    movementLinks: List<MovementSessionLink> = emptyList(),
+    resolveMovement: (String, String) -> WidgetMovementInfo? = { _, _ -> null },
+): WidgetContinue? = when (val target = PracticeInsights.latestPractice(pieces, sessions, parts, movementLinks) { workId, movementId ->
+    resolveMovement(workId, movementId) != null
+}) {
+    is ContinueTarget.PiecePractice -> WidgetContinue(
+        kind = "piece", title = target.piece.title, subtitle = target.piece.composer,
+        pieceId = target.piece.id, totalMillis = target.totalMillis, lastSessionMillis = target.sessionMillis,
+    )
+    is ContinueTarget.MovementPractice -> {
+        val info = resolveMovement(target.workId, target.movementId) ?: return null
+        WidgetContinue(
+            kind = "movement", title = info.title,
+            subtitle = listOf(info.workTitle, info.composer).filter { it.isNotBlank() }.joinToString(" · "),
+            workId = target.workId, movementId = target.movementId,
+            totalMillis = target.totalMillis, lastSessionMillis = target.sessionMillis,
+        )
+    }
+    null -> null
+}
+
+/** A Today snapshot from another date is never presented as today's practice. */
+fun widgetCurrentDay(day: WidgetDay?, today: LocalDate): WidgetDay? = day?.takeIf { it.date == today }
 
 /** Consume session rows, never expanded per-piece attribution or elapsed/recording durations. */
 fun widgetWeek(sessions: List<PracticeSession>, today: LocalDate, zone: ZoneId, manualEntries: List<ManualActivityEntry> = emptyList()): WidgetWeek {

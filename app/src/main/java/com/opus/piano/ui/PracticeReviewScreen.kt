@@ -19,15 +19,30 @@ import androidx.compose.ui.window.Dialog
 import com.opus.piano.data.*
 import kotlinx.coroutines.*
 
+internal fun practiceValueLabel(value: String): String = when (value) {
+    "Manual" -> L.s(R.string.label_manual)
+    "Smart" -> L.s(R.string.label_smart)
+    "Mixed" -> L.s(R.string.label_mixed)
+    "Legacy" -> L.s(R.string.label_legacy)
+    "Measured" -> L.s(R.string.label_measured)
+    "Incomplete" -> L.s(R.string.label_incomplete)
+    "Estimated" -> L.s(R.string.label_estimated)
+    "Detected" -> L.s(R.string.label_detected)
+    "Silence" -> L.s(R.string.label_silence)
+    "ManualPause" -> L.s(R.string.label_manualpause)
+    "Interruption" -> L.s(R.string.label_interruption)
+    else -> value
+}
+
 @Composable internal fun PracticeReviewScreen(timer: TimerState, model: OpusViewModel) {
     val unsaved by model.practice.unsaved.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Heading(L.s(R.string.msg_a_moment_to_reflect_6277),L.s(R.string.msg_practice_review_6b11),L.s(R.string.msg_your_draft_is_saved_locally_until_you_save_o_0e7a))
         if (unsaved) { Text(L.s(R.string.practice_unsaved),color=MaterialTheme.colorScheme.error);JournalTextButton(onClick={model.practice.retryPersistence()}) { Text(L.s(R.string.practice_retry)) } }
         Text(L.s(R.string.msg_elapsed_duration_timer_wallelapsed_credited_b95d, (duration(timer.wallElapsed)), (duration(timer.elapsed))))
-        if (timer.mode != "Manual") Text(L.s(R.string.msg_detected_active_duration_timer_detectedactiv_5cb7, (duration(timer.detectedActive)), (L.fixed(timer.mode))))
-        Text(L.s(R.string.msg_timing_timer_timingquality_0713, (L.fixed(timer.timingQuality))))
-        timer.intervals.filter { it.creditedMillis == 0L }.groupBy { it.reason }.forEach { (reason,rows) -> Text(L.s(R.string.msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7, (L.fixed(reason)), (duration(rows.sumOf { it.endMillis-it.startMillis })))) }
+        if (timer.mode != "Manual") Text(L.s(R.string.msg_detected_active_duration_timer_detectedactiv_5cb7, (duration(timer.detectedActive)), practiceValueLabel(timer.mode)))
+        Text(L.s(R.string.msg_timing_timer_timingquality_0713, practiceValueLabel(timer.timingQuality)))
+        timer.intervals.filter { it.creditedMillis == 0L }.groupBy { it.reason }.forEach { (reason,rows) -> Text(L.s(R.string.msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7, practiceValueLabel(reason), (duration(rows.sumOf { it.endMillis-it.startMillis })))) }
         timer.parts.forEach {p ->
             Text("${p.displayTitle} · ${duration(p.durationMillis)}")
             if(p.notes.isNotBlank()) Text(p.notes,style=MaterialTheme.typography.bodySmall)
@@ -86,7 +101,7 @@ import kotlinx.coroutines.*
                 }
                 current?.let { saved ->
                     Text(duration(saved.durationMillis),style=MaterialTheme.typography.headlineLarge,color=MaterialTheme.colorScheme.primary)
-                    if(!completion) Text(L.s(R.string.msg_credited_duration_session_durationmillis_ses_1cd0,duration(saved.durationMillis),L.fixed(saved.practiceMode)),style=MaterialTheme.typography.bodySmall)
+                    if(!completion) Text(L.s(R.string.msg_credited_duration_session_durationmillis_ses_1cd0,duration(saved.durationMillis),practiceValueLabel(saved.practiceMode)),style=MaterialTheme.typography.bodySmall)
                     CompactSection(L.s(R.string.ui101_pieces_count,(parts.mapNotNull {it.pieceId}.toSet()+links.map {it.pieceId}+listOfNotNull(saved.pieceId)).size))
                     if(parts.isEmpty()) Text("${saved.pieceTitle} · ${duration(saved.durationMillis)}")
                     parts.forEach {p ->
@@ -128,10 +143,10 @@ import kotlinx.coroutines.*
                             OutlinedTextField(linkedNote,{linkedNote=it.take(5000)},label={Text(linkedTitle.orEmpty())},modifier=Modifier.fillMaxWidth())
                         } else if(parts.none {it.pieceId!=null}) Text(L.s(R.string.ui101_no_measured_piece))
                     }
-                    if(!pieceNote) OutlinedTextField(notes,{notes=it.take(10000)},label={Text(L.s(R.string.msg_session_notes_a84f))},modifier=Modifier.fillMaxWidth())
+                    if(!pieceNote) OutlinedTextField(notes,{notes=it.take(10000)},label={Text(L.s(R.string.studio_session_notes))},modifier=Modifier.fillMaxWidth())
                     if(!pieceNote) OutlinedTextField(reflection,{reflection=it.take(10000)},label={Text(L.s(R.string.msg_reflection_fda0))},modifier=Modifier.fillMaxWidth())
                     }
-                    intervals.filter {it.creditedMillis==0L}.groupBy {it.reason}.forEach {(reason,rows)->Text(L.s(R.string.msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7,L.fixed(reason),duration(rows.sumOf {it.endMillis-it.startMillis})),style=MaterialTheme.typography.bodySmall)}
+                    intervals.filter {it.creditedMillis==0L}.groupBy {it.reason}.forEach {(reason,rows)->Text(L.s(R.string.msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7,practiceValueLabel(reason),duration(rows.sumOf {it.endMillis-it.startMillis})),style=MaterialTheme.typography.bodySmall)}
                     error?.let {Text(it,color=MaterialTheme.colorScheme.error)}
                     JournalPrimaryButton(modifier=Modifier.fillMaxWidth(),enabled=loaded && !busy,onClick={busy=true;scope.launch {try {app.practiceRepository.editNotes(saved.id,appendPieceAnnotation(notes,linkedTitle,linkedNote),reflection,parts);close()} catch(c:CancellationException) {throw c} catch(_:Exception) {error=L.s(R.string.ui101_note_limit)} finally {busy=false}}}) {Text(L.s(if(completion) R.string.ui101_done else R.string.msg_save_notes_ea7d))}
                 }

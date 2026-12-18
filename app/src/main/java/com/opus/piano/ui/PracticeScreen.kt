@@ -57,7 +57,7 @@ import com.opus.piano.service.SmartPracticeService
     var recordConsent by remember { mutableStateOf(false) }
     var permissionForRecording by remember { mutableStateOf(false) }
     var renameSession by remember { mutableStateOf(false) }
-    var sessionName by remember(timer.sessionTitle) { mutableStateOf(timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) }) }
+    var sessionName by remember(timer.sessionTitle) { mutableStateOf(timer.sessionTitle.ifBlank { L.s(R.string.studio_free_practice) }) }
     val failedRecovery by model.practice.recoveryFailed.collectAsStateWithLifecycle()
     val unsaved by model.practice.unsaved.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -136,15 +136,15 @@ import com.opus.piano.service.SmartPracticeService
         Box(Modifier.fillMaxWidth().heightIn(min=56.dp)) {
             Text(L.s(R.string.label_studio),Modifier.align(androidx.compose.ui.Alignment.Center),style=MaterialTheme.typography.titleLarge)
             IconButton(onClick={discard=true},enabled=timer.token.isNotEmpty() || timer.notes.isNotBlank() || timer.parts.any { it.notes.isNotBlank() } || timer.elapsed>0,modifier=Modifier.align(androidx.compose.ui.Alignment.CenterStart).semantics { contentDescription=L.s(R.string.msg_discard_session_38ed) }) { Icon(Icons.Outlined.DeleteOutline,null) }
-            IconButton(onClick=previous,modifier=Modifier.align(androidx.compose.ui.Alignment.CenterEnd)) { Icon(Icons.Outlined.History,L.fixed("Previous")) }
+            IconButton(onClick=previous,modifier=Modifier.align(androidx.compose.ui.Alignment.CenterEnd)) { Icon(Icons.Outlined.History,L.s(R.string.label_previous)) }
         }
         JournalCard {
             Column(Modifier.fillMaxWidth().padding(vertical=16.dp),horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)) {
         // The composition being practised is the card's context; the timer below is the action.
         val activePart=timer.parts.getOrNull(timer.active)
         Text(L.s(R.string.studio_selected_composition),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-        JournalTextButton(onClick={sessionName=timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) };renameSession=true}) {
-            Text(activePart?.displayTitle?.takeIf{it.isNotBlank()} ?: timer.sessionTitle.ifBlank { L.s(R.string.msg_free_practice_524f) },style=MaterialTheme.typography.headlineMedium)
+        JournalTextButton(onClick={sessionName=timer.sessionTitle.ifBlank { L.s(R.string.studio_free_practice) };renameSession=true}) {
+            Text(activePart?.displayTitle?.takeIf{it.isNotBlank()} ?: timer.sessionTitle.ifBlank { L.s(R.string.studio_free_practice) },style=MaterialTheme.typography.headlineMedium)
             Icon(Icons.Outlined.ExpandMore,L.s(R.string.studio_rename_session))
         }
         if(activePart?.pieceId==null && !timer.movements.containsKey(timer.active)) Text(L.s(R.string.studio_free_practice_hint),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -167,7 +167,7 @@ import com.opus.piano.service.SmartPracticeService
             Text(L.s(R.string.msg_recording_saved),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary)
         }
         Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
-            Switch(smart,{ value -> if(!timer.running) { smart=value;profile.smartPreference(value) } },enabled=!timer.running,modifier=Modifier.semantics { contentDescription=L.fixed("Smart Practice") })
+            Switch(smart,{ value -> if(!timer.running) { smart=value;profile.smartPreference(value) } },enabled=!timer.running,modifier=Modifier.semantics { contentDescription=L.s(R.string.studio_smart_practice) })
             Text(L.s(R.string.msg_smart_practice_experimental_34d8),Modifier.padding(start=12.dp))
         }
             }
@@ -184,22 +184,22 @@ import com.opus.piano.service.SmartPracticeService
                 }
             }
             Tool(Icons.Outlined.MusicNote,L.s(R.string.studio_metronome),metronomeExpanded) { metronomeExpanded=!metronomeExpanded }
-            Tool(Icons.Outlined.EditNote,L.s(R.string.msg_session_notes_a84f),notesExpanded) { notesExpanded=!notesExpanded }
-            Tool(Icons.Outlined.QueueMusic,L.s(R.string.msg_pieces_in_this_session_6dbf),expanded) { expanded=!expanded }
+            Tool(Icons.Outlined.EditNote,L.s(R.string.studio_session_notes),notesExpanded) { notesExpanded=!notesExpanded }
+            Tool(Icons.Outlined.QueueMusic,L.s(R.string.studio_pieces_in_this_session),expanded) { expanded=!expanded }
         }
         StudioMetronome(app.metronome, metronomeExpanded)
         if (notesExpanded) {
             OutlinedTextField(value = timer.notes, onValueChange = model::sessionNotes,
-                label = { Text(L.s(R.string.msg_session_notes_a84f)) }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 5)
+                label = { Text(L.s(R.string.studio_session_notes)) }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 5)
             OutlinedTextField(value = timer.parts[timer.active].notes, onValueChange = { model.note(timer.active,it) },
                 label = { Text(L.s(R.string.msg_piece_notes_for_this_session_3a65)) }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 5)
         }
         if (expanded) {
         Panel {
-            Text(L.s(R.string.msg_pieces_in_this_session_6dbf),style = MaterialTheme.typography.labelSmall)
+            Text(L.s(R.string.studio_pieces_in_this_session),style = MaterialTheme.typography.labelSmall)
             JournalSecondaryButton(onClick = { choose = true }) { Text(L.s(R.string.msg_select_add_piece_3abf)) }
             DropdownMenu(choose,{ choose = false }) {
-                DropdownMenuItem(text = { Text(L.s(R.string.msg_free_practice_524f)) },onClick = { model.select(null); choose = false })
+                DropdownMenuItem(text = { Text(L.s(R.string.studio_free_practice)) },onClick = { model.select(null); choose = false })
                 library.pieces.forEach { piece -> DropdownMenuItem(text = { Text("${piece.title} · ${piece.composer}") },onClick = { model.select(piece); choose = false }) }
             }
             val queue = timer.visibleQueue()
@@ -265,7 +265,25 @@ import com.opus.piano.service.SmartPracticeService
         androidx.compose.foundation.Canvas(Modifier.size(10.dp)) {
             drawCircle(color=dot.copy(alpha=.35f+.65f*level))
         }
-        Text(L.fixed(statusLabel(status)),style=MaterialTheme.typography.bodyMedium,color=if(active) MaterialTheme.colorScheme.onSurface else muted)
+        Text(statusLabelRes(status)?.let { L.s(it) } ?: status,style=MaterialTheme.typography.bodyMedium,color=if(active) MaterialTheme.colorScheme.onSurface else muted)
     }
 }
-internal fun statusLabel(status:String)=when(status) { "PermissionDenied"->"Microphone permission denied";"Unavailable"->"Microphone unavailable";"DetectionError"->"Detection error";"Automatically paused"->"Silence · automatically paused";else->status }
+internal fun statusLabelRes(status:String):Int?=when(status) {
+    "PermissionDenied"->R.string.label_microphone_permission_denied
+    "Unavailable"->R.string.label_microphone_unavailable
+    "DetectionError"->R.string.label_detection_error
+    "Automatically paused"->R.string.label_silence_automatically_paused
+    "Ready"->R.string.label_ready
+    "Practicing"->R.string.label_practicing
+    "Listening"->R.string.label_listening
+    "Playing detected"->R.string.label_playing_detected
+    "Manually paused"->R.string.label_manually_paused
+    "Interrupted"->R.string.label_interrupted
+    "Review"->R.string.label_review
+    "Silence"->R.string.label_silence
+    "ManualPause"->R.string.label_manualpause
+    "Interruption"->R.string.label_interruption
+    "Running"->R.string.label_running
+    "Paused"->R.string.label_paused
+    else->null
+}

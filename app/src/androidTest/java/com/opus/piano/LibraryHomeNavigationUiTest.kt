@@ -89,7 +89,7 @@ class LibraryHomeNavigationUiTest {
                     activity = activity)
             }
         }
-        compose.onNodeWithContentDescription(label(R.string.msg_settings_c7f7)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(label(R.string.settings_title)).assertDoesNotExist()
         compose.onNodeWithText(label(R.string.home_continue_action)).assertIsDisplayed().performClick()
         assertEquals("Nocturne", started?.title)
     }

@@ -69,9 +69,16 @@ private sealed interface DiscoverSearchUpdate {
      *  Repertoire filter and survives switching tabs. Standalone Discover keeps its own copy. */
     embeddedSelection:CatalogueFilterSelection?=null,
     /** Filter values already loaded by the hosting Library header, when it supplies them. */
-    embeddedFilters:DiscoverFilters?=null) {
+    embeddedFilters:DiscoverFilters?=null,
+    /** Curated works stay on the shared CatalogueWorkScreen; generic works use DiscoverDetailScreen. */
+    openCuratedWork:((String)->Unit)=openCatalogWork) {
     val app=LocalContext.current.appContainer
     val discover=repository ?: app.discover
+    val catalogueLookup=rememberComposerCatalogues()
+    val openEntity:(CatalogueEntity)->Unit={entity->
+        if(entity.kind in setOf("work","arrangement") && catalogueLookup?.work(entity.id)!=null) openCuratedWork(entity.id)
+        else open(entity.id)
+    }
     // Raw catalogue queries are transient; exclude them from persisted saved state.
     val session:DiscoverSearchSession=androidx.lifecycle.viewmodel.compose.viewModel()
     val query=session.query
@@ -300,7 +307,7 @@ private sealed interface DiscoverSearchUpdate {
                 searchEpoch=searchLifecycle.invalidate()
                 session.query=entity.title
                 active=true
-                open(entity.id)
+                openEntity(entity)
             }
         }
         if(effectiveActive && !catalogOnline) {
@@ -353,7 +360,7 @@ private sealed interface DiscoverSearchUpdate {
         // Curated mode keeps the query layer's order (curated composers, then relevance/title);
         // the title modes re-sort only the rows already loaded.
         val displayed=if(sortMode=="curated") rows else catalogueDisplayOrder(rows,sortMode=="za")
-        items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id],openComposer=composerPage){open(entity.id)}}
+        items(displayed,key={it.id}) {entity->CatalogueRow(entity,workTypes[entity.id],rowInfo[entity.id],openComposer=composerPage){openEntity(entity)}}
         if(effectiveActive && catalogOnline && query.trim().length>=2) {
             if(loading)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
             if(sourceFailure)item {
@@ -366,7 +373,7 @@ private sealed interface DiscoverSearchUpdate {
         val unresolved=candidates.filterNot {candidate->rows.any {it.id==candidate.id}}
         if(unresolved.isNotEmpty())item {EditorialSectionHeader(L.s(R.string.discover_results_to_check),L.s(R.string.discover_candidate))}
         items(unresolved,key={"candidate:"+it.id}) {candidate->
-            CatalogueRow(CatalogueEntity(id=candidate.id,kind=candidate.kindHint,title=candidate.title,status="quarantined")){open(candidate.id)}
+            CatalogueRow(CatalogueEntity(id=candidate.id,kind=candidate.kindHint,title=candidate.title,status="quarantined")){openEntity(CatalogueEntity(id=candidate.id,kind=candidate.kindHint,title=candidate.title,status="quarantined"))}
         }
         if(limitReached)item {Text(L.s(R.string.discover_refine_search))}
         if(cursor!=null)item {TextButton(enabled=!paging && !loading,onClick={
@@ -386,14 +393,14 @@ private sealed interface DiscoverSearchUpdate {
             item {EditorialSectionHeader(L.s(R.string.stage7a_recently_viewed))}
             item {LazyRow(horizontalArrangement=Arrangement.spacedBy(JournalSpace.tiny),contentPadding=PaddingValues(horizontal=JournalSpace.small)) {
                 items(recent,key={"recent:"+it.id}) {entity->
-                    RecentCard(entity,recentTypes[entity.id],recentTitleHeight,{open(entity.id)}) {scope.launch {withContext(Dispatchers.IO){app.discoverHistory.remove(entity.id)};recent=recent.filterNot {it.id==entity.id}}}
+                    RecentCard(entity,recentTypes[entity.id],recentTitleHeight,{openEntity(entity)}) {scope.launch {withContext(Dispatchers.IO){app.discoverHistory.remove(entity.id)};recent=recent.filterNot {it.id==entity.id}}}
                 }
             }}
         }
         if(!embedded && !effectiveActive && offlineRows.isNotEmpty()) {
             item {EditorialSectionHeader(L.s(R.string.stage7a_available_offline),L.s(R.string.stage7a_offline_subtitle))}
             items(offlineRows,key={"offline:"+(it.pieceId ?: it.workId)}) {row->
-                OfflineRowCard(row) {if(row.pieceId!=null) openPiece(row.pieceId) else openCatalogWork(row.workId)}
+                OfflineRowCard(row) {if(row.pieceId!=null) openPiece(row.pieceId) else if(catalogueLookup?.work(row.workId)!=null) openCuratedWork(row.workId) else openCatalogWork(row.workId)}
             }
         }
 
@@ -689,9 +696,13 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
     val scope=rememberCoroutineScope();val uri=LocalUriHandler.current
     val language=LocalConfiguration.current.locales[0].language.let {if(it=="cs")"cs" else "en"}
     // A curated catalogue replaces the generic work list only for the composer it belongs to.
-    // Every other composer keeps the existing MusicBrainz-backed artist page unchanged.
-    val catalogues = rememberComposerCatalogues()
+    // Wait for the bundle before deciding, so a curated composer never flashes the generic
+    // artist page or fetches a redundant generic works list. A failed bundle falls back to it.
+    val catalogueLoad = rememberComposerCatalogueLoad()
+    val catalogues = catalogueLoad.catalogues
     val curated = catalogues?.forComposer(id)
+    val curatedWork = catalogues?.work(id)
+    LaunchedEffect(curatedWork?.id) { curatedWork?.let { openWork(it.id) } }
     var supplementSources by remember {mutableStateOf(emptyList<SearchSource>())}
     var detail by remember(id){mutableStateOf<DiscoverDetail?>(null)}
     var loaded by remember(id){mutableStateOf(false)}
@@ -718,8 +729,12 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
         detail=(app.discover.detail(id) as? CatalogueAccess.Available)?.value;candidate=if(detail==null)app.discover.candidate(id) else null;loaded=true
         if(detail!=null){existingPiece=app.catalogueRepertoire.existingPiece(detail!!);val canonical=detail!!.entity.id;withContext(Dispatchers.IO){app.discoverHistory.opened(id)};portraitSnapshot=app.cataloguePortraits.snapshot(canonical)}
     }
-    LaunchedEffect(id,detail?.entity?.kind,artistQuery,artistRetry) {
+    LaunchedEffect(id,detail?.entity?.kind,detail?.entity?.id,artistQuery,artistRetry,catalogueLoad.loading,curated?.composer?.id) {
         val artist=detail?.entity?.takeIf {it.kind=="artist"} ?: return@LaunchedEffect
+        if(catalogueLoad.loading || curated!=null) {
+            artistWorks=null;artistWorksError=false;artistWorksLoading=false
+            return@LaunchedEffect
+        }
         artistWorks=null;artistWorksError=false;artistWorksLoading=true
         try {artistWorks=app.discover.page(artistQuery,SearchFilter("works",artist.id),null)}
         catch(e:CancellationException){throw e}
@@ -731,6 +746,7 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
     }
     LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item {TextButton(back){Text(L.s(R.string.discover_back))}}
+        if(curatedWork!=null) { item {LinearProgressIndicator(Modifier.fillMaxWidth())}; return@LazyColumn }
         if(!loaded)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
         val data=detail
         val biography=presentation?.biography
@@ -773,16 +789,22 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                         }
                 }
             }
-            val essentials=presentation?.essentials.orEmpty()
-            essentials.filter {it.field in setOf("description","subtitle")}.forEach {row->item {Text(row.value,style=MaterialTheme.typography.bodyMedium)}}
-            // The provider's own "Source type: Person" is import bookkeeping, not musical
-            // information, so a composer profile never shows it. The stored assertion is kept.
-            val metadata=essentials.filterNot {it.field in setOf("description","subtitle")}
-                .filterNot {data.entity.kind=="artist" && it.field=="type"}
-            if(metadata.isNotEmpty())item {EditorialMetadata(metadata.take(3).map {essentialValue(it) to fieldLabel(it.field)})}
+            val artistLoading=data.entity.kind=="artist" && catalogueLoad.loading
+            val genericArtist=data.entity.kind=="artist" && !catalogueLoad.loading && curated==null
+            if(data.entity.kind!="artist" || genericArtist) {
+                val essentials=presentation?.essentials.orEmpty()
+                essentials.filter {it.field in setOf("description","subtitle")}.forEach {row->item {Text(row.value,style=MaterialTheme.typography.bodyMedium)}}
+                // The provider's own "Source type: Person" is import bookkeeping, not musical
+                // information, so a composer profile never shows it. The stored assertion is kept.
+                val metadata=essentials.filterNot {it.field in setOf("description","subtitle")}
+                    .filterNot {data.entity.kind=="artist" && it.field=="type"}
+                if(metadata.isNotEmpty())item {EditorialMetadata(metadata.take(3).map {essentialValue(it) to fieldLabel(it.field)})}
+            }
 
-            if(curated!=null && data.entity.kind=="artist") composerCatalogueItems(curated, language, openWork, openCollection)
-            if(data.entity.kind=="artist" && curated==null) {
+            if(data.entity.kind=="artist") when {
+                artistLoading -> item {LinearProgressIndicator(Modifier.fillMaxWidth())}
+                curated!=null -> composerCatalogueItems(curated, language, openWork, openCollection)
+                else -> {
                 item {EditorialSectionHeader(L.s(R.string.discover_artist_works),L.s(R.string.discover_artist_works_scope))}
                 item {OutlinedTextField(artistQuery,{artistQuery=it.take(256)},Modifier.fillMaxWidth(),singleLine=true,
                     label={Text(L.s(R.string.msg_find_a_composition_bfc2))},trailingIcon={if(artistQuery.isNotEmpty())IconButton({artistQuery=""}){Icon(Icons.Outlined.Close,L.s(R.string.msg_clear_search_6730))}})}
@@ -795,12 +817,13 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 if(artistWorksLoading && artistWorks==null)item {LinearProgressIndicator(Modifier.fillMaxWidth())}
                 if(artistWorksError)item {Text(L.s(R.string.discover_error));TextButton({artistRetry++}){Text(L.s(R.string.discover_retry))}}
                 if(!artistWorksLoading && !artistWorksError && matchingWorks.isEmpty())item {Text(L.s(R.string.discover_artist_works_empty),color=MaterialTheme.colorScheme.onSurfaceVariant)}
-                items(matchingWorks,key={"artist-work:"+it.id}) {work->CatalogueRow(work,artistWorks?.workTypes?.get(work.id)){open(work.id)}}
+                items(matchingWorks,key={"artist-work:"+it.id}) {work->CatalogueRow(work,artistWorks?.workTypes?.get(work.id)){if(catalogues?.work(work.id)!=null)openWork(work.id) else open(work.id)}}
                 artistWorks?.nextCursor?.let {nextCursor->item {JournalSecondaryButton(enabled=!artistWorksLoading,onClick={scope.launch {
                     val previous=artistWorks ?: return@launch;val requestedQuery=artistQuery;artistWorksLoading=true
                     try {val next=app.discover.page(requestedQuery,SearchFilter("works",data.entity.id),nextCursor);if(artistQuery==requestedQuery && detail?.entity?.id==data.entity.id)artistWorks=next.copy(items=(previous.items+next.items).distinctBy {it.id},workTypes=previous.workTypes+next.workTypes,rowInfo=previous.rowInfo+next.rowInfo)}
                     catch(e:CancellationException){throw e}catch(_:Exception){notice=L.s(R.string.discover_error)}finally{artistWorksLoading=false}
                 }}){Text(L.s(R.string.discover_more_works))}}}
+                }
             }
 
             if(presentation?.conflicts?.isNotEmpty()==true)item {Text(L.s(R.string.discover_conflict_notice))}
@@ -835,7 +858,7 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 item {EditorialSectionHeader(L.s(if(people)R.string.discover_related_people else R.string.discover_related_music))}
                 items(edges,key={"edge:"+it.first.id}) {(_,entity)->CatalogueRow(entity,data.workTypes[entity.id]){open(entity.id)}}
             }
-            biography?.let {row->item {
+            if((data.entity.kind!="artist" || genericArtist) && biography!=null) biography.let {row->item {
                 EditorialSectionHeader(L.s(R.string.discover_field_biography))
                 Text(presentation?.biographyText.orEmpty(),style=MaterialTheme.typography.bodyLarge,maxLines=if(biographyExpanded)Int.MAX_VALUE else 5,overflow=TextOverflow.Ellipsis)
                 TextButton({biographyExpanded=!biographyExpanded}){Text(L.s(if(biographyExpanded)R.string.discover_show_less else R.string.discover_read_more))}
@@ -854,7 +877,7 @@ private fun categoryIcon(key:String)=when(key){"works","work","arrangement"->Ico
                 TextButton({uri.openUri(credit.getString("descriptionurl"))}){Text(L.s(R.string.discover_source_link))}
                 TextButton({uri.openUri(metadata.getJSONObject("LicenseUrl").getString("value"))}){Text(L.s(R.string.discover_license))}
             }
-            if(data.assertions.any {it.assertion.field in setOf("wikipedia_title","commons_file")})item {
+            if(!(data.entity.kind=="artist" && (curated!=null || artistLoading)) && data.assertions.any {it.assertion.field in setOf("wikipedia_title","commons_file")})item {
                 TextButton(onClick={scope.launch {supplementSources=app.discover.supplement(data,language)
                     val canonical=data.entity.id
                     val metadata=app.discover.portraitMetadata(canonical)

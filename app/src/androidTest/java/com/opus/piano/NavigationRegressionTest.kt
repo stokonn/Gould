@@ -29,7 +29,7 @@ class NavigationRegressionTest {
                 val controller = rememberNavController()
                 SideEffect { nav = controller;composed.countDown() }
                 NavHost(controller, startDestination = start, enterTransition = { EnterTransition.None }, exitTransition = { ExitTransition.None }) {
-                    listOf("OVERVIEW", "HOME", "REPERTOIRE", "PRACTICE", "BADGES", "WRAPPED", "catalog", "settings").forEach { route -> composable(route) { Text(route) } }
+                    listOf("OVERVIEW", "HOME", "REPERTOIRE", "PRACTICE", "BADGES", "catalog", "settings").forEach { route -> composable(route) { Text(route) } }
                 }
             } }
             assertTrue("Navigation composition did not initialize",composed.await(10,java.util.concurrent.TimeUnit.SECONDS))

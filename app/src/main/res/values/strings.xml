@@ -50,7 +50,6 @@
   <string name="label_microphone_unavailable">Microphone unavailable</string>
   <string name="label_mixed">Mixed</string>
   <string name="label_month">Month</string>
-  <string name="label_monthly_reflections">Monthly reflections</string>
   <string name="label_movements">Movements</string>
   <string name="label_my_practice">My Practice</string>
   <string name="label_name">Name</string>
@@ -78,7 +77,6 @@
   <string name="label_recently_unlocked">Recently unlocked</string>
   <string name="label_reminders">Reminders</string>
   <string name="label_repertoire">Repertoire</string>
-  <string name="label_repertoire_highlights">Repertoire highlights</string>
   <string name="label_repertoire_pieces">Repertoire pieces</string>
   <string name="label_review">Review</string>
   <string name="label_running">Running</string>
@@ -101,21 +99,17 @@
   <string name="label_unlocked">unlocked</string>
   <string name="label_week">Week</string>
   <string name="label_works">Works</string>
-  <string name="label_wrapped">Wrapped</string>
   <string name="label_year">Year</string>
   <string name="label_you_have_an_unfinished_session"> You have an unfinished session.</string>
-  <string name="label_your_music_your_story">Your music.\nYour story.</string>
   <string name="label_your_musical_journal">Your musical journal</string>
   <string name="label_your_repertoire">Your repertoire</string>
   <string name="label_your_time_at_the_piano">Your time at the piano</string>
-  <string name="label_your_year_at_the_piano">Your year at the piano</string>
   <string name="msg_a_curious_prelude_20f9">A curious prelude</string>
   <string name="msg_a_life_in_music_9319">A life in music</string>
   <string name="msg_a_little_harpsichord_hidden_in_your_journal_fb49">A little harpsichord, hidden in your journal.</string>
   <string name="msg_a_little_time_at_the_piano_4104">A little time at the piano</string>
   <string name="msg_a_moment_to_reflect_6277">A MOMENT TO REFLECT</string>
   <string name="msg_a_new_beginning_a8c8">A new beginning</string>
-  <string name="msg_a_reflection_in_numbers_d5d7">A REFLECTION IN NUMBERS</string>
   <string name="msg_a_reliable_birth_year_is_needed_to_verify_th_e648">A reliable birth year is needed to verify this biography. Refresh when online.</string>
   <string name="msg_accent_color_e495">Accent color</string>
   <string name="msg_achievements_could_not_be_loaded_try_again_3d6d">Achievements could not be loaded. Try again.</string>
@@ -129,7 +123,7 @@
   <string name="msg_adding_ffb2">Adding…</string>
   <string name="msg_already_in_repertoire_eac8">Already in repertoire</string>
   <string name="msg_an_internet_connection_is_needed_for_your_fi_eb85">An internet connection is needed for your first catalogue discovery.</string>
-  <string name="msg_appearance_41de">Appearance</string>
+  <string name="settings_appearance">Appearance</string>
   <string name="msg_around_02d_02d_daily_android_may_delay_deliv_c459">Daily around %1$02d:%2$02d. Android may delay delivery.</string>
   <string name="msg_article_history_authors_89e1">Article history &amp; authors</string>
   <string name="msg_audio_is_busy_close_and_retry_when_other_aud_bd42">Audio is busy. Close and retry when other audio has stopped.</string>
@@ -139,7 +133,7 @@
   <string name="msg_back_b52b">Back</string>
   <string name="msg_backup_exceeds_32_mib_046e">Backup exceeds 32 MiB.</string>
   <string name="msg_backup_exported_6f92">Backup exported.</string>
-  <string name="msg_backup_restore_3bdd">Backup &amp; Restore</string>
+  <string name="settings_backup_restore">Backup &amp; Restore</string>
   <string name="msg_backup_restored_52ad">Backup restored.</string>
   <string name="msg_badge_definition_rarity_label_engraved_badge_d417">%1$s engraved %2$s medal, %3$s</string>
   <string name="msg_badge_showcase_6868">Badge showcase</string>
@@ -150,7 +144,7 @@
   <string name="msg_biography_wikipedia_contributors_0d3b">Biography · Wikipedia contributors</string>
   <string name="msg_birthplace_citizenship_it_4edb">Birthplace / citizenship · %1$s</string>
   <string name="msg_born_profile_birth_ifblank_null_composer_bir_2f27">Born · %1$s</string>
-  <string name="msg_cache_management_d246">Cache Management</string>
+  <string name="settings_cache_management">Cache Management</string>
   <string name="msg_cancel_77df">Cancel</string>
   <string name="msg_cannot_read_this_file_8312">Cannot read this file.</string>
   <string name="msg_cannot_start_microphone_while_goldberg_is_no_ee1e">Cannot start microphone while Gould is not visible or permission is unavailable.</string>
@@ -168,7 +162,6 @@
   <string name="msg_close_bbfa">Close</string>
   <string name="msg_close_harpsichord_2db2">Close harpsichord</string>
   <string name="msg_collection_30c5">Collection</string>
-  <string name="msg_coming_in_a_future_movement_ed7e">COMING IN A FUTURE MOVEMENT</string>
   <string name="msg_composer_5cf5">Composer *</string>
   <string name="msg_composer_identity_uses_catalogue_ids_or_exac_7961">Composer identity uses catalogue IDs, or exact recognized full names for manual entries. Ambiguous surnames do not count.</string>
   <string name="msg_composers_707f">Composers</string>
@@ -188,7 +181,6 @@
   <string name="msg_current_avatar_8634">Current avatar</string>
   <string name="msg_current_recorded_progress_0454">Current recorded progress</string>
   <string name="msg_current_streak_2ff8">Current streak</string>
-  <string name="msg_day_format_datetimeformatter_ofpattern_eeee_a1cb">%1$s: %2$s minutes</string>
   <string name="msg_default_avatar_400b">Default avatar</string>
   <string name="msg_delete_f6fd">Delete</string>
   <string name="msg_delete_piece_1c9a">Delete piece?</string>
@@ -219,11 +211,10 @@
   <string name="msg_english_649d">English</string>
   <string name="msg_english_wikipedia_introduction_unchanged_10f1">English Wikipedia introduction, unchanged.</string>
   <string name="msg_era_composer_epoch_ifblank_not_supplied_6765">Era · %1$s</string>
-  <string name="msg_every_return_to_the_piano_counts_125f">Every return to the piano counts.</string>
   <string name="msg_experimental_piano_like_activity_detection_r_19fb">Experimental piano-like activity detection runs locally. Speech, recorded music and quiet passages can affect accuracy. Listening continues through screen lock while the microphone service is active. Analysis is temporary. Audio is saved only when you explicitly choose Record audio; no recording uploads automatically.</string>
   <string name="msg_explore_composer_e4ca">Explore composer</string>
   <string name="msg_explore_works_size_loaded_works_c20f">Explore %1$s loaded works</string>
-  <string name="msg_export_backup_6043">Export backup</string>
+  <string name="settings_export_backup">Export backup</string>
   <string name="msg_export_piece_times_csv_bfc9">Export piece times CSV</string>
   <string name="msg_export_sessions_csv_688a">Export sessions CSV</string>
   <string name="msg_file_is_too_large_3801">File is too large.</string>
@@ -232,9 +223,8 @@
   <string name="msg_finish_review_04ae">Finish &amp; Review</string>
   <string name="msg_first_statistic_d223">First statistic</string>
   <string name="msg_follow_system_1b16">Follow system</string>
-  <string name="msg_for_now_make_music_your_practice_sessions_ar_474c">For now, make music. Your practice sessions are already being saved for the journey ahead.</string>
-  <string name="msg_format_1_backups_from_0_6_and_0_7_remain_imp_8590">Exports are not encrypted.</string>
-  <string name="msg_free_practice_524f">Free practice</string>
+  <string name="settings_export_unencrypted">Exports are not encrypted.</string>
+  <string name="studio_free_practice">Free practice</string>
   <string name="msg_from_your_repertoire_f345">From your repertoire</string>
   <string name="msg_full_detail_is_unavailable_showing_saved_inf_b632">Full detail is unavailable. Showing saved information.</string>
   <string name="msg_generated_searches_not_verified_recordings_a_0e42">Generated searches, not verified recordings. Availability and access are determined by each service.</string>
@@ -249,7 +239,7 @@
   <string name="msg_identity_dates_wikidata_cc0_f066">Identity &amp; dates · Wikidata · CC0</string>
   <string name="msg_if_i_timer_active_else_p_title_duration_p_du_9c1d">%1$s%2$s · %3$s</string>
   <string name="msg_image_unavailable_ad4c">Image unavailable.</string>
-  <string name="msg_import_backup_1b40">Import backup</string>
+  <string name="settings_import_backup">Import backup</string>
   <string name="msg_in_repertoire_b185">In repertoire</string>
   <string name="msg_in_the_moment_6a2c">IN THE MOMENT</string>
   <string name="msg_incomplete_backup_bf05">Incomplete backup.</string>
@@ -271,9 +261,9 @@
   <string name="msg_invalid_unlock_date_c907">Invalid unlock date.</string>
   <string name="msg_it_seconds_cde9">%1$s seconds</string>
   <string name="msg_keep_466f">Keep</string>
-  <string name="msg_keep_a_local_copy_of_your_journal_profile_an_8f6d">Restoring replaces saved data; export a backup first.</string>
+  <string name="settings_restore_warning">Restoring replaces saved data; export a backup first.</string>
   <string name="msg_keep_piece_c264">Keep piece</string>
-  <string name="msg_language_89b8">Language</string>
+  <string name="settings_language">Language</string>
   <string name="msg_learning_stage_piece_status_label_3e17">Learning stage · %1$s</string>
   <string name="msg_learning_status_30b8">Learning status</string>
   <string name="msg_listen_during_practice_cc91">Listen during practice?</string>
@@ -309,7 +299,6 @@
   <string name="msg_no_application_can_open_this_link_f62f">No application can open this link.</string>
   <string name="msg_no_matching_compositions_391a">No matching compositions</string>
   <string name="msg_no_matching_music_97fe">No matching music</string>
-  <string name="msg_no_practice_recorded_this_week_yet_bf77">No practice recorded this week yet.</string>
   <string name="msg_no_sessions_yet_your_practice_will_appear_he_37e7">No sessions yet. Your practice will appear here.</string>
   <string name="msg_no_verified_biography_is_available_8fab">No verified biography is available.</string>
   <string name="msg_no_verified_movement_list_is_supplied_by_the_d571">No verified movement list is supplied by the current catalogue. Consult a score through Listen &amp; Study; movement names and ordering are not inferred from the title.</string>
@@ -331,7 +320,7 @@
   <string name="msg_permanently_earned_4658">PERMANENTLY EARNED</string>
   <string name="msg_permission_is_requested_only_when_needed_mic_95eb">Permission is requested only when needed. Microphone processing stays local, including while locked. User-selected document providers may upload backups or exports. Catalogue services receive search requests, never microphone audio or journal notes.</string>
   <string name="msg_piece_notes_for_this_session_3a65">Piece notes for this session</string>
-  <string name="msg_pieces_in_this_session_6dbf">Pieces in this session</string>
+  <string name="studio_pieces_in_this_session">Pieces in this session</string>
   <string name="msg_portrait_displayed_as_an_editorial_crop_cdaf">Portrait displayed as an editorial crop.</string>
   <string name="msg_portrait_source_wikimedia_commons_a86c">Portrait source · Wikimedia Commons</string>
   <string name="msg_portrait_unavailable_6f4e">Portrait unavailable</string>
@@ -346,9 +335,8 @@
   <string name="msg_practice_sessions_60c7">Practice sessions</string>
   <string name="msg_practice_time_duration_timer_elapsed_if_time_2674">Practice time %1$s. %2$s</string>
   <string name="msg_preferred_interpretation_4800">Preferred interpretation</string>
-  <string name="msg_preview_monthly_and_yearly_reflections_are_c_bbc8">Preview · Monthly and yearly reflections are coming in a future movement.</string>
   <string name="msg_privacy_licenses_2fee">Privacy &amp; licenses</string>
-  <string name="msg_privacy_permissions_d558">Privacy &amp; Permissions</string>
+  <string name="settings_privacy_permissions">Privacy &amp; Permissions</string>
   <string name="msg_profile_avatar_1671">Profile avatar</string>
   <string name="msg_profile_layout_5879">Profile layout</string>
   <string name="msg_progress_uses_your_longest_recorded_streak_m_0e50">Progress uses your longest Day streak, the same streak shown in Activity. Days Off in a week that met its Weekly Goal, or can still meet it, count as streak days, so planned rest does not break the run. Multiple sessions on one calendar day count once; each session keeps the calendar day and time zone in which it was completed.</string>
@@ -356,7 +344,6 @@
   <string name="msg_read_more_ad08">Read more</string>
   <string name="msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7">%1$s · %2$s</string>
   <string name="msg_recently_unlocked_4c22">Recently Unlocked</string>
-  <string name="msg_recorded_on_this_device_960b">RECORDED ON THIS DEVICE</string>
   <string name="msg_recording_or_score_url_c590">Recording or score URL</string>
   <string name="msg_recording_title_ifblank_preferred_interpreta_0716">  %1$s</string>
   <string name="msg_recovering_your_practice_e75c">Recovering your practice…</string>
@@ -405,14 +392,14 @@
   <string name="msg_separate_utf_8_reports_prevent_repeated_sess_ce91">Export session and piece times as CSV. CSV is not a backup.</string>
   <string name="msg_session_has_too_many_timing_changes_finish_t_5101">Session has too many timing changes. Finish this session before continuing.</string>
   <string name="msg_session_history_d7e9">Session history</string>
-  <string name="msg_session_notes_a84f">Session notes</string>
+  <string name="studio_session_notes">Session notes</string>
   <string name="msg_session_saved_1cd0">Session saved.</string>
   <string name="msg_session_time_does_not_match_piece_times_2ac7">Session time does not match piece times.</string>
-  <string name="msg_settings_c7f7">Settings</string>
+  <string name="settings_title">Settings</string>
   <string name="msg_settings_pauseseconds_seconds_5d01">%1$s seconds</string>
   <string name="msg_show_more_works_matches_size_limit_remaining_2020">Show more works (%1$s remaining)</string>
   <string name="msg_show_older_sessions_97d8">Show older sessions</string>
-  <string name="msg_smart_practice_1d73">Smart Practice</string>
+  <string name="studio_smart_practice">Smart Practice</string>
   <string name="msg_smart_practice_experimental_34d8">Smart Practice · experimental</string>
   <string name="msg_smart_practice_interrupted_open_practice_to_3170">Smart Practice interrupted. Open Practice to resume or use the manual timer.</string>
   <string name="msg_some_works_share_a_title_check_the_composer_a406">Some works share a title. Check the composer and catalogue number before adding.</string>
@@ -423,7 +410,7 @@
   <string name="msg_sources_credits_874b">Sources &amp; credits</string>
   <string name="msg_sources_study_bfcb">Sources &amp; Study</string>
   <string name="msg_start_practice_ae1b">Start Practice</string>
-  <string name="msg_statistics_export_f996">Statistics export</string>
+  <string name="settings_statistics_export">Statistics export</string>
   <string name="msg_status_bae7">Status</string>
   <string name="msg_suggestions_saved_new_discoveries_6c53">SUGGESTIONS · SAVED &amp; NEW DISCOVERIES</string>
   <string name="msg_summary_n_nall_current_saved_data_will_be_re_4d42">%1$s\n\nThe journal will be replaced. A complete local snapshot and original recovery data will be retained before replacement. Imported practice stays paused.%2$s</string>
@@ -436,8 +423,6 @@
   <string name="msg_the_composition_53cf">The composition</string>
   <string name="msg_the_curious_pianist_play_a_note_f25f">The Curious Pianist · play a note</string>
   <string name="msg_the_external_recording_or_score_is_unaffecte_f26a">The external recording or score is unaffected.</string>
-  <string name="msg_the_hours_become_nsomething_beautiful_83f3">The hours become\nsomething beautiful.</string>
-  <string name="msg_the_past_seven_days_584c">The past seven days</string>
   <string name="msg_the_permanent_collection_1719">THE PERMANENT COLLECTION</string>
   <string name="msg_the_source_could_not_complete_the_request_0279">The source could not complete the request.</string>
   <string name="msg_this_achievement_is_not_in_the_current_colle_a8c7">This achievement is not in the current collection.</string>
@@ -455,7 +440,6 @@
   <string name="msg_to_unlock_6d3e">TO UNLOCK</string>
   <string name="msg_too_many_records_8725">Too many records.</string>
   <string name="msg_total_practice_a63c">Total practice</string>
-  <string name="msg_totals_sum_60000_min_cb8a">%1$s min</string>
   <string name="msg_try_a_different_title_composer_or_catalogue_16ea">Try a different title, composer, or catalogue number. A title may refer to several different works.</string>
   <string name="msg_try_again_042c">Try again</string>
   <string name="msg_typography_f4be">Typography</string>
@@ -600,7 +584,6 @@
   <string name="added_repertoire">Added to your repertoire.</string>
   <string name="already_repertoire">This work is already in your repertoire.</string>
   <string name="composer_unavailable">This composer is not available on this device.</string>
-  <string name="future_wrapped">A thoughtful look back at your time at the piano. Monthly and yearly insights are coming in a future phase.</string>
   <string name="works_loaded">Works loaded</string>
   <string name="catalogued_works">Catalogued works</string>
   <string name="key_source_title">Key · stated in source title</string>
@@ -721,6 +704,15 @@
     <string name="ui101_no_measured_piece">No timed piece in this session. Add a session note; repertoire notes remain available in Library.</string>
     <string name="ui101_done">Done</string>
     <string name="ui101_version">Version %1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_note">Manual check only. Gould does not download or install APKs.</string>
+    <string name="update_up_to_date">You have the latest version (%1$s).</string>
+    <string name="update_available_title">Update available: %1$s</string>
+    <string name="update_available_body">Installed: %1$s. New release: %2$s.</string>
+    <string name="update_view_release">View release on GitHub</string>
+    <string name="update_offline">Could not reach GitHub. Check your connection and try again.</string>
+    <string name="update_error">Could not verify update information. Try again later.</string>
     <string name="ui101_preview">Preview</string>
 <string name="ui101_pieces_count">Pieces played: %1$d</string>
 <string name="ui101_link_note_hint">Notes for an untimed added piece are labeled with its title in the session note. No practice time is added.</string>
@@ -755,11 +747,11 @@
     <string name="discover_no_media">Unavailable relationships and media are omitted. Catalogue metadata does not license audio, scores or lyrics.</string>
     <string name="discover_all">All</string>
     <string name="discover_works">Works</string>
-    <string name="discover_artists">Artists</string>
+    <string name="discover_artists">Composers</string>
     <string name="discover_albums">Albums</string>
     <string name="discover_work">Composition</string>
     <string name="discover_arrangement">Arrangement</string>
-    <string name="discover_artist">Artist</string>
+    <string name="discover_artist">Composer</string>
     <string name="discover_album">Album family</string>
     <string name="discover_release">Release / edition</string>
     <string name="discover_recording">Recording</string>
@@ -802,7 +794,7 @@
     <string name="artist_sort_curated">Default</string>
     <string name="artist_sort_title_az">Title A–Z</string>
     <string name="artist_sort_title_za">Title Z–A</string>
-    <string name="discover_artist_works">Works by this artist</string>
+    <string name="discover_artist_works">Works by this composer</string>
     <string name="discover_artist_works_scope">Public catalogue works only</string>
     <string name="discover_artist_works_empty">No works match these filters.</string>
     <string name="discover_work_type">Work type</string>
@@ -1005,7 +997,8 @@
     <string name="profile_draft_retry">Retry draft recovery</string>
     <string name="profile_draft_export">Export original draft</string>
     <string name="widget_open_studio">Open Studio</string>
-    <string name="widget_quick_title">Quick Practice</string>
+    <string name="widget_quick_title">Continue Practice</string>
+    <string name="widget_today_title">Today\'s Practice</string>
     <string name="widget_weekly_title">Weekly Activity</string>
     <string name="widget_year_title">This year</string>
     <string name="widget_no_value">—</string>
@@ -1015,6 +1008,14 @@
     <string name="widget_draft">Unfinished practice · review in Studio</string>
     <string name="widget_review">Practice ready for review</string>
     <string name="widget_recovery">Practice recovery needs attention</string>
+    <string name="widget_continue_label">Continue</string>
+    <string name="widget_continue_empty_body">Choose a piece or movement in Studio</string>
+    <string name="widget_continue_details">Last %1$s · total %2$s</string>
+    <string name="widget_continue_unavailable">That practice target is no longer available.</string>
+    <string name="widget_today_empty">No practice today yet</string>
+    <string name="widget_goal_sessions">Weekly goal: %1$s of %2$s sessions</string>
+    <string name="widget_goal_minutes">Weekly goal: %1$s of %2$s sessions · %3$s of %4$s min</string>
+    <string name="widget_goal_met">Weekly goal met</string>
     <string name="widget_verified">Verified %1$s</string>
     <string name="widget_stale">Last verified %1$s · may be out of date</string>
     <string name="widget_week_of">Week of %1$s</string>
@@ -1022,6 +1023,7 @@
     <string name="widget_details">%1$s · %2$s</string>
     <string name="widget_hours_short">%1$s h</string>
     <string name="widget_accessibility">%1$s. %2$s. %3$s. Opens Studio without starting or resuming practice.</string>
+    <string name="widget_accessibility_activity">%1$s. %2$s. %3$s. Opens Activity.</string>
 
     <!-- Gould 0.12 Studio controls -->
     <string name="studio_metronome">Metronome</string>

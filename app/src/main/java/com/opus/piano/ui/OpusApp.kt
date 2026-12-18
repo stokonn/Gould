@@ -46,12 +46,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
 import com.opus.piano.data.*
+import com.opus.piano.data.catalogue.ComposerCatalogues
+import com.opus.piano.data.catalogue.practiceMovements
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.*
 import java.time.format.DateTimeFormatter
 
 private enum class Destination(val label: String, val icon: ImageVector) {
     OVERVIEW("Home", Icons.Outlined.Home), HOME("Profile", Icons.Outlined.Person), REPERTOIRE("Library", Icons.Outlined.LibraryMusic),
-    DISCOVER("Discover", Icons.Outlined.Explore), ACTIVITY("Activity", Icons.Outlined.CalendarMonth), PRACTICE("Studio", Icons.Outlined.Piano), BADGES("Badges", Icons.Outlined.EmojiEvents), WRAPPED("Wrapped", Icons.Outlined.Insights)
+    ACTIVITY("Activity", Icons.Outlined.CalendarMonth), PRACTICE("Studio", Icons.Outlined.Piano)
 }
 @Composable fun OpusApp(model: OpusViewModel, catalog: CatalogViewModel, experience: ExperienceViewModel, profile: ProfileViewModel, activity: ActivityViewModel) {
     ProfileEditor(profile)
@@ -79,16 +83,55 @@ private enum class Destination(val label: String, val icon: ImageVector) {
     LaunchedEffect(library.loading) {
         if (!library.loading && !fullyDrawn) { (context as? android.app.Activity)?.reportFullyDrawn(); fullyDrawn = true }
     }
-    val openPractice by (context.appContainer).openPractice.collectAsStateWithLifecycle()
+    val appContainer = context.appContainer
+    val openPractice by appContainer.openPractice.collectAsStateWithLifecycle()
+    val openActivity by appContainer.openActivity.collectAsStateWithLifecycle()
+    val openPracticeTarget by appContainer.openPracticeTarget.collectAsStateWithLifecycle()
     val timerState by model.timer.collectAsStateWithLifecycle()
     val recoveryFailed by model.practice.recoveryFailed.collectAsStateWithLifecycle()
-    LaunchedEffect(openPractice, timerState.ready, recoveryFailed) {
-        if (openPractice > 0 && (timerState.ready || recoveryFailed)) {
-            nav.selectTopLevel(Routes.PRACTICE)
-            // One-shot navigation: rotation/font/locale recreation must not replay
-            // an old widget tap over the destination the user selected afterward.
-            (context.appContainer).openPractice.compareAndSet(openPractice, 0L)
+    LaunchedEffect(openActivity) {
+        if (openActivity > 0) {
+            nav.selectTopLevel(Routes.ACTIVITY)
+            appContainer.openActivity.compareAndSet(openActivity, 0L)
         }
+    }
+    LaunchedEffect(openPractice, openPracticeTarget, timerState.ready, recoveryFailed, library.loading) {
+        if (openPractice <= 0 || !(timerState.ready || recoveryFailed)) return@LaunchedEffect
+        val target = openPracticeTarget
+        // A saved piece needs the local library before it can be selected; activity widgets and
+        // movement targets never wait for it.
+        if (target?.pieceId != null && library.loading) return@LaunchedEffect
+        nav.selectTopLevel(Routes.PRACTICE)
+        if (target != null && !recoveryFailed) {
+            val piece = target.pieceId?.let { id -> library.pieces.firstOrNull { it.id == id } }
+            if (piece != null) {
+                model.practice.command {
+                    if (state.value.token.isEmpty()) select(piece)
+                    else notice.value = L.s(R.string.pending_session)
+                }
+            } else if (target.isMovement) {
+                val lookup = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val catalogue = ComposerCatalogues.load(context.applicationContext).catalogueOfWork(target.workId.orEmpty())
+                            ?: return@runCatching null
+                        val work = catalogue.work(target.workId.orEmpty()) ?: return@runCatching null
+                        val movement = work.practiceMovements.firstOrNull { it.id == target.movementId } ?: return@runCatching null
+                        Triple(work.title, movement.title, catalogue.composer.name)
+                    }.getOrNull()
+                }
+                if (lookup != null) {
+                    model.practice.command {
+                        if (state.value.token.isEmpty()) queueMovement(target.workId.orEmpty(), lookup.first,
+                            target.movementId.orEmpty(), lookup.second, lookup.third)
+                        else notice.value = L.s(R.string.pending_session)
+                    }
+                } else model.practice.notice.value = L.s(R.string.widget_continue_unavailable)
+            } else model.practice.notice.value = L.s(R.string.widget_continue_unavailable)
+        }
+        // One-shot navigation: rotation/font/locale recreation must not replay
+        // an old widget tap over the destination the user selected afterward.
+        appContainer.openPracticeTarget.value = null
+        appContainer.openPractice.compareAndSet(openPractice, 0L)
     }
     val local by profile.local.collectAsStateWithLifecycle()
     var replay by remember { mutableStateOf(false) }
@@ -180,6 +223,15 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                             }
                             nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
                         },
+                        startMovement = { workId, workTitle, movementId, movementTitle, composer ->
+                            // Movement practice opens the queued movement in Studio without starting
+                            // capture. An open draft is never modified silently.
+                            model.practice.command {
+                                if (state.value.token.isEmpty()) queueMovement(workId, workTitle, movementId, movementTitle, composer)
+                                else notice.value = L.s(R.string.pending_session)
+                            }
+                            nav.navigate(Routes.PRACTICE) { launchSingleTop = true }
+                        },
                         history = { nav.navigate(Routes.HISTORY) },
                         browseRepertoire = { nav.selectTopLevel(Routes.REPERTOIRE) },
                         activity = activity,
@@ -219,7 +271,6 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 composable(Routes.BADGE) { route -> BadgeDetailScreen(route.arguments?.getString("id").orEmpty(), experience) { nav.popBackStack() } }
                 composable(Routes.PRACTICE) { PracticeScreen(library, model, profile, motionScale != 0f, { nav.navigate(Routes.PREVIOUS) }) }
                 composable(Routes.BADGES) { BadgesScreen(experience, profile) { nav.navigate("badge/$it") } }
-                composable(Routes.WRAPPED) { ComingSoon(library, "Wrapped", "Your music.\nYour story.", L.s(R.string.future_wrapped), Icons.Outlined.Insights, listOf("Monthly reflections", "Your year at the piano", "Repertoire highlights")) }
               }
             }
           }
@@ -350,54 +401,5 @@ internal fun duration(millis: Long): String {
                 }
             }
         }
-    }
-}
-@Composable private fun ComingSoon(library: LibraryState, eyebrow: String, title: String, description: String, icon: ImageVector, features: List<String>) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(28.dp)) {
-        Heading(eyebrow, title, description)
-        Panel {
-            Text(L.s(R.string.msg_a_reflection_in_numbers_d5d7), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            Text(L.s(R.string.msg_the_hours_become_nsomething_beautiful_83f3), style = MaterialTheme.typography.headlineMedium)
-            Text(L.s(R.string.msg_preview_monthly_and_yearly_reflections_are_c_bbc8), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (eyebrow == "Wrapped" && !library.loading) {
-            Text(L.s(R.string.msg_recorded_on_this_device_960b), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            WeeklyActivity(library.sessions)
-        }
-        Panel {
-            Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 16.dp).size(40.dp))
-            Text(L.s(R.string.msg_coming_in_a_future_movement_ed7e), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            features.forEach { feature -> Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Outlined.RadioButtonUnchecked, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(12.dp)); Text(feature) } }
-        }
-        Text(L.s(R.string.msg_for_now_make_music_your_practice_sessions_ar_474c), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable private fun WeeklyActivity(sessions: List<PracticeSession>) {
-    val today = LocalDate.now()
-    val days = (6 downTo 0).map { today.minusDays(it.toLong()) }
-    val totals = days.map { day -> sessions.filter { AchievementEngine.recordedDay(it, ZoneId.systemDefault()) == day }.sumOf { it.durationMillis } }
-    val peak = totals.maxOrNull()?.coerceAtLeast(60000L) ?: 60000L
-    Panel {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(L.s(R.string.msg_the_past_seven_days_584c), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            Text(L.s(R.string.msg_totals_sum_60000_min_cb8a, (totals.sum() / 60000)), color = MaterialTheme.colorScheme.primary)
-        }
-        Text(L.s(R.string.msg_every_return_to_the_piano_counts_125f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            days.forEachIndexed { index, day ->
-                Column(Modifier.weight(1f).semantics(mergeDescendants = true) {
-                    contentDescription = L.s(R.string.msg_day_format_datetimeformatter_ofpattern_eeee_a1cb, (day.format(DateTimeFormatter.ofPattern("EEEE, d MMMM").withLocale(L.locale))), (totals[index] / 60000))
-                }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(Modifier.fillMaxWidth().height(88.dp), contentAlignment = Alignment.BottomCenter) {
-                        Box(Modifier.widthIn(max = 30.dp).fillMaxWidth().height(88.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = .04f), RoundedCornerShape(8.dp)))
-                        Box(Modifier.widthIn(max = 30.dp).fillMaxWidth().height((4 + 84 * totals[index].toFloat() / peak).dp)
-                            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)))
-                    }
-                    Text(day.format(DateTimeFormatter.ofPattern("EEEEE").withLocale(L.locale)), color = if (day == today) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
-                }
-            }
-        }
-        if (totals.all { it == 0L }) Text(L.s(R.string.msg_no_practice_recorded_this_week_yet_bf77), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

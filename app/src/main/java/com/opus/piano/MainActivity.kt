@@ -11,16 +11,36 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.opus.piano.data.widgetLaunchTarget
 import com.opus.piano.ui.*
 
 class MainActivity : androidx.appcompat.app.AppCompatActivity() {
+    /** One-shot widget requests are consumed in both cold-start and warm-intent paths. */
+    private fun consumeWidgetIntent(intent: android.content.Intent) {
+        val app = application.appContainer
+        val target = widgetLaunchTarget(
+            pieceId = intent.getLongExtra("widgetPieceId", -1L).takeIf { it > 0 },
+            workId = intent.getStringExtra("widgetWorkId"),
+            movementId = intent.getStringExtra("widgetMovementId"),
+        )
+        if (intent.getBooleanExtra("practice", false)) {
+            app.openPracticeTarget.value = target
+            app.openPractice.value = System.nanoTime()
+        }
+        if (intent.getStringExtra("widgetDestination") == "activity") {
+            app.openActivity.value = System.nanoTime()
+        }
+        intent.removeExtra("practice")
+        intent.removeExtra("widgetDestination")
+        intent.removeExtra("widgetPieceId")
+        intent.removeExtra("widgetWorkId")
+        intent.removeExtra("widgetMovementId")
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getBooleanExtra("practice",false)) {
-            application.appContainer.openPractice.value = System.nanoTime()
-            intent.removeExtra("practice")
-        }
+        consumeWidgetIntent(intent)
     }
     override fun onResume() {
         super.onResume()
@@ -30,9 +50,13 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val app = application.appContainer
         com.opus.piano.i18n.L.refresh()
-        if (savedInstanceState == null && intent.getBooleanExtra("practice",false))
-            app.openPractice.value = System.nanoTime()
-        intent.removeExtra("practice")
+        if (savedInstanceState == null) consumeWidgetIntent(intent) else {
+            intent.removeExtra("practice")
+            intent.removeExtra("widgetDestination")
+            intent.removeExtra("widgetPieceId")
+            intent.removeExtra("widgetWorkId")
+            intent.removeExtra("widgetMovementId")
+        }
         enableEdgeToEdge()
         setContent {
             val model: OpusViewModel = viewModel(factory = viewModelFactory {

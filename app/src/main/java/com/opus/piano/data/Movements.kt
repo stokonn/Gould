@@ -108,6 +108,9 @@ class MovementRepository(private val db: OpusDatabase, private val journal: Opus
     fun allProgress(): Flow<List<MovementProgress>> = dao.observeAll()
     fun sessions(movementId: String): Flow<List<MovementSessionRow>> = dao.observeSessions(movementId)
 
+    /** All movement-to-session links, used by Home to resolve the latest movement practice. */
+    fun sessionLinks(): Flow<List<MovementSessionLink>> = dao.linksFlow()
+
     fun workPracticeTotals(): Flow<List<WorkPracticeTotal>> = dao.observeWorkTotals()
 
     /** The Repertoire entry for a curated work, if the user already added it. */

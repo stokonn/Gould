@@ -19,6 +19,7 @@ internal val widgetObservedTables = setOf(
     "activity_settings", "activity_weekly_goals", "activity_weeks",
     "manual_activity_entries", "activity_reward_grants",
     "cosmetic_ownership", "cosmetic_loadout",
+    "movement_session_links", "movement_progress",
 )
 
 object WidgetRefresh {
@@ -29,7 +30,7 @@ object WidgetRefresh {
     private const val TAG = "gould-widget-display"
     fun installed(context: Context): Boolean {
         val manager = AppWidgetManager.getInstance(context)
-        return listOf(QuickPracticeWidget::class.java, WeeklyActivityWidget::class.java)
+        return listOf(QuickPracticeWidget::class.java, TodayPracticeWidget::class.java, WeeklyActivityWidget::class.java)
             .any { manager.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
     }
     @Synchronized fun observe(context: Context, app: AppContainer) {

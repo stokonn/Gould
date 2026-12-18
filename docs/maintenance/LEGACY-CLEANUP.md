@@ -696,3 +696,67 @@ Verification (executed in the isolated cleanup worktree, dirty base `21d1ffa`):
 | Debug and unsigned release assemblies | `assembleDebug`, `assembleDebugAndroidTest` and `assembleRelease` BUILD SUCCESSFUL |
 | Instrumentation execution | NOT EXECUTED (not required for acceptance; compilation only) |
 | Signing/publication | NOT PERFORMED; owner gates remain unchanged |
+
+## P0 maintenance branch — December 18, 2026
+
+Branch `fix/p0-product-maintenance` (base `f3ab0e2`) applies the verified P0 audit fixes:
+movement-aware Home Continue/recent practice through one shared `PracticeInsights` resolver,
+widget observation of `movement_session_links` and `movement_progress`, localized Studio
+status/review labels, complete removal of the obsolete Wrapped route/UI/strings, and a small
+rename of four hash-suffixed Studio resource keys. No Room schema, backup format, catalogue
+asset, version, signing or iOS change was made.
+
+Offline bundle subsystem (`app/src/main/java/com/opus/piano/data/offline/`) — investigated and
+intentionally preserved:
+
+- Production dependency: startup installs the APK-bundled MusicBrainz catalogue through
+  `BundleStore`, `BundleManifestCodec` and `CatalogueBundleInstaller`
+  (`OpusApplication.installBundledCatalogue`). `BundleStore` is therefore live catalogue
+  infrastructure, not abandoned code.
+- Unreleased download/job surface: `BundleJobStore`, `BundleScheduler`, `BundleJobRunner`,
+  `BundleDownloadWorker`, `BundlePolicy` and `BundleNetwork` have no user-facing entry point.
+  Only `OpusApplication` startup reconciliation and Stage 5 instrumentation/JVM tests reach
+  them. `DiscoverScreen` explicitly ships no bundle management UI.
+- Decision: preserve the subsystem because its store/codec/installer are required by the
+  bundled catalogue and the download lifecycle is already covered by tests. Follow-up debt:
+  either add an owner-approved consented management UI or remove only the unused download/job
+  layer in a separate reviewed change. Do not delete it as dead code.
+
+## Phase 2 product maintenance — December 18, 2026
+
+Branch `fix/p0-product-maintenance` (base `f3ab0e2`), continuing after the Phase 1 work above.
+No commit, merge, tag, push, publication, Room schema change, backup-format change, catalogue
+asset change, version bump or signing change was made.
+
+- **Widget 2.0:** kept the existing provider class names for launch compatibility.
+  `QuickPracticeWidget` is now the Continue widget: while practice is active, draft, review or
+  recovery it opens Studio unchanged; in the ready state it targets the latest valid piece or
+  curated movement and selects/queues it without starting capture. A draft token or Review
+  blocks target selection with the existing pending-session notice. `TodayPracticeWidget` is
+  a new provider showing today's credited practice and current-week goal progress; its tap
+  opens Activity. `WeeklyActivityWidget` keeps the weekly heatmap and annual view and adds
+  current-week goal progress. Snapshot schema is version 3 with backward-compatible version 2
+  reads; the cache remains disposable display data. No new dependency was added.
+- **Manual update checker:** pure semver parser/comparator and release selector under
+  `app/src/main/java/com/opus/piano/update/`, with an injectable HTTPS transport and one fixed
+  official endpoint (`https://api.github.com/repos/stokonn/Gould/releases?per_page=20`). It
+  ignores drafts, validates official `github.com/stokonn/Gould/releases/tag/...` URLs and
+  semantic tags, treats installed `-dev` below ordinary pre-releases of the same base, allows
+  pre-releases for installed 0.x stable builds per the pre-1.0 policy, excludes pre-releases
+  for stable 1.0+, and reports only newer versions. Settings → About has a manual-only
+  button with Loading/UpToDate/Available/Offline/Error states; there is no background check,
+  no cache, no APK download or installation, and the About GitHub link now points to
+  `https://github.com/stokonn/Gould`.
+- **Discover:** curated composer detection now waits for the bundled catalogue state before
+  choosing between the curated page and the generic composer page, so a curated composer no
+  longer flashes the generic works section or issues a redundant generic works request.
+  Curated works route to the shared `CatalogueWorkScreen`; generic works stay on
+  `DiscoverDetailScreen`. Curated composers no longer show duplicate generic biography or
+  metadata, and their generic encyclopedia action is hidden. Catalogue labels now consistently
+  say Composer/Composers in EN and CZ (including the Composers tab and generic works heading).
+- **Localization debt:** renamed a group of 11 hash-suffixed Settings resource keys to semantic
+  names across EN/CZ strings, Kotlin references and one instrumentation reference. 348
+  hash-suffixed keys remain as tracked follow-up debt.
+- **Offline bundles:** preserved the existing Store/codec/installer and download/job layer and
+  its startup reconciliation exactly as decided above; this phase added no management UI and
+  deleted no subsystem code.
