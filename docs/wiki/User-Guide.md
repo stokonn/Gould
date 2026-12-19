@@ -62,6 +62,20 @@ Profile presents the badge showcase above two centered statistics, followed by t
 
 Existing badges and unlock dates are retained. Six new badges use persisted practice, notes, verified recording and listening evidence. Unlock notices queue in the app and defer during active practice. Their View Badge action opens the corresponding badge.
 
+### Achievement cards (current source)
+
+The current source uses one single-column list of compact, expandable achievement cards. The redesigned cards are not part of the published 0.18.0 APK. The screenshot set currently on the wiki does not show them; the [0.13 badge captures](images/gould-0.13/CAPTURE-EVIDENCE.md) are historical and show the older layout.
+
+Each collapsed card shows only the badge artwork, name, rarity and one status line. An earned card shows its acquisition date. A locked card shows its current progress and a compact progress bar. Descriptions, unlock instructions and detailed explanations stay hidden until you tap the card.
+
+Tap a card to expand it in place, and tap it again to collapse it. The expanded card shows the full description, the earned or locked label, the exact requirement, the current recorded progress and progress bar, and any relevant note about streaks, composer identity or permanence. An earned card also shows its full local acquisition date and time zone.
+
+All achievements use the same card component, artwork placement, spacing and text styles. The title takes at most two lines, and earned cards reserve the same progress-track space as locked cards, so collapsed cards keep a consistent height. Existing achievement IDs, unlock conditions, rarity, progress calculations, earned timestamps, persistence and rewards are unchanged, and no data migration is needed.
+
+Screen readers announce the card state as Collapsed or Expanded (Czech: Sbaleno or Rozbaleno). The layout supports larger font sizes, smaller screens and English/Czech text.
+
+The 0.13 badge screenshots remain historical evidence. No screenshot of the redesigned cards has been captured yet, because the disposable emulator did not finish booting; new captures require a working disposable emulator or owner device review.
+
 Add Continue Practice, Today's Practice and Weekly Activity from the Android launcher widget picker. None starts a timer or microphone. Continue Practice shows the current, draft, review or recovery state unchanged; when ready, it points to the latest piece or curated movement and selects it in Studio without starting capture. Today's Practice opens Activity and shows today's credited time and sessions. Weekly Activity opens Activity and adds current-week goal progress to its Monday–Sunday heatmap, with compact and expanded layouts. An unavailable or stale snapshot is labelled; it is not a newly verified zero. The widgets work from local data without online catalogue consent.
 
 created by stokonn with love <3

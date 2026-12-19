@@ -52,4 +52,11 @@ bar, synthetic data only, and absence of private information.
 No saved take was reproducibly available, so `studio-previous-en-nocturne.png`
 was not fabricated or added.
 
+## Historical status (2026-12-19)
+
+These captures show the older 0.13 badge layout. They do not show the compact,
+expandable Achievement Cards in the current unreleased source. No replacement
+screenshot has been captured yet because the disposable emulator crashed during
+boot; none was fabricated or copied from another design.
+
 created by stokonn with love <3

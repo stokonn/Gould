@@ -14,7 +14,7 @@ See [release notes](../releases/GOULD-0.18.md), [catalogue notes](../catalogue/C
 
 ## Current source (unreleased)
 
-`versionName` `0.19.0-dev` adds the card-style appearance redesign, layout/visibility/metrics customization, unified streak rules and an expanded achievement registry. No 0.19 release, tag or publication exists yet.
+`versionName` `0.19.0-dev` adds the card-style appearance redesign, layout/visibility/metrics customization, unified streak rules and an expanded achievement registry. Achievement cards now use one compact, expandable single-column layout: collapsed cards show only badge artwork, name, rarity, one status line and (while locked) a compact progress bar, and tapping a card reveals its full description, requirement, progress and earned date in place. No achievement data or unlock logic changed. No 0.19 release, tag or publication exists yet.
 
 ## Earlier releases
 

@@ -5,7 +5,12 @@
 Gould 0.18.0 / versionCode 18 for `com.opus.piano` is published as a GitHub
 pre-release (not Stable), signed with the trusted certificate
 `53eface4…1d59e`. The current source additionally contains unreleased 0.19-dev
-changes (card-style appearance redesign and expanded achievements).
+changes (card-style appearance redesign, expanded achievements and compact expandable
+Achievement Cards). The Achievement Cards add JVM tests for earned dates, locked
+progress, state/unlock preservation and English/Czech text, plus Compose UI tests for
+collapsed/expanded content, card height consistency and Czech rendering. The
+instrumentation APK compiles, but the Compose UI tests were not executed at runtime
+because the disposable emulator crashed during boot.
 
 Host verification for the current source is recorded as version-independent,
 source-bound data in

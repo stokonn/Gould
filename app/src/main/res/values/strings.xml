@@ -163,7 +163,7 @@
   <string name="msg_close_harpsichord_2db2">Close harpsichord</string>
   <string name="msg_collection_30c5">Collection</string>
   <string name="msg_composer_5cf5">Composer *</string>
-  <string name="msg_composer_identity_uses_catalogue_ids_or_exac_7961">Composer identity uses catalogue IDs, or exact recognized full names for manual entries. Ambiguous surnames do not count.</string>
+  <string name="msg_composer_identity_uses_catalogue_ids_or_exac_7961">Composer identity uses catalogue IDs or exact recognized full names for manual entries. Ambiguous surnames do not count.</string>
   <string name="msg_composers_707f">Composers</string>
   <string name="msg_composers_in_your_saved_catalogue_bf6f">COMPOSERS IN YOUR SAVED CATALOGUE</string>
   <string name="msg_composition_unavailable_9973">Composition unavailable</string>
@@ -179,7 +179,7 @@
   <string name="msg_credited_duration_session_durationmillis_ses_1cd0">Credited %1$s · %2$s</string>
   <string name="msg_csv_exported_5f14">CSV exported.</string>
   <string name="msg_current_avatar_8634">Current avatar</string>
-  <string name="msg_current_recorded_progress_0454">Current recorded progress</string>
+  <string name="msg_current_recorded_progress_0454">Progress</string>
   <string name="msg_current_streak_2ff8">Current streak</string>
   <string name="msg_default_avatar_400b">Default avatar</string>
   <string name="msg_delete_f6fd">Delete</string>
@@ -317,7 +317,7 @@
   <string name="msg_pause_7819">Pause</string>
   <string name="msg_pause_practice_before_opening_bach_s_secret_9404">Pause practice before opening Bach’s Secret.</string>
   <string name="msg_performer_optional_26e9">Performer (optional)</string>
-  <string name="msg_permanently_earned_4658">PERMANENTLY EARNED</string>
+  <string name="msg_permanently_earned_4658">Permanently unlocked</string>
   <string name="msg_permission_is_requested_only_when_needed_mic_95eb">Permission is requested only when needed. Microphone processing stays local, including while locked. User-selected document providers may upload backups or exports. Catalogue services receive search requests, never microphone audio or journal notes.</string>
   <string name="msg_piece_notes_for_this_session_3a65">Piece notes for this session</string>
   <string name="studio_pieces_in_this_session">Pieces in this session</string>
@@ -339,7 +339,7 @@
   <string name="settings_privacy_permissions">Privacy &amp; Permissions</string>
   <string name="msg_profile_avatar_1671">Profile avatar</string>
   <string name="msg_profile_layout_5879">Profile layout</string>
-  <string name="msg_progress_uses_your_longest_recorded_streak_m_0e50">Progress uses your longest Day streak, the same streak shown in Activity. Days Off in a week that met its Weekly Goal, or can still meet it, count as streak days, so planned rest does not break the run. Multiple sessions on one calendar day count once; each session keeps the calendar day and time zone in which it was completed.</string>
+  <string name="msg_progress_uses_your_longest_recorded_streak_m_0e50">Progress uses your longest daily streak from Activity. Planned days off count in a week that met, or can still meet, its goal. Multiple sessions on one day count once; each session keeps its own calendar day and time zone.</string>
   <string name="msg_read_less_32ab">Read less</string>
   <string name="msg_read_more_ad08">Read more</string>
   <string name="msg_reason_duration_rows_sumof_it_endmillis_it_s_13b7">%1$s · %2$s</string>
@@ -426,7 +426,7 @@
   <string name="msg_the_permanent_collection_1719">THE PERMANENT COLLECTION</string>
   <string name="msg_the_source_could_not_complete_the_request_0279">The source could not complete the request.</string>
   <string name="msg_this_achievement_is_not_in_the_current_colle_a8c7">This achievement is not in the current collection.</string>
-  <string name="msg_this_badge_remains_earned_when_repertoire_or_0722">This badge remains earned when repertoire or practice records change. Current progress reflects the records available now.</string>
+  <string name="msg_this_badge_remains_earned_when_repertoire_or_0722">This badge stays earned if repertoire or practice records change. Progress reflects the records available now.</string>
   <string name="msg_this_becomes_a_mixed_session_existing_credit_768a">This becomes a Mixed session. Existing credited time is retained; only future time uses the selected mode.</string>
   <string name="msg_this_composition_is_unavailable_96a5">This composition is unavailable.</string>
   <string name="msg_this_deletes_the_unfinished_draft_and_its_no_875d">This deletes the unfinished draft and its notes.</string>
@@ -437,7 +437,7 @@
   <string name="msg_title_9616">Title *</string>
   <string name="msg_title_composer_or_catalogue_number_bf09">Title, composer or catalogue number</string>
   <string name="msg_title_optional_932f">Title (optional)</string>
-  <string name="msg_to_unlock_6d3e">TO UNLOCK</string>
+  <string name="msg_to_unlock_6d3e">To unlock</string>
   <string name="msg_too_many_records_8725">Too many records.</string>
   <string name="msg_total_practice_a63c">Total practice</string>
   <string name="msg_try_a_different_title_composer_or_catalogue_16ea">Try a different title, composer, or catalogue number. A title may refer to several different works.</string>
@@ -445,8 +445,8 @@
   <string name="msg_typography_f4be">Typography</string>
   <string name="msg_unable_to_load_open_opus_check_your_connecti_8d3d">Unable to load Open Opus. Check your connection and try again.</string>
   <string name="msg_unfinished_practice_could_not_be_read_it_has_52f7">Unfinished practice could not be read. It has not been deleted.</string>
-  <string name="msg_unlocked_localdate_badge_unlockedat_5f9a">Unlocked %1$s</string>
-  <string name="msg_unlocked_localdatetime_badge_unlockedat_5e87">Unlocked · %1$s</string>
+  <string name="msg_unlocked_localdate_badge_unlockedat_5f9a">Earned %1$s</string>
+  <string name="msg_unlocked_localdatetime_badge_unlockedat_5e87">Earned %1$s (%2$s)</string>
   <string name="msg_unsupported_image_80e4">Unsupported image.</string>
   <string name="msg_unsupported_source_edd7">Unsupported source</string>
   <string name="msg_use_a_valid_https_recording_or_score_url_fro_277c">Use a valid HTTPS recording or score URL from Spotify, YouTube, IMSLP or MuseScore.</string>
@@ -465,7 +465,6 @@
   <string name="msg_your_repertoire_74de">Your repertoire</string>
   <string name="msg_your_repertoire_a31f">YOUR REPERTOIRE</string>
   <string name="msg_your_time_your_tempo_8196">YOUR TIME, YOUR TEMPO</string>
-  <string name="msg_zoneid_systemdefault_id_first_verified_unloc_caf7">%1$s · First verified unlock time</string>
   <plurals name="pieces_count">
     <item quantity="one">%d piece</item>
     <item quantity="few">%d pieces</item>
@@ -554,8 +553,9 @@
   <string name="badge_mozart_admirer_description">Clarity, grace, and musical discovery.</string>
   <string name="badge_mozart_admirer_requirement">Have 5 compositions by Wolfgang Amadeus Mozart in repertoire.</string>
   <string name="badge_mozart_admirer_unit">Mozart works</string>
-  <string name="progress_hours">Hours: %1$.1f / %2$d</string>
-  <string name="progress_fraction">%3$s: %1$d / %2$d</string>
+  <string name="progress_hours">Hours: %1$.1f/%2$d</string>
+  <string name="progress_fraction">%3$s: %1$d/%2$d</string>
+  <string name="achievement_requirement_label">Requirement</string>
   <string name="backup_summary">%1$s · %2$s · badges: %3$d</string>
   <string name="notification_resume">%1$s — open Gould to resume</string>
   <string name="copyright_notices">Original third-party license texts follow.</string>

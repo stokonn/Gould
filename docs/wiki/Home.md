@@ -16,8 +16,8 @@ Gould is a local-first Android music practice journal for repertoire, sessions, 
 - **Backups & control** — export and restore portable journal backups, with a separate option for audio files.
 
 The current source (versionName `0.19.0-dev`) additionally contains the card-style
-appearance redesign and expanded layout/visibility customization. It is not part of
-the published 0.18.0 APK.
+appearance redesign, expanded layout/visibility customization and compact expandable
+Achievement Cards. It is not part of the published 0.18.0 APK.
 
 <p align="center">
   <img src="images/gould-0.18/home-en-ivory.jpg" width="200" alt="Gould 0.18 Home">

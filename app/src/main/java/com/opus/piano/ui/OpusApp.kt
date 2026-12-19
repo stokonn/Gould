@@ -270,7 +270,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                 composable(Routes.HISTORY_CATALOG) { e -> PracticeHistoryScreen({ nav.popBackStack() }, catalogId=e.arguments?.getString("id")) }
                 composable(Routes.BADGE) { route -> BadgeDetailScreen(route.arguments?.getString("id").orEmpty(), experience) { nav.popBackStack() } }
                 composable(Routes.PRACTICE) { PracticeScreen(library, model, profile, motionScale != 0f, { nav.navigate(Routes.PREVIOUS) }) }
-                composable(Routes.BADGES) { BadgesScreen(experience, profile) { nav.navigate("badge/$it") } }
+                composable(Routes.BADGES) { BadgesScreen(experience, profile) }
               }
             }
           }

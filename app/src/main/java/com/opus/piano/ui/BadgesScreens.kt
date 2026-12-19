@@ -3,10 +3,10 @@ package com.opus.piano.ui
 import com.opus.piano.i18n.L
 import com.opus.piano.R
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,20 +14,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opus.piano.data.*
-import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.JournalFormatting.dateTime(timestamp,L.locale,ZoneId.systemDefault())
-private fun localDate(timestamp: Long): String = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(L.locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable fun BadgesScreen(model: ExperienceViewModel, profile: ProfileViewModel, detail: (String) -> Unit) {
+@Composable fun BadgesScreen(model: ExperienceViewModel, profile: ProfileViewModel) {
     val badges by model.badges.collectAsStateWithLifecycle()
     val settings by profile.settings.collectAsStateWithLifecycle()
     val busy by profile.busy.collectAsStateWithLifecycle()
@@ -41,90 +40,204 @@ private fun localDate(timestamp: Long): String = DateTimeFormatter.ofLocalizedDa
         val filtered = badges.filter { when (filter) { "Unlocked" -> it.unlocked; "Locked" -> !it.unlocked; "Practice" -> it.definition.category == BadgeCategory.PRACTICE; "Repertoire" -> it.definition.category == BadgeCategory.REPERTOIRE; "Composers" -> it.definition.category == BadgeCategory.COMPOSERS; else -> true } }
         when (sort) { "Rarity" -> filtered.sortedByDescending { it.definition.rarity.ordinal }; "Name" -> filtered.sortedBy { it.definition.localizedName }; "Recently unlocked" -> filtered.sortedByDescending { it.unlockedAt ?: Long.MIN_VALUE }; else -> filtered }
     }
-    val minCard = if (LocalDensity.current.fontScale > 1.35f) 180.dp else 136.dp
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-    val density = LocalDensity.current
-    val columns = (((maxWidth - 40.dp + 12.dp) / (minCard + 12.dp)).toInt()).coerceAtLeast(1)
-    val textWidth = with(density) { ((maxWidth - 40.dp - 12.dp * (columns-1)) / columns - 24.dp).roundToPx().coerceAtLeast(1) }
-    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-    val titleStyle = MaterialTheme.typography.titleMedium
-    val rarityStyle = MaterialTheme.typography.labelSmall
-    val detailStyle = MaterialTheme.typography.bodySmall
-    val details = matches.map { badge -> if (badge.unlocked) L.s(R.string.msg_unlocked_localdate_badge_unlockedat_5f9a,localDate(badge.unlockedAt!!)) else badge.definition.localizedRequirement }
-    // Real localized text determines shared slots; no fixed line limits or font shrinking.
-    fun slot(texts: List<String>, style: androidx.compose.ui.text.TextStyle) = with(density) {
-        (texts.maxOfOrNull { measurer.measure(it,style,constraints=androidx.compose.ui.unit.Constraints(maxWidth=textWidth)).size.height } ?: 0).toDp()
-    }
-    val titleHeight = slot(matches.map { it.definition.localizedName },titleStyle)
-    val rarityHeight = slot(matches.map { L.fixed(it.definition.rarity.label) },rarityStyle)
-    val detailHeight = slot(details,detailStyle)
-    val progressHeight = slot(matches.map { it.localizedProgressText },detailStyle)
-    LazyVerticalGrid(columns = GridCells.Fixed(columns), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item(span = { GridItemSpan(maxLineSpan) }) { TourAnchor("collection") { Heading(L.s(R.string.msg_the_permanent_collection_1719), L.s(R.string.msg_badges_2c57), L.s(R.string.msg_your_musical_achievements_496e)) } }
-        error?.let { message -> item(span = { GridItemSpan(maxLineSpan) }) { CatalogFeedback(message) { model.retryEvaluation() } } }
-        item(span = { GridItemSpan(maxLineSpan) }) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item { TourAnchor("collection") { Heading(L.s(R.string.msg_the_permanent_collection_1719), L.s(R.string.msg_badges_2c57), L.s(R.string.msg_your_musical_achievements_496e)) } }
+        error?.let { message -> item { CatalogFeedback(message) { model.retryEvaluation() } } }
+        item {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SmallStatistic("$unlocked", "Unlocked")
                 SmallStatistic("${AchievementRegistry.definitions.size}", "Available")
                 SmallStatistic("${if (badges.isEmpty()) 0 else unlocked * 100 / badges.size}%", "Collection")
             }
         }
-        if (badges.isEmpty() && error == null) item(span = { GridItemSpan(maxLineSpan) }) { EditorialSkeleton() }
-        item(span = { GridItemSpan(maxLineSpan) }) { JournalTextButton(onClick={manage=true}) {Text(L.s(R.string.manage_showcase))} }
-        if (unlocked > 0) item(span = { GridItemSpan(maxLineSpan) }) { RecentlyUnlocked(badges, detail) }
-        item(span = { GridItemSpan(maxLineSpan) }) {
+        if (badges.isEmpty() && error == null) item { EditorialSkeleton() }
+        item { JournalTextButton(onClick={manage=true}) {Text(L.s(R.string.manage_showcase))} }
+        item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionTitle(L.s(R.string.msg_the_collection_3e91))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf("All", "Unlocked", "Locked", "Practice", "Repertoire", "Composers").forEach { label -> FilterChip(filter == label, onClick = { filter = label }, label = { Text(L.fixed(label)) }) } }
                 Choice(L.s(R.string.msg_sort_adc4), listOf("Collection", "Name", "Rarity", "Recently unlocked"), sort) { sort = it }
             }
         }
-        if (matches.isEmpty() && badges.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { Panel { Text(L.s(R.string.msg_no_achievements_in_this_selection_yet_5a00), color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+        if (matches.isEmpty() && badges.isNotEmpty()) item { Panel { Text(L.s(R.string.msg_no_achievements_in_this_selection_yet_5a00), color = MaterialTheme.colorScheme.onSurfaceVariant) } }
         items(matches, key = { it.definition.id }) { badge ->
-            JournalCardSurface(onClick = { detail(badge.definition.id) }) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MedalArtwork(badge,Modifier.size(100.dp))
-                    Box(Modifier.fillMaxWidth().height(titleHeight),contentAlignment=Alignment.Center) {
-                        Text(badge.definition.localizedName,style=titleStyle,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                    Box(Modifier.fillMaxWidth().height(rarityHeight),contentAlignment=Alignment.Center) {
-                        Text(L.fixed(badge.definition.rarity.label),style=rarityStyle,color=if(badge.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                    Box(Modifier.fillMaxWidth().height(detailHeight),contentAlignment=Alignment.TopCenter) {
-                        Text(if(badge.unlocked) L.s(R.string.msg_unlocked_localdate_badge_unlockedat_5f9a,localDate(badge.unlockedAt!!)) else badge.definition.localizedRequirement,
-                            style=detailStyle,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                    if(!badge.unlocked) LinearProgressIndicator(progress={badge.fraction},modifier=Modifier.fillMaxWidth().height(3.dp))
-                    else Spacer(Modifier.height(3.dp))
-                    Box(Modifier.fillMaxWidth().height(progressHeight),contentAlignment=Alignment.TopCenter) {
-                        if(!badge.unlocked) Text(badge.localizedProgressText,style=detailStyle,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                }
-            }
+            AchievementCard(badge)
         }
-    }
     }
 }
 
-@Composable internal fun RecentlyUnlocked(badges: List<BadgeProgress>, detail: (String) -> Unit, compact: Boolean = false) {
-    val recent = remember(badges) { badges.filter { it.unlocked }.sortedByDescending { it.unlockedAt }.take(if (compact) 2 else 5) }
-    if (recent.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionTitle(L.s(R.string.msg_recently_unlocked_4c22))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(recent, key = { it.definition.id }) { badge ->
-                JournalCardSurface(onClick = { detail(badge.definition.id) }) {
-                    Row(Modifier.width(250.dp).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        MedalArtwork(badge, Modifier.size(64.dp))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(badge.definition.localizedName, style = MaterialTheme.typography.titleMedium)
-                            Text(L.fixed(badge.definition.rarity.label), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
-                            Text(localDate(badge.unlockedAt!!), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+/** One compact collapsed card for every achievement; tapping it reveals full details in place. */
+@Composable internal fun AchievementCard(
+    badge: BadgeProgress,
+    modifier: Modifier = Modifier,
+    initiallyExpanded: Boolean = false,
+) {
+    var expanded by rememberSaveable(badge.definition.id) { mutableStateOf(initiallyExpanded) }
+    val zone = ZoneId.systemDefault()
+    val statusLine = achievementStatusLine(
+        badge = badge,
+        formatDate = { achievementDate(it, L.locale, zone) },
+        earned = { L.s(R.string.msg_unlocked_localdate_badge_unlockedat_5f9a, it) },
+        lockedProgress = badge.localizedProgressText,
+    )
+    val titleHeight = with(LocalDensity.current) { MaterialTheme.typography.titleMedium.lineHeight.toDp() * 2 }
+    val notes = buildList {
+        if (badge.definition.metric == AchievementMetric.STREAK) add(L.s(R.string.msg_progress_uses_your_longest_recorded_streak_m_0e50))
+        if (badge.definition.category == BadgeCategory.COMPOSERS) add(L.s(R.string.msg_composer_identity_uses_catalogue_ids_or_exac_7961))
+        if (badge.unlocked) add(L.s(R.string.msg_this_badge_remains_earned_when_repertoire_or_0722))
+    }
+    JournalCardSurface(
+        onClick = { expanded = !expanded },
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("achievement-card-${badge.definition.id}")
+            .semantics { stateDescription = L.s(if (expanded) R.string.discover_expanded else R.string.discover_collapsed) },
+    ) {
+        Column(Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // The title spans the full card width, so the medal cannot shift its center.
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(titleHeight).testTag("achievement-title-${badge.definition.id}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        badge.definition.localizedName,
+                        modifier = Modifier.fillMaxWidth().testTag("achievement-title-text-${badge.definition.id}"),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    MedalArtwork(badge, Modifier.size(64.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        AchievementRarityLabel(badge)
+                        Text(
+                            statusLine,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Box(Modifier.fillMaxWidth().height(4.dp)) {
+                            if (!badge.unlocked) {
+                                LinearProgressIndicator(
+                                    progress = { badge.fraction },
+                                    modifier = Modifier.fillMaxSize().testTag("achievement-progress-${badge.definition.id}"),
+                                    trackColor = LocalJournalSemantics.current.controlTrack,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (expanded) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .65f))
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(badge.definition.localizedDescription, style = MaterialTheme.typography.bodyMedium)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                L.s(R.string.achievement_requirement_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(badge.definition.localizedRequirement, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(
+                            L.s(R.string.msg_current_recorded_progress_0454),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(badge.localizedProgressText, style = MaterialTheme.typography.bodyMedium)
+                        LinearProgressIndicator(
+                            progress = { badge.fraction },
+                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                            trackColor = LocalJournalSemantics.current.controlTrack,
+                        )
+                    }
+                    if (badge.unlocked) {
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            AchievementStatusChip(L.s(R.string.msg_permanently_earned_4658))
+                            Text(
+                                L.s(
+                                    R.string.msg_unlocked_localdatetime_badge_unlockedat_5e87,
+                                    achievementDateTime(badge.unlockedAt!!, L.locale, zone),
+                                    zone.id,
+                                ),
+                                modifier = Modifier.padding(top = 3.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    if (notes.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            notes.forEach { note ->
+                                Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable private fun AchievementRarityLabel(badge: BadgeProgress) {
+    val unlocked = badge.unlocked
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = if (unlocked) MaterialTheme.colorScheme.primary.copy(alpha = .12f) else LocalJournalSemantics.current.controlTrack,
+        contentColor = if (unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Text(
+            L.fixed(badge.definition.rarity.label),
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp).testTag("achievement-rarity-${badge.definition.id}"),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable private fun AchievementStatusChip(label: String) {
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = .14f),
+        contentColor = MaterialTheme.colorScheme.primary,
+    ) {
+        Text(
+            label,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -140,8 +253,14 @@ private fun localDate(timestamp: Long): String = DateTimeFormatter.ofLocalizedDa
             Text(if (badge.unlocked) L.s(R.string.msg_permanently_earned_4658) else L.s(R.string.msg_to_unlock_6d3e), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             Text(badge.definition.localizedRequirement)
             if (badge.unlocked) {
-                Text(L.s(R.string.msg_unlocked_localdatetime_badge_unlockedat_5e87, (localDateTime(badge.unlockedAt!!))), color = MaterialTheme.colorScheme.primary)
-                Text(L.s(R.string.msg_zoneid_systemdefault_id_first_verified_unloc_caf7, (ZoneId.systemDefault().id)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    L.s(
+                        R.string.msg_unlocked_localdatetime_badge_unlockedat_5e87,
+                        achievementDateTime(badge.unlockedAt!!, L.locale, ZoneId.systemDefault()),
+                        ZoneId.systemDefault().id,
+                    ),
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
             Text(L.s(R.string.msg_current_recorded_progress_0454), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(badge.localizedProgressText)
