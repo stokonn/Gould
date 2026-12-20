@@ -243,7 +243,10 @@ private enum class Destination(val label: String, val icon: ImageVector) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
                 composable(Routes.REPERTOIRE) {
-                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},composerPage={nav.navigate("discover/entity/$it")},profile=profile,openBachWork={nav.navigate("bach/work/$it")})
+                    RepertoireScreen(library,catalogData,model,{nav.navigate("piece/$it")},{nav.navigate("discover/entity/$it")},composerPage={nav.navigate("discover/entity/$it")},profile=profile,openBachWork={nav.navigate("bach/work/$it")},openFavoriteComposers={nav.navigate(Routes.FAVORITE_COMPOSERS)})
+                }
+                composable(Routes.FAVORITE_COMPOSERS) {
+                    FavoriteComposersScreen(profile.favoriteComposers, back={nav.popBackStack()}, openComposer={nav.navigate("discover/entity/$it")})
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
                 composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }

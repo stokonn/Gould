@@ -69,6 +69,7 @@ class LibraryCatalogueFilterUiTest {
                     catalogueRepository = app.discover,
                     composerPage = {},
                     profile = profile,
+                    openFavoriteComposers = {},
                 )
             }
         }
@@ -87,15 +88,19 @@ class LibraryCatalogueFilterUiTest {
 
     @Test fun eachTabShowsOnlyItsOwnFilterControl() {
         openLibrary()
-        // Repertoire first: the combined Filter & Sort, and no catalogue filter.
+        // Repertoire first: favorite-composers star, icon-only Filter & Sort, no catalogue filter.
+        compose.onNodeWithTag("library-favorite-composers").assertIsDisplayed()
         compose.onNodeWithTag("library-filter-sort").assertIsDisplayed()
+        compose.onNodeWithText(label(R.string.library_filter_sort)).assertDoesNotExist()
         compose.onNodeWithTag("library-catalogue-filter").assertDoesNotExist()
 
         compose.onNodeWithText(label(R.string.msg_catalogue_5a24)).performClick()
         compose.onNodeWithTag("library-catalogue-filter").assertIsDisplayed()
         compose.onNodeWithTag("library-filter-sort").assertDoesNotExist()
+        compose.onNodeWithTag("library-favorite-composers").assertDoesNotExist()
 
         compose.onNodeWithText(label(R.string.ui101_my_repertoire)).performClick()
+        compose.onNodeWithTag("library-favorite-composers").assertIsDisplayed()
         compose.onNodeWithTag("library-filter-sort").assertIsDisplayed()
         compose.onNodeWithTag("library-catalogue-filter").assertDoesNotExist()
     }

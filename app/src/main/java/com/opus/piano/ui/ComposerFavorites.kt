@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.opus.piano.appContainer
@@ -110,12 +111,12 @@ import kotlinx.coroutines.withContext
  * canonical artist id, in the order the favourites were saved. Absent while nothing is saved, so
  * the screen never reserves space for an empty section.
  */
-@Composable internal fun CatalogueFavoriteComposerRow(artists:List<CatalogueEntity>,favorites:List<FavoriteComposer>,open:(String)->Unit,toggle:(String,Boolean)->Unit) {
+@Composable internal fun CatalogueFavoriteComposerRow(artists:List<CatalogueEntity>,favorites:List<FavoriteComposer>,open:(String)->Unit,modifier:Modifier=Modifier,toggle:(String,Boolean)->Unit) {
     val byId=artists.associateBy {it.id}
     val saved=favorites.mapNotNull {byId[it.composerId]}
     if(saved.isEmpty()) return
     val semantics=LocalJournalSemantics.current
-    Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
+    Column(modifier,verticalArrangement=Arrangement.spacedBy(10.dp)) {
         CompactSection(L.s(R.string.ui010_favorite_composers))
         LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             items(saved,key={it.id}) {artist->

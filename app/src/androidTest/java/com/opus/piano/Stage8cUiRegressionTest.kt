@@ -99,8 +99,10 @@ class Stage8cUiRegressionTest {
                 val profileNodes=nodes()
                 fun spoken(node:AccessibilityNodeInfo)=listOfNotNull(node.text?.toString(),node.contentDescription?.toString()).joinToString(" ").lowercase()
                 val edit=profileNodes.firstOrNull { spoken(it).contains("edit profile") || spoken(it).contains("upravit profil") }
+                val settingsAction=profileNodes.firstOrNull { spoken(it).contains("settings") || spoken(it).contains("nastavení") }
                 val goal=profileNodes.firstOrNull { spoken(it).contains("weekly session goal") || spoken(it).contains("týdenní cíl") }
-                assertNotNull("Profile edit action is accessible: ${profileNodes.map(::spoken)}",edit)
+                assertNull("Profile edit moved into Settings: ${profileNodes.map(::spoken)}",edit)
+                assertNotNull("Settings remains reachable from Profile: ${profileNodes.map(::spoken)}",settingsAction)
                 assertNull("Weekly Goal settings belong to Activity, not Profile",goal)
                 tap(nodes().single { it.contentDescription?.toString()==collectionLabel })
                 val ownedName=if(L.locale.language=="cs") owned.nameCs else owned.nameEn

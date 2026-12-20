@@ -19,6 +19,7 @@ internal object Routes {
     const val HISTORY_PIECE = "history/piece/{id}"
     const val HISTORY_CATALOG = "history/catalog/{id}"
     const val BADGE = "badge/{id}"
+    const val FAVORITE_COMPOSERS = "favorites/composers"
     const val DISCOVER_ENTITY = "discover/entity/{id}"
     const val BACH_WORK = "bach/work/{id}"
     const val BACH_COLLECTION = "bach/collection/{id}"
@@ -34,6 +35,7 @@ internal fun selectedTab(route: String): String = when {
     route == "DISCOVER" || route.startsWith("discover/") -> Routes.REPERTOIRE
     route.startsWith("catalog") || route.startsWith("piece/") || route.startsWith("recordings/") || route.startsWith("previous") -> Routes.REPERTOIRE
     route.startsWith("badge/") || route == Routes.BADGES -> PROFILE_ROUTE
+    route == Routes.FAVORITE_COMPOSERS -> Routes.REPERTOIRE
     route.startsWith("history") -> PROFILE_ROUTE
     else -> route
 }

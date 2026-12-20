@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -80,7 +81,9 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
         earned = { L.s(R.string.msg_unlocked_localdate_badge_unlockedat_5f9a, it) },
         lockedProgress = badge.localizedProgressText,
     )
-    val titleHeight = with(LocalDensity.current) { MaterialTheme.typography.titleMedium.lineHeight.toDp() * 2 }
+    val density = LocalDensity.current
+    val titleHeight = with(density) { MaterialTheme.typography.titleMedium.lineHeight.toDp() * 2 }
+    val statusHeight = with(density) { MaterialTheme.typography.bodySmall.lineHeight.toDp() }
     val notes = buildList {
         if (badge.definition.metric == AchievementMetric.STREAK) add(L.s(R.string.msg_progress_uses_your_longest_recorded_streak_m_0e50))
         if (badge.definition.category == BadgeCategory.COMPOSERS) add(L.s(R.string.msg_composer_identity_uses_catalogue_ids_or_exac_7961))
@@ -94,11 +97,21 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
             .semantics { stateDescription = L.s(if (expanded) R.string.discover_expanded else R.string.discover_collapsed) },
     ) {
         Column(Modifier.fillMaxWidth()) {
+            // One vertically centered hierarchy for earned and locked cards: artwork, rarity,
+            // name, date or progress, and a compact progress bar when locked. Fixed text areas
+            // keep every collapsed card at the same height regardless of title or date length.
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // The title spans the full card width, so the medal cannot shift its center.
+                Box(
+                    modifier = Modifier.size(72.dp).testTag("achievement-artwork-${badge.definition.id}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    MedalArtwork(badge, Modifier.fillMaxSize())
+                }
+                AchievementRarityLabel(badge)
                 Box(
                     modifier = Modifier.fillMaxWidth().height(titleHeight).testTag("achievement-title-${badge.definition.id}"),
                     contentAlignment = Alignment.Center,
@@ -112,30 +125,32 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(statusHeight),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    MedalArtwork(badge, Modifier.size(64.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AchievementRarityLabel(badge)
-                        Text(
-                            statusLine,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                    Text(
+                        statusLine,
+                        modifier = Modifier.fillMaxWidth(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                // Reserved in both states so earned and locked collapsed cards keep one height.
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(3.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (!badge.unlocked) {
+                        LinearProgressIndicator(
+                            progress = { badge.fraction },
+                            modifier = Modifier.fillMaxWidth(0.72f).height(3.dp).clip(RoundedCornerShape(2.dp))
+                                .testTag("achievement-progress-${badge.definition.id}"),
+                            trackColor = LocalJournalSemantics.current.controlTrack,
                         )
-                        Box(Modifier.fillMaxWidth().height(4.dp)) {
-                            if (!badge.unlocked) {
-                                LinearProgressIndicator(
-                                    progress = { badge.fraction },
-                                    modifier = Modifier.fillMaxSize().testTag("achievement-progress-${badge.definition.id}"),
-                                    trackColor = LocalJournalSemantics.current.controlTrack,
-                                )
-                            }
-                        }
                     }
                 }
             }
@@ -172,7 +187,7 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
                         Text(badge.localizedProgressText, style = MaterialTheme.typography.bodyMedium)
                         LinearProgressIndicator(
                             progress = { badge.fraction },
-                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                            modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
                             trackColor = LocalJournalSemantics.current.controlTrack,
                         )
                     }

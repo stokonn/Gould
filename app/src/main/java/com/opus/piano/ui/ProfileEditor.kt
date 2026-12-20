@@ -80,9 +80,8 @@ import kotlinx.coroutines.withContext
                 JournalSecondaryButton(onClick = { photo.launch("image/*") }, enabled = !busy) { Text(L.s(R.string.msg_choose_avatar_7fa8)) }
                 JournalTextButton(onClick = profile::defaultDraftAvatar, enabled = !busy) { Text(L.s(R.string.msg_use_default_avatar_62c9)) }
                 ArtistAutocomplete(current.value.artist, { change { v -> v.copy(artist = it) } }, enabled = !busy)
-                OutlinedTextField(current.value.piece, { change { v -> v.copy(piece = it.take(240)) } },
-                    label = { Text(L.s(R.string.favorite_piece)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
-                EraAutocomplete(current.value.era, { change { v -> v.copy(era = it) } }, enabled = !busy)
+                FavoriteWorksEditor(current.value.piece, enabled = !busy) { change { v -> v.copy(piece = it) } }
+                FavoritePeriodSelector(current.value.era, enabled = !busy) { change { v -> v.copy(era = it) } }
                 OutlinedTextField(current.value.biography, { change { v -> v.copy(biography = it.take(400)) } },
                     label = { Text(L.s(R.string.musical_bio)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                 val ids = StatisticLayout.normalize(current.value.statistics.split(','))
@@ -115,28 +114,4 @@ import kotlinx.coroutines.withContext
                 JournalTextButton(onClick = { leaving = false }) { Text(L.s(R.string.profile_edit_keep)) }
             }
         })
-}
-
-@Composable private fun EraAutocomplete(value: String, change: (String) -> Unit, enabled: Boolean) {
-    val app = androidx.compose.ui.platform.LocalContext.current.appContainer
-    val catalog by app.catalogRepository.snapshot.collectAsStateWithLifecycle(CatalogSnapshot(emptyList(), emptyList()))
-    var expanded by remember { mutableStateOf(false) }
-    // Deliberately use local catalogue periods; this field must never start online discovery.
-    val matches = remember(value, catalog.composers, L.locale) {
-        eraSuggestions(catalog.composers.map { it.epoch }, value, L::fixed)
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(value, { change(it.take(80)); expanded = true }, label = { Text(L.s(R.string.favorite_era)) },
-            leadingIcon = { Icon(Icons.Outlined.Search, null) }, enabled = enabled, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        if (enabled && expanded) {
-            if (matches.isEmpty()) Text(L.s(R.string.ui010_local_no_match), style = MaterialTheme.typography.bodySmall)
-            else Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
-                matches.forEach { era ->
-                    Surface(onClick = { change(L.fixed(era)); expanded = false }, color = MaterialTheme.colorScheme.surface) {
-                        Text(L.fixed(era), Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(12.dp), style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
-        }
-    }
 }

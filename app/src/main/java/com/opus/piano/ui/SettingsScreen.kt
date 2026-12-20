@@ -69,6 +69,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
         if(page.isEmpty()) {
             listOf(
                 R.string.google_account to listOf("Google"),
+                R.string.settings_personalization to listOf("Profile"),
                 R.string.settings_appearance to listOf("Appearance & Customize","Language"),
                 R.string.studio_smart_practice to listOf("Smart Practice","Reminders"),
                 R.string.ui010_data_storage to listOf("Data & Storage","Privacy & Permissions"),
@@ -78,7 +79,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                     CompactSection(L.s(heading))
                     JournalCard(padding=PaddingValues(2.dp)) {
                         names.forEachIndexed {i,name ->
-                            SettingsRow(if(name=="Google") L.s(R.string.google_account) else L.fixed(name),action={if(name=="Appearance & Customize") openAppearance() else page=name},trailing={Text("›",color=MaterialTheme.colorScheme.primary)})
+                            val title=when(name){"Google"->L.s(R.string.google_account);"Profile"->L.s(R.string.settings_profile);else->L.fixed(name)}
+                            val subtitle=if(name=="Profile") L.s(R.string.settings_profile_detail) else ""
+                            SettingsRow(title,subtitle,action={when(name){"Appearance & Customize"->openAppearance();"Profile"->profile.beginProfileEdit();else->page=name}},trailing={Text("›",color=MaterialTheme.colorScheme.primary)})
                             if(i<names.lastIndex) HorizontalDivider(Modifier.padding(horizontal=12.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
                         }
                     }

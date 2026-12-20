@@ -78,18 +78,17 @@ import java.time.*
                     equipped["BACKGROUND"]?.let { Box(Modifier.size(112.dp).align(Alignment.Center).then(Modifier), contentAlignment=Alignment.Center) {
                         Surface(Modifier.fillMaxSize(), shape=CircleShape, color=androidx.compose.ui.graphics.Color(it.color.toInt()).copy(alpha=.28f)) {}
                     } }
-                    Surface(onClick=profile::beginProfileEdit,modifier=Modifier.size(104.dp),shape=CircleShape,color=MaterialTheme.colorScheme.primary.copy(alpha=.1f),border=androidx.compose.foundation.BorderStroke(3.dp,equipped["FRAME"]?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {
+                    Surface(modifier=Modifier.size(104.dp),shape=CircleShape,color=MaterialTheme.colorScheme.primary.copy(alpha=.1f),border=androidx.compose.foundation.BorderStroke(3.dp,equipped["FRAME"]?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {
                         if(avatar!=null) Image(avatar!!.asImageBitmap(),L.s(R.string.msg_profile_avatar_1671),contentScale=ContentScale.Crop)
                         else equipped["AVATAR"]?.let { Text(if(it.id.contains("golden")) "𝄞" else "♫", style=MaterialTheme.typography.headlineLarge, color=androidx.compose.ui.graphics.Color(it.color.toInt()), modifier=Modifier.fillMaxSize().wrapContentSize(Alignment.Center)) }
                             ?: Icon(Icons.Outlined.Person,L.s(R.string.msg_default_avatar_400b),Modifier.padding(24.dp),tint=MaterialTheme.colorScheme.primary)
                     }
-                    IconButton(onClick=profile::beginProfileEdit,modifier=Modifier.align(Alignment.BottomEnd).size(48.dp)) {Surface(shape=CircleShape,color=MaterialTheme.colorScheme.surfaceVariant) {Icon(Icons.Outlined.Edit,L.s(R.string.msg_edit_profile_cd28),Modifier.size(32.dp).padding(7.dp))}}
                 }
                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     // The untouched default is a stored placeholder, not a name the user chose:
                     // render the localized fallback so Czech never shows "Musician".
                     Text(settings.username.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist),style=MaterialTheme.typography.headlineLarge,maxLines=3,overflow=TextOverflow.Ellipsis)
-                    Text(settings.biography.ifBlank {L.s(R.string.ui010_add_bio)},Modifier.fillMaxWidth().clickable(onClick=profile::beginProfileEdit),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Start,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(settings.biography.ifBlank {L.s(R.string.ui010_add_bio)},Modifier.fillMaxWidth(),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Start,color=MaterialTheme.colorScheme.onSurfaceVariant)
                     if(googleAccount==null) JournalTextButton(enabled=!busy,onClick={profile.googleSignIn(context)},contentPadding=PaddingValues(0.dp)) {Text(L.s(R.string.google_sign_in),style=MaterialTheme.typography.labelMedium)}
                 }
             }
@@ -181,18 +180,17 @@ import java.time.*
         }
         Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
             CompactSection(L.s(R.string.favorite_artist))
-            JournalCard(Modifier.clickable(role=Role.Button,onClick=profile::beginProfileEdit)) {
+            JournalCard {
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                     ArtistPortrait(catalogueArtist?.id, settings.favoriteArtist, Modifier.size(width=52.dp,height=64.dp))
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                         Text(settings.favoriteArtist.ifBlank {L.s(R.string.ui010_select_artist)},style=MaterialTheme.typography.titleMedium)
                         artist?.let {Text(listOf(L.fixed(it.epoch),it.years).filter {it.isNotBlank()}.joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
                     }
-                    Icon(Icons.Outlined.ChevronRight,null,Modifier.size(20.dp),tint=MaterialTheme.colorScheme.primary)
                 }
                 if(settings.favoritePiece.isNotBlank() || settings.favoriteEra.isNotBlank()) {HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))}
-                if(settings.favoritePiece.isNotBlank()) Text(L.s(R.string.favorite_piece)+" · "+settings.favoritePiece,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                if(settings.favoriteEra.isNotBlank()) Text(L.s(R.string.favorite_era)+" · "+settings.favoriteEra,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                if(settings.favoritePiece.isNotBlank()) FavoriteWorksSummary(settings.favoritePiece)
+                if(settings.favoriteEra.isNotBlank()) Text(L.s(R.string.favorite_era)+" · "+favoritePeriodLabel(settings.favoriteEra),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -247,6 +245,28 @@ import java.time.*
             if (badges.none { it.unlocked }) item { Text(L.s(R.string.msg_your_earned_badges_will_be_available_here_af_2f62)) }
         }
     }, confirmButton = { JournalTextButton(onClick = dismiss) { Text(L.s(R.string.msg_done_e9b4)) } })
+}
+
+/** Resolves stored catalogue work IDs to current titles; legacy free text is still shown. */
+@Composable private fun FavoriteWorksSummary(storedValue: String) {
+    val app = androidx.compose.ui.platform.LocalContext.current.appContainer
+    val ids = remember(storedValue) { FavoriteWorks.decode(storedValue) }
+    val legacy = remember(storedValue) { FavoriteWorks.legacyText(storedValue) }
+    val titles by produceState<List<String>>(emptyList(), ids) {
+        value = if (ids.isEmpty()) emptyList() else withContext(Dispatchers.IO) {
+            ids.map { id ->
+                val detail = runCatching { app.discover.detail(id) }.getOrNull()
+                (detail as? com.opus.piano.data.catalogue.CatalogueAccess.Available)?.value?.entity?.title
+                    ?: L.s(R.string.favorite_works_unavailable)
+            }
+        }
+    }
+    if (legacy != null) {
+        Text(L.s(R.string.favorite_piece) + " · " + legacy, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (ids.isNotEmpty()) {
+        Text(L.s(R.string.favorite_works) + " · " + titles.ifEmpty { ids }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
 /** "3 sessions · 45 min · 4 active days" with real EN/CS plurals instead of glued English. */

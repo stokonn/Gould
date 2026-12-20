@@ -29,7 +29,7 @@ import com.opus.piano.data.catalogue.DiscoverRepository
 import com.opus.piano.data.catalogue.practiceMovements
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun RepertoireScreen(state: LibraryState, catalog: CatalogSnapshot, model: OpusViewModel, detail: (Long) -> Unit, cataloguePage:(String)->Unit, catalogueRepository: DiscoverRepository? = null, composerPage: ((String)->Unit)? = null, profile: ProfileViewModel? = null, openBachWork: (String) -> Unit = {}) {
+@Composable internal fun RepertoireScreen(state: LibraryState, catalog: CatalogSnapshot, model: OpusViewModel, detail: (Long) -> Unit, cataloguePage:(String)->Unit, catalogueRepository: DiscoverRepository? = null, composerPage: ((String)->Unit)? = null, profile: ProfileViewModel? = null, openBachWork: (String) -> Unit = {}, openFavoriteComposers: (() -> Unit)? = null) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     val appearance=LocalAppearance.current
     val store=(androidx.compose.ui.platform.LocalContext.current.appContainer).appearance
@@ -99,14 +99,21 @@ import com.opus.piano.data.catalogue.practiceMovements
     }
     Column(Modifier.fillMaxSize()) {
         LibraryHeader(showActions=true) {
-            // Each tab keeps its own upper-right control: Repertoire its combined Filter & Sort,
-            // Catalogue its independent Filter over canonical catalogue metadata.
-            if(selectedTab==0) LibraryFilterSort(
-                sort=sort,
-                stage=stageFilter,
-                onSort={option->store.edit {it.copy(sort=option)}},
-                onStage={stageFilter=it},
-            ) else CatalogueFilterButton(catalogueFilters, catalogueSelection)
+            // Repertoire actions are icon-only: the favorite-composers star on the left and the
+            // Filter & Sort funnel at the rightmost position. Catalogue keeps its own filter.
+            if(selectedTab==0) {
+                openFavoriteComposers?.let { openFavorites ->
+                    IconButton(onClick=openFavorites, modifier=Modifier.testTag("library-favorite-composers")) {
+                        Icon(Icons.Outlined.StarBorder,L.s(R.string.ui010_favorite_composers),tint=MaterialTheme.colorScheme.primary)
+                    }
+                }
+                LibraryFilterSort(
+                    sort=sort,
+                    stage=stageFilter,
+                    onSort={option->store.edit {it.copy(sort=option)}},
+                    onStage={stageFilter=it},
+                )
+            } else CatalogueFilterButton(catalogueFilters, catalogueSelection)
         }
         PrimaryTabRow(selectedTabIndex=selectedTab,modifier=Modifier.fillMaxWidth(),
             containerColor=MaterialTheme.colorScheme.background,contentColor=MaterialTheme.colorScheme.primary) {
@@ -118,8 +125,12 @@ import com.opus.piano.data.catalogue.practiceMovements
         if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage,
             embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters, openCuratedWork=openBachWork)
         else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-        if (favoriteComposers.isNotEmpty() && composerPage != null && profile != null) item(key = "favorite-composers") {
-            CatalogueFavoriteComposerRow(catalogueArtists, favoriteComposers, composerPage) { id, selected -> profile.favoriteComposer(id, selected) }
+        // Original Repertoire composer section: canonical catalogue artists in saved favourite
+        // order, always placed above the works list. It is independent of the star gallery, which
+        // is a separate favourite-only view; this row keeps its own empty guard and navigation.
+        if (composerPage != null && profile != null) item(key = "favorite-composers") {
+            CatalogueFavoriteComposerRow(catalogueArtists, favoriteComposers, composerPage,
+                modifier = Modifier.testTag("repertoire-composer-section")) { id, selected -> profile.favoriteComposer(id, selected) }
         }
         if (state.loading) item { EditorialSkeleton() }
         if (!state.loading && pieces.isEmpty()) item {
@@ -219,11 +230,8 @@ import com.opus.piano.data.catalogue.practiceMovements
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
-        JournalSecondaryButton(onClick={open=true},modifier=Modifier.testTag("library-filter-sort"),
-            contentPadding=PaddingValues(horizontal=12.dp)) {
-            Icon(Icons.Outlined.FilterList,null,Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(L.s(R.string.library_filter_sort),maxLines=1,style=MaterialTheme.typography.labelLarge)
+        IconButton(onClick={open=true},modifier=Modifier.testTag("library-filter-sort")) {
+            Icon(Icons.Outlined.FilterAlt,L.s(R.string.library_filter_sort),tint=MaterialTheme.colorScheme.primary)
         }
         DropdownMenu(open,{open=false}) {
             Text(L.s(R.string.msg_sort_adc4),style=MaterialTheme.typography.labelSmall,
