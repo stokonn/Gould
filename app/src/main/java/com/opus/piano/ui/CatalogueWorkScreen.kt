@@ -245,5 +245,3 @@ import kotlinx.coroutines.withContext
 // ---------------------------------------------------------------------------------------------
 
 @Composable internal fun BachWorkScreen(workId: String, back: () -> Unit) = CatalogueWorkScreen(workId, back)
-
-
