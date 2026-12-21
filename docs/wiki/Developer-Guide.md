@@ -58,8 +58,15 @@ links. `CuratedWork.practiceMovements` guarantees works without a parsed movemen
 behave as one stable practice unit.
 
 **Where the UI sits.** Library → Catalogue embeds `DiscoverScreen` (the bundled entity
-catalogue). Curated composers open `CatalogueWorkScreen` / `CatalogueCollectionScreen` from
-`ComposerCatalogueScreens.kt`; a saved piece without a curated work opens the general
+catalogue). Discover is split by responsibility: `DiscoverScreen.kt` owns the search screen,
+`DiscoverFilters.kt` the filter/sort menu, `DiscoverComponents.kt` the reusable result rows and
+autocomplete panel, `DiscoverDetailScreen.kt` the entity detail, `DiscoverLabels.kt` the display
+labels, and `DiscoverSearch.kt` the ordering helpers, query session and outcome formatting.
+Curated composers open `CatalogueWorkScreen.kt` / `CatalogueCollectionScreen.kt`; the shared
+composer profile sections live in `ComposerCatalogueScreens.kt`, and the movement sheet in
+`MovementPopup.kt`. Activity follows the same split (`ActivityScreen.kt`, `ActivityCalendar.kt`,
+`ActivityDialogs.kt`, `ActivityCosmetics.kt`), and shared app-shell components live in
+`OpusComponents.kt`. A saved piece without a curated work opens the general
 `CompositionScreen`. Practice selection always flows through the application-scoped
 `PracticeCoordinator`.
 

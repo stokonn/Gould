@@ -760,3 +760,22 @@ asset change, version bump or signing change was made.
 - **Offline bundles:** preserved the existing Store/codec/installer and download/job layer and
   its startup reconciliation exactly as decided above; this phase added no management UI and
   deleted no subsystem code.
+
+## Codebase simplification — December 21, 2026
+
+Branch `main` (base `8b3d8af`). No commit, push, merge, tag, publication, Room schema change,
+backup-format change, catalogue-id change, version bump or signing change was made.
+
+- Split the four large UI files by responsibility: `DiscoverScreen.kt` → `DiscoverScreen.kt`,
+  `DiscoverSearch.kt`, `DiscoverFilters.kt`, `DiscoverComponents.kt`, `DiscoverDetailScreen.kt`,
+  `DiscoverLabels.kt`; `ComposerCatalogueScreens.kt` → `ComposerCatalogueScreens.kt`,
+  `CatalogueCollectionScreen.kt`, `CatalogueWorkScreen.kt`, `MovementPopup.kt`;
+  `ActivityScreen.kt` → `ActivityScreen.kt`, `ActivityCalendar.kt`, `ActivityDialogs.kt`,
+  `ActivityCosmetics.kt`; shared app-shell helpers moved from `OpusApp.kt` to
+  `OpusComponents.kt`. Package names, exported screens and navigation routes are unchanged.
+- Consolidated logic: one Activity statistic-row builder for the cards and detail dialog, one
+  catalogue outcome formatter, one shared catalogue filter mapping, and one SHA-256/SHA-1
+  helper (`data/Hashing.kt`) instead of local digest implementations. Removed the unused
+  private `relationLabel` and `sourceKindLabel` helpers from Discover. Updated the audited
+  legacy `SHA-256: ` UI literal entry in `scripts/check_ui_literals.py` to its new file
+  `DiscoverDetailScreen.kt`.
