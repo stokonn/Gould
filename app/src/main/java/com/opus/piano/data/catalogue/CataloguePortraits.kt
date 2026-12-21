@@ -11,14 +11,13 @@ import java.io.File
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.MessageDigest
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** Explicit tiny portrait requests only. No image URL is used without file-specific rights. */
 class CataloguePortraits(private val directory:File,private val reserveBytes:()->Long={128L*1024*1024},private val connect:(URL)->HttpURLConnection={it.openConnection() as HttpURLConnection},private val intake:CatalogueIntake=CatalogueIntake(),private val permitted:()->Boolean) {
     private val gate=Mutex()
-    private fun hash(bytes:ByteArray)=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+    private fun hash(bytes:ByteArray)=com.opus.piano.data.sha256Hex(bytes)
     private fun key(id:String):String {CatalogueValidation.uuid(id);return id}
     suspend fun download(id:String,metadata:JSONObject):Boolean=gate.withLock {downloadOriginal(id,JSONObject(metadata.toString()))}
     private suspend fun downloadOriginal(id:String,metadata:JSONObject):Boolean=withContext(Dispatchers.IO) {
@@ -45,7 +44,7 @@ class CataloguePortraits(private val directory:File,private val reserveBytes:()-
             connection.inputStream.use {input->val buffer=ByteArray(8192);while(true){currentCoroutineContext().ensureActive();check(permitted());val read=input.read(buffer);if(read<0)break;require(out.size()+read<=MAX_BYTES);out.write(buffer,0,read)}}
             val bytes=out.toByteArray()
             require(bytes.size.toLong()==metadata.getLong("size")) {"Source image length changed"}
-            val sourceHash=MessageDigest.getInstance("SHA-1").digest(bytes).joinToString(""){"%02x".format(it)}
+            val sourceHash=com.opus.piano.data.sha1Hex(bytes)
             require(sourceHash==metadata.getString("sha1")) {"Source image revision changed"}
             val bounds=BitmapFactory.Options().apply {inJustDecodeBounds=true}
             BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)

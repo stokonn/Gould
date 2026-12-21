@@ -1,6 +1,5 @@
 package com.opus.piano.data.catalogue.providers
 
-import java.security.MessageDigest
 import java.net.URLEncoder
 import java.time.Instant
 import java.time.ZonedDateTime
@@ -37,7 +36,7 @@ internal fun Map<String,Any?>.obj(key:String):Map<String,Any?> = (this[key] as? 
 internal fun Map<String,Any?>.rows(key:String):List<Map<String,Any?>> = (this[key] as? List<*>)?.take(100)?.mapNotNull { value ->
     (value as? Map<*,*>)?.entries?.mapNotNull { (k,v)->(k as? String)?.let {it to v} }?.toMap()
 }.orEmpty()
-internal fun sha(bytes:ByteArray)=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+internal fun sha(bytes:ByteArray)=com.opus.piano.data.sha256Hex(bytes)
 object ProviderErrors {
     fun retryAfter(value:String?, now:Long):Long = value?.toLongOrNull()?.takeIf {it>=0}?.let { if(it>Long.MAX_VALUE/1000) Long.MAX_VALUE else it*1000 }
         ?: runCatching { (ZonedDateTime.parse(value,DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()-now).coerceAtLeast(0) }.getOrDefault(0)

@@ -68,7 +68,7 @@ class LegacyCatalogueImport(private val personal:OpusDatabase,private val store:
             val groups=if(collection!=null)(root[collection] as List<*>).chunked(40).map {root+(collection to it)}
                 else if(root["work"] is Map<*,*>)listOf(root+("works" to listOf(root["work"]))) else listOf(root)
             val request=ProviderRequest("https://api.openopus.org/$path","openopus","legacy-cache")
-            val hash=java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+            val hash=com.opus.piano.data.sha256Hex(bytes)
             return groups.ifEmpty {listOf(root)}.map {group->ProviderResult(request,SourceState.FRESH,
                 OpenOpusAdapter().parse(request,group),revision="legacy-cache-sha256:$hash",hash=hash,
                 observedAt=Instant.ofEpochMilli(fetched).toString())}

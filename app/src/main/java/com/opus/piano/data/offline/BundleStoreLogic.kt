@@ -20,8 +20,7 @@ internal object BundleStoreLogic {
 
     fun isValidSha(sha256: String): Boolean = SHA256.matches(sha256)
 
-    fun sha256(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    fun sha256(bytes: ByteArray): String = com.opus.piano.data.sha256Hex(bytes)
 
     fun sha256Of(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")

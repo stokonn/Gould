@@ -7,7 +7,6 @@ import java.io.RandomAccessFile
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.StandardCopyOption
-import java.security.MessageDigest
 import java.util.UUID
 
 data class DraftOwner(val key: String) {
@@ -22,7 +21,7 @@ class DraftStore(private val root: File, private val beforePublish: ()->Unit={})
     private fun <T> locked(block: ()->T): T=synchronized(lockName) {
         check(root.isDirectory||root.mkdirs());RandomAccessFile(File(root,".lock"),"rw").channel.use { channel -> channel.lock().use { block() } }
     }
-    private fun folder(owner: DraftOwner)=File(root,MessageDigest.getInstance("SHA-256").digest(owner.key.toByteArray()).joinToString("") {"%02x".format(it)})
+    private fun folder(owner: DraftOwner)=File(root,com.opus.piano.data.sha256Hex(owner.key.toByteArray()))
     private fun path(owner: DraftOwner,id: String): File { require(UUID.fromString(id).toString()==id);return File(folder(owner),"$id.json") }
     private fun read(file: File,owner: DraftOwner): Draft {
         val o=JSONObject(file.readText());require(o.getInt("storageVersion")==1 && o.getString("owner")==owner.key)

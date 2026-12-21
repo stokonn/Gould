@@ -92,8 +92,7 @@ class BundledCompositionArtwork(private val assets: AssetManager) {
         emptyMap()
     }
 
-    private fun sha256(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    private fun sha256(bytes: ByteArray): String = com.opus.piano.data.sha256Hex(bytes)
 
     companion object {
         const val MANIFEST = "catalogue/artwork/manifest.json"

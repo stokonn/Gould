@@ -2,7 +2,6 @@ package com.opus.piano.data.catalogue
 
 import androidx.sqlite.db.SimpleSQLiteQuery
 import java.util.Base64
-import java.security.MessageDigest
 
 object SearchText {
     fun normalize(value:String)=CatalogueValidation.normalized(value.take(256)).replace(Regex("([a-z])([0-9])"),"$1 $2")
@@ -13,7 +12,7 @@ object SearchText {
         while(i<a.length && j<b.length){if(a[i]==b[j]){i++;j++}else{if(++changes>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++}}
         return changes+(a.length-i)+(b.length-j)<=1
     }
-    fun hash(value:String)=MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).joinToString(""){"%02x".format(it)}
+    fun hash(value:String)=com.opus.piano.data.sha256Hex(value.toByteArray())
 }
 data class SearchFilter(
     val category:String="all",

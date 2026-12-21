@@ -3,7 +3,6 @@ package com.opus.piano.data
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
-import java.security.MessageDigest
 
 @Entity(tableName="backup_restore_state")
 data class BackupRestoreState(@PrimaryKey val id:Int=1,val generation:String,val preferencesJson:String,
@@ -36,7 +35,7 @@ object BackupState {
         db.execSQL("CREATE TRIGGER IF NOT EXISTS completion_evidence_insert AFTER INSERT ON sessions WHEN NEW.completionToken IS NOT NULL AND NEW.completionToken<>'' BEGIN INSERT OR IGNORE INTO practice_completion_evidence SELECT NEW.completionToken,NEW.durationMillis WHERE NOT EXISTS(SELECT 1 FROM practice_completion_evidence WHERE token=NEW.completionToken AND durationMillis=NEW.durationMillis); END")
     }
     val callback=object:RoomDatabase.Callback(){override fun onCreate(db:SupportSQLiteDatabase){install(db)}}
-    fun sha(bytes:ByteArray):String=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+    fun sha(bytes:ByteArray):String=com.opus.piano.data.sha256Hex(bytes)
     fun rawPayload(db:OpusDatabase,table:String,id:Long,column:String="payload",key:String="id"):ByteArray {
         val sql=db.openHelper.readableDatabase
         val length=sql.query("SELECT length(CAST(`$column` AS BLOB)) FROM `$table` WHERE `$key`=?",arrayOf(id)).use {c->check(c.moveToFirst());c.getLong(0)}
