@@ -289,7 +289,7 @@ struct HomeView: View {
 
     @ViewBuilder
     private var favoritesSection: some View {
-        let favorites = library.favoriteComposers(from: catalogue.composers)
+        let favorites = library.favoriteComposers(from: catalogue.composers, resolve: { catalogue.canonicalComposerId($0) ?? $0 })
         if !favorites.isEmpty {
             FavoriteComposerStrip(composers: favorites)
                 .journalCard()

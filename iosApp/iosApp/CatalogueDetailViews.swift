@@ -27,6 +27,7 @@ struct ComposerDetailView: View {
     @Environment(\.journal) private var journal
 
     @State private var works: [CatalogueWork] = []
+    @State private var collections: [CatalogueCollection] = []
     @State private var workCount = 0
     @State private var loading = true
     @State private var tab: Tab = .overview
@@ -38,9 +39,12 @@ struct ComposerDetailView: View {
     private var composer: CatalogueComposer? { catalogue.composer(id: composerId) }
 
     private var personalPieces: [LibraryPiece] {
-        library.pieces.filter { piece in
-            if let id = piece.composerId { return id == composerId }
-            return composer.map { piece.composer == $0.name } ?? false
+        guard let composer else { return [] }
+        return library.pieces.filter { piece in
+            if let id = piece.composerId {
+                return (catalogue.canonicalComposerId(id) ?? id) == composer.id
+            }
+            return piece.composer == composer.name
         }
     }
 
@@ -103,8 +107,10 @@ struct ComposerDetailView: View {
     private func load() async {
         await catalogue.loadIfNeeded()
         loading = true
-        works = await catalogue.works(for: composerId)
-        workCount = await catalogue.workCount(for: composerId)
+        let canonicalId = catalogue.canonicalComposerId(composerId) ?? composerId
+        works = await catalogue.works(for: canonicalId)
+        collections = await catalogue.collections(for: canonicalId)
+        workCount = await catalogue.workCount(for: canonicalId)
         loading = false
     }
 
@@ -112,7 +118,8 @@ struct ComposerDetailView: View {
 
     @ViewBuilder
     private func hero(_ composer: CatalogueComposer) -> some View {
-        let favorite = library.isFavorite(composerId: composer.id)
+        let resolveComposer = { (id: String) in catalogue.canonicalComposerId(id) ?? id }
+        let favorite = library.isFavorite(composerId: composer.id, resolve: resolveComposer)
         if CatalogueAssets.portraitURL(composer.id) != nil {
             ZStack(alignment: .bottomLeading) {
                 CatalogueImage(url: CatalogueAssets.portraitURL(composer.id), symbol: "person.crop.rectangle")
@@ -156,7 +163,7 @@ struct ComposerDetailView: View {
 
     private func favoriteButton(_ composer: CatalogueComposer, favorite: Bool, tint: Color?) -> some View {
         Button {
-            library.toggleFavorite(composerId: composer.id)
+            library.toggleFavorite(composerId: composer.id, resolve: { catalogue.canonicalComposerId($0) ?? $0 })
         } label: {
             Label(tr(favorite ? "catalogue.unpinComposer" : "catalogue.pinComposer", composer.name),
                   systemImage: favorite ? "star.fill" : "star")
@@ -191,9 +198,61 @@ struct ComposerDetailView: View {
             .foregroundStyle(journal.primary)
 
         JournalSectionTitle(text: tr("composer.lifeInMusic"))
-        Text(tr("composer.biographyUnavailable"))
-            .journalFont(.bodyMedium)
-            .foregroundStyle(journal.onSurfaceVariant)
+        if composer.biography.isEmpty {
+            Text(tr("composer.biographyUnavailable"))
+                .journalFont(.bodyMedium)
+                .foregroundStyle(journal.onSurfaceVariant)
+        } else {
+            Text(composer.biography)
+                .journalFont(.bodyMedium)
+                .foregroundStyle(journal.onSurface)
+        }
+        if !composer.essentials.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(composer.essentials, id: \.self) { fact in
+                    HStack(alignment: .top) {
+                        Text(fact.label)
+                            .journalFont(.bodySmall)
+                            .foregroundStyle(journal.onSurfaceVariant)
+                            .frame(width: 100, alignment: .leading)
+                        Text(fact.value)
+                            .journalFont(.bodyMedium)
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+            .journalCard()
+        }
+        if !collections.isEmpty {
+            Text((composer.collectionsSubtitle.isEmpty ? tr("catalogue.collections") : composer.collectionsSubtitle).uppercased())
+                .journalFont(.labelSmall)
+                .foregroundStyle(journal.primary)
+            ForEach(collections) { collection in
+                NavigationLink(value: LibraryRoute.collection(collection.id)) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(collection.title)
+                                .journalFont(.titleSmall)
+                                .foregroundStyle(journal.onSurface)
+                                .multilineTextAlignment(.leading)
+                            if !collection.description.isEmpty {
+                                Text(collection.description)
+                                    .journalFont(.bodySmall)
+                                    .foregroundStyle(journal.onSurfaceVariant)
+                                    .lineLimit(3)
+                                    .multilineTextAlignment(.leading)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(journal.onSurfaceVariant)
+                    }
+                    .journalCard()
+                }
+                .buttonStyle(.plain)
+            }
+        }
 
         if !personalPieces.isEmpty {
             Text(tr("composer.fromYourRepertoire").uppercased())
@@ -228,7 +287,7 @@ struct ComposerDetailView: View {
             ForEach(Array(works.prefix(4))) { work in
                 CatalogueWorkRow(work: work,
                                  composerName: composer.name,
-                                 isAdded: library.contains(work: work, composerName: composer.name),
+                                 isAdded: library.contains(work: work, composerName: composer.name, resolveWork: { catalogue.canonicalWorkId($0) ?? $0 }),
                                  onAdd: { add(work, composer) })
                     .journalCard()
             }
@@ -296,7 +355,7 @@ struct ComposerDetailView: View {
             ForEach(Array(filteredWorks.prefix(limit))) { work in
                 CatalogueWorkRow(work: work,
                                  composerName: composer.name,
-                                 isAdded: library.contains(work: work, composerName: composer.name),
+                                 isAdded: library.contains(work: work, composerName: composer.name, resolveWork: { catalogue.canonicalWorkId($0) ?? $0 }),
                                  onAdd: { add(work, composer) })
                     .journalCard()
             }
@@ -326,7 +385,6 @@ struct ComposerDetailView: View {
             Text(tr("composer.catalogueNote"))
                 .journalFont(.bodySmall)
                 .foregroundStyle(journal.onSurfaceVariant)
-            SourceLinkRow(label: tr("composer.musicBrainz"), urlString: "https://musicbrainz.org/artist/\(composer.id)")
             PortraitCreditView(composerId: composer.id)
         }
         .journalCard()
@@ -345,7 +403,9 @@ struct ComposerDetailView: View {
     }
 
     private func add(_ work: CatalogueWork, _ composer: CatalogueComposer) {
-        notice = library.add(work: work, composer: composer)
+        notice = library.add(work: work, composer: composer,
+                             resolveWork: { catalogue.canonicalWorkId($0) ?? $0 },
+                             resolveComposer: { catalogue.canonicalComposerId($0) ?? $0 })
             ? tr("catalogue.addedToRepertoire")
             : tr("catalogue.alreadyInRepertoire")
     }
@@ -363,6 +423,7 @@ struct CompositionDetailView: View {
     @Environment(\.journal) private var journal
 
     @State private var work: CatalogueWork?
+    @State private var movements: [CatalogueMovement] = []
     @State private var loading = true
     @State private var notice: String?
 
@@ -371,7 +432,9 @@ struct CompositionDetailView: View {
         return catalogue.composer(id: work.composerId)
     }
 
-    private var piece: LibraryPiece? { library.piece(forWorkId: workId) }
+    private var piece: LibraryPiece? {
+        library.piece(forWorkId: work?.id ?? workId, resolveWork: { catalogue.canonicalWorkId($0) ?? $0 })
+    }
 
     var body: some View {
         ScrollView {
@@ -393,12 +456,69 @@ struct CompositionDetailView: View {
                             }
                             .buttonStyle(.plain)
                         }
-                        Text(work.workType.replacingOccurrences(of: "_", with: " ").capitalized)
-                            .journalFont(.bodySmall)
-                            .foregroundStyle(journal.onSurfaceVariant)
+                        let details = [work.workType, work.form, work.catalog, work.musicalKey, work.published]
+                            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                            .filter { !$0.isEmpty }
+                        if !details.isEmpty {
+                            Text(Array(Set(details)).sorted().joined(separator: " · "))
+                                .journalFont(.bodySmall)
+                                .foregroundStyle(journal.onSurfaceVariant)
+                        }
+                        if work.identifiers.count > 1 {
+                            Text(work.identifiers.joined(separator: " · "))
+                                .journalFont(.bodySmall)
+                                .foregroundStyle(journal.onSurfaceVariant)
+                        }
                     }
 
                     actionBlock(work)
+
+                    if !work.compositionText.isEmpty || !work.editorialNote.isEmpty {
+                        VStack(alignment: .leading, spacing: 6) {
+                            if !work.compositionText.isEmpty {
+                                Text(work.compositionText)
+                                    .journalFont(.bodyMedium)
+                            }
+                            if !work.editorialNote.isEmpty {
+                                Text(work.editorialNote)
+                                    .journalFont(.bodySmall)
+                                    .foregroundStyle(journal.onSurfaceVariant)
+                            }
+                            if !work.instrumentation.isEmpty {
+                                Text(work.instrumentation)
+                                    .journalFont(.bodySmall)
+                                    .foregroundStyle(journal.onSurfaceVariant)
+                            }
+                        }
+                        .journalCard()
+                    }
+
+                    if !movements.isEmpty {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(tr("catalogue.movements"))
+                                .journalFont(.titleMedium)
+                            ForEach(movements) { movement in
+                                HStack(alignment: .top, spacing: JournalSpace.small) {
+                                    Text("\(movement.position).")
+                                        .journalFont(.bodySmall)
+                                        .foregroundStyle(journal.onSurfaceVariant)
+                                        .frame(width: 26, alignment: .trailing)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(movement.title)
+                                            .journalFont(.bodyMedium)
+                                            .foregroundStyle(journal.onSurface)
+                                        if !movement.musicalKey.isEmpty {
+                                            Text(movement.musicalKey)
+                                                .journalFont(.bodySmall)
+                                                .foregroundStyle(journal.onSurfaceVariant)
+                                        }
+                                    }
+                                    Spacer(minLength: 0)
+                                }
+                            }
+                        }
+                        .journalCard()
+                    }
 
                     if let piece {
                         practiceSummary(piece)
@@ -462,7 +582,13 @@ struct CompositionDetailView: View {
     private func load() async {
         await catalogue.loadIfNeeded()
         loading = true
-        work = await catalogue.work(id: workId)
+        let loadedWork = await catalogue.work(id: workId)
+        work = loadedWork
+        if let loadedWork {
+            movements = await catalogue.movements(for: loadedWork.id)
+        } else {
+            movements = []
+        }
         loading = false
     }
 
@@ -487,10 +613,12 @@ struct CompositionDetailView: View {
                 .buttonStyle(.bordered)
             }
         } else if let composer {
-            let added = library.contains(work: work, composerName: composer.name)
+            let added = library.contains(work: work, composerName: composer.name, resolveWork: { catalogue.canonicalWorkId($0) ?? $0 })
             VStack(alignment: .leading, spacing: 6) {
                 Button {
-                    notice = library.add(work: work, composer: composer)
+                    notice = library.add(work: work, composer: composer,
+                                         resolveWork: { catalogue.canonicalWorkId($0) ?? $0 },
+                                         resolveComposer: { catalogue.canonicalComposerId($0) ?? $0 })
                         ? tr("catalogue.addedToRepertoire")
                         : tr("catalogue.alreadyInRepertoire")
                 } label: {
@@ -588,7 +716,7 @@ struct PieceDetailView: View {
                     }
                     metadata(piece)
                     sessionSection(piece)
-                    if let composerId = piece.composerId {
+                    if let composerId = catalogue.canonicalComposerId(piece.composerId) {
                         NavigationLink(value: LibraryRoute.composer(composerId)) {
                             Text(tr("composition.openComposer"))
                                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -639,7 +767,7 @@ struct PieceDetailView: View {
     @ViewBuilder
     private func header(_ piece: LibraryPiece) -> some View {
         if let workId = piece.catalogueWorkId {
-            CatalogueImage(url: CatalogueAssets.artworkURL(workId), symbol: "music.note.list")
+            CatalogueImage(url: CatalogueAssets.artworkURL(catalogue.canonicalWorkId(workId) ?? workId), symbol: "music.note.list")
                 .frame(height: 200)
                 .clipShape(RoundedRectangle(cornerRadius: JournalRadius.large))
         } else if let composerId = piece.composerId,

@@ -185,7 +185,7 @@
 "catalogue.searchPlaceholder" = "Search works or composers";
 "catalogue.clearSearch" = "Clear search";
 "catalogue.allComposers" = "Composers in the curated catalogue";
-"catalogue.searchHint" = "Search ignores accents. Results come from the offline MusicBrainz catalogue.";
+"catalogue.searchHint" = "Search ignores accents. Results come from the bundled Gould catalogue.";
 "catalogue.showAllComposers" = "Show all composers";
 "catalogue.searching" = "Searching…";
 "catalogue.minimumQuery" = "Type at least two characters.";
@@ -272,7 +272,7 @@
 "composer.inRepertoire" = "In repertoire";
 "composer.mastered" = "Ready";
 "composer.lifeInMusic" = "A life in music";
-"composer.biographyUnavailable" = "No verified biography is bundled with the offline catalogue. Open the composer on MusicBrainz for sourced details.";
+"composer.biographyUnavailable" = "No verified biography is bundled for this composer.";
 "composer.fromYourRepertoire" = "From your repertoire";
 "composer.worksPreview" = "Works";
 "composer.exploreAllWorks" = "Explore all %lld works";
@@ -284,7 +284,7 @@
 "composer.born" = "Born";
 "composer.died" = "Died";
 "composer.sources" = "Sources & credits";
-"composer.catalogueNote" = "Composer identity, dates and works come from the bundled MusicBrainz catalogue (CC0).";
+"composer.catalogueNote" = "Composer identity, dates and works come from the bundled Gould catalogue.";
 "composer.musicBrainz" = "Open on MusicBrainz";
 "composer.notSupplied" = "Not supplied";
 
@@ -316,3 +316,8 @@
 "settings.displayName" = "Display name";
 "settings.repertoirePieces" = "Repertoire pieces";
 "settings.favoriteComposers" = "Favourite composers";
+
+/* Gould Catalogue 2.0 */
+"catalogue.collections" = "Collections";
+"catalogue.movements" = "Movements";
+"catalogue.entries" = "Works";

@@ -102,4 +102,44 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertNotNil(legacy.activity)
         XCTAssertNil(legacy.library)
     }
+
+    @MainActor
+    func testLegacyAliasesResolveAtBoundaryAndUnknownIdsStayUnchanged() {
+        let name = filename()
+        let store = LibraryStore(filename: name)
+        // Existing personal rows may carry verified legacy IDs.
+        XCTAssertTrue(store.insert(LibraryPiece(title: "Goldberg Variations",
+                                                composer: "Johann Sebastian Bach",
+                                                composerId: "legacy-composer",
+                                                catalogueWorkId: "legacy-work")))
+        XCTAssertTrue(store.toggleFavorite(composerId: "legacy-composer"))
+        let resolvedComposer = CatalogueComposer(id: "gould:composer:cid", name: "Johann Sebastian Bach",
+                                                 birth: "1685", death: "1750", period: "Baroque")
+        let resolvedWork = CatalogueWork(id: "gould:work:cid", composerId: "gould:composer:cid",
+                                         title: "Goldberg Variations", workType: "Variations")
+        let composerAlias = ["legacy-composer": "gould:composer:cid"]
+        let workAlias = ["legacy-work": "gould:work:cid"]
+
+        XCTAssertTrue(store.contains(work: resolvedWork, composerName: resolvedComposer.name,
+                                     resolveWork: { workAlias[$0] ?? $0 }))
+        XCTAssertNotNil(store.piece(forWorkId: resolvedWork.id, resolveWork: { workAlias[$0] ?? $0 }))
+        XCTAssertTrue(store.isFavorite(composerId: resolvedComposer.id, resolve: { composerAlias[$0] ?? $0 }))
+        XCTAssertEqual(store.favoriteComposers(from: [resolvedComposer], resolve: { composerAlias[$0] ?? $0 }).map(\.id),
+                       [resolvedComposer.id])
+
+        // Toggling removes the legacy favorite by resolved identity instead of duplicating it.
+        XCTAssertFalse(store.toggleFavorite(composerId: resolvedComposer.id, resolve: { composerAlias[$0] ?? $0 }))
+        XCTAssertTrue(store.favorites.isEmpty)
+
+        // Unknown IDs are preserved exactly in storage and in the v1 backup.
+        XCTAssertTrue(store.insert(LibraryPiece(title: "Private sketch", composer: "Unknown",
+                                                composerId: "unknown-composer-id",
+                                                catalogueWorkId: "unknown-work-id")))
+        let backup = try! XCTUnwrap(store.backupData())
+        let destination = LibraryStore(filename: filename())
+        XCTAssertTrue(destination.restoreBackup(backup))
+        let preserved = destination.pieces.first { $0.title == "Private sketch" }
+        XCTAssertEqual(preserved?.composerId, "unknown-composer-id")
+        XCTAssertEqual(preserved?.catalogueWorkId, "unknown-work-id")
+    }
 }

@@ -5,9 +5,9 @@ import Combine
 
 /// One saved piece in the user's personal repertoire.
 ///
-/// Catalogue identity is the MusicBrainz work MBID (Android `Piece.catalogWorkId`)
-/// and composer identity is the MusicBrainz artist MBID (`Piece.composerId`), so a
-/// piece keeps the same canonical references the Android application stores.
+/// New rows store Gould Catalogue 2.0 CIDs (`gould:work:...`, `gould:composer:...`).
+/// Existing rows may still carry a verified legacy identifier; views resolve it through
+/// the bundled v3 alias table at read time and preserve unknown identifiers unchanged.
 struct LibraryPiece: Codable, Identifiable, Hashable {
     enum Status: String, Codable, CaseIterable, Identifiable {
         case planned, learning, polishing, ready
@@ -163,14 +163,25 @@ final class LibraryStore: ObservableObject {
 
     var isEmpty: Bool { pieces.isEmpty }
 
-    func contains(workId: String) -> Bool {
-        pieces.contains { $0.catalogueWorkId == workId }
+    /// Resolves stored legacy identifiers through the v3 catalogue aliases at the boundary.
+    /// Unknown IDs resolve to themselves, so personal rows are never bulk-rewritten or lost.
+    func contains(workId: String, resolveWork: (String) -> String = { $0 }) -> Bool {
+        let canonical = resolveWork(workId)
+        return pieces.contains { piece in
+            guard let linked = piece.catalogueWorkId else { return false }
+            return resolveWork(linked) == canonical
+        }
     }
 
     /// Mirrors Android `alreadyAdded`: a work is present when its catalogue ID is
-    /// linked, or when legacy rows share the normalized title and composer name.
-    func contains(work: CatalogueWork, composerName: String) -> Bool {
-        if pieces.contains(where: { $0.catalogueWorkId == work.id }) { return true }
+    /// linked (directly or through a legacy alias), or when legacy rows share the
+    /// normalized title and composer name.
+    func contains(work: CatalogueWork, composerName: String, resolveWork: (String) -> String = { $0 }) -> Bool {
+        let canonical = resolveWork(work.id)
+        if pieces.contains(where: { piece in
+            guard let linked = piece.catalogueWorkId else { return false }
+            return resolveWork(linked) == canonical
+        }) { return true }
         let title = CatalogueText.normalized(work.title)
         let composer = CatalogueText.normalized(composerName)
         return pieces.contains {
@@ -180,8 +191,12 @@ final class LibraryStore: ObservableObject {
         }
     }
 
-    func piece(forWorkId workId: String) -> LibraryPiece? {
-        pieces.first { $0.catalogueWorkId == workId }
+    func piece(forWorkId workId: String, resolveWork: (String) -> String = { $0 }) -> LibraryPiece? {
+        let canonical = resolveWork(workId)
+        return pieces.first { piece in
+            guard let linked = piece.catalogueWorkId else { return false }
+            return resolveWork(linked) == canonical
+        }
     }
 
     func piece(id: String) -> LibraryPiece? {
@@ -191,15 +206,17 @@ final class LibraryStore: ObservableObject {
     /// Adds a catalogue work to the repertoire. Returns `false` when it is already
     /// present or the write failed, and never modifies an existing piece.
     @discardableResult
-    func add(work: CatalogueWork, composer: CatalogueComposer) -> Bool {
-        guard !contains(work: work, composerName: composer.name) else {
+    func add(work: CatalogueWork, composer: CatalogueComposer,
+             resolveWork: (String) -> String = { $0 },
+             resolveComposer: (String) -> String = { $0 }) -> Bool {
+        guard !contains(work: work, composerName: composer.name, resolveWork: resolveWork) else {
             lastError = tr("library.alreadyAdded")
             return false
         }
         let piece = LibraryPiece(title: work.title,
                                  composer: composer.name,
-                                 composerId: composer.id,
-                                 catalogueWorkId: work.id,
+                                 composerId: resolveComposer(composer.id),
+                                 catalogueWorkId: resolveWork(work.id),
                                  status: .planned,
                                  difficulty: .intermediate,
                                  genre: "",
@@ -294,21 +311,25 @@ final class LibraryStore: ObservableObject {
 
     // MARK: Favourites
 
-    func isFavorite(composerId: String) -> Bool {
-        favorites.contains { $0.composerId == composerId }
+    func isFavorite(composerId: String, resolve: (String) -> String = { $0 }) -> Bool {
+        let canonical = resolve(composerId)
+        return favorites.contains { resolve($0.composerId) == canonical }
     }
 
-    func favoriteComposers(from catalogue: [CatalogueComposer]) -> [CatalogueComposer] {
+    /// Existing favorites may hold a verified legacy composer ID; they resolve through the v3
+    /// aliases for display. New favorites are stored with the canonical CID.
+    func favoriteComposers(from catalogue: [CatalogueComposer], resolve: (String) -> String = { $0 }) -> [CatalogueComposer] {
         let byId = Dictionary(catalogue.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        return favorites.compactMap { byId[$0.composerId] }
+        return favorites.compactMap { favorite in byId[resolve(favorite.composerId)] }
     }
 
     @discardableResult
-    func toggleFavorite(composerId: String) -> Bool {
-        let exists = isFavorite(composerId: composerId)
+    func toggleFavorite(composerId: String, resolve: (String) -> String = { $0 }) -> Bool {
+        let canonical = resolve(composerId)
+        let exists = isFavorite(composerId: composerId, resolve: resolve)
         let next = exists
-            ? favorites.filter { $0.composerId != composerId }
-            : favorites + [StoredFavoriteComposer(composerId: composerId,
+            ? favorites.filter { resolve($0.composerId) != canonical }
+            : favorites + [StoredFavoriteComposer(composerId: canonical,
                                                   addedAtMillis: Int64(Date().timeIntervalSince1970 * 1_000))]
         do {
             try persist(LibraryPayload(pieces: pieces, favorites: next))

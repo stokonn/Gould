@@ -88,7 +88,7 @@
 			buildConfigurationList = A1000000000000000000000C /* Build configuration list for PBXNativeTarget "Gould" */;
 			buildPhases = (
 				A1000000000000000000000A /* Compile Kotlin Framework */,
-				A10000000000000000000027 /* Decompress Catalogue */,
+				A10000000000000000000027 /* Copy Gould Catalogue v3 */,
 				A10000000000000000000007 /* Sources */,
 				A10000000000000000000008 /* Frameworks */,
 				A10000000000000000000009 /* Resources */,
@@ -208,7 +208,7 @@
 			shellPath = /bin/sh;
 			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :activity-domain:embedAndSignAppleFrameworkForXcode\n";
 		};
-		A10000000000000000000027 /* Decompress Catalogue */ = {
+		A10000000000000000000027 /* Copy Gould Catalogue v3 */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 0;
 			buildActionMask = 2147483647;
@@ -218,14 +218,14 @@
 			);
 			inputPaths = (
 			);
-			name = "Decompress Catalogue";
+			name = "Copy Gould Catalogue v3";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\nSRC=\"$SRCROOT/../app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/catalogue.db\"\nif [ -f \"$DEST\" ] && [ \"$DEST\" -nt \"$SRC\" ]; then\n  exit 0\nfi\nmkdir -p \"$(dirname \"$DEST\")\"\ngunzip -c \"$SRC\" > \"$DEST\"\n";
+			shellScript = "set -e\nSRC=\"$SRCROOT/../app/src/main/assets/catalogue/gould-catalogue-v3\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/gould-catalogue-v3\"\nmkdir -p \"$DEST\"\nfor f in catalogue.db manifest.json identity-manifest.json identity-lock.sha256 portrait-manifest.json artwork-manifest.json; do\n  if [ -f \"$SRC/$f\" ]; then\n    if [ ! -f \"$DEST/$f\" ] || [ \"$SRC/$f\" -nt \"$DEST/$f\" ]; then\n      cp \"$SRC/$f\" \"$DEST/$f\"\n    fi\n  fi\ndone\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

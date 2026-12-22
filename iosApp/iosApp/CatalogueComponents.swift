@@ -3,11 +3,13 @@ import UIKit
 
 // MARK: - Routes
 
-/// Every catalogue and repertoire destination. Routes carry MusicBrainz IDs,
-/// never display names, so two composers with the same name stay distinct.
+/// Every catalogue and repertoire destination. Routes carry Gould CIDs (or a
+/// legacy identifier resolved through the v3 alias table), never display names,
+/// so two composers with the same name stay distinct.
 enum LibraryRoute: Hashable {
     case composer(String)
     case work(String)
+    case collection(String)
     case piece(String)
 }
 
@@ -20,6 +22,8 @@ struct LibraryDestinationView: View {
             ComposerDetailView(composerId: id)
         case .work(let id):
             CompositionDetailView(workId: id)
+        case .collection(let id):
+            CollectionDetailView(collectionId: id)
         case .piece(let id):
             PieceDetailView(pieceId: id)
         }
@@ -120,10 +124,11 @@ struct CompositionArtworkView: View {
 
 struct ComposerRow: View {
     @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var catalogue: CatalogueStore
     @Environment(\.journal) private var journal
     let composer: CatalogueComposer
 
-    private var isFavorite: Bool { library.isFavorite(composerId: composer.id) }
+    private var isFavorite: Bool { library.isFavorite(composerId: composer.id, resolve: { catalogue.canonicalComposerId($0) ?? $0 }) }
 
     var body: some View {
         HStack(spacing: JournalSpace.small) {
@@ -151,7 +156,7 @@ struct ComposerRow: View {
             .buttonStyle(.plain)
 
             Button {
-                library.toggleFavorite(composerId: composer.id)
+                library.toggleFavorite(composerId: composer.id, resolve: { catalogue.canonicalComposerId($0) ?? $0 })
             } label: {
                 Image(systemName: isFavorite ? "star.fill" : "star")
                     .foregroundStyle(journal.primary)

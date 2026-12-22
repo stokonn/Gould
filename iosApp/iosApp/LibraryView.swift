@@ -166,7 +166,7 @@ private struct RepertoireRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: JournalSpace.small) {
             if let workId = piece.catalogueWorkId {
-                CompositionArtworkView(workId: workId, height: 64, width: 54)
+                CompositionArtworkView(workId: catalogue.canonicalWorkId(workId) ?? workId, height: 64, width: 54)
             } else if let composer {
                 ComposerPortraitView(composer: composer, width: 54, height: 64)
             } else {
@@ -251,7 +251,7 @@ struct CatalogueBrowserView: View {
                 }
 
                 if catalogue.phase == .ready {
-                    FavoriteComposerStrip(composers: library.favoriteComposers(from: catalogue.composers))
+                    FavoriteComposerStrip(composers: library.favoriteComposers(from: catalogue.composers, resolve: { catalogue.canonicalComposerId($0) ?? $0 }))
 
                     if isSearchingQuery {
                         searchResults
@@ -352,11 +352,67 @@ struct CatalogueBrowserView: View {
                     let composer = catalogue.composer(id: work.composerId)
                     CatalogueWorkRow(work: work,
                                      composerName: composer?.name ?? "",
-                                     isAdded: library.contains(work: work, composerName: composer?.name ?? ""),
+                                     isAdded: library.contains(work: work, composerName: composer?.name ?? "", resolveWork: { catalogue.canonicalWorkId($0) ?? $0 }),
                                      onAdd: {
-                                         if let composer { library.add(work: work, composer: composer) }
+                                         if let composer {
+                                             _ = library.add(work: work, composer: composer,
+                                                             resolveWork: { catalogue.canonicalWorkId($0) ?? $0 },
+                                                             resolveComposer: { catalogue.canonicalComposerId($0) ?? $0 })
+                                         }
                                      })
                         .journalCard()
+                }
+            }
+
+            if !results.collections.isEmpty {
+                Text(tr("catalogue.collections").uppercased())
+                    .journalFont(.labelSmall)
+                    .foregroundStyle(journal.primary)
+                ForEach(results.collections) { collection in
+                    NavigationLink(value: LibraryRoute.collection(collection.id)) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(collection.title)
+                                .journalFont(.titleSmall)
+                                .foregroundStyle(journal.onSurface)
+                                .multilineTextAlignment(.leading)
+                            if !collection.description.isEmpty {
+                                Text(collection.description)
+                                    .journalFont(.bodySmall)
+                                    .foregroundStyle(journal.onSurfaceVariant)
+                                    .lineLimit(2)
+                                    .multilineTextAlignment(.leading)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .journalCard()
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            if !results.movements.isEmpty {
+                Text(tr("catalogue.movements").uppercased())
+                    .journalFont(.labelSmall)
+                    .foregroundStyle(journal.primary)
+                ForEach(results.movements) { movement in
+                    NavigationLink(value: LibraryRoute.work(movement.workId)) {
+                        HStack(spacing: JournalSpace.small) {
+                            Text("\(movement.position).")
+                                .journalFont(.bodySmall)
+                                .foregroundStyle(journal.onSurfaceVariant)
+                                .frame(width: 28, alignment: .trailing)
+                            Text(movement.title)
+                                .journalFont(.bodyMedium)
+                                .foregroundStyle(journal.onSurface)
+                                .multilineTextAlignment(.leading)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(journal.onSurfaceVariant)
+                        }
+                        .journalCard()
+                    }
+                    .buttonStyle(.plain)
                 }
             }
 

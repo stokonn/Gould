@@ -185,7 +185,7 @@
 "catalogue.searchPlaceholder" = "Hledat skladby nebo skladatele";
 "catalogue.clearSearch" = "Vymazat hledání";
 "catalogue.allComposers" = "Skladatelé v kurátorovaném katalogu";
-"catalogue.searchHint" = "Hledání ignoruje diakritiku. Výsledky pocházejí z offline katalogu MusicBrainz.";
+"catalogue.searchHint" = "Hledání ignoruje diakritiku. Výsledky pocházejí z vestavěného katalogu Gould.";
 "catalogue.showAllComposers" = "Zobrazit všechny skladatele";
 "catalogue.searching" = "Hledání…";
 "catalogue.minimumQuery" = "Zadejte alespoň dva znaky.";
@@ -272,7 +272,7 @@
 "composer.inRepertoire" = "V repertoáru";
 "composer.mastered" = "Připraveno";
 "composer.lifeInMusic" = "Život v hudbě";
-"composer.biographyUnavailable" = "S offline katalogem není uložen žádný ověřený životopis. Ověřené údaje najdete u skladatele na MusicBrainz.";
+"composer.biographyUnavailable" = "Pro tohoto skladatele není uložen žádný ověřený životopis.";
 "composer.fromYourRepertoire" = "Z vašeho repertoáru";
 "composer.worksPreview" = "Skladby";
 "composer.exploreAllWorks" = "Prozkoumat všech %lld skladeb";
@@ -284,7 +284,7 @@
 "composer.born" = "Narozen";
 "composer.died" = "Zemřel";
 "composer.sources" = "Zdroje a licence";
-"composer.catalogueNote" = "Identita skladatele, data a skladby pocházejí z vestavěného katalogu MusicBrainz (CC0).";
+"composer.catalogueNote" = "Identita skladatele, data a skladby pocházejí z vestavěného katalogu Gould.";
 "composer.musicBrainz" = "Otevřít na MusicBrainz";
 "composer.notSupplied" = "Neuvedeno";
 
@@ -316,3 +316,8 @@
 "settings.displayName" = "Zobrazované jméno";
 "settings.repertoirePieces" = "Skladby v repertoáru";
 "settings.favoriteComposers" = "Oblíbení skladatelé";
+
+/* Gould Catalogue 2.0 */
+"catalogue.collections" = "Sbírky";
+"catalogue.movements" = "Věty";
+"catalogue.entries" = "Skladby";
