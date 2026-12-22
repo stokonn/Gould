@@ -18,7 +18,7 @@ import kotlinx.coroutines.sync.withLock
 class CataloguePortraits(private val directory:File,private val reserveBytes:()->Long={128L*1024*1024},private val connect:(URL)->HttpURLConnection={it.openConnection() as HttpURLConnection},private val intake:CatalogueIntake=CatalogueIntake(),private val permitted:()->Boolean) {
     private val gate=Mutex()
     private fun hash(bytes:ByteArray)=com.opus.piano.data.sha256Hex(bytes)
-    private fun key(id:String):String {CatalogueValidation.uuid(id);return id}
+    private fun key(id:String):String {CatalogueValidation.entityId(id);return id.replace(':','_')}
     suspend fun download(id:String,metadata:JSONObject):Boolean=gate.withLock {downloadOriginal(id,JSONObject(metadata.toString()))}
     private suspend fun downloadOriginal(id:String,metadata:JSONObject):Boolean=withContext(Dispatchers.IO) {
         key(id)

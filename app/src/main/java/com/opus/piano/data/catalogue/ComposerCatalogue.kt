@@ -265,16 +265,112 @@ class ComposerCatalogue(
         }
 
         @Volatile private var cache: Map<String, ComposerCatalogue>? = null
+        @Volatile private var cachedSnapshot: GouldCatalogueSnapshot? = null
 
-        /** Parses every curated catalogue once per process; call from IO. */
-        fun loadAll(context: Context): Map<String, ComposerCatalogue> = cache ?: synchronized(this) {
-            cache ?: listOf(BACH_ASSET, CHOPIN_ASSET).associateWith { asset ->
-                context.assets.open(asset).bufferedReader().use { parse(it.readText()) }
-            }.also { cache = it }
+        /**
+         * Builds every curated composer catalogue directly from the installed Gould Catalogue 2.0
+         * v3 database. The legacy JSON asset parser stays only for the historical asset tests;
+         * production screens read the canonical CID catalogue.
+         *
+         * Call from a background thread: installation/opening is synchronous and cached.
+         */
+        @Synchronized
+        fun loadFromStore(context: Context): Pair<Map<String, ComposerCatalogue>, GouldCatalogueSnapshot> {
+            val existing = cache
+            val existingSnapshot = cachedSnapshot
+            if (existing != null && existingSnapshot != null) return existing to existingSnapshot
+            val store = GouldCatalogueStore(context.applicationContext)
+            check(store.ensureInstalledBlocking()) { "Gould catalogue could not be installed" }
+            val snapshot = store.snapshot()
+            val built = LinkedHashMap<String, ComposerCatalogue>()
+            for (composer in snapshot.composers) {
+                val catalogue = buildCatalogue(snapshot, composer)
+                built[composer.assetDir.ifBlank { composer.cid }] = catalogue
+            }
+            cache = built
+            cachedSnapshot = snapshot
+            return built to snapshot
         }
 
+        /** Parses every curated catalogue once per process; call from IO. */
+        fun loadAll(context: Context): Map<String, ComposerCatalogue> = loadFromStore(context).first
+
         /** The Bach catalogue, kept for callers that are explicitly about Bach. */
-        fun load(context: Context): ComposerCatalogue = loadAll(context).getValue(BACH_ASSET)
+        fun load(context: Context): ComposerCatalogue {
+            val (all, snapshot) = loadFromStore(context)
+            val cid = snapshot.resolve(BACH_COMPOSER_ID, "composer")
+            return all.values.firstOrNull { it.composer.id == cid } ?: all.values.first()
+        }
+
+        private fun buildCatalogue(snapshot: GouldCatalogueSnapshot, composer: GouldComposer): ComposerCatalogue {
+            val sets = snapshot.setsOf(composer.cid).map { set ->
+                CuratedSet(id = set.setId, title = set.title, subtitle = set.subtitle, artworkWorkId = null)
+            }
+            val works = snapshot.worksOf(composer.cid).map { work ->
+                CuratedWork(
+                    id = work.cid,
+                    catalog = work.catalog,
+                    catalogNumber = work.catalog.filter(Char::isDigit).toIntOrNull(),
+                    title = work.title,
+                    originalTitle = work.originalTitle,
+                    key = work.key,
+                    workType = work.workType,
+                    set = work.setId,
+                    instrumentation = work.instrumentation,
+                    confidence = work.confidence.ifBlank { "secure" },
+                    arrangement = work.arrangement,
+                    doubtful = work.doubtful,
+                    note = work.note,
+                    artworkWorkId = work.cid,
+                    movements = snapshot.movementsOf(work.cid).map { movement ->
+                        CuratedMovement(id = movement.cid, position = movement.position, title = movement.title, key = movement.key)
+                    },
+                    composed = work.composed,
+                    published = work.published,
+                    publication = work.publicationStatus,
+                    identifiers = work.identifiers,
+                )
+            }
+            val collections = snapshot.collectionsOf(composer.cid).map { collection ->
+                CuratedCollection(
+                    id = collection.cid,
+                    title = collection.shortTitle.ifBlank { collection.title },
+                    fullTitle = collection.title,
+                    year = collection.year ?: 0,
+                    description = collection.description,
+                    manuscript = collection.manuscript,
+                    sourceLabel = collection.sourceLabel,
+                    image = collection.image?.let { CuratedCollectionImage(it.asset, it.sourceUrl, it.license, it.attribution) },
+                    entries = collection.entries.map { entry ->
+                        CuratedCollectionEntry(
+                            number = entry.number,
+                            title = entry.title,
+                            composer = entry.composer,
+                            catalog = entry.catalog,
+                            confidence = entry.confidence,
+                            workId = entry.workCid,
+                        )
+                    },
+                )
+            }
+            return ComposerCatalogue(
+                composer = CuratedComposer(
+                    id = composer.cid,
+                    name = composer.name,
+                    birth = composer.birth,
+                    death = composer.death,
+                    epoch = composer.period,
+                    biography = composer.biography,
+                    biographyLanguage = composer.biographyLanguage,
+                    essentials = composer.essentials.map { CuratedEssential(it.label, it.value) },
+                ),
+                assetDir = composer.assetDir,
+                sets = sets,
+                works = works,
+                collections = collections,
+                collectionsSubtitle = composer.collectionsSubtitle,
+            )
+        }
     }
 }
 
@@ -290,29 +386,56 @@ typealias BachComposer = CuratedComposer
 typealias BachEssential = CuratedEssential
 
 /** All curated catalogues available to the app, resolved by composer or by catalogue entry id. */
-class ComposerCatalogues(private val byAsset: Map<String, ComposerCatalogue>) {
+class ComposerCatalogues(
+    private val byAsset: Map<String, ComposerCatalogue>,
+    private val snapshot: GouldCatalogueSnapshot? = null,
+) {
     val all: List<ComposerCatalogue> get() = byAsset.values.toList()
+    val catalogueSnapshot: GouldCatalogueSnapshot? get() = snapshot
 
-    fun forComposer(composerId: String): ComposerCatalogue? =
-        all.firstOrNull { it.composer.id == composerId }
+    /** Resolve a canonical composer CID or a legacy MBID to the curated profile. */
+    fun forComposer(composerId: String): ComposerCatalogue? {
+        val cid = snapshot?.resolve(composerId, "composer") ?: composerId
+        return all.firstOrNull { it.composer.id == cid }
+    }
 
-    fun work(workId: String): CuratedWork? =
-        all.firstNotNullOfOrNull { it.work(workId) }
+    /** Resolve a canonical work CID or any legacy work ID (curated slug, verified MBID). */
+    fun work(workId: String): CuratedWork? {
+        val cid = snapshot?.resolve(workId, "work") ?: workId
+        return all.firstNotNullOfOrNull { it.work(cid) }
+    }
 
-    fun catalogueOfWork(workId: String): ComposerCatalogue? =
-        all.firstOrNull { it.work(workId) != null }
+    fun catalogueOfWork(workId: String): ComposerCatalogue? {
+        val cid = snapshot?.resolve(workId, "work") ?: workId
+        return all.firstOrNull { it.work(cid) != null }
+    }
 
-    fun collection(collectionId: String): CuratedCollection? =
-        all.firstNotNullOfOrNull { it.collection(collectionId) }
+    fun collection(collectionId: String): CuratedCollection? {
+        val cid = snapshot?.resolve(collectionId, "collection") ?: collectionId
+        return all.firstNotNullOfOrNull { it.collection(cid) }
+    }
 
-    fun catalogueOfCollection(collectionId: String): ComposerCatalogue? =
-        all.firstOrNull { it.collection(collectionId) != null }
+    fun catalogueOfCollection(collectionId: String): ComposerCatalogue? {
+        val cid = snapshot?.resolve(collectionId, "collection") ?: collectionId
+        return all.firstOrNull { it.collection(cid) != null }
+    }
+
+    /** Resolve a practice movement by work (CID or legacy) and movement (CID or legacy). */
+    fun movement(workId: String, movementId: String): CuratedMovement? {
+        val work = work(workId) ?: return null
+        val cid = snapshot?.resolve(movementId, "movement") ?: movementId
+        return work.practiceMovements.firstOrNull { it.id == cid }
+    }
+
+
 
     companion object {
         @Volatile private var cache: ComposerCatalogues? = null
 
         fun load(context: Context): ComposerCatalogues = cache ?: synchronized(this) {
-            cache ?: ComposerCatalogues(ComposerCatalogue.loadAll(context)).also { cache = it }
+            cache ?: ComposerCatalogue.loadFromStore(context).let { (all, snapshot) ->
+                ComposerCatalogues(all, snapshot)
+            }.also { cache = it }
         }
     }
 }

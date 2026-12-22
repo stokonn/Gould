@@ -17,6 +17,7 @@ class OpusApplication : Application(), ContainerOwner {
         com.opus.piano.i18n.L.initialize(this)
         com.opus.piano.widgets.WidgetRefresh.observe(this, container)
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { gouldCatalogue.ensureInstalledBlocking() }
             runCatching { BackupRepository(this@OpusApplication, database).replayPendingPreferences() }
             // Guarded consistently with every other startup step: a preference or
             // resources failure must never crash the process during onCreate.
@@ -54,50 +55,10 @@ class OpusApplication : Application(), ContainerOwner {
     val practiceRequest get() = container.practiceRequest
     val openPractice get() = container.openPractice
     val database get() = container.database
-    // Optional: never referenced by journal/recovery startup or existing legacy Library paths.
-    val localCatalogue by lazy { com.opus.piano.data.catalogue.LocalCatalogueStore(this, database, intake=catalogueStorage.intake, storage=catalogueStorage) }
+    /** Canonical Gould Catalogue 2.0 store; installed and validated from the bundled v3 package. */
+    val gouldCatalogue by lazy { com.opus.piano.data.catalogue.GouldCatalogueStore(this) }
     val catalogueStorage by lazy { com.opus.piano.data.catalogue.CatalogueStorage(this) }
-    private val catalogueBundleInstaller by lazy { com.opus.piano.data.offline.CatalogueBundleInstaller(bundleStore, localCatalogue) }
-    private val bundledCatalogueLock = kotlinx.coroutines.sync.Mutex()
-    private suspend fun installBundledCatalogue() = bundledCatalogueLock.withLock {
-        val manifest = com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_discovery") {
-            assets.open("catalogue/musicbrainz-core-20261205/manifest.json").bufferedReader().use { it.readText() }
-        }
-        val staged = java.io.File(cacheDir, "musicbrainz-core-catalogue.db")
-        // A previous decompression that was killed mid-copy leaves up to a full-size file in
-        // the cache that nothing ever removed. Clear it on every pass, installed or not.
-        staged.delete()
-        val installed = com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("bundle_revision_check") {
-            catalogueBundleInstaller.isBundledRevisionInstalled(manifest)
-        }
-        if (installed) return@withLock
-        val expectedBytes = com.opus.piano.data.offline.BundleManifestCodec.decode(manifest).expectedBytes
-        check(catalogueStorage.admitsInstall(expectedBytes, copies=2)) { "insufficient free space to install the bundled MusicBrainz catalogue safely" }
-        try {
-            com.opus.piano.data.catalogue.CataloguePerformance.measure("bundle_decompress") {
-                assets.open("catalogue/musicbrainz-core-20261205/catalogue.dbz").buffered(1024 * 1024).use { compressed ->
-                    java.util.zip.GZIPInputStream(compressed, 1024 * 1024).buffered(1024 * 1024).use { input ->
-                        staged.outputStream().buffered(1024 * 1024).use { output -> input.copyTo(output, 1024 * 1024) }
-                    }
-                }
-            }
-            val result = com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("bundle_install") {
-                catalogueBundleInstaller.importBundledPackage(manifest, staged)
-            }
-            check(result is com.opus.piano.data.catalogue.CatalogueAccess.Available) { "Bundled MusicBrainz catalogue could not be installed: $result" }
-        } finally { staged.delete() }
-    }
-    val providerCache by lazy { com.opus.piano.data.catalogue.providers.FileProviderCache(java.io.File(cacheDir,"catalogue-stage4/responses"),reserveBytes={catalogueStorage.requiredReserve()},intake=catalogueStorage.intake) }
-    val discover by lazy {
-        com.opus.piano.data.catalogue.DiscoverRepository(localCatalogue,
-            com.opus.piano.data.catalogue.providers.ProviderClient(com.opus.piano.data.catalogue.providers.HttpsProviderTransport { catalogOnline.enabled.value && media.allowed() }, { catalogOnline.enabled.value && media.allowed() }, cache=providerCache), { catalogOnline.enabled.value && media.allowed() }, catalogueStorage,
-            prepareLocal={
-                com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("bundle_install_or_reuse") { installBundledCatalogue() }
-                com.opus.piano.data.catalogue.CataloguePerformance.measureSuspend("legacy_catalogue_sync") { legacyCatalogueImport.synchronize() }
-                Unit
-            })
-    }
-    val legacyCatalogueImport by lazy { com.opus.piano.data.catalogue.LegacyCatalogueImport(database,localCatalogue,catalogueStorage) }
+    val discover by lazy { com.opus.piano.data.catalogue.DiscoverRepository(gouldCatalogue) }
     val cataloguePortraits by lazy { com.opus.piano.data.catalogue.CataloguePortraits(java.io.File(cacheDir,"catalogue-stage4/portraits"),reserveBytes={catalogueStorage.requiredReserve()},intake=catalogueStorage.intake) { media.allowed() } }
     /** Licensed 128px composer avatars bundled in assets; never part of the catalogue database. */
     val bundledPortraits by lazy { com.opus.piano.data.catalogue.BundledPortraits(assets) }
@@ -117,7 +78,11 @@ class OpusApplication : Application(), ContainerOwner {
     val bundleScheduler by lazy { com.opus.piano.data.offline.BundleScheduler(androidx.work.WorkManager.getInstance(this),bundleJobs,bundleStore,bundleNetwork) }
     val bundleRunner by lazy { com.opus.piano.data.offline.BundleJobRunner(bundleStore,bundleJobs,bundleNetwork,java.io.File(cacheDir,"offline-bundles/staging"),connect={ url -> container.testHooks.bundleConnect?.invoke(url) ?: (url.openConnection() as java.net.HttpURLConnection) }) }
     val discoverHistory by lazy { com.opus.piano.data.catalogue.DiscoverHistory(this) }
-    val catalogueRepertoire by lazy { com.opus.piano.data.catalogue.CatalogueRepertoire(database) }
+    val catalogueRepertoire by lazy {
+        com.opus.piano.data.catalogue.CatalogueRepertoire(database) { value, kind ->
+            gouldCatalogue.resolveAliases(value, kind)
+        }
+    }
     val practiceRepository get() = container.practiceRepository
     val practice get() = container.practice
     fun currentPracticeForWidgets() = container.currentPracticeForWidgets()

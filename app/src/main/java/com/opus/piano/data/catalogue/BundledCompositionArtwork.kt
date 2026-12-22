@@ -45,14 +45,17 @@ class BundledCompositionArtwork(private val assets: AssetManager) {
 
     val entries: Map<String, Entry> by lazy { loadManifest() }
 
-    fun entry(workId: String): Entry? = entries[workId]
+    /** Legacy MBID -> canonical CID mappings retained by the v3 asset manifest. */
+    private val aliases: Map<String, String> by lazy { loadAliases() }
+
+    fun entry(workId: String): Entry? = entries[workId] ?: aliases[workId]?.let { entries[it] }
 
     /** Decode bundled artwork after verifying its recorded SHA-256. Null means "use the fallback". */
     fun bitmap(workId: String, maxSidePx: Int = MAX_SIDE_PX): Bitmap? {
         if (workId.isBlank() || maxSidePx <= 0) return null
         val key = "$workId@$maxSidePx"
         decoded.get(key)?.let { return it }
-        val entry = entries[workId] ?: return null
+                    val entry = entry(workId) ?: return null
         return try {
             val bytes = assets.open("catalogue/" + entry.assetPath).use { it.readBytes() }
             if (sha256(bytes) != entry.sha256) return null
@@ -64,8 +67,14 @@ class BundledCompositionArtwork(private val assets: AssetManager) {
         }
     }
 
+    private fun loadAliases(): Map<String, String> = try {
+        val text = assets.open("catalogue/gould-catalogue-v3/artwork-manifest.json").bufferedReader().use { it.readText() }
+        val map = JSONObject(text).optJSONObject("aliases") ?: return emptyMap()
+        buildMap { for (key in map.keys()) put(key, map.getString(key)) }
+    } catch (_: Exception) { emptyMap() }
+
     private fun loadManifest(): Map<String, Entry> = try {
-        val text = assets.open(MANIFEST).bufferedReader().use { it.readText() }
+        val text = assets.open("catalogue/gould-catalogue-v3/artwork-manifest.json").bufferedReader().use { it.readText() }
         val works = JSONObject(text).getJSONObject("works")
         buildMap {
             for (id in works.keys()) {

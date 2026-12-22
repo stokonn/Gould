@@ -14,8 +14,6 @@ checks=(
   check_agent_policy
   check_admin_retirement
   check_publication_workflows
-  check_curated_catalogue
-  check_curated_composers
   check_gould_bach_catalogue
   check_gould_chopin_catalogue
 )
@@ -24,12 +22,8 @@ for check in "${checks[@]}"; do
   python3 "scripts/$check.py"
 done
 
-echo "== audit_canonical_catalogue --check"
-python3 scripts/audit_canonical_catalogue.py --check
-echo "== audit_bach_catalogue --check"
-python3 scripts/audit_bach_catalogue.py --check
-echo "== audit_chopin_catalogue --check"
-python3 scripts/audit_chopin_catalogue.py --check
+echo "== check_gould_catalogue_v3"
+python3 scripts/check_gould_catalogue_v3.py
 
 echo "== python unit tests"
 python3 -m unittest discover -s scripts -p 'test_*.py'

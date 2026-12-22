@@ -3,7 +3,6 @@ package com.opus.piano
 import com.opus.piano.data.CatalogComposer
 import com.opus.piano.data.CatalogWork
 import com.opus.piano.data.canonicalCatalogueComposers
-import com.opus.piano.data.catalogue.CataloguePeriods
 import com.opus.piano.data.catalogue.SearchFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -14,25 +13,10 @@ class Gould1SearchFilterTest {
     private val bachId = "24f1766e-9635-4d58-a4d4-9413f9f98a4c"
     private val vivaldiId = "ad79836d-9849-44df-8789-180bbc823f3c"
 
-    @Test fun curatedPeriodsAreReadWithoutInventingValues() {
-        val periods = CataloguePeriods.parse(
-            """[{"mbid":"$bachId","period":"Baroque"},{"mbid":"$vivaldiId","period":"Baroque"},{"mbid":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa","period":"Romantic"}]"""
-        )
-        assertEquals(listOf("Baroque", "Romantic"), periods.periods)
-        assertEquals(listOf(bachId, vivaldiId), periods.composerIds(setOf("Baroque")))
-        assertTrue(periods.composerIds(setOf("Modern")).isEmpty())
-    }
-
-    @Test fun malformedPeriodRowsAreIgnored() {
-        val periods = CataloguePeriods.parse("""[{"mbid":"","period":"Baroque"},{"mbid":"$bachId"}]""")
-        assertTrue(periods.byComposer.isEmpty())
-        assertTrue(periods.periods.isEmpty())
-    }
-
     @Test fun multiSelectFiltersChangeTheCursorBinding() {
         val base = SearchFilter(category = "works")
         val period = SearchFilter(category = "works", periods = setOf("Baroque"))
-        val type = SearchFilter(category = "works", workTypes = setOf("movement"))
+        val type = SearchFilter(category = "works", workTypes = setOf("Ballade"))
         val composer = SearchFilter(category = "works", artistIds = setOf(bachId))
         assertEquals(base, base.copy(artistIds = emptySet()))
         assertNotEquals(base.bindingKey(), period.bindingKey())

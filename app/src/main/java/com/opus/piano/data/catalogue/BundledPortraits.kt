@@ -32,13 +32,16 @@ class BundledPortraits(private val assets: AssetManager) {
 
     val entries: Map<String, Entry> by lazy { loadManifest() }
 
-    fun entry(composerId: String): Entry? = entries[composerId]
+    /** Legacy MBID -> canonical CID mappings retained by the v3 asset manifest. */
+    private val aliases: Map<String, String> by lazy { loadAliases() }
+
+    fun entry(composerId: String): Entry? = entries[composerId] ?: aliases[composerId]?.let { entries[it] }
 
     /** Decode a bundled avatar after verifying its recorded SHA-256. Null means placeholder. */
     fun bitmap(composerId: String, maxSide: Int = 256): Bitmap? {
         val cacheKey = "$composerId@$maxSide"
         decoded.get(cacheKey)?.let { return it }
-        val entry = entries[composerId] ?: return null
+        val entry = entry(composerId) ?: return null
         return try {
             val bytes = assets.open("catalogue/" + entry.assetPath).use { it.readBytes() }
             if (sha256(bytes) != entry.sha256) return null
@@ -61,8 +64,14 @@ class BundledPortraits(private val assets: AssetManager) {
         }
     }
 
+    private fun loadAliases(): Map<String, String> = try {
+        val text = assets.open("catalogue/gould-catalogue-v3/portrait-manifest.json").bufferedReader().use { it.readText() }
+        val map = JSONObject(text).optJSONObject("aliases") ?: return emptyMap()
+        buildMap { for (key in map.keys()) put(key, map.getString(key)) }
+    } catch (_: Exception) { emptyMap() }
+
     private fun loadManifest(): Map<String, Entry> = try {
-        val text = assets.open("catalogue/portraits/manifest.json").bufferedReader().use { it.readText() }
+        val text = assets.open("catalogue/gould-catalogue-v3/portrait-manifest.json").bufferedReader().use { it.readText() }
         val composers = JSONObject(text).getJSONObject("composers")
         buildMap {
             for (id in composers.keys()) {

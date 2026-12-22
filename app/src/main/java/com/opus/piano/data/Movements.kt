@@ -12,6 +12,10 @@ import androidx.room.Query
 import androidx.room.Upsert
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 
 /**
  * User-owned progress for one movement of a curated work. Learning state is the existing Gould
@@ -83,10 +87,15 @@ data class MovementSessionRow(
 @Dao
 interface MovementDao {
     @Query("SELECT * FROM movement_progress WHERE workId = :workId") fun observe(workId: String): Flow<List<MovementProgress>>
+    @Query("SELECT * FROM movement_progress WHERE workId IN (:workIds)") fun observeAny(workIds: List<String>): Flow<List<MovementProgress>>
     @Query("SELECT * FROM movement_progress") fun observeAll(): Flow<List<MovementProgress>>
     @Query("SELECT * FROM movement_progress") suspend fun allProgress(): List<MovementProgress>
+    @Query("SELECT * FROM movement_progress WHERE movementId = :movementId") suspend fun existing(movementId: String): MovementProgress?
+    @Query("SELECT * FROM movement_progress WHERE movementId IN (:movementIds) LIMIT 1") suspend fun existingAny(movementIds: List<String>): MovementProgress?
     @Query("SELECT status FROM movement_progress WHERE movementId = :movementId") suspend fun status(movementId: String): LearningStatus?
     @Query("SELECT status FROM movement_progress WHERE workId = :workId") suspend fun statuses(workId: String): List<LearningStatus>
+    @Query("SELECT status FROM movement_progress WHERE workId IN (:workIds)") suspend fun statusesAny(workIds: List<String>): List<LearningStatus>
+    @Query("SELECT * FROM pieces WHERE catalogWorkId IN (:catalogWorkIds) LIMIT 1") suspend fun pieceForCatalogWork(catalogWorkIds: List<String>): Piece?
     /** Practice time of a whole work, summed from each linked movement's own credited time. */
     @Query("SELECT l.workId AS workId, SUM(l.durationMillis) AS total, MAX(s.completedAt) AS lastCompletedAt " +
         "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId GROUP BY l.workId")
@@ -99,22 +108,63 @@ interface MovementDao {
         "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId " +
         "WHERE l.movementId = :movementId ORDER BY s.completedAt DESC")
     fun observeSessions(movementId: String): Flow<List<MovementSessionRow>>
+    @Query("SELECT s.id AS sessionId, s.completedAt, l.durationMillis AS durationMillis, s.practiceDay, s.sessionTitle " +
+        "FROM movement_session_links l JOIN sessions s ON s.id = l.sessionId " +
+        "WHERE l.movementId IN (:movementIds) ORDER BY s.completedAt DESC")
+    fun observeSessionsAny(movementIds: List<String>): Flow<List<MovementSessionRow>>
 }
 
-class MovementRepository(private val db: OpusDatabase, private val journal: OpusRepository) {
+class MovementRepository(
+    private val db: OpusDatabase,
+    private val journal: OpusRepository,
+    /** Exact catalogue alias resolver `(storedId, kind) -> {cid + verified legacy ids}`. */
+    private val aliases: suspend (String, String) -> Set<String> = { value, _ -> setOf(value) },
+) {
     private val dao = db.movementDao()
 
-    fun progress(workId: String): Flow<List<MovementProgress>> = dao.observe(workId)
-    fun allProgress(): Flow<List<MovementProgress>> = dao.observeAll()
-    fun sessions(movementId: String): Flow<List<MovementSessionRow>> = dao.observeSessions(movementId)
+    private suspend fun ids(value: String, kind: String): Set<String> {
+        val resolved = runCatching { aliases(value, kind) }.getOrDefault(setOf(value))
+        return resolved.ifEmpty { setOf(value) }
+    }
+
+    private fun canonical(set: Set<String>, kind: String): String =
+        set.firstOrNull { com.opus.piano.data.catalogue.GouldCatalogueStore.isCid(it, kind) } ?: set.first()
+
+    fun progress(workId: String): Flow<List<MovementProgress>> = flow {
+        emitAll(dao.observeAny(ids(workId, "work").toList()))
+    }
+    fun allProgress(): Flow<List<MovementProgress>> = dao.observeAll().transform { rows ->
+        emit(rows.map { row ->
+            val works = ids(row.workId, "work"); val movements = ids(row.movementId, "movement")
+            row.copy(workId = canonical(works, "work"), movementId = canonical(movements, "movement"))
+        })
+    }
+    fun sessions(movementId: String): Flow<List<MovementSessionRow>> = flow {
+        // Historical links may store a legacy movement id; newer links store the movement CID.
+        emitAll(dao.observeSessionsAny(ids(movementId, "movement").toList()))
+    }
 
     /** All movement-to-session links, used by Home to resolve the latest movement practice. */
-    fun sessionLinks(): Flow<List<MovementSessionLink>> = dao.linksFlow()
+    fun sessionLinks(): Flow<List<MovementSessionLink>> = dao.linksFlow().transform { rows ->
+        emit(rows.map { row ->
+            val works = ids(row.workId, "work"); val movements = ids(row.movementId, "movement")
+            row.copy(workId = canonical(works, "work"), movementId = canonical(movements, "movement"))
+        })
+    }
 
-    fun workPracticeTotals(): Flow<List<WorkPracticeTotal>> = dao.observeWorkTotals()
+    fun workPracticeTotals(): Flow<List<WorkPracticeTotal>> = dao.observeWorkTotals().transform { rows ->
+        val merged = linkedMapOf<String, WorkPracticeTotal>()
+        rows.forEach { row ->
+            val key = canonical(ids(row.workId, "work"), "work")
+            val previous = merged[key]
+            merged[key] = WorkPracticeTotal(key, (previous?.total ?: 0) + row.total,
+                maxOf(previous?.lastCompletedAt ?: Long.MIN_VALUE, row.lastCompletedAt ?: Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE })
+        }
+        emit(merged.values.toList())
+    }
 
     /** The Repertoire entry for a curated work, if the user already added it. */
-    suspend fun repertoirePiece(workId: String): Long? = db.dao().catalogPiece(workId)?.id
+    suspend fun repertoirePiece(workId: String): Long? = dao.pieceForCatalogWork(ids(workId, "work").toList())?.id
 
     /**
      * Adds an entire work to the Repertoire as one canonical entry. The pieces table's unique
@@ -123,13 +173,15 @@ class MovementRepository(private val db: OpusDatabase, private val journal: Opus
      */
     suspend fun addWorkToRepertoire(workId: String, title: String, composer: String): Long = db.withTransaction {
         require(workId.isNotBlank() && title.isNotBlank())
-        db.dao().catalogPiece(workId)?.let { return@withTransaction it.id }
+        val workIds = ids(workId, "work")
+        dao.pieceForCatalogWork(workIds.toList())?.let { return@withTransaction it.id }
+        val canonicalId = canonical(workIds, "work")
         val inserted = db.dao().insertCatalogPiece(
             Piece(title = title, composer = composer, difficulty = Difficulty.UNRATED,
-                status = LearningStatus.PLANNED, catalogWorkId = workId,
+                status = LearningStatus.PLANNED, catalogWorkId = canonicalId,
                 createdAt = System.currentTimeMillis()),
         )
-        if (inserted > 0) inserted else requireNotNull(db.dao().catalogPiece(workId)).id
+        if (inserted > 0) inserted else requireNotNull(dao.pieceForCatalogWork(workIds.toList())).id
     }
 
     /**
@@ -139,11 +191,20 @@ class MovementRepository(private val db: OpusDatabase, private val journal: Opus
     suspend fun setStatus(movementId: String, workId: String, status: LearningStatus,
                           totalUnits: Int? = null) = db.withTransaction {
         require(movementId.isNotBlank() && workId.isNotBlank())
-        dao.save(MovementProgress(movementId = movementId, workId = workId, status = status,
-            updatedAt = System.currentTimeMillis()))
+        val movementIds = ids(movementId, "movement")
+        val workIds = ids(workId, "work")
+        // Existing historical rows keep their stored ids; new rows use the canonical CID.
+        val existing = dao.existingAny(movementIds.toList())
+        if (existing != null) {
+            dao.save(existing.copy(status = status, updatedAt = System.currentTimeMillis()))
+        } else {
+            dao.save(MovementProgress(movementId = canonical(movementIds, "movement"),
+                workId = canonical(workIds, "work"), status = status,
+                updatedAt = System.currentTimeMillis()))
+        }
         if (totalUnits != null) {
-            val overall = com.opus.piano.data.catalogue.overallWorkState(totalUnits, dao.statuses(workId))
-            db.dao().catalogPiece(workId)?.takeIf { it.status != overall }
+            val overall = com.opus.piano.data.catalogue.overallWorkState(totalUnits, dao.statusesAny(workIds.toList()))
+            dao.pieceForCatalogWork(workIds.toList())?.takeIf { it.status != overall }
                 ?.let { db.dao().save(it.copy(status = overall)) }
         }
     }

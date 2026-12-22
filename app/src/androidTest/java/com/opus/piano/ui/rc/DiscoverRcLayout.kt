@@ -86,7 +86,7 @@ internal class DiscoverSearchSession:androidx.lifecycle.ViewModel() {
     LaunchedEffect(query,category,artistId,period,active,onlineRequested,revision,language) {
         pageJob?.cancel();searchEpoch++;paging=false;limitReached=false;sources=emptyList();candidates=emptyList()
         error=false;loading=true
-        cacheBytes=app.providerCache.bytes()
+        cacheBytes=app.catalogueStorage.usage().mediaBytes
         try {
             if(!active) {val page=app.discover.landing();rows=page.items;workTypes=page.workTypes;cursor=null;sources=emptyList()}
             else {
@@ -230,7 +230,7 @@ internal class DiscoverSearchSession:androidx.lifecycle.ViewModel() {
             HorizontalDivider()
             Text(L.s(R.string.discover_cache_consequences),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Text(android.text.format.Formatter.formatShortFileSize(LocalContext.current,cacheBytes),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick={scope.launch {app.discover.clearResponseCache();cacheBytes=app.providerCache.bytes()}}){Text(L.s(R.string.discover_clear_cache))}
+            TextButton(onClick={scope.launch {app.discover.clearResponseCache();cacheBytes=app.catalogueStorage.usage().mediaBytes}}){Text(L.s(R.string.discover_clear_cache))}
         }
         item {HorizontalDivider();Row(verticalAlignment=Alignment.CenterVertically) {Switch(historyEnabled,{value->historyEnabled=value;scope.launch {withContext(Dispatchers.IO){app.discoverHistory.enabled(value)};revision++}});Text(L.s(R.string.discover_history))}}
         item {TextButton({scope.launch {withContext(Dispatchers.IO){app.discoverHistory.clear()};recent=emptyList()}}){Text(L.s(R.string.discover_clear_history))}}

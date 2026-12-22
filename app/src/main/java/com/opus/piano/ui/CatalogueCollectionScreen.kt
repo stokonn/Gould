@@ -37,7 +37,7 @@ import kotlinx.coroutines.withContext
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(L.s(R.string.bach_collection_missing)) }
         return
     }
-    val collection = catalogue.collection(collectionId)
+    val collection = catalogues.collection(collectionId)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { TextButton(onClick = back) { Text(L.s(R.string.discover_back)) } }

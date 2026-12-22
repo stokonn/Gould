@@ -36,19 +36,34 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val identity by lazy { GoogleIdentity(app, database) }
     val media by lazy { MediaPreferences(app) }
     val appearance by lazy { AppearanceStore(app) }
-    /** Read-only curated movement totals; loaded once off the main thread on first evaluation. */
+    /** Canonical Gould Catalogue 2.0 store shared with [OpusApplication]. */
+    val gouldCatalogue get() = app.gouldCatalogue
+
+    /** Read-only curated movement totals keyed by CID and every verified legacy work id. */
     private val curatedMovementTotals by lazy {
         runCatching {
-            com.opus.piano.data.catalogue.ComposerCatalogues.load(app).all
-                .flatMap { it.works }
-                .associate { it.id to it.practiceMovements.size }
+            val catalogues = com.opus.piano.data.catalogue.ComposerCatalogues.load(app)
+            val snapshot = catalogues.catalogueSnapshot
+            val totals = HashMap<String, Int>()
+            catalogues.all.flatMap { it.works }.forEach { work ->
+                val count = work.practiceMovements.size
+                totals[work.id] = count
+                snapshot?.resolve(work.id, "work")?.let { cid ->
+                    snapshot.legacyByCid[cid].orEmpty().forEach { totals[it] = count }
+                }
+            }
+            totals
         }.getOrDefault(emptyMap())
     }
     val achievements by lazy { AchievementStore(database, workMovementTotals = { curatedMovementTotals }) }
     /// Theme ownership is recorded from the one shared Day streak the Activity projection derives.
     val activityRepository by lazy { ActivityRepository(database, onDayStreak = { streak -> appearance.recordStreakUnlocks(streak) }, achievements = achievements) }
     val repository by lazy { OpusRepository(database, achievements) }
-    val movements by lazy { com.opus.piano.data.MovementRepository(database, repository) }
+    val movements by lazy {
+        com.opus.piano.data.MovementRepository(database, repository) { value, kind ->
+            gouldCatalogue.resolveAliases(value, kind)
+        }
+    }
     val recordings by lazy { RecordingRepository(database) }
     val catalogRepository by lazy { CatalogRepository(database, app.filesDir) }
     val practiceRepository by lazy { PracticeRepository(database, repository) }
@@ -77,11 +92,8 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val portablePreferences get() = app.portablePreferences
     val catalogOnline get() = app.catalogOnline
     val quotes get() = app.quotes
-    val localCatalogue get() = app.localCatalogue
     val catalogueStorage get() = app.catalogueStorage
-    val providerCache get() = app.providerCache
     val discover get() = app.discover
-    val legacyCatalogueImport get() = app.legacyCatalogueImport
     val cataloguePortraits get() = app.cataloguePortraits
     val bundledPortraits get() = app.bundledPortraits
     val bundledArtwork get() = app.bundledArtwork

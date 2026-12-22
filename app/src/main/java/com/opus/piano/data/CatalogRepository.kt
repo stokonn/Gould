@@ -18,9 +18,9 @@ internal fun encoded(value: String): String = URLEncoder.encode(value, "UTF-8").
  * `catalog_composers` / `catalog_works`.
  *
  * Gould no longer downloads or browses the Open Opus catalogue at runtime. The persisted rows are
- * kept because [com.opus.piano.data.catalogue.LegacyCatalogueImport] replays them into the
- * canonical bundled catalogue, and because saved repertoire entries still resolve their catalogue
- * label and composer name through them. Only the disposable response cache is mutable here.
+ * kept as historical personal snapshots; saved repertoire entries still resolve catalogue labels
+ * and composer names through them, and stored identifiers resolve through the bundled Gould
+ * Catalogue 2.0 legacy alias table. Only the disposable response cache is mutable here.
  */
 class CatalogRepository(private val db: OpusDatabase, private val filesDir: File) {
     private val cacheGate = Mutex()

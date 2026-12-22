@@ -9,6 +9,11 @@ import java.util.UUID
 internal object CatalogueValidation {
     val kinds = setOf("work", "arrangement", "artist", "album", "release", "recording", "collection")
     fun uuid(value: String) { require(UUID.fromString(value).toString() == value) { "Noncanonical UUID" } }
+    /** Accepts either a canonical UUID (legacy personal/entity identifiers) or a Gould CID. */
+    fun entityId(value: String) {
+        if (GouldCatalogueStore.isCid(value)) return
+        require(value.startsWith("gould:").not() && UUID.fromString(value).toString() == value) { "Noncanonical entity id" }
+    }
     fun normalized(value: String): String {
         // Explicit transliteration for letters that NFD does not decompose (ð, þ, ı, İ).
         val pre = value

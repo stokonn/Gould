@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "schemaVersion": 3,
+  "contentVersion": 2,
+  "database": "catalogue.db",
+  "sha256": "65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3",
+  "counts": {
+    "composers": 100,
+    "works": 324,
+    "movements": 602,
+    "collections": 6
+  }
+}

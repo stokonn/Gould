@@ -112,17 +112,17 @@ private enum class Destination(val label: String, val icon: ImageVector) {
             } else if (target.isMovement) {
                 val lookup = withContext(Dispatchers.IO) {
                     runCatching {
-                        val catalogue = ComposerCatalogues.load(context.applicationContext).catalogueOfWork(target.workId.orEmpty())
-                            ?: return@runCatching null
-                        val work = catalogue.work(target.workId.orEmpty()) ?: return@runCatching null
-                        val movement = work.practiceMovements.firstOrNull { it.id == target.movementId } ?: return@runCatching null
-                        Triple(work.title, movement.title, catalogue.composer.name)
+                        val catalogues = ComposerCatalogues.load(context.applicationContext)
+                        val work = catalogues.work(target.workId.orEmpty()) ?: return@runCatching null
+                        val catalogue = catalogues.catalogueOfWork(work.id) ?: return@runCatching null
+                        val movement = catalogues.movement(work.id, target.movementId.orEmpty()) ?: return@runCatching null
+                        listOf(work.title, movement.title, catalogue.composer.name, work.id, movement.id)
                     }.getOrNull()
                 }
                 if (lookup != null) {
                     model.practice.command {
-                        if (state.value.token.isEmpty()) queueMovement(target.workId.orEmpty(), lookup.first,
-                            target.movementId.orEmpty(), lookup.second, lookup.third)
+                        if (state.value.token.isEmpty()) queueMovement(lookup[3], lookup[0],
+                            lookup[4], lookup[1], lookup[2])
                         else notice.value = L.s(R.string.pending_session)
                     }
                 } else model.practice.notice.value = L.s(R.string.widget_continue_unavailable)

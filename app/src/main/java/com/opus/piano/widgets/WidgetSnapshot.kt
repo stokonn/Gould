@@ -148,9 +148,9 @@ internal suspend fun loadWidgetSnapshot(app: com.opus.piano.AppContainer, now: L
     val resolvedMovements = mutableMapOf<Pair<String, String>, WidgetMovementInfo?>()
     fun movementInfo(workId: String, movementId: String): WidgetMovementInfo? =
         resolvedMovements.getOrPut(workId to movementId) {
-            val catalogue = catalogues?.catalogueOfWork(workId) ?: return@getOrPut null
-            val work = catalogue.work(workId) ?: return@getOrPut null
-            val movement = work.practiceMovements.firstOrNull { it.id == movementId } ?: return@getOrPut null
+            val work = catalogues?.work(workId) ?: return@getOrPut null
+            val catalogue = catalogues.catalogueOfWork(work.id) ?: return@getOrPut null
+            val movement = catalogues.movement(work.id, movementId) ?: return@getOrPut null
             WidgetMovementInfo(movement.title, work.title, catalogue.composer.name)
         }
     return app.database.withTransaction {

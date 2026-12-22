@@ -64,13 +64,13 @@ import java.time.*
     // piece or movement to resume. Missing catalogue references are skipped by the resolver.
     val continueTarget = remember(library.pieces, library.sessions, library.parts, movementLinks, catalogues) {
         PracticeInsights.latestPractice(library.pieces, library.sessions, library.parts, movementLinks) { workId, movementId ->
-            catalogues?.work(workId)?.practiceMovements?.any { it.id == movementId } == true
+            catalogues?.movement(workId, movementId) != null
         }
     }
     val pieceTarget = continueTarget as? ContinueTarget.PiecePractice
     val movementTarget = continueTarget as? ContinueTarget.MovementPractice
     val movementWork = movementTarget?.let { target -> catalogues?.work(target.workId) }
-    val movement = movementTarget?.let { target -> movementWork?.practiceMovements?.firstOrNull { it.id == target.movementId } }
+    val movement = movementTarget?.let { target -> catalogues?.movement(target.workId, target.movementId) }
     val movementComposer = movementTarget?.let { target -> catalogues?.catalogueOfWork(target.workId)?.composer?.name.orEmpty() }.orEmpty()
     val heroReady = pieceTarget != null || (movementTarget != null && movementWork != null && movement != null)
     // A catalogue-added piece keeps its identity in the durable link registry instead of the
@@ -147,7 +147,7 @@ import java.time.*
                             JournalPrimaryButton(onClick = {
                                 if (pieceTarget != null) startPractice(pieceTarget.piece)
                                 else if (movementTarget != null && movementWork != null && movement != null) {
-                                    startMovement(movementTarget.workId, movementWork.title, movementTarget.movementId,
+                                    startMovement(movementWork.id, movementWork.title, movement.id,
                                         movement.title, movementComposer)
                                 }
                             }, modifier = Modifier.fillMaxWidth()) {

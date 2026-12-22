@@ -21,14 +21,21 @@ class Stage3aMigrationTest {
     /** Discover may already have a real catalogue. Migrations must preserve its durable files,
      * or leave them absent when absent, rather than relying on an empty application sandbox. */
     private fun catalogueSnapshot():Map<String,String> {
-        val base=com.opus.piano.data.catalogue.CatalogueDatabase.FILENAME
-        return context.getDatabasePath(base).parentFile!!.listFiles().orEmpty()
-            .filter {it.isFile && (it.name==base || it.name.startsWith("$base.") || it.name.startsWith("$base-")) && !it.name.endsWith("-shm")}
-            .associate {file->
-                val digest=java.security.MessageDigest.getInstance("SHA-256")
-                file.inputStream().use {input->val buffer=ByteArray(8192);while(true){val count=input.read(buffer);if(count<0)break;digest.update(buffer,0,count)}}
-                file.name to digest.digest().joinToString(""){"%02x".format(it)}
-            }
+        fun digest(file:java.io.File):String {
+            val d=java.security.MessageDigest.getInstance("SHA-256")
+            file.inputStream().use {input->val buffer=ByteArray(8192);while(true){val count=input.read(buffer);if(count<0)break;d.update(buffer,0,count)}}
+            return d.digest().joinToString(""){"%02x".format(it)}
+        }
+        val out=linkedMapOf<String,String>()
+        val legacyDir=context.getDatabasePath("catalogue.db").parentFile
+        legacyDir?.listFiles().orEmpty()
+            .filter {it.isFile && (it.name=="catalogue.db" || it.name.startsWith("catalogue.db.") || it.name.startsWith("catalogue.db-")) && !it.name.endsWith("-shm")}
+            .forEach {file->out["legacy/${file.name}"]=digest(file)}
+        // Gould Catalogue 2.0 lives under files/catalogue-v3; personal migrations must never touch it.
+        java.io.File(context.filesDir,"catalogue-v3").listFiles().orEmpty()
+            .filter {it.isFile && !it.name.endsWith("-shm")}
+            .forEach {file->out["v3/${file.name}"]=digest(file)}
+        return out
     }
     private fun seed(name: String, version: Int): Map<String, Pair<List<String>, List<List<String?>>>> {
         val schema = JSONObject(instrumentation.context.assets.open("schemas/$version.json").bufferedReader().use { it.readText() }).getJSONObject("database")
@@ -93,8 +100,8 @@ class Stage3aMigrationTest {
         val original=seed(name,version)
         var db=open(name)
         try {
-            // The migration chain must reach the schema declared by @Database (14).
-            assertEquals(14,db.openHelper.writableDatabase.version)
+            // The migration chain must reach the schema declared by @Database (16).
+            assertEquals(16,db.openHelper.writableDatabase.version)
             db.openHelper.readableDatabase.query("PRAGMA foreign_key_check").use { assertFalse(it.moveToFirst()) }
             SQLiteDatabase.openDatabase(context.getDatabasePath(name).path,null,SQLiteDatabase.OPEN_READONLY).use { sql ->
                 original.forEach { (table,data) -> assertEquals("v$version $table original bytes",data.second,snapshot(sql,table,data.first)) }
@@ -135,7 +142,7 @@ class Stage3aMigrationTest {
         }
         val db=open(name)
         try {
-            assertEquals(14,db.openHelper.writableDatabase.version)
+            assertEquals(16,db.openHelper.writableDatabase.version)
             assertEquals(uuid,db.personalCatalogueDao().identity("legacy:work:87")!!.canonicalId)
             assertEquals(scope,db.personalCatalogueDao().scope()!!.scope)
             assertEquals("Original title",db.personalCatalogueDao().anchors("piece","7").single().originalTitle)

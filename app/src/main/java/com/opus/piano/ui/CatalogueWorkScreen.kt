@@ -38,8 +38,8 @@ import kotlinx.coroutines.withContext
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    val catalogue = catalogues.catalogueOfWork(workId)
-    val work = catalogue?.work(workId)
+    val work = catalogues.work(workId)
+    val catalogue = work?.let { catalogues.catalogueOfWork(it.id) }
     if (catalogue == null || work == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(L.s(R.string.bach_work_missing)) }
         return
