@@ -111,6 +111,24 @@ class BackupRepository(
     private fun withSessionTitles(journal:JSONObject, addMissing:Boolean):JSONObject = JSONObject(journal.toString()).apply {
         if(addMissing) getJSONArray("sessions").objects().forEach { if(!it.has("sessionTitle")) it.put("sessionTitle", "") }
     }
+    /** Validate and normalize movement links on a copy; the verified backup payload is never mutated.
+     *  Pre-schema-16 backups have one session-level link per session without durationMillis; that
+     *  link's credited time is the session duration, exactly as before. */
+    private fun normalizedMovementLinks(movements:JSONObject, journal:JSONObject):JSONArray {
+        val links=movements.getJSONArray("movement_session_links")
+        val sessionDurations= mutableMapOf<Long,Long>()
+        val sessions=journal.getJSONArray("sessions")
+        for(i in 0 until sessions.length()) {val session=sessions.getJSONObject(i);sessionDurations[session.integer("id")]=session.integer("durationMillis")}
+        val linked=mutableSetOf<String>();val normalized=JSONArray()
+        for(i in 0 until links.length()) {val row=links.getJSONObject(i)
+            val sessionId=row.integer("sessionId")
+            val duration=if(row.has("durationMillis"))row.integer("durationMillis") else sessionDurations[sessionId] ?: 0L
+            require(duration>=0 && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank())
+            require(linked.add("$sessionId:${row.getString("movementId")}") && sessionId in sessionDurations)
+            normalized.put(JSONObject(row.toString()).put("durationMillis",duration))
+        }
+        return normalized
+    }
     private fun raw(row:JSONObject):ByteArray {
         val encoded=row.getString("rawBase64");require(encoded.length<=MAX_BYTES)
         val decoded=Base64.decode(encoded,Base64.NO_WRAP)
@@ -262,24 +280,13 @@ class BackupRepository(
         val evidence=recovery.getJSONArray("evidence");val ids=mutableSetOf<String>()
         for(i in 0 until evidence.length()) {val row=evidence.getJSONObject(i);BackupJson.keys(row,setOf("id","rawBase64","sha256","updatedAt","archivedAt","origin","classification","completionToken"));require(ids.add(row.getString("id")) && row.getString("id").matches(Regex("[a-f0-9]{64}")) && row.integer("archivedAt")>0 && row.getString("origin").isNotBlank() && row.getString("classification").isNotBlank());raw(row);require(row.isNull("completionToken") || row.getString("completionToken").length in 1..256)}
         val movements=s["movements"]
-        if(movements!=null) {
-            BackupJson.keys(movements,setOf("movement_progress","movement_session_links"))
-            val progress=movements.getJSONArray("movement_progress");val seen=mutableSetOf<String>()
+        val normalizedLinks=movements?.let { data->
+            BackupJson.keys(data,setOf("movement_progress","movement_session_links"))
+            val progress=data.getJSONArray("movement_progress");val seen=mutableSetOf<String>()
             for(i in 0 until progress.length()) {val row=progress.getJSONObject(i)
                 require(seen.add(row.getString("movementId")) && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank() && row.integer("updatedAt")>=0)
                 require(row.getString("status") in LearningStatus.entries.map{it.name})}
-            val links=movements.getJSONArray("movement_session_links");val linked=mutableSetOf<String>()
-            val sessionDurations= mutableMapOf<Long,Long>()
-            for(i in 0 until journal.getJSONArray("sessions").length()) {val session=journal.getJSONArray("sessions").getJSONObject(i);sessionDurations[session.integer("id")]=session.integer("durationMillis")}
-            for(i in 0 until links.length()) {val row=links.getJSONObject(i)
-                val sessionId=row.integer("sessionId")
-                // Older backups have one session-level link per session and no duration column;
-                // that link's credited time is the session duration, exactly as before.
-                val duration=if(row.has("durationMillis"))row.integer("durationMillis") else sessionDurations[sessionId] ?: 0L
-                require(duration>=0 && row.getString("movementId").isNotBlank() && row.getString("workId").isNotBlank())
-                row.put("durationMillis",duration)
-                require(linked.add("$sessionId:${row.getString("movementId")}") && sessionId in sessionDurations)
-            }
+            normalizedMovementLinks(data,journal)
         }
         val stage=Room.inMemoryDatabaseBuilder(context,OpusDatabase::class.java).build()
         try {
@@ -290,7 +297,7 @@ class BackupRepository(
                 insertRecovery(stage,recovery)
                 s["studio"]?.let {studio->val data=StudioBackup.tables(studio);StudioSchema.tables.forEach {table->insertRows(stage,table,data.getJSONArray(table))}}
                 s["activity"]?.let {activity->activityTables.forEach {table->insertRows(stage,table,activity.getJSONArray(table))};validateActivityRows(stage)}
-                movements?.let {data->insertRows(stage,"movement_progress",data.getJSONArray("movement_progress"));insertRows(stage,"movement_session_links",data.getJSONArray("movement_session_links"))}
+                movements?.let {data->insertRows(stage,"movement_progress",data.getJSONArray("movement_progress"));insertRows(stage,"movement_session_links",requireNotNull(normalizedLinks))}
             }
             if(s.containsKey("studio")) StudioBackup.validate(stage)
             val uuids=mutableSetOf<String>()
@@ -319,15 +326,23 @@ class BackupRepository(
     suspend fun restore(raw:String) { val file=receive(raw.byteInputStream(Charsets.UTF_8));restore(file) }
     suspend fun restore(file:File)=restoreRoot(withContext(Dispatchers.IO){BackupJson.parse(file)})
     private suspend fun restoreRoot(root:JSONObject)=withContext(Dispatchers.IO){gate.withLock {
+        var currentPhase="validation"
+        var transactionStarted=false
+        var transactionCommitted=false
+        try {
         validate(root);phase("validated")
+        currentPhase="destination availability"
         require(db.studioDao().allAudio().none { it.state in setOf("Preparing","Recording","Finalizing","Deleting") }) { "Stop recording and finish pending deletion before restore" }
         require(db.backupStateDao().state()?.status!="pending"){"Journal already restored; finish pending settings before another import"}
         // Immutable complete destination snapshot precedes replacement, including unknown bytes.
+        currentPhase="destination recovery snapshot"
         val previous=exportSnapshot();phase("destination_preserved")
         val source=files.publish(File(directory,"import-${BackupJson.hash(root)}.json"),root)
         val sourceHash=BackupJson.hash(root)
         val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L,10L)
         val sections=if(isStructured)sections(root) else emptyMap()
+        currentPhase="database transaction: destination retention"
+        transactionStarted=true
         db.withTransaction {
             val sql=db.openHelper.writableDatabase
             val originalUnlocks=db.experienceDao().allUnlocks()
@@ -343,9 +358,12 @@ class BackupRepository(
             sql.execSQL("DELETE FROM movement_session_links");sql.execSQL("DELETE FROM movement_progress")
             tables.asReversed().forEach {sql.execSQL("DELETE FROM `$it`")};sql.execSQL("DELETE FROM practice_drafts")
             if(isStructured) {
+                currentPhase="database transaction: journal"
                 val journal=withSessionTitles(sections.getValue("journal"), root.integer("version") < 9L).put("catalog_cache",JSONArray()).put("practice_recovery_archives",JSONArray())
                 legacy.insert(db,journal)
+                currentPhase="database transaction: personal identities"
                 for(table in identityTables)insertRows(db,table,sections.getValue("identities").getJSONArray(table))
+                currentPhase="database transaction: activity"
                 sections["activity"]?.let { activity ->
                     activityTables.forEach { table ->
                         val values=activity.getJSONArray(table)
@@ -354,14 +372,16 @@ class BackupRepository(
                     restoreActivityOrigin(sql,activity.getJSONArray("activity_settings"))
                     restoreActivityGoals(activity.getJSONArray("activity_weekly_goals"))
                 }
+                currentPhase="database transaction: recovery"
                 val recovery=sections.getValue("recovery")
                 for(i in 0 until recovery.getJSONArray("completions").length()) {
                     val row=recovery.getJSONArray("completions").getJSONObject(i);db.backupStateDao().completed(CompletionEvidence(row.getString("token"),row.integer("durationMillis")))
                 }
                 insertRecovery(db,recovery)
+                currentPhase="database transaction: movements"
                 sections["movements"]?.let {movements->
                     insertRows(db,"movement_progress",movements.getJSONArray("movement_progress"))
-                    insertRows(db,"movement_session_links",movements.getJSONArray("movement_session_links"))
+                    insertRows(db,"movement_session_links",normalizedMovementLinks(movements,sections.getValue("journal")))
                 }
                 for(i in 0 until recovery.getJSONArray("evidence").length()) {
                     val row=recovery.getJSONArray("evidence").getJSONObject(i)
@@ -381,12 +401,14 @@ class BackupRepository(
                 val portable=JSONObject(settings.toString()).apply{remove("local")};val json=portable.toString()
                 db.backupStateDao().state(BackupRestoreState(generation=UUID.randomUUID().toString(),preferencesJson=json,preferencesSha256=BackupJson.hash(portable),status="pending",sourceSha256=sourceHash,previousSnapshot=previous.name))
             } else {
+                currentPhase="database transaction: historical journal"
                 legacy.insert(db,legacy.parse(root.toString()))
                 sql.execSQL("INSERT INTO personal_catalogue_state VALUES(1,?)",arrayOf(UUID.randomUUID().toString()))
             }
             // Journal formats written before Activity existed carry no history origin.
             if(!sections.containsKey("activity")) anchorActivityOrigin(sql)
             db.experienceDao().unlock(originalUnlocks) // Permanent awards survive restoring an older journal.
+            currentPhase="database transaction: studio records"
             if(root.integer("version")>=6L) StudioBackup.merge(db,sections.getValue("studio"),audioDirectory)
             // Old imported awards are history; an absent notice never means a fresh unlock.
             db.openHelper.writableDatabase.execSQL("INSERT OR IGNORE INTO badge_notices SELECT achievementId,unlockedAt,unlockedAt FROM badge_unlocks")
@@ -405,10 +427,17 @@ class BackupRepository(
                 if(classification=="already_completed")db.practiceDao().clearDraft()
             }
             PersonalCatalogueBridge.install(sql);BackupState.install(sql);PersonalCatalogueBridge.reserveRestoredOwnerIds(sql)
+            currentPhase="database transaction: commit"
             phase("before_commit")
         }
+        transactionCommitted=true
+        currentPhase="post-commit invalidation and preference replay"
         db.invalidationTracker.refreshAsync();phase("after_commit")
         replayUnlocked()
+        } catch(error:Exception) {
+            android.util.Log.e("BackupRestore", "Restore failed at $currentPhase; transactionStarted=$transactionStarted; transactionCommitted=$transactionCommitted", error)
+            throw error
+        }
     }}
     suspend fun replayPendingPreferences()=withContext(Dispatchers.IO){gate.withLock {replayUnlocked()}}
     private suspend fun replayUnlocked() {

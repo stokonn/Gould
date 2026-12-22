@@ -105,6 +105,9 @@ class WeeklyGoalBackupTest {
         val document = JSONObject(export(source))
         val sections = document.getJSONObject("sections")
         sections.remove("activity")
+        // A genuine v6 backup predates movements (v10); remove the newer section so the
+        // synthetic legacy document has the exact contracted shape for version 6.
+        sections.remove("movements")
         val preferences = sections.getJSONObject("preferences")
         val portable = preferences.getJSONObject("data")
         val local = portable.getJSONObject("local")

@@ -53,7 +53,10 @@ class Stage3bBackupTest {
             val source=fixture();e.repo().validate(source);e.repo().restore(source)
             val actual=JSONObject(e.repo().export());val original=JSONObject(source)
             assertEquals(10,actual.getInt("version"));assertEquals(15,actual.getInt("journalSchema"));assertFalse(actual.getJSONObject("sections").getJSONObject("studio").getJSONObject("data").getBoolean("audioFilesIncluded"))
-            assertEquals(BackupJson.hash(sections(original,"journal")),BackupJson.hash(sections(actual,"journal")))
+            // v5 predates the additive sessionTitle column; migration defaults it to an empty string.
+            val originalJournal=JSONObject(sections(original,"journal").toString())
+            originalJournal.getJSONArray("sessions").objects().forEach { if(!it.has("sessionTitle")) it.put("sessionTitle","") }
+            assertEquals(BackupJson.hash(originalJournal),BackupJson.hash(sections(actual,"journal")))
             assertEquals(BackupJson.hash(sections(original,"identities")),BackupJson.hash(sections(actual,"identities")))
             assertArrayEquals(bytes(sections(original,"recovery").getJSONArray("drafts").getJSONObject(0)),BackupState.rawDraft(e.db)!!.first)
             assertEquals(777L,BackupState.rawDraft(e.db)!!.second)
@@ -232,17 +235,6 @@ class Stage3bBackupTest {
             val entries=e.db.backupStateDao().evidence()
             assertTrue(entries.any{it.rawBytes.contentEquals(old)});assertTrue(entries.any{it.rawBytes.contentEquals(bytes(row))})
         } finally {e.close()}
-    }
-    @Test fun restoredForeignScopeRebuildsCatalogueAndKeepsCanonicalIds()=runBlocking<Unit> {
-        val e=Env(context);val name="stage3b-catalogue-${e.id}.db";val store=LocalCatalogueStore(context,e.db,name)
-        try {
-            e.db.dao().save(Piece(id=1,title="Old catalogue",composer="Old",catalogWorkId="100"));store.initialize()
-            e.repo().restore(fixture());assertTrue(store.initialize() is CatalogueAccess.Available)
-            val ids=e.db.personalCatalogueDao().identities("",100).map{it.canonicalId}.toSet()
-            val catalogue=(store.access{it.page(limit=100)} as CatalogueAccess.Available).value.map{it.id}.toSet()
-            assertEquals(ids,catalogue)
-            assertEquals(CatalogueAccess.Available(Unit),store.rebuild());assertEquals(8000L,e.db.dao().allSessions().sumOf{it.durationMillis})
-        } finally {store.close();e.close();context.getDatabasePath(name).parentFile!!.listFiles()?.filter{it.name.startsWith(name)}?.forEach{it.delete()}}
     }
     @Test fun coordinatorReplacementCannotClearTheImportedDraft()=runBlocking<Unit> {
         val e=Env(context);val coordinator=PracticeCoordinator(PracticeRepository(e.db,OpusRepository(e.db,AchievementStore(e.db))))

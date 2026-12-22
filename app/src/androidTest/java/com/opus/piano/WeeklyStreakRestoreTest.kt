@@ -166,6 +166,8 @@ class WeeklyStreakRestoreTest {
         val document = JSONObject(export(source))
         val sections = document.getJSONObject("sections")
         sections.remove("activity")
+        // Movements arrived with version 10, so a real version 6 document cannot carry them.
+        sections.remove("movements")
         // Tour state arrived with version 8, so a real version 6 document cannot carry it.
         val preferences = sections.getJSONObject("preferences")
         val portable = preferences.getJSONObject("data")

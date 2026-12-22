@@ -276,7 +276,9 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
     fun retryRestoreSettings()=backupAction {backup.replayPendingPreferences()}
     private fun backupAction(block:suspend()->Unit)=action {
         try {block()} catch(c:CancellationException){throw c} catch(e:Exception) {
-            val message=if(db.backupStateDao().state()?.status=="pending") R.string.backup_v5_pending
+            val preferencesPending=db.backupStateDao().state()?.status=="pending"
+            android.util.Log.e("BackupRestore", "Backup action failed; exception=${e.javaClass.name}; preferencesPending=$preferencesPending", e)
+            val message=if(preferencesPending) R.string.backup_v5_pending
                 else if(e is java.io.IOException) R.string.backup_storage_failed else R.string.backup_validation_failed
             throw IllegalStateException(L.s(message),e)
         }
@@ -359,7 +361,13 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
                 app.catalogRepository.restoreJournal { backup.restore(raw) }
                 // Imported history can complete a streak/milestone; persist that evaluation now
                 // instead of waiting for the badges screen to be opened again.
-                app.achievements.evaluate()
+                try { app.achievements.evaluate() }
+                catch (cancelled:CancellationException) { throw cancelled }
+                catch (error:Exception) {
+                    // The journal transaction has committed; a badge refresh failure must not
+                    // tell the user that their personal-data restore failed.
+                    android.util.Log.e("BackupRestore", "Restore committed, but post-restore achievement evaluation failed", error)
+                }
             }
         }; pending = null; preview.value = null; notice.value = L.s(R.string.msg_backup_restored_52ad)
     }
