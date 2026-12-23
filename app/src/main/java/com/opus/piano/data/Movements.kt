@@ -233,7 +233,7 @@ class MovementRepository(
                 completedAt = completedAt,
                 durationMillis = durationMillis,
                 practiceMode = "Manual",
-                timingQuality = "Manual",
+                timingQuality = "Legacy",
                 sessionTitle = movementTitle.take(120),
             )
         )

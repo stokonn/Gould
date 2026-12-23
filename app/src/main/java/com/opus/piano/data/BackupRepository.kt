@@ -72,7 +72,7 @@ class BackupRepository(
         val local=db.practiceDao().localNow() ?: LocalAppState()
         fun section(data:JSONObject)=JSONObject().put("version",1).put("data",data).put("sha256",BackupJson.hash(data))
         val root=JSONObject().put("format","goldberg-backup").put("version",10).put("journalSchema",15).put("createdAt",System.currentTimeMillis())
-        val journal=JSONObject();journalTables.forEach {journal.put(it,rows(it,budget))}
+        val journal=JSONObject();journalTables.forEach {journal.put(it,rows(it,budget))};canonicalTimingQuality(journal)
         val identities=JSONObject();identityTables.forEach {identities.put(it,rows(it,budget))}
         val pending=db.backupStateDao().state()?.takeIf{it.status=="pending"}
         val desired=pending?.let{BackupJson.parse(it.preferencesJson).also{o->require(BackupJson.hash(o)==it.preferencesSha256)}} ?: preferences.snapshot()
@@ -110,6 +110,22 @@ class BackupRepository(
     }
     private fun withSessionTitles(journal:JSONObject, addMissing:Boolean):JSONObject = JSONObject(journal.toString()).apply {
         if(addMissing) getJSONArray("sessions").objects().forEach { if(!it.has("sessionTitle")) it.put("sessionTitle", "") }
+        canonicalTimingQuality(this)
+    }
+    /** Movement sessions written before the timing quality was corrected stored "Manual" with no
+     *  measured timing, which is the journal's "Legacy" contract. Accept those backups and
+     *  export the canonical value; rows with real timing data are left for strict validation. */
+    private fun canonicalTimingQuality(journal:JSONObject) {
+        val sessions=journal.optJSONArray("sessions") ?: return
+        val intervals=journal.optJSONArray("session_intervals") ?: JSONArray()
+        val measured=mutableSetOf<Long>()
+        intervals.objects().forEach { row -> if(!row.isNull("sessionId")) measured+=row.integer("sessionId") }
+        sessions.objects().forEach { session ->
+            if(session.optString("timingQuality")!="Manual") return@forEach
+            val legacyShape=session.optString("practiceMode")=="Manual" && session.isNull("elapsedMillis") &&
+                session.isNull("detectedActiveMillis") && session.integer("id") !in measured
+            if(legacyShape) session.put("timingQuality","Legacy")
+        }
     }
     /** Validate and normalize movement links on a copy; the verified backup payload is never mutated.
      *  Pre-schema-16 backups have one session-level link per session without durationMillis; that
