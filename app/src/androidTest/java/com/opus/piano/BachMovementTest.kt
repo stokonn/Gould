@@ -14,6 +14,7 @@ import com.opus.piano.data.PracticeRepository
 import com.opus.piano.data.QueuedMovement
 import com.opus.piano.data.SessionPart
 import com.opus.piano.data.catalogue.BachCatalogue
+import com.opus.piano.data.catalogue.ComposerCatalogues
 import com.opus.piano.practice.PracticeEngine
 import com.opus.piano.practice.PracticeState
 import com.opus.piano.data.catalogue.WorkProgressSummary
@@ -57,6 +58,7 @@ class BachMovementTest {
         val session = db.dao().allSessions().single { it.id == id }
         assertEquals(25 * 60_000L, session.durationMillis)
         assertEquals("Aria", session.sessionTitle)
+        assertEquals("Legacy", session.timingQuality)
         val history = repository.sessions("bach-bwv-988-m1").first()
         assertEquals(1, history.size)
         assertEquals(id, history.single().sessionId)
@@ -87,12 +89,16 @@ class BachMovementTest {
     @Test fun curatedCatalogueShipsEveryMovementWithStableIds() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalogue = BachCatalogue.load(context)
+        val catalogues = ComposerCatalogues.load(context)
         assertEquals(200, catalogue.works.size)
-        assertNotNull(catalogue.work("bach-bwv-988"))
-        val movements = catalogue.work("bach-bwv-988")!!.movements
+        // Personal rows still use verified legacy slugs; the production resolver maps them to CIDs.
+        val goldberg = catalogues.work("bach-bwv-988")
+        assertNotNull(goldberg)
+        val movements = goldberg!!.movements
         assertEquals(31, movements.size)
         assertEquals(movements.size, movements.map { it.id }.toSet().size)
-        assertTrue(catalogue.collections.map { it.id } == listOf("amb-1722", "amb-1725"))
+        assertEquals(listOf("amb-1722", "amb-1725").mapNotNull { catalogues.collection(it)?.id },
+            catalogue.collections.map { it.id })
     }
 
     @Test fun addingTheWholeWorkToRepertoireIsIdempotent() = runBlocking {
@@ -113,7 +119,7 @@ class BachMovementTest {
         assertEquals(LearningStatus.LEARNING, db.dao().catalogPiece("bach-bwv-988")!!.status)
         repository.setStatus("bach-bwv-988-m2", "bach-bwv-988", LearningStatus.READY, totalUnits = 31)
         assertEquals(LearningStatus.LEARNING, db.dao().catalogPiece("bach-bwv-988")!!.status)
-        val units = BachCatalogue.load(ApplicationProvider.getApplicationContext()).work("bach-bwv-988")!!.movements
+        val units = ComposerCatalogues.load(ApplicationProvider.getApplicationContext()).work("bach-bwv-988")!!.movements
         units.forEach { movement ->
             repository.setStatus(movement.id, "bach-bwv-988", LearningStatus.READY, totalUnits = units.size)
         }
@@ -179,7 +185,8 @@ class BachMovementTest {
         assertEquals(engine.state.movements, restored.movements)
         assertEquals(listOf("bach-bwv-988"), restored.parts.drop(1).map { it.catalogWorkId })
         assertEquals(60_000L, restored.parts[1].durationMillis)
-        assertEquals(60_000L, restored.elapsed)
+        // The first second (0..1_000) ran before the movement was queued, so total elapsed is 61 s.
+        assertEquals(61_000L, restored.elapsed)
     }
 
     @Test fun statusUpdateIsIdempotentPerMovement() = runBlocking {
