@@ -46,7 +46,8 @@ class ActivityGoalEditorUiTest {
                 OpusTheme("Light") { ActivityScreen(model) {} }
             }
             compose.waitUntil(10_000) { model.state.value.snapshot != null && model.state.value.rewardStateLoaded }
-            compose.onNodeWithText(compose.activity.getString(R.string.activity_reward_locked)).assertIsDisplayed()
+            compose.onNodeWithText(compose.activity.getString(R.string.activity_additional_quest)).assertIsDisplayed()
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.activity_reward_locked)).assertIsDisplayed()
             val editDescription = compose.activity.getString(R.string.activity_edit_goal)
             compose.onNodeWithTag("activity-edit-goal-header").assertIsDisplayed()
             compose.onNodeWithContentDescription(editDescription).assertIsDisplayed().performClick()

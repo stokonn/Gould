@@ -70,7 +70,6 @@ import java.util.Locale
     // calendar day changes instead of trusting the background date watcher alone (Issue #55).
     LaunchedEffect(today) { model.revalidate(today) }
     var selectedDay by remember { mutableStateOf<DayActivity?>(null) }
-    var selectedStat by remember { mutableIntStateOf(-1) }
     var addEditor by remember { mutableStateOf(false) }
     var deleteEntry by remember { mutableStateOf<ManualActivityEntry?>(null) }
     var editEntry by remember { mutableStateOf<ManualActivityEntry?>(null) }
@@ -90,7 +89,6 @@ import java.util.Locale
                 Icon(Icons.Outlined.Edit, L.s(R.string.activity_edit_goal))
             }
         }) }
-        Text(L.s(R.string.activity_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
         val rewardUiState = state.cosmeticRewardState(today)
@@ -102,15 +100,22 @@ import java.util.Locale
         // persisted pending reward cannot be hidden while summary loading fails.
         if (summary != null || rewardUiState is WeeklyCosmeticRewardState.Claim || rewardUiState is WeeklyCosmeticRewardState.Claimed) {
             Panel(Modifier.testTag("activity-weekly-goal-section")) {
-                Text(L.s(R.string.activity_sessions_goal), style = MaterialTheme.typography.titleLarge)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(L.s(R.string.activity_sessions_goal), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    if (summary != null) {
+                        val minutesTarget = summary.goal.minutes
+                        // The definition of a complete week matches goalMet() and stays behind the info icon.
+                        ActivityInfoButton(
+                            text = L.s(if (minutesTarget == null) R.string.activity_goal_rule_sessions else R.string.activity_goal_rule_both),
+                            description = L.s(R.string.activity_goal_info_desc),
+                        )
+                    }
+                }
                 summary?.let { summary ->
                     val minutesTarget = summary.goal.minutes
                     val remainingSessions = (summary.goal.sessions - summary.totals.sessions).coerceAtLeast(0)
                     val remainingMinutes = minutesTarget?.let { (it - summary.totals.minutes).coerceAtLeast(0) }
                     val met = goalMet(summary.totals, summary.goal)
-                    // One authoritative explanation of what "complete" means, matching goalMet().
-                    Text(L.s(if (minutesTarget == null) R.string.activity_goal_rule_sessions else R.string.activity_goal_rule_both),
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(L.quantityFormat(R.plurals.activity_sessions_progress, summary.goal.sessions, summary.totals.sessions, summary.goal.sessions), style = MaterialTheme.typography.titleMedium)
                     LinearProgressIndicator(progress = { (summary.totals.sessions.toFloat() / summary.goal.sessions).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(),
                         color = if (met) LocalJournalSemantics.current.success else MaterialTheme.colorScheme.primary,
@@ -129,38 +134,57 @@ import java.util.Locale
                 }
                 when (val reward = rewardUiState) {
                     WeeklyCosmeticRewardState.Loading -> Unit
-                    WeeklyCosmeticRewardState.Locked -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        // Name the actual next reward so a locked week is never an anonymous lock icon.
-                        val upcoming = state.upcomingReward
-                        if (upcoming != null) CosmeticPreview(upcoming, Modifier.size(44.dp))
-                        else Icon(Icons.Outlined.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(L.s(R.string.activity_reward_locked), style = MaterialTheme.typography.titleSmall)
-                            if (upcoming != null) Text(cosmeticName(upcoming), style = MaterialTheme.typography.bodyMedium)
-                            Text(L.s(R.string.activity_reward_locked_description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    else -> {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(L.s(R.string.activity_additional_quest), style = MaterialTheme.typography.titleMedium)
+                            ActivityInfoButton(
+                                text = L.s(R.string.activity_additional_quest_info),
+                                description = L.s(R.string.activity_additional_quest_info_desc),
+                            )
                         }
-                        if (upcoming != null) Text(rarityLabel(upcoming.rarity), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                    }
-                    is WeeklyCosmeticRewardState.Claim -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(L.s(R.string.activity_reward_available), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.action)
-                            Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { cosmetic ->
-                                Text(cosmeticName(cosmetic), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        when (reward) {
+                            WeeklyCosmeticRewardState.Loading -> Unit
+                            WeeklyCosmeticRewardState.Locked -> {
+                                // Name the actual next reward so a locked week is never an anonymous lock icon.
+                                val upcoming = state.upcomingReward
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (upcoming != null) CosmeticPreview(upcoming, Modifier.size(44.dp))
+                                    else Icon(Icons.Outlined.CardGiftcard, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(upcoming?.let(::cosmeticName) ?: L.s(R.string.activity_reward_cosmetic), style = MaterialTheme.typography.titleSmall)
+                                        upcoming?.let { Text(rarityLabel(it.rarity), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
+                                    }
+                                    Icon(Icons.Outlined.Lock, contentDescription = L.s(R.string.activity_reward_locked), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp))
+                                }
                             }
-                        }
-                        JournalPrimaryButton(onClick = { rewardToClaim = reward.reward }) {
-                            Icon(Icons.Outlined.CardGiftcard, null)
-                            Spacer(Modifier.width(6.dp))
-                            Text(L.s(R.string.activity_claim_reward))
-                        }
-                    }
-                    is WeeklyCosmeticRewardState.Claimed -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(Icons.Outlined.CheckCircle, null, tint = LocalJournalSemantics.current.success, modifier = Modifier.size(32.dp))
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(L.s(R.string.activity_reward_claimed), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.success)
-                            reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Text(cosmeticName(it), style = MaterialTheme.typography.bodySmall) }
-                            Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            is WeeklyCosmeticRewardState.Claim -> {
+                                val cosmetic = reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (cosmetic != null) CosmeticPreview(cosmetic, Modifier.size(44.dp))
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(L.s(R.string.activity_reward_available), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.action)
+                                        Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        if (cosmetic != null) Text(cosmeticName(cosmetic), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    JournalPrimaryButton(onClick = { rewardToClaim = reward.reward }) {
+                                        Icon(Icons.Outlined.CardGiftcard, null)
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(L.s(R.string.activity_claim_reward))
+                                    }
+                                }
+                            }
+                            is WeeklyCosmeticRewardState.Claimed -> {
+                                val cosmetic = reward.reward.cosmeticId?.let(ActivityCosmetics.byId::get)
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (cosmetic != null) CosmeticPreview(cosmetic, Modifier.size(44.dp))
+                                    else Icon(Icons.Outlined.CheckCircle, null, tint = LocalJournalSemantics.current.success, modifier = Modifier.size(32.dp))
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(L.s(R.string.activity_reward_claimed), style = MaterialTheme.typography.titleSmall, color = LocalJournalSemantics.current.success)
+                                        cosmetic?.let { Text(cosmeticName(it), style = MaterialTheme.typography.bodySmall) }
+                                        Text(L.s(R.string.activity_reward_week, formatDate(LocalDate.parse(reward.reward.weekMonday))), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -169,10 +193,7 @@ import java.util.Locale
 
         summary?.let { summary ->
             Panel {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L.s(R.string.activity_week_overview), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    Text(L.s(R.string.activity_freezes, summary.freezes.balance), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                }
+                Text(L.s(R.string.activity_week_overview), style = MaterialTheme.typography.titleLarge)
                 // State the exact week this card shows, so a stale week can never be mistaken
                 // for the current one.
                 Text(L.s(R.string.activity_week_of, formatDate(LocalDate.ofEpochDay(summary.week.monday))),
@@ -180,8 +201,16 @@ import java.util.Locale
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (summary.week.beta) Text(L.s(R.string.activity_beta_week), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 WeekOverview(summary)
-                Text(L.s(R.string.activity_freezes_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                // Day states belong to the current-week strip; the year heatmap now encodes minutes.
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(L.s(R.string.activity_streak_freezes), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(L.s(R.string.activity_streak_freezes_value, summary.freezes.balance), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    ActivityInfoButton(
+                        text = L.s(R.string.activity_streak_freezes_info),
+                        description = L.s(R.string.activity_streak_freezes_info_desc),
+                    )
+                }
+                // Day states belong to the current-week strip; the year heatmap encodes minutes.
+                Text(L.s(R.string.activity_legend), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     ActivityLegend(DayKind.TRAINING, L.s(R.string.activity_training))
                     ActivityLegend(DayKind.DAY_OFF, L.s(R.string.activity_day_off))
@@ -197,7 +226,14 @@ import java.util.Locale
                 }
                 val heatmapAccent = state.loadout.firstOrNull { it.category == "HEATMAP" }?.cosmeticId?.let(ActivityCosmetics.byId::get)?.let { Color(it.color.toInt()) }
                 YearHeatmap(state.year, state.yearDays, today, heatmapAccent) { selectedDay = it }
-                Text(L.s(R.string.activity_heatmap_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(L.s(R.string.activity_heatmap_summary), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ActivityInfoButton(
+                        text = L.s(R.string.activity_heatmap_subtitle),
+                        description = L.s(R.string.activity_heatmap_info_desc),
+                    )
+                }
+                Text(L.s(R.string.activity_legend), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     IntensityLegend(com.opus.piano.activity.domain.Intensity.NONE, L.s(R.string.activity_intensity_none), heatmapAccent)
                     IntensityLegend(com.opus.piano.activity.domain.Intensity.LOW, L.s(R.string.activity_intensity_low), heatmapAccent)
@@ -209,23 +245,21 @@ import java.util.Locale
                 }
             }
 
-            Text(L.s(R.string.activity_statistics), style = MaterialTheme.typography.titleLarge)
-            val metrics = activityMetricRows(summary)
-            TourAnchor("streaks") { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                metrics.chunked(2).forEachIndexed { rowIndex, row ->
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEachIndexed { columnIndex, (label, value) ->
-                            val index = rowIndex * 2 + columnIndex
-                            JournalCardSurface(onClick = { selectedStat = index }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 88.dp)) {
-                                Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center) {
-                                    Text(value, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold))
-                                    Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
+            Text(L.s(R.string.activity_streaks_title), style = MaterialTheme.typography.titleLarge)
+            val streakRows = activityStreakRows(summary)
+            TourAnchor("streaks") {
+                JournalCard(padding = PaddingValues(0.dp), verticalSpacing = 0.dp) {
+                    streakRows.forEachIndexed { index, (label, value) ->
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(value, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
                             }
                         }
+                        if (index < streakRows.lastIndex) HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
                     }
                 }
-            } }
+            }
 
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 if (maxWidth < 420.dp) {
@@ -287,15 +321,6 @@ import java.util.Locale
             } },
             confirmButton = { JournalTextButton(onClick = { selectedDay = null }) { Text(L.s(R.string.activity_cancel)) } })
     }
-    if (selectedStat >= 0) {
-        // Same stale-week guard as the visible cards: never open a finished week's detail.
-        val summary = state.currentWeekSnapshot(today)
-        if (summary != null) {
-            val detail = activityMetricRows(summary)[selectedStat]
-            AlertDialog(onDismissRequest = { selectedStat = -1 }, title = { Text(detail.first) }, text = { Text(detail.second, style = MaterialTheme.typography.headlineMedium) },
-                confirmButton = { JournalTextButton(onClick = { selectedStat = -1 }) { Text(L.s(R.string.activity_cancel)) } })
-        }
-    }
     if (addEditor) ManualActivityDialog(today, state.error, onDismiss = { addEditor = false; model.clearError() }, onAdd = { date, minutes -> model.addManual(date, minutes); addEditor = false })
     val currentWeek = state.currentWeekSnapshot(today)
     if (goalEditor && currentWeek != null) GoalEditor(currentWeek, state.goalHistory, model) { goalEditor = false }
@@ -323,10 +348,8 @@ private object NumberFormatActivity {
 
 internal fun formatDate(date: LocalDate) = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(L.locale).format(date)
 
-/** Single source of the five Activity statistic rows shared by the cards and the detail dialog. */
-private fun activityMetricRows(summary: ActivitySnapshot): List<Pair<String, String>> = listOf(
-    L.s(R.string.activity_total_workouts) to NumberFormatActivity.format(summary.allTimeWorkouts.toLong()),
-    L.s(R.string.activity_total_minutes) to NumberFormatActivity.format(summary.allTimeMinutes),
+/** The Activity screen owns continuity metrics; all-time totals live on Profile. */
+private fun activityStreakRows(summary: ActivitySnapshot): List<Pair<String, String>> = listOf(
     L.s(R.string.activity_current_streak) to L.quantity(R.plurals.activity_week_streak, summary.currentWeeklyStreak),
     L.s(R.string.activity_longest_streak) to L.quantity(R.plurals.activity_week_streak, summary.longestWeeklyStreak),
     L.s(R.string.activity_daily_streak) to L.quantity(R.plurals.days_count, summary.dailyStreak),
