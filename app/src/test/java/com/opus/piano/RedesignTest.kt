@@ -19,6 +19,14 @@ class RedesignTest {
         assertEquals(2,PracticeInsights.metric("streak",emptyList(),sessions,today,zone))
         assertEquals(0,PracticeInsights.metric("today",emptyList(),emptyList(),today,zone))
     }
+    @Test fun unifiedStatisticsIncludeManualEntriesAndBuildARealSevenDaySeries() {
+        val sessions=listOf(session(1,today,60000),session(2,today.minusDays(1),120000),session(3,today,0))
+        val manual=listOf(ManualActivityEntry("manual-1",today.minusDays(1).toString(),zone.id,30000,1L))
+        assertEquals(60000L,PracticeInsights.unifiedPracticeMillis(sessions,manual,today,zone,today))
+        assertEquals(150000L,PracticeInsights.unifiedPracticeMillis(sessions,manual,today,zone,today.minusDays(1),today.minusDays(1)))
+        assertEquals(listOf(0L,0L,0L,0L,0L,150000L,60000L),PracticeInsights.unifiedRecentDays(sessions,manual,today,zone,7))
+        assertEquals(0L,PracticeInsights.unifiedPracticeMillis(sessions,manual,today,zone,today.plusDays(1)))
+    }
     @Test fun samePieceMultipleEntriesCountOneSessionAndReconcile() {
         val sessions=listOf(session(1,today,60000),session(2,today.minusDays(1),30000))
         val parts=listOf(SessionPart(id=1,sessionId=1,pieceId=7,durationMillis=20000),SessionPart(id=2,sessionId=1,pieceId=7,durationMillis=30000),SessionPart(id=3,sessionId=1,pieceId=8,durationMillis=10000),SessionPart(id=4,sessionId=2,pieceId=7,durationMillis=30000))

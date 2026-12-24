@@ -10,7 +10,7 @@ import kotlinx.coroutines.sync.withLock
 data class Appearance(
     val accent: String = "Gold", val cards: String = "Soft",
     val homeSections: List<String> = listOf("recent","statistics"), val hiddenHome: Set<String> = emptySet(),
-    val metrics: List<String> = listOf("today","streak"),
+    val metrics: List<String> = listOf("today","week"),
     /** The two shared profile statistics shown on Profile; distinct from the Home metrics. */
     val profileMetrics: List<String> = listOf("time","pieces"),
     val profileSections: List<String> = listOf("statistics","activity","badges","frequent","history"), val hiddenProfile: Set<String> = emptySet(),
@@ -22,7 +22,9 @@ object AppearanceRules {
     val home = listOf("recent","statistics")
     val profile = listOf("statistics","activity","badges","frequent","history")
     val metrics = listOf("today","week","month","streak","sessions","pieces")
-    val defaultMetrics = listOf("today","streak")
+    /** New selections focus on current progress; legacy stored ids remain valid for backups. */
+    val metricsChoices = listOf("today","week","month","streak")
+    val defaultMetrics = listOf("today","week")
     /** Profile statistic ids shared with the `profile_settings.statistics` base configuration. */
     val profileMetrics = listOf("time","pieces","sessions","streak","daily_streak")
     val defaultProfileMetrics = listOf("time","pieces")

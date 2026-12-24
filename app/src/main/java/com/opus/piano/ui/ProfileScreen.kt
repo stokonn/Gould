@@ -7,6 +7,7 @@ import com.opus.piano.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -79,24 +80,76 @@ import java.time.*
             customizeCosmetics?.let { action -> IconButton(onClick=action) { Icon(Icons.Outlined.CollectionsBookmark,L.s(R.string.activity_view_collection),tint=MaterialTheme.colorScheme.primary) } }
             IconButton(onClick=settingsAction) {Icon(Icons.Outlined.Settings,L.s(R.string.settings_title),tint=MaterialTheme.colorScheme.primary)}
         }) }
-        JournalCard(padding=PaddingValues(10.dp)) {
-            Row(Modifier.padding(top=2.dp,bottom=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
-                Box {
-                    equipped["BACKGROUND"]?.let { Box(Modifier.size(112.dp).align(Alignment.Center).then(Modifier), contentAlignment=Alignment.Center) {
-                        Surface(Modifier.fillMaxSize(), shape=CircleShape, color=androidx.compose.ui.graphics.Color(it.color.toInt()).copy(alpha=.28f)) {}
-                    } }
-                    Surface(modifier=Modifier.size(104.dp),shape=CircleShape,color=MaterialTheme.colorScheme.primary.copy(alpha=.1f),border=androidx.compose.foundation.BorderStroke(3.dp,equipped["FRAME"]?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {
-                        if(avatar!=null) Image(avatar!!.asImageBitmap(),L.s(R.string.msg_profile_avatar_1671),contentScale=ContentScale.Crop)
-                        else equipped["AVATAR"]?.let { Text(if(it.id.contains("golden")) "𝄞" else "♫", style=MaterialTheme.typography.headlineLarge, color=androidx.compose.ui.graphics.Color(it.color.toInt()), modifier=Modifier.fillMaxSize().wrapContentSize(Alignment.Center)) }
-                            ?: Icon(Icons.Outlined.Person,L.s(R.string.msg_default_avatar_400b),Modifier.padding(24.dp),tint=MaterialTheme.colorScheme.primary)
-                    }
+        val profileTokens = journalCardTokens()
+        val avatarCosmetic = equipped["AVATAR"]
+        val frameCosmetic = equipped["FRAME"]
+        val backgroundCosmetic = equipped["BACKGROUND"]
+        val avatarColor = avatarCosmetic?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary
+        val frameColor = frameCosmetic?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = profileTokens.shape,
+            color = profileTokens.fill,
+            border = profileTokens.border,
+            tonalElevation = 0.dp,
+            shadowElevation = profileTokens.shadowElevation,
+        ) {
+            Box(Modifier.fillMaxWidth()) {
+                backgroundCosmetic?.let { background ->
+                    val tint = androidx.compose.ui.graphics.Color(background.color.toInt())
+                    Box(
+                        Modifier.matchParentSize().background(
+                            androidx.compose.ui.graphics.Brush.linearGradient(
+                                listOf(tint.copy(alpha = .42f), tint.copy(alpha = .16f), tint.copy(alpha = .04f)),
+                            ),
+                        ),
+                    )
                 }
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    // The untouched default is a stored placeholder, not a name the user chose:
-                    // render the localized fallback so Czech never shows "Musician".
-                    Text(settings.username.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist),style=MaterialTheme.typography.headlineLarge,maxLines=3,overflow=TextOverflow.Ellipsis)
-                    Text(settings.biography.ifBlank {L.s(R.string.ui010_add_bio)},Modifier.fillMaxWidth(),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Start,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                    if(googleAccount==null) JournalTextButton(enabled=!busy,onClick={profile.googleSignIn(context)},contentPadding=PaddingValues(0.dp)) {Text(L.s(R.string.google_sign_in),style=MaterialTheme.typography.labelMedium)}
+                Row(Modifier.fillMaxWidth().padding(PaddingValues(horizontal = 16.dp, vertical = 14.dp)), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Box(Modifier.size(108.dp), contentAlignment = Alignment.Center) {
+                        Surface(
+                            modifier = Modifier.size(104.dp),
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = .1f),
+                            border = androidx.compose.foundation.BorderStroke(
+                                if (frameCosmetic != null) 4.dp else 2.dp,
+                                frameColor ?: MaterialTheme.colorScheme.primary.copy(alpha = .35f),
+                            ),
+                        ) {
+                            if (avatar != null) Image(avatar!!.asImageBitmap(), L.s(R.string.msg_profile_avatar_1671), contentScale = ContentScale.Crop)
+                            else if (avatarCosmetic != null) {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Text(cosmeticEmblem(avatarCosmetic), style = MaterialTheme.typography.headlineLarge, color = avatarColor)
+                                }
+                            } else {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Icon(Icons.Outlined.Person, L.s(R.string.msg_default_avatar_400b), Modifier.padding(24.dp), tint = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                        // With a photo the emblem stays visible as a badge instead of disappearing.
+                        if (avatar != null && avatarCosmetic != null) {
+                            Surface(
+                                modifier = Modifier.align(Alignment.BottomEnd).size(36.dp),
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.surface,
+                                border = androidx.compose.foundation.BorderStroke(2.dp, avatarColor),
+                                tonalElevation = 2.dp,
+                                shadowElevation = 2.dp,
+                            ) {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Text(cosmeticEmblem(avatarCosmetic), style = MaterialTheme.typography.titleMedium, color = avatarColor)
+                                }
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // The untouched default is a stored placeholder, not a name the user chose:
+                        // render the localized fallback so Czech never shows "Musician".
+                        Text(settings.username.takeUnless { it.isBlank() || it == "Musician" } ?: L.s(R.string.ui010_pianist), style = MaterialTheme.typography.headlineLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(settings.biography.ifBlank { L.s(R.string.ui010_add_bio) }, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, textAlign = androidx.compose.ui.text.style.TextAlign.Start, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (googleAccount == null) JournalTextButton(enabled = !busy, onClick = { profile.googleSignIn(context) }, contentPadding = PaddingValues(0.dp)) { Text(L.s(R.string.google_sign_in), style = MaterialTheme.typography.labelMedium) }
+                    }
                 }
             }
         }
@@ -118,43 +171,62 @@ import java.time.*
                         Surface(onClick={badgeDetail(badge.definition.id)},modifier=Modifier.size(84.dp).semantics {contentDescription=badge.definition.localizedName+" · "+localDateTime(badge.unlockedAt ?: 0)},shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.35f))) {MedalArtwork(badge,Modifier.padding(5.dp))}
                     }}
                 }
-                "statistics" -> JournalCard {
+                "statistics" -> {
                     val combined = cosmeticState.snapshot
-                    val metrics=mapOf(
-                        "time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.s(R.string.profile_total_practice)),
+                    val today = LocalDate.now()
+                    val zone = ZoneId.systemDefault()
+                    val manualMillis = cosmeticState.manualEntries
+                        .filter { runCatching { !LocalDate.parse(it.activityDay).isAfter(today) }.getOrDefault(false) }
+                        .sumOf { it.durationMillis }
+                    val allTimeMillis = combined?.allTimeDurationMillis
+                        ?: (state.sessions.filter(AchievementEngine::valid).sumOf { it.durationMillis } + manualMillis)
+                    val allTimeWorkouts = combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)
+                    val metrics = mapOf(
+                        "time" to (localizedPracticeTime(allTimeMillis) to L.s(R.string.profile_total_practice)),
                         "pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.s(R.string.profile_repertoire_pieces)),
-                        "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.s(R.string.profile_practice_sessions)),
-                        "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.statistics_weekly_streak)),
-                        "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.statistics_daily_streak)),
+                        "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(allTimeWorkouts) to L.s(R.string.profile_practice_sessions)),
+                        "streak" to (L.quantity(R.plurals.activity_week_streak, combined?.currentWeeklyStreak ?: 0) to L.s(R.string.statistics_weekly_streak)),
+                        "daily_streak" to (L.quantity(R.plurals.days_count, combined?.dailyStreak ?: 0) to L.s(R.string.statistics_daily_streak)),
                     )
                     val sharedProfileStatistics = StatisticLayout.normalize(settings.statistics.split(',')).take(2)
                     val shownStatistics = if (appearance.profileMetrics == AppearanceRules.defaultProfileMetrics && sharedProfileStatistics.isNotEmpty())
                         sharedProfileStatistics.filter { it in metrics }.ifEmpty { appearance.profileMetrics }
                     else appearance.profileMetrics.filter { it in metrics }.ifEmpty { sharedProfileStatistics }
-                    // Only two secondary statistics: the rest live in Activity or Settings.
-                    BoxWithConstraints {
-                        val columns=if(maxWidth<260.dp || fontScale>=1.8f) 1 else 2
-                        Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                            shownStatistics.chunked(columns).forEach {row->
-                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {row.forEach {id->
-                                    JournalCardSurface(modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min=76.dp)) {
-                                        Column(Modifier.fillMaxHeight().padding(horizontal=6.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-                                            Text(metrics.getValue(id).first,style=MaterialTheme.typography.bodyLarge.copy(fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold,fontFeatureSettings="tnum"),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                                            Text(metrics.getValue(id).second,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                                        }
-                                    }
-                                }}
+                    // Long-term identity figures live here; current progress lives on Home.
+                    JournalCard {
+                        Text(L.s(R.string.profile_glance_title), style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            shownStatistics.forEachIndexed { index, id ->
+                                val (value, label) = metrics.getValue(id)
+                                if (index > 0) VerticalDivider(
+                                    Modifier.fillMaxHeight().padding(vertical = 4.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f),
+                                )
+                                Column(
+                                    Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    JournalNumberText(value, style = MaterialTheme.typography.titleLarge, maxLines = 2)
+                                }
                             }
                         }
                     }
                 }
-                // "This week" is only shown for the actual current week; a finished week's summary
-                // would otherwise be labelled as this week. Counts use real plurals, not glue text.
-                "activity" -> cosmeticState.currentWeekSnapshot()?.weekly?.let { weekly ->
+                // Real practice trend for the recent week; the all-zero state is stated honestly.
+                "activity" -> {
+                    val today = LocalDate.now()
+                    val zone = ZoneId.systemDefault()
+                    val recent = remember(state.sessions, cosmeticState.manualEntries, today) {
+                        PracticeInsights.unifiedRecentDays(state.sessions, cosmeticState.manualEntries, today, zone, 7)
+                    }
+                    val graphAccent = equipped["GRAPH"]?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary
                     JournalCard {
-                        Text(L.s(R.string.label_this_week), style = MaterialTheme.typography.titleSmall)
-                        Text(weekSummary(weekly.sessions, weekly.minutes, weekly.activeDays), style = MaterialTheme.typography.bodyMedium)
-                        Text(L.s(R.string.profile_last_week_line, L.quantity(R.plurals.sessions_count, weekly.previousSessions), weekly.previousMinutes, L.quantity(R.plurals.profile_active_days, weekly.previousActiveDays)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Outlined.Insights, null, Modifier.size(18.dp), tint = graphAccent)
+                            Text(L.s(R.string.profile_last_seven_days), style = MaterialTheme.typography.titleSmall)
+                        }
+                        LastSevenDaysChart(durations = recent, accent = graphAccent, today = today)
                     }
                 }
                 "frequent" -> {

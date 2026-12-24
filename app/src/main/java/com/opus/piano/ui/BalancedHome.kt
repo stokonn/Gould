@@ -169,36 +169,51 @@ import java.time.*
                 }
                 "statistics" -> {
                     val zone = ZoneId.systemDefault()
-                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        appearance.metrics.forEach { metricId ->
-                            val value = when (metricId) {
-                                "today" -> localizedPracticeTime(snapshot?.todayDurationMillis
-                                    ?: PracticeInsights.metric("today", library.pieces, library.sessions, today, zone))
-                                "week" -> localizedPracticeTime(PracticeInsights.metric("week", library.pieces, library.sessions, today, zone))
-                                "month" -> localizedPracticeTime(PracticeInsights.metric("month", library.pieces, library.sessions, today, zone))
-                                "streak" -> L.quantity(R.plurals.days_count,
-                                    snapshot?.dailyStreak ?: PracticeInsights.metric("streak", library.pieces, library.sessions, today, zone).toInt())
-                                "sessions" -> L.quantity(R.plurals.sessions_count,
-                                    PracticeInsights.metric("sessions", library.pieces, library.sessions, today, zone).toInt())
-                                "pieces" -> L.quantity(R.plurals.pieces_count, library.pieces.size)
-                                else -> ""
-                            }
-                            val accent = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.primary
-                            JournalSubtleCard(Modifier.weight(1f).fillMaxHeight()) {
-                                Row(verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Icon(metricIcon(metricId), null, Modifier.size(18.dp), tint = accent)
-                                    Text(metricLabel(metricId), style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val weekStart = today.minusDays((today.dayOfWeek.value - 1).toLong())
+                    val monthStart = today.withDayOfMonth(1)
+                    val metrics = appearance.metrics
+                    JournalCard {
+                        Text(L.s(R.string.home_momentum_title), style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            metrics.forEachIndexed { index, metricId ->
+                                val value = when (metricId) {
+                                    "today" -> localizedPracticeTime(PracticeInsights.unifiedPracticeMillis(
+                                        library.sessions, activityState.manualEntries, today, zone, today, today))
+                                    "week" -> localizedPracticeTime(PracticeInsights.unifiedPracticeMillis(
+                                        library.sessions, activityState.manualEntries, today, zone, weekStart, today))
+                                    "month" -> localizedPracticeTime(PracticeInsights.unifiedPracticeMillis(
+                                        library.sessions, activityState.manualEntries, today, zone, monthStart, today))
+                                    "streak" -> L.quantity(R.plurals.days_count,
+                                        snapshot?.dailyStreak ?: PracticeInsights.metric("streak", library.pieces, library.sessions, today, zone,
+                                            manualEntries = activityState.manualEntries, goals = activityState.goalHistory).toInt())
+                                    "sessions" -> L.quantity(R.plurals.sessions_count,
+                                        PracticeInsights.metric("sessions", library.pieces, library.sessions, today, zone).toInt())
+                                    "pieces" -> L.quantity(R.plurals.pieces_count, library.pieces.size)
+                                    else -> ""
                                 }
-                                JournalNumberText(value,
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    color = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2)
-                                // "0 weeks" alone never says what is being counted; keep the unit self-describing.
-                                if (metricId == "streak") Text(L.quantity(R.plurals.activity_week_streak_in_row, streakWeeks),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                val accent = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.primary
+                                if (index > 0) VerticalDivider(
+                                    Modifier.fillMaxHeight().padding(vertical = 4.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f),
+                                )
+                                Column(
+                                    Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Icon(metricIcon(metricId), null, Modifier.size(18.dp), tint = accent)
+                                        Text(metricLabel(metricId), style = MaterialTheme.typography.bodySmall,
+                                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    }
+                                    JournalNumberText(value,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        color = if (metricId == "streak") LocalJournalSemantics.current.streak else MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 2)
+                                    // "0 weeks" alone never says what is being counted; keep the unit self-describing.
+                                    if (metricId == "streak") Text(L.quantity(R.plurals.activity_week_streak_in_row, streakWeeks),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                }
                             }
                         }
                     }

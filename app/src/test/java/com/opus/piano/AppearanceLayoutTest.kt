@@ -13,7 +13,7 @@ class AppearanceLayoutTest {
         val a = Appearance()
         assertEquals(listOf("recent", "statistics"), a.homeSections)
         assertEquals(listOf("statistics", "activity", "badges", "frequent", "history"), a.profileSections)
-        assertEquals(listOf("today", "streak"), a.metrics)
+        assertEquals(listOf("today", "week"), a.metrics)
         assertTrue(a.hiddenHome.isEmpty())
         assertTrue(a.hiddenProfile.isEmpty())
         assertEquals(a, AppearanceRules.normalize(a))

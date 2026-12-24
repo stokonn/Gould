@@ -57,7 +57,7 @@ internal fun metricLabel(id: String): String = when (id) {
     val appearance = LocalAppearance.current
     val store = LocalContext.current.appContainer.appearance
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page).padding(bottom = LocalFloatingNavigationClearance.current),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         HomeLayoutCard(appearance, store)
@@ -277,7 +277,7 @@ internal fun metricLabel(id: String): String = when (id) {
             Icon(Icons.Outlined.ExpandMore, null)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            AppearanceRules.metrics.forEach { id ->
+            AppearanceRules.metricsChoices.forEach { id ->
                 DropdownMenuItem(
                     text = { Text(metricLabel(id)) },
                     onClick = { onChoose(id); expanded = false },

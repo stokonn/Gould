@@ -46,6 +46,37 @@ object PracticeInsights {
             }
         }
     }
+    /** Unified practice time for [from]..[to], including valid sessions and manual entries. */
+    fun unifiedPracticeMillis(
+        sessions: List<PracticeSession>,
+        manualEntries: List<ManualActivityEntry>,
+        today: LocalDate,
+        zone: ZoneId,
+        from: LocalDate,
+        to: LocalDate = today,
+    ): Long {
+        if (from > to) return 0L
+        val range = from.toEpochDay()..to.toEpochDay()
+        return activityWorkouts(sessions, manualEntries, today, zone.id)
+            .filter { it.epochDay in range }
+            .sumOf { it.durationMillis }
+    }
+
+    /** Last [days] daily practice values in milliseconds, oldest first, ending on [today]. */
+    fun unifiedRecentDays(
+        sessions: List<PracticeSession>,
+        manualEntries: List<ManualActivityEntry>,
+        today: LocalDate,
+        zone: ZoneId,
+        days: Int = 7,
+    ): List<Long> {
+        require(days > 0)
+        val byDay = activityWorkouts(sessions, manualEntries, today, zone.id)
+            .groupBy { it.epochDay }
+            .mapValues { (_, rows) -> rows.sumOf { it.durationMillis } }
+        return (days - 1 downTo 0).map { byDay[today.minusDays(it.toLong()).toEpochDay()] ?: 0L }
+    }
+
     fun forPiece(sessions:List<PracticeSession>,parts:List<SessionPart>,pieceId:Long?,catalogId:String?,links:List<SessionPieceLink> = emptyList()):List<PracticeSession> {
         val measured=attributedSessions(sessions.filter(AchievementEngine::valid),parts).filter { (pieceId!=null && it.pieceId==pieceId)||(catalogId!=null && it.catalogWorkId==catalogId) }
             .groupBy {it.id}.map {(_,rows)->rows.first().copy(durationMillis=rows.sumOf {it.durationMillis})}
