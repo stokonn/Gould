@@ -1,6 +1,6 @@
 # Credits & Licenses — Gould
 
-> Gould 0.19.0 is the latest published pre-release, not Stable.
+> Gould 0.20.0 is the latest published pre-release, not Stable.
 
 Project-owned application source is licensed under [GPL-3.0-or-later](https://github.com/stokonn/Gould/blob/main/LICENSE); project-owned documentation and original prose are licensed under [CC-BY-SA-4.0](https://github.com/stokonn/Gould/blob/main/LICENSE-DOCS). Third-party dependencies, fonts, artwork, quotations, provider content and catalogue data retain their own applicable terms. The bundled catalogue includes the CC0-derived MusicBrainz Core subset and curated Bach/Chopin data; provenance is documented in the [catalogue notes](https://github.com/stokonn/Gould/blob/main/docs/catalogue/), the [Catalogue 2.0 report](https://github.com/stokonn/Gould/blob/main/docs/architecture/catalogue-2.0-phase-2-implementation-report.md) and [third-party licenses](https://github.com/stokonn/Gould/blob/main/docs/LICENSES.md).
 

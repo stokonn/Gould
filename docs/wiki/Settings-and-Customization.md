@@ -1,8 +1,16 @@
 # Settings & Customization — Gould
 
-> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). This is not Stable. Historical sections retain their original evidence.
+> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable. Historical sections retain their original evidence.
 
-This guide describes the 0.19.0 settings and retained backup compatibility.
+This guide describes the 0.20.0 settings and retained backup compatibility.
+
+## Settings in 0.20.0
+
+Settings groups use one aligned card layout with even row spacing. Reminders uses a Notifications icon, Data & Storage uses Folder, and About uses Explore. Settings, Appearance, Achievements, Cosmetics and Library reserve space for the floating navigation so the last row stays reachable.
+
+About actions use the active card style. **Support on Ko-fi** opens `https://ko-fi.com/stokonn`; GitHub and Privacy & licenses remain available. The version text keeps the manual update check and the seven-tap Harpsichord easter egg.
+
+Home now defaults to Today and This week. Profile shows long-term figures and a real seven-day chart; Activity shows weekly and daily streaks. Existing stored metric selections remain valid for backup compatibility.
 
 ## Settings in 0.19.0
 

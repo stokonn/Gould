@@ -1,8 +1,8 @@
 # Gould portable backups
 
-## Current format — Gould 0.19.0
+## Current format — Gould 0.20.0
 
-Gould 0.19.0 exports `goldberg-backup` **format 10** with `journalSchema` 15.
+Gould 0.20.0 exports `goldberg-backup` **format 10** with `journalSchema` 15.
 The personal Android database `opus.db` is Room schema 16; the 15→16 migration
 adds composite per-movement session links with their own credited durations.
 Formats 1–9 remain readable, including the legacy format readers and the

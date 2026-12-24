@@ -1,3 +1,16 @@
+## Gould 0.20.0 — clearer progress, visible customization and honest profiles (pre-release)
+
+- Clear floating navigation from Library, Achievements, Badge detail, Cosmetics, Settings and Appearance; the last row stays above the pill, and the legacy bar adds no extra space.
+- Make Library search and category controls use the active card style, and replace the Catalogue filter button with a compact icon that matches Repertoire filter and sort while retaining its menu and selection.
+- Redesign Activity: remove the subtitle, move goal rules, Additional Quest, freezes and heatmap detail into info popups, name the Additional Quest reward with art/name/rarity, add a Legend and freeze balance, and keep only weekly/daily streaks there.
+- Separate progress reporting: Home defaults to Today and This week in one Practice momentum card; Profile shows long-term figures and a real seven-day chart from unified session and manual-entry data; Activity owns continuity. Home and Profile totals now include manual entries consistently.
+- Apply cosmetics visibly: avatar emblems stay over photos, frame rings and full profile-card backgrounds render, previews show category effects, items name their category, equipped items can be removed, and the Graph accent drives the new chart.
+- Give every bundled composer a factual profile with birth, death and period fallback plus honest no-biography/no-works empty states; Bach and Chopin keep their curated content.
+- Correct Settings icons to Notifications, Folder and Explore, align spacing, use card-style About actions and add Support on Ko-fi (`https://ko-fi.com/stokonn`).
+- Bump versionCode 20 / versionName `0.20.0`; application ID, database identity, backup format 10 / Room schema 16 and signing identity are unchanged.
+- Verified on 2026-12-24: INTEGRATION PASS (144 s) and RELEASE host gate PASS (149 s); 507 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (191 warnings); all shared static checks and 105 Python tests PASS. Signed APK `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`, versionCode 20, not debuggable/testOnly, trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`, V2 verified. Published as a GitHub **pre-release**, not Stable. The new disposable emulator exited during boot, so install/launch, instrumentation and visual review were not executed; owner physical-device acceptance remains pending.
+- [Release notes](docs/releases/GOULD-0.20.md) · [stage checklist](docs/planning/gould-0.20/STAGE-CHECKLIST.md).
+
 ## Gould 0.19.0 — onboarding, favorite composers, floating navigation and Catalogue 2.0 (pre-release)
 
 - Add versioned five-step onboarding for clean installations (name, favorite composers, period, weekly goal, summary) with progressive resume; existing installations and restored backups skip it automatically.

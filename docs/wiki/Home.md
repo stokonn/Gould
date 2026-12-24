@@ -1,10 +1,10 @@
 # Gould — Piano Practice Journal
 
-> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). It is not Stable.
+> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). It is not Stable.
 
 Gould is a local-first Android music practice journal for repertoire, sessions, notes, recordings and achievements. Library includes a bundled, sourced music catalogue. Studio supports manual or experimental Smart Practice and explicit local audio recording.
 
-**Download:** [Gould 0.19.0 Pre-release](https://github.com/stokonn/Gould/releases/download/v0.19.0/Gould-0.19.0-release.apk) · [All releases](https://github.com/stokonn/Gould/releases)
+**Download:** [Gould 0.20.0 Pre-release](https://github.com/stokonn/Gould/releases/download/v0.20.0/Gould-0.20.0-release.apk) · [All releases](https://github.com/stokonn/Gould/releases)
 
 ## What is in Gould
 
@@ -12,7 +12,7 @@ Gould is a local-first Android music practice journal for repertoire, sessions, 
 - **Repertoire & history** — organise works and pieces, add an entire Work from the catalogue, and revisit sessions, movement progress and practice history. The bundled Gould Catalogue 2.0 v3 package includes curated Bach and Chopin profiles.
 - **Practice Studio** — track manual sessions, use experimental Smart Practice, add notes, switch pieces, queue movements and use the metronome.
 - **Local recordings** — record deliberately from Record → Stop, then replay, export or recover saved takes.
-- **Progress & achievements** — follow weekly activity, statistics, streaks, weekly rewards and expanded achievements with compact expandable cards.
+- **Progress & achievements** — Home shows current progress, Profile shows long-term figures and a real seven-day chart, and Activity owns weekly streaks. Dense explanations sit behind info icons, and every cosmetic shows its real effect.
 - **Navigation & appearance** — opt-in Floating Navigation (Beta) with label visibility, the card-style appearance system and separate Home/Profile statistics choices including a daily streak.
 - **Home-screen widgets** — Continue Practice, Today's Practice and Weekly Activity bring your journal and weekly goal to the launcher without automatically starting the microphone or timer.
 - **Backups & control** — export and restore portable format-10 journal backups, with a separate option for audio files.
@@ -26,7 +26,7 @@ Gould is a local-first Android music practice journal for repertoire, sessions, 
 
 <p align="center"><em>Development captures of the 0.19 interface with test data. Home shows the opt-in floating navigation with labels hidden. These are not physical-device acceptance evidence; see <a href="images/gould-0.19/CAPTURE-EVIDENCE.md">capture evidence</a>.</em></p>
 
-Gould 0.19.0 is versionCode 19 for `com.opus.piano`, keeps the same local database identity, backup compatibility and signing identity, and ships the Gould Catalogue 2.0 v3 package (100 composers, 324 works, 602 movements, 6 collections, 2,024 aliases). See the [User Guide](User-Guide) for behaviour, [Changelog & Roadmap](Changelog-and-Roadmap) for the change list, the [0.19.0 release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.19.md) and [Verification](Verification) for test evidence and limitations.
+Gould 0.20.0 is versionCode 20 for `com.opus.piano`. It keeps the same local database identity, backup compatibility and signing identity. See the [User Guide](User-Guide) for behaviour, [Changelog & Roadmap](Changelog-and-Roadmap) for the change list, the [0.20.0 release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification) for test evidence and limitations.
 
 ## Data and privacy
 

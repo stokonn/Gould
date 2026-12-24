@@ -1,6 +1,20 @@
 # User Guide — Gould
 
-> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). This is not Stable. Historical sections retain their original evidence.
+> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable. Historical sections retain their original evidence.
+
+## What changed in 0.20.0
+
+0.20.0 changes how existing information is presented; your journal, backups and account stay the same.
+
+- **Home and Profile** — Home shows current progress in a Practice momentum card. Its default figures are Today and This week. Profile shows long-term figures and a real seven-day practice chart. The chart uses actual sessions and manual entries; a zero day is shown as a quiet marker, not a bar.
+- **Activity** — Weekly goal rules, Additional Quest, freezes and the detailed heatmap description are behind info icons. The weekly reward row shows its art, name and rarity. Activity shows weekly and daily streaks; all-time totals are on Profile.
+- **Library** — Search and category controls follow the selected card style. The Catalogue filter is a compact icon; it keeps the same period, composer and type filters and retains them when you switch tabs.
+- **Cosmetics** — Avatar emblems remain visible over a photo. Frame rings and profile backgrounds are visible. Each item names its category, and an equipped item can be removed.
+- **Composers** — Every bundled composer shows birth, death and period facts when available. Profiles without bundled works or a reviewed biography say so; nothing is invented. Bach and Chopin keep their curated works and biographies.
+- **Settings and About** — Settings groups align consistently. About uses card-style actions and includes **Support on Ko-fi**.
+- **Navigation** — The floating navigation no longer covers the last rows on Library, Achievements, Cosmetics, Settings or Appearance.
+
+No screenshots were captured for 0.20.0. The visual changes are not visually verified.
 
 ## What changed in 0.19.0
 
@@ -117,7 +131,7 @@ Recovery never automatically restarts the microphone. If a draft cannot be read,
 
 ## Profile, statistics and badges
 
-Local nickname and avatar editing remain independent of any account. Profile supports manually entered favorite artist, piece, era and biography, four compact statistics and up to five showcased earned badges. Use the avatar pencil to edit identity, biography and favorite preferences. The badge icon opens the collection; the showcase + opens selection directly from Profile, including removal/reordering and the five-badge limit. History is accessible from Home. Unlock dates and progress remain part of the journal. History has its own destination.
+Local nickname and avatar editing remain independent of any account. Profile supports manually entered favorite artist, piece, era and biography, two chosen long-term statistics, a real seven-day chart and up to five showcased earned badges. Activity owns weekly and daily streaks. Use the avatar pencil to edit identity, biography and favorite preferences. The badge icon opens the collection; the showcase + opens selection directly from Profile, including removal/reordering and the five-badge limit. History is accessible from Home. Unlock dates and progress remain part of the journal. History has its own destination.
 
 ## Composer information
 

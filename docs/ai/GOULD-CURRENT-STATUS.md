@@ -2,17 +2,17 @@
 
 ## Repository state — December 24, 2026
 
-- **Latest published release:** Gould **0.19.0**, GitHub pre-release (not Stable),
-  application ID `com.opus.piano`, versionCode 19, versionName `0.19.0`.
+- **Latest published release:** Gould **0.20.0**, GitHub pre-release (not Stable),
+  application ID `com.opus.piano`, versionCode 20, versionName `0.20.0`.
   Release notes and asset details are in
-  [docs/releases/GOULD-0.19.md](../releases/GOULD-0.19.md) and the README.
-- **Current source:** `app/build.gradle.kts` defines versionCode 19 and
-  versionName `0.19.0` (or `0.19.0-dev` without `-PgoldbergStable=true`). The
-  0.19 work includes versioned onboarding, unified favorite composers with custom
-  entries, opt-in floating navigation, the redesigned Settings/About/Profile
-  surfaces, the card-style appearance system with layout/statistics
-  customization, unified streak rules and expanded achievements, Gould Catalogue
-  2.0 v3 and per-movement practice with additive Room 15→16 links.
+  [docs/releases/GOULD-0.20.md](../releases/GOULD-0.20.md) and the README.
+- **Current source:** `app/build.gradle.kts` defines versionCode 20 and
+  versionName `0.20.0` (or `0.20.0-dev` without `-PgoldbergStable=true`). The
+  0.20 work separates current progress, long-term history and continuity;
+  clears floating navigation from long lists; moves dense Activity text into info
+  popups; applies card tokens to Library controls and About actions; makes
+  cosmetics and composer profiles show real effects and honest empty states; and
+  adds Support on Ko-fi.
 - **Architecture:** local-first Android Compose/Room app (`opus.db`, Room schema 16)
   with a separate disposable bundled catalogue (`gould-catalogue-v3` package:
   100 composers, 324 curated works, 602 movements, 6 collections), curated
@@ -30,32 +30,33 @@
   Scripts are classified in [scripts/README.md](../../scripts/README.md).
 - **Documentation:** catalogue provenance and audits are under
   [docs/catalogue/](../catalogue/); release notes under [docs/releases/](../releases/);
-  0.19 planning is in [docs/planning/gould-0.19/STAGE-CHECKLIST.md](../planning/gould-0.19/STAGE-CHECKLIST.md);
+  0.20 planning is in [docs/planning/gould-0.20/STAGE-CHECKLIST.md](../planning/gould-0.20/STAGE-CHECKLIST.md);
   redesign captures and provenance are under [docs/redesign/](../redesign/).
   Historical checkpoints, verification/QA records and audit trails remain under
   `docs/ai/`, `docs/planning/`, `docs/verification/` and `docs/maintenance/`; the
   card-style verification report and its 144 screenshots remain under
   [docs/design/](../design/); maintenance history is in
   [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md).
-- **Latest executed host verification (2026-12-24, source commit `1fd10cd`, docs-only follow-ups):**
-  `scripts/verify-release.sh` PASS in 38 s (clean policy build, JVM suites,
+- **Latest executed host verification (2026-12-24, 0.20.0 working tree):**
+  `scripts/verify-release.sh` PASS in 149 s (clean policy build, JVM suites,
   `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
-  static checks); 506 app JVM tests / 68 classes and 63 activity-domain tests /
-  4 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 182 warnings;
+  static checks); 507 app JVM tests / 68 classes and 63 activity-domain tests /
+  4 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 191 warnings;
   105 Python tests and all shared static checks PASS (`check_gould_catalogue_v3`
   SHA-256 `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`).
   Signed release APK built with `goldbergStable=true` and the documented signing
-  init script: `Gould-0.19.0-release.apk`, 20,156,391 bytes, SHA-256
-  `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420`,
-  versionCode 19 / versionName 0.19.0, not debuggable/testOnly, V2 certificate
+  init script: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256
+  `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`,
+  versionCode 20 / versionName 0.20.0, not debuggable/testOnly, V2 certificate
   SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`,
   ZIP integrity OK.
 - **Verification boundaries:** Android instrumentation compiles in CI but execution
-  requires an explicitly identified disposable emulator. The 0.19 host emulator
-  crashed with SIGSEGV during guest boot on two attempts, so APK installation and
-  instrumentation execution were **not executed**. Owner physical-device
-  acceptance on the Samsung Galaxy A55 is performed only by the owner; agents must
-  never access the phone. The Swift/iOS build was not executed on this Linux host.
+  requires an explicitly identified disposable emulator. The 0.20 host emulator
+  (`gould020-verify`) exited during guest boot before boot completed, so APK
+  installation, launch, instrumentation and visual review were **not executed**.
+  Owner physical-device acceptance on the Samsung Galaxy A55 is performed only by
+  the owner; agents must never access the phone. The Swift/iOS build was not
+  executed on this Linux host.
 - **Legacy tool note:** `scripts/check_curated_apk.py` still targets the removed
   0.18 MusicBrainz `.dbz` bundle and is not part of the current gate; the v3 gate
   is `scripts/check_gould_catalogue_v3.py`.

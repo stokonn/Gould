@@ -1,6 +1,20 @@
 # Changelog & Roadmap — Gould
 
-> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). This is not Stable.
+> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable.
+
+## Gould 0.20.0 — published pre-release (versionCode 20)
+
+- Floating Navigation clearance on Library, Achievements, Badges, Cosmetics, Settings and Appearance. The last content row now clears the floating pill; the legacy bar adds no extra space.
+- Library search and category controls use the active card tokens, and the Catalogue filter is a compact icon-only action matching Repertoire filter and sort.
+- Activity removes the subtitle and moves goal rules, Additional Quest, freezes and heatmap details into info popups. The reward row now shows the reward art, name, rarity and a clear lock state; Week Overview has a Legend and a freeze balance row. All-time totals moved to Profile, leaving Activity with weekly/daily streaks.
+- Home defaults to Today and This week in one Practice momentum card. Profile shows long-term figures plus a real seven-day chart using unified session and manual-entry data. Zero days are baseline markers, not bars; the Graph cosmetic accents the chart.
+- Avatar emblems stay visible over profile photos; frames render as a visible ring; backgrounds paint the profile card; cosmetic previews show real category effects and equipped items can be removed.
+- Every composer profile shows factual birth, death and period data, and honest empty states when no reviewed biography or works are bundled. Bach and Chopin continue to show their curated content.
+- Settings uses Notifications, Folder and Explore icons with even card spacing. About actions are card-style and include Support on Ko-fi.
+- Version 0.20.0 / versionCode 20. No database, backup format or signing identity change.
+
+Signed APK: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`.
+See the [0.20.0 release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification).
 
 ## Gould 0.19.0 — published pre-release (versionCode 19)
 
@@ -34,7 +48,7 @@ See [release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOU
 
 ## Roadmap
 
-Development focuses on a clean, version-independent repository and continued local-first practice quality. No feature is promised for a future release; no performance or compatibility claim is made before repeatable measurement and verification. Owner physical-device acceptance of 0.19.0 remains pending, and the legacy `scripts/check_curated_apk.py` tool needs removal or replacement for the v3 catalogue package.
+Development focuses on a clean, version-independent repository and continued local-first practice quality. No feature is promised for a future release; no performance or compatibility claim is made before repeatable measurement and verification. Owner physical-device acceptance of 0.20.0 remains pending, and the legacy `scripts/check_curated_apk.py` tool needs removal or replacement for the v3 catalogue package.
 
 See [current project status](https://github.com/stokonn/Gould/blob/main/docs/ai/GOULD-CURRENT-STATUS.md) for the engineering handoff.
 

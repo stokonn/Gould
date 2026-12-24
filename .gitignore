@@ -10,6 +10,8 @@ local.properties
 /.gould-018-*/
 # Gould 0.19 local release/verification APK evidence (kept on disk; never committed).
 /.gould-019-*/
+# Gould 0.20 local release/verification APK evidence (kept on disk; never committed).
+/.gould-020-*/
 # Catalogue provenance raw archive, reproduced databases and private key material:
 # preserved locally as evidence, excluded from Git per the provenance report.
 /docs/planning/gould-0.15/provenance-evidence/raw/
