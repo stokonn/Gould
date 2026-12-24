@@ -7,3 +7,13 @@ Verified source: [Project Gutenberg ebook 28219](https://www.gutenberg.org/ebook
 Online mode makes at most one bounded HTTPS source request per local calendar day, recorded before IO and serialized across callers. It verifies that the selected excerpt appears in the source before saving the successful result. It does not invent an API or accept unverified authors/text. Selection is stable by local date; the same day's successful cache is preferred, with the exactly-ten bundled library always available offline. An older day's cache is not shown as today's selection. The source has no availability guarantee; network errors and timeouts use the verified bundled excerpt. The request is approximately 54KB of plain text, not a media collection; no personal data is sent. Media consent rules govern images separately.
 
 Source attribution remains visible on Home. Supplementary licensed composer image metadata remains accessible from portrait credits, independently of quotation attribution. No external image is required for the terminal easter egg or keyboard.
+
+## Verification record — 2026-12-23
+
+- Existing collection audited; no new quote collection was introduced and no quote text or `QuoteLibrary.forDay` selection changed.
+- All ten normalized English excerpts (IDs `quote_0` to `quote_9`) were checked against the live Project Gutenberg plain-text edition `pg28219.txt` on 2026-12-23; all ten were present verbatim after whitespace and emphasis-markup normalization.
+- Attribution remains visible as Robert Schumann, *Advice to Young Musicians* (1860), translated by H. H. Pierson.
+- Determinism and offline fallback remain unchanged: `QuoteLibrary.forDay(LocalDate)` uses a stable modulo-10 index, the bundled English/Czech entries are always available without network, and the bounded daily source check is gated by persisted preferences and a mutex.
+- Localization parity was rechecked by `python3 scripts/check_localization.py` (PASS, 1381 translatable EN/CZ resources at that check); Czech quote resources remain labelled translations.
+- iOS consistency rechecked in `iosApp/iosApp/HomeView.swift`: `quoteIndex` uses the same modulo-10 day index and reads the shared localized `quote.*` strings and attribution.
+- Automated checks executed: `:app:testDebugUnitTest --tests com.opus.piano.Quality092Test` passed (ten stable unique quotes, offline fallback, daily-cache gate), and previously recorded quote persistence tests remain in the suite. Manual on-device quote-card viewing is recorded in the redesign verification notes.
