@@ -116,19 +116,39 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
     openCollection: (String) -> Unit,
 ) {
     item { EditorialSectionHeader(L.s(R.string.bach_about)) }
-    item {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(catalogue.composer.biography, style = MaterialTheme.typography.bodyMedium)
-            if (catalogue.composer.biographyLanguage != language) {
-                Text(L.s(R.string.bach_bio_language), style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (catalogue.composer.biography.isNotBlank()) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(catalogue.composer.biography, style = MaterialTheme.typography.bodyMedium)
+                if (catalogue.composer.biographyLanguage != language) {
+                    Text(L.s(R.string.bach_bio_language), style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    } else {
+        item {
+            JournalCardSurface {
+                Text(
+                    L.s(R.string.composer_profile_no_biography),
+                    Modifier.fillMaxWidth().padding(14.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
-    item {
+    val essentials = catalogue.composer.essentials.ifEmpty {
+        buildList<CuratedEssential> {
+            catalogue.composer.birth.takeIf { it.isNotBlank() }?.let { add(CuratedEssential(L.s(R.string.composer_profile_born), composerDate(it))) }
+            catalogue.composer.death.takeIf { it.isNotBlank() }?.let { add(CuratedEssential(L.s(R.string.composer_profile_died), composerDate(it))) }
+            catalogue.composer.epoch.takeIf { it.isNotBlank() }?.let { add(CuratedEssential(L.s(R.string.discover_field_period), favoritePeriodLabel(it))) }
+        }
+    }
+    if (essentials.isNotEmpty()) item {
         JournalCardSurface {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                catalogue.composer.essentials.forEach { row ->
+                essentials.forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(row.label, Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -138,47 +158,78 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.composerCatalogueIte
             }
         }
     }
-    item {
-        EditorialSectionHeader(
-            L.s(R.string.bach_collections),
-            catalogue.collectionsSubtitle.ifBlank { L.s(R.string.bach_collections_subtitle) },
-        )
-    }
-    // Two per row keeps the cards readable with any number of collections; a single pair (Bach)
-    // renders exactly as before.
-    catalogue.collections.chunked(2).forEachIndexed { index, pair ->
-        item(key = "collections-$index") {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                pair.forEach { collection ->
-                    CollectionCard(collection, catalogue.assetDir, Modifier.weight(1f)) { openCollection(collection.id) }
-                }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
+    if (catalogue.collections.isNotEmpty()) {
+        item {
+            EditorialSectionHeader(
+                L.s(R.string.bach_collections),
+                catalogue.collectionsSubtitle.ifBlank { L.s(R.string.bach_collections_subtitle) },
+            )
         }
-    }
-    item { EditorialSectionHeader(L.s(R.string.bach_works), L.s(R.string.bach_works_subtitle, catalogue.works.size)) }
-    catalogue.populatedSets.forEach { set ->
-        val works = catalogue.worksIn(set.id)
-        item(key = "set-${set.id}") {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.Bottom) {
-                    Text(set.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                    Text(L.s(R.string.bach_set_summary, works.count { it.movementCount > 0 }, works.size),
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Text(set.subtitle, style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        works.chunked(2).forEachIndexed { index, pair ->
-            item(key = "set-${set.id}-row-$index") {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    pair.forEach { work -> WorkCard(work, Modifier.weight(1f)) { openWork(work.id) } }
+        // Two per row keeps the cards readable with any number of collections.
+        catalogue.collections.chunked(2).forEachIndexed { index, pair ->
+            item(key = "collections-$index") {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    pair.forEach { collection ->
+                        CollectionCard(collection, catalogue.assetDir, Modifier.weight(1f)) { openCollection(collection.id) }
+                    }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
     }
+    if (catalogue.works.isEmpty()) {
+        item { EditorialSectionHeader(L.s(R.string.bach_works)) }
+        item {
+            JournalCardSurface {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(L.s(R.string.composer_profile_works_empty_title), style = MaterialTheme.typography.titleSmall)
+                    Text(L.s(R.string.composer_profile_works_empty_body), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    } else {
+        item { EditorialSectionHeader(L.s(R.string.bach_works), L.s(R.string.bach_works_subtitle, catalogue.works.size)) }
+        catalogue.populatedSets.forEach { set ->
+            val works = catalogue.worksIn(set.id)
+            item(key = "set-${set.id}") {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.Bottom) {
+                        Text(set.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        Text(L.s(R.string.bach_set_summary, works.count { it.movementCount > 0 }, works.size),
+                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text(set.subtitle, style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            works.chunked(2).forEachIndexed { index, pair ->
+                item(key = "set-${set.id}-row-$index") {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        pair.forEach { work -> WorkCard(work, Modifier.weight(1f)) { openWork(work.id) } }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun composerDate(raw: String): String =
+    runCatching { java.time.LocalDate.parse(raw.take(10)) }.getOrNull()
+        ?.let { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(L.locale).format(it) }
+        ?: raw
+
+/** Factual hero subtitle: period and lifespan when the catalogue knows them. */
+internal fun composerProfileSubtitle(catalogue: ComposerCatalogue?): String? {
+    catalogue ?: return null
+    val years = if (catalogue.composer.birth.length >= 4 && catalogue.composer.death.length >= 4) {
+        L.s(R.string.composer_years, catalogue.composer.birth.take(4), catalogue.composer.death.take(4))
+    } else null
+    return listOfNotNull(
+        catalogue.composer.epoch.takeIf { it.isNotBlank() }?.let(::favoritePeriodLabel),
+        years,
+    ).joinToString(" · ").takeIf { it.isNotBlank() }
 }
 
 @Composable private fun CollectionCard(collection: CuratedCollection, assetDir: String, modifier: Modifier, open: () -> Unit) {

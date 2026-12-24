@@ -106,7 +106,7 @@ import kotlinx.coroutines.withContext
             if(data.entity.kind=="artist") item {
                 val artistId=data.entity.id
                 val favorite=favoriteComposers.any {it.composerId==artistId}
-                ComposerProfileHero(artistId,presentation?.title ?: data.entity.title,subtitle=null,favorite=favorite,
+                ComposerProfileHero(artistId,presentation?.title ?: data.entity.title,subtitle=composerProfileSubtitle(curated),favorite=favorite,
                     onToggleFavorite=profile?.let {p->{p.favoriteComposer(artistId,!favorite)}})
             }
             item {
