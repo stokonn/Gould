@@ -92,6 +92,7 @@ import com.opus.piano.data.catalogue.practiceMovements
                 stageFilter == null || stage.name == stageFilter
             }
     }
+    val clearance = LocalFloatingNavigationClearance.current
     Column(Modifier.fillMaxSize()) {
         LibraryHeader(showActions=true) {
             // Repertoire actions are icon-only: the favorite-composers star on the left and the
@@ -119,7 +120,7 @@ import com.opus.piano.data.catalogue.practiceMovements
         }
         if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage,
             embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters, openCuratedWork=openBachWork)
-        else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(start=16.dp,top=16.dp,end=16.dp,bottom=16.dp+clearance),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         if (state.loading) item { EditorialSkeleton() }
         if (!state.loading && pieces.isEmpty()) item {
             Panel {

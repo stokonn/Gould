@@ -57,15 +57,43 @@ import com.opus.piano.data.compactPracticeTime
     }
 }
 
-/** One rounded search field style for editorial destinations (Stage 7A). */
+/** One search field style for editorial destinations, following the active card tokens. */
 @Composable internal fun EditorialSearchField(query: String, change: (String) -> Unit, modifier: Modifier = Modifier, onSearch: (() -> Unit)? = null) {
-    OutlinedTextField(query, change, modifier.fillMaxWidth(), label = { Text(L.s(R.string.stage7a_search_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = { Icon(Icons.Outlined.Search, null) }, singleLine = true,
-        // Submitting a search ends suggestion mode; the suggestion panel is an editing aid only.
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-            imeAction = if (onSearch != null) androidx.compose.ui.text.input.ImeAction.Search else androidx.compose.ui.text.input.ImeAction.Default),
-        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { onSearch?.invoke() }),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+    val tokens = journalCardTokens()
+    val placeholder = L.s(R.string.stage7a_search_placeholder)
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = tokens.shape,
+        color = tokens.fill,
+        border = tokens.border,
+        tonalElevation = 0.dp,
+        shadowElevation = tokens.shadowElevation,
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(Icons.Outlined.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) {
+                    Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                androidx.compose.foundation.text.BasicTextField(
+                    value = query,
+                    onValueChange = change,
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        imeAction = if (onSearch != null) androidx.compose.ui.text.input.ImeAction.Search else androidx.compose.ui.text.input.ImeAction.Default,
+                    ),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { onSearch?.invoke() }),
+                )
+            }
+        }
+    }
 }
 
 /** Shared Library/Discover metadata card; stacks for narrow screens and large type. */

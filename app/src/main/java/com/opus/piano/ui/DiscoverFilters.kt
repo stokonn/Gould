@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -15,6 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.opus.piano.R
@@ -120,10 +123,15 @@ import com.opus.piano.i18n.L
  * Repertoire Filter & Sort control.
  */
 @Composable internal fun CatalogueFilterButton(filters:DiscoverFilters,selection:CatalogueFilterSelection) {
-    FilterCategory(L.s(R.string.discover_filter),selection.count,
-        Modifier.testTag("library-catalogue-filter"),
-        icon=Icons.Outlined.FilterList,
-        enabled=filters.periods.isNotEmpty() || filters.artists.isNotEmpty() || filters.workTypes.isNotEmpty()) { close->
+    FilterCategory(
+        label = L.s(R.string.library_catalogue_filter),
+        selectedCount = selection.count,
+        modifier = Modifier.testTag("library-catalogue-filter"),
+        icon = Icons.Outlined.FilterAlt,
+        enabled = filters.periods.isNotEmpty() || filters.artists.isNotEmpty() || filters.workTypes.isNotEmpty(),
+        iconOnly = true,
+        iconDescription = L.s(R.string.library_catalogue_filter),
+    ) { close->
         CatalogueFilterMenu(
             periods=filters.periods,selectedPeriods=selection.periods,onPeriods={selection.periods=it},
             artists=filters.artists,artistGroups=filters.artistGroups,selectedArtists=selection.artists,
@@ -149,25 +157,32 @@ private fun toggleSelection(selected:List<String>,value:String):List<String> =
 
 @Composable private fun FilterCategory(label:String,selectedCount:Int,modifier:Modifier=Modifier,
     display:String?=null,icon:androidx.compose.ui.graphics.vector.ImageVector?=null,
-    enabled:Boolean=true,
+    enabled:Boolean=true,iconOnly:Boolean=false,iconDescription:String=label,
     content:@Composable ColumnScope.(close:()->Unit)->Unit) {
     var expanded by remember {mutableStateOf(false) }
-    Box(modifier) {
+    val description = if (iconOnly && selectedCount > 0) L.s(R.string.library_catalogue_filter_count, selectedCount) else iconDescription
+    Box {
         // Always present in the header; it only opens once the catalogue's filter values exist.
-        Surface(onClick={expanded=true},enabled=enabled,shape=MaterialTheme.shapes.small,
+        Surface(onClick={expanded=true},enabled=enabled,modifier=modifier.semantics { contentDescription = description },shape=MaterialTheme.shapes.small,
             color=if(selectedCount>0)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
             border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
-            // Compact by design: the control wraps its own content inside the right-aligned
-            // filter strip instead of claiming a full row.
-            Row(Modifier.heightIn(min=48.dp).padding(horizontal=10.dp),
-                verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                icon?.let { Icon(it,null,Modifier.size(18.dp),tint=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary) }
-                Text(display?.let { "$label · $it" } ?: label,style=MaterialTheme.typography.labelLarge,
-                    color=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                    maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
-                if(selectedCount>0) Text(selectedCount.toString(),style=MaterialTheme.typography.labelSmall,
-                    color=MaterialTheme.colorScheme.onPrimaryContainer,maxLines=1)
-                Icon(Icons.Outlined.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+            if (iconOnly) {
+                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                    icon?.let { Icon(it,null,Modifier.size(22.dp),tint=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary) }
+                }
+            } else {
+                // Compact by design: the control wraps its own content inside the right-aligned
+                // filter strip instead of claiming a full row.
+                Row(Modifier.heightIn(min=48.dp).padding(horizontal=10.dp),
+                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    icon?.let { Icon(it,null,Modifier.size(18.dp),tint=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary) }
+                    Text(display?.let { "$label · $it" } ?: label,style=MaterialTheme.typography.labelLarge,
+                        color=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                        maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
+                    if(selectedCount>0) Text(selectedCount.toString(),style=MaterialTheme.typography.labelSmall,
+                        color=MaterialTheme.colorScheme.onPrimaryContainer,maxLines=1)
+                    Icon(Icons.Outlined.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
         DropdownMenu(expanded,{expanded=false},modifier=Modifier.widthIn(min=220.dp).heightIn(max=380.dp)) {

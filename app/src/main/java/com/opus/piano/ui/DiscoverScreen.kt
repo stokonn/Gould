@@ -295,6 +295,7 @@ private sealed interface DiscoverSearchUpdate {
         // Primary navigation: All / Works / Artists are three separate categories in one
         // horizontal row of equal segments. They are never a dropdown and never stacked, and the
         // equal segments stay visible and usable at narrow widths and large font scales.
+        val categoryTokens = journalCardTokens()
         Row(Modifier.fillMaxWidth().selectableGroup().testTag("catalogue-primary-categories"),
             horizontalArrangement=Arrangement.spacedBy(6.dp)) {
             listOf("all","works","artists").forEach { key ->
@@ -308,9 +309,11 @@ private sealed interface DiscoverSearchUpdate {
                     },
                     modifier=Modifier.weight(1f).heightIn(min=44.dp)
                         .semantics { selected=chosen; role=Role.Tab },
-                    shape=MaterialTheme.shapes.small,
-                    color=if(chosen)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-                    border=BorderStroke(1.dp,if(chosen)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+                    shape=categoryTokens.shape,
+                    color=if(chosen)MaterialTheme.colorScheme.primaryContainer else categoryTokens.fill,
+                    border=if(chosen)BorderStroke(1.dp,MaterialTheme.colorScheme.primary) else categoryTokens.border,
+                    tonalElevation=0.dp,
+                    shadowElevation=if(chosen)categoryTokens.shadowElevation else 0.dp,
                 ) {
                     Box(Modifier.fillMaxWidth().padding(horizontal=4.dp,vertical=12.dp),contentAlignment=Alignment.Center) {
                         Text(categoryLabel(key),style=MaterialTheme.typography.labelLarge,
@@ -322,7 +325,8 @@ private sealed interface DiscoverSearchUpdate {
             }
         }
       }
-      LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=if(embedded)12.dp else 20.dp,vertical=if(embedded)8.dp else 12.dp),verticalArrangement=Arrangement.spacedBy(if(embedded)8.dp else 12.dp)) {
+      val clearance = if (embedded) LocalFloatingNavigationClearance.current else 0.dp
+      LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(start=if(embedded)12.dp else 20.dp,top=if(embedded)8.dp else 12.dp,end=if(embedded)12.dp else 20.dp,bottom=(if(embedded)8.dp else 12.dp)+clearance),verticalArrangement=Arrangement.spacedBy(if(embedded)8.dp else 12.dp)) {
         if(loading && rows.isEmpty())item {LinearProgressIndicator(Modifier.fillMaxWidth())}
         if(error)item {
             Text(L.s(if(catalogueFailed)R.string.discover_catalogue_unavailable else R.string.discover_error))

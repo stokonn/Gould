@@ -2,6 +2,7 @@ package com.opus.piano
 
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
@@ -81,7 +82,7 @@ class LibraryCatalogueFilterUiTest {
         // Filter values load asynchronously from the bundled catalogue; the control enables itself
         // once the canonical period/composer/type values are available.
         compose.waitUntil(timeoutMillis = 90_000) {
-            compose.onAllNodes(hasText(label(R.string.discover_filter)) and isEnabled())
+            compose.onAllNodes(hasContentDescription(label(R.string.library_catalogue_filter)) and isEnabled())
                 .fetchSemanticsNodes().isNotEmpty()
         }
     }
@@ -117,7 +118,7 @@ class LibraryCatalogueFilterUiTest {
 
         // The selection closes the menu and is reflected by the control's count.
         compose.waitUntil(timeoutMillis = 30_000) {
-            compose.onAllNodes(hasText("1")).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasContentDescription(label(R.string.library_catalogue_filter_count).format(1))).fetchSemanticsNodes().isNotEmpty()
         }
 
         compose.onNodeWithText(label(R.string.ui101_my_repertoire)).performClick()
@@ -128,7 +129,7 @@ class LibraryCatalogueFilterUiTest {
         // never lost by switching tabs, and nothing was copied into the Repertoire control.
         compose.onNodeWithTag("library-catalogue-filter").assertIsDisplayed()
         compose.waitUntil(timeoutMillis = 30_000) {
-            compose.onAllNodes(hasText("1")).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasContentDescription(label(R.string.library_catalogue_filter_count).format(1))).fetchSemanticsNodes().isNotEmpty()
         }
         // The retained value is still the selected one when the menu is reopened.
         compose.onNodeWithTag("library-catalogue-filter").performClick()
