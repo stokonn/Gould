@@ -17,12 +17,16 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Piano
 import androidx.compose.material.icons.outlined.Settings
@@ -85,7 +89,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
     DisposableEffect(versionTap) { onDispose { versionTap.cancel() } }
     LaunchedEffect(Unit) { profile.measureCache() }
     replaceIdentity?.let {kind -> AlertDialog(onDismissRequest={replaceIdentity=null},title={Text(L.s(if(kind=="name") R.string.ui010_google_name else R.string.ui010_google_photo))},text={Text(L.s(R.string.ui010_identity_confirm))},confirmButton={JournalTextButton(onClick={if(kind=="name") profile.useGoogleName() else profile.replaceGooglePhoto();replaceIdentity=null}) {Text(L.s(R.string.ui010_apply))}},dismissButton={JournalTextButton(onClick={replaceIdentity=null}) {Text(L.s(R.string.ui010_keep_local))}})}
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    val clearance = LocalFloatingNavigationClearance.current
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + clearance), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 item {
             if (page.isEmpty()) TourAnchor("settings") { CatalogBack(L.s(R.string.settings_title)) { back() } }
             else if (page == "About") {
@@ -108,7 +113,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
             ).forEach { (heading,names) -> item {
                 Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     CompactSection(L.s(heading))
-                    JournalCard(padding=PaddingValues(2.dp)) {
+                    JournalCard(padding=PaddingValues(0.dp), verticalSpacing=0.dp) {
                         names.forEachIndexed {i,name->
                             val title=when(name){"Google"->L.s(R.string.google_account);"Profile"->L.s(R.string.settings_profile);"Appearance & Customize"->L.s(R.string.settings_appearance_row);"Navigation"->L.s(R.string.settings_navigation);"Language"->L.s(R.string.settings_language);"Smart Practice"->L.s(R.string.studio_smart_practice);"Reminders"->L.s(R.string.msg_practice_reminder_d5b9);"Data & Storage"->L.s(R.string.ui010_data_storage);"Privacy & Permissions"->L.s(R.string.settings_privacy_permissions);"About"->L.s(R.string.settings_about);else->L.fixed(name)}
                             val subtitle=when(name){
@@ -130,14 +135,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                                     "Navigation"->Icons.Outlined.LibraryMusic
                                     "Language"->Icons.Outlined.Language
                                     "Smart Practice"->Icons.Outlined.Piano
-                                    "Reminders"->Icons.Outlined.CloudOff
-                                    "Data & Storage"->Icons.Outlined.FileDownload
+                                    "Reminders"->Icons.Outlined.Notifications
+                                    "Data & Storage"->Icons.Outlined.Folder
                                     "Privacy & Permissions"->Icons.Outlined.Lock
-                                    "About"->Icons.Outlined.Lightbulb
+                                    "About"->Icons.Outlined.Explore
                                     else->Icons.Outlined.Settings
                                 }, null, Modifier.size(22.dp))
                             })
-                            if(i<names.lastIndex) HorizontalDivider(Modifier.padding(horizontal=12.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
+                            if(i<names.lastIndex) HorizontalDivider(Modifier.padding(horizontal=14.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
                         }
                     }
                 }
@@ -160,16 +165,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                 )
             } }
             "Google" -> item {
-                Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                    Text(L.s(R.string.google_identity_only),style=MaterialTheme.typography.bodyMedium)
-                    if(googleAccount == null) JournalPrimaryButton(enabled=!busy,onClick={profile.googleSignIn(context)}) {Text(L.s(R.string.google_sign_in))}
-                    else {
-                        Text(googleAccount.orEmpty(),style=MaterialTheme.typography.bodyMedium)
-                        Text(L.s(R.string.ui010_identity_explanation),style=MaterialTheme.typography.bodySmall)
-                        JournalSecondaryButton(enabled=!busy,onClick={replaceIdentity="name"}) {Text(L.s(R.string.ui010_google_name))}
-                        JournalSecondaryButton(enabled=!busy,onClick={replaceIdentity="photo"}) {Text(L.s(R.string.ui010_google_photo))}
-                        Text(L.s(R.string.ui010_photo_consent),style=MaterialTheme.typography.bodySmall)
-                        JournalSecondaryButton(enabled=!busy,onClick=profile::googleSignOut) {Text(L.s(R.string.google_sign_out))}
+                Panel {
+                    SectionTitle(L.s(R.string.google_account))
+                    Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
+                        Text(L.s(R.string.google_identity_only),style=MaterialTheme.typography.bodyMedium)
+                        if(googleAccount == null) JournalPrimaryButton(enabled=!busy,onClick={profile.googleSignIn(context)}) {Text(L.s(R.string.google_sign_in))}
+                        else {
+                            Text(googleAccount.orEmpty(),style=MaterialTheme.typography.bodyMedium)
+                            Text(L.s(R.string.ui010_identity_explanation),style=MaterialTheme.typography.bodySmall)
+                            JournalSecondaryButton(enabled=!busy,onClick={replaceIdentity="name"}) {Text(L.s(R.string.ui010_google_name))}
+                            JournalSecondaryButton(enabled=!busy,onClick={replaceIdentity="photo"}) {Text(L.s(R.string.ui010_google_photo))}
+                            Text(L.s(R.string.ui010_photo_consent),style=MaterialTheme.typography.bodySmall)
+                            JournalSecondaryButton(enabled=!busy,onClick=profile::googleSignOut) {Text(L.s(R.string.google_sign_out))}
+                        }
                     }
                 }
             }
@@ -310,15 +318,23 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                 }
             }
             Text(L.s(R.string.ui010_home_support),style=MaterialTheme.typography.titleLarge,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-            BoxWithConstraints {
-                val stacked=maxWidth<340.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.15f
-                val actions:@Composable ()->Unit={
-                    val uri=androidx.compose.ui.platform.LocalUriHandler.current
-                    JournalSecondaryButton(onClick={try {uri.openUri("https://github.com/stokonn/Gould")} catch(_:android.content.ActivityNotFoundException) {}},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/2-4.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text("GitHub")}
-                    JournalSecondaryButton(onClick={legal=true},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/2-4.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_privacy_licenses_2fee),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
+            val uri=androidx.compose.ui.platform.LocalUriHandler.current
+            Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                JournalCardButton(onClick={try {uri.openUri(AboutLinks.GITHUB)} catch(_:android.content.ActivityNotFoundException) {}}) {
+                    Icon(Icons.Outlined.OpenInNew,null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(22.dp))
+                    Text("GitHub",Modifier.weight(1f),style=MaterialTheme.typography.titleSmall)
+                    Icon(Icons.Outlined.ChevronRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if(stacked) Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {actions()}
-                else Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {actions()}
+                JournalCardButton(onClick={try {uri.openUri(AboutLinks.KO_FI)} catch(_:android.content.ActivityNotFoundException) {}}) {
+                    Icon(Icons.Outlined.FavoriteBorder,null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(22.dp))
+                    Text(L.s(R.string.about_support_ko_fi),Modifier.weight(1f),style=MaterialTheme.typography.titleSmall)
+                    Icon(Icons.Outlined.ChevronRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                JournalCardButton(onClick={legal=true}) {
+                    Icon(Icons.Outlined.Lock,null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(22.dp))
+                    Text(L.s(R.string.msg_privacy_licenses_2fee),Modifier.weight(1f),style=MaterialTheme.typography.titleSmall)
+                    Icon(Icons.Outlined.ChevronRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             Text("created by stokonn with love <3",style=MaterialTheme.typography.bodySmall)
 
