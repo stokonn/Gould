@@ -271,8 +271,8 @@ class BackupRepository(
     private suspend fun validate(root:JSONObject):String {
         if(root.integer("version") !in setOf(5L,6L,7L,8L,9L,10L))return legacy.validate(root.toString())
         val s=sections(root);val settings=s.getValue("preferences")
-        BackupJson.keys(settings,setOf("appearance","locale","previousMeteredConsent","local"))
-        val portable=JSONObject(settings.toString()).apply{remove("local")};PortablePreferences.validate(portable)
+        BackupJson.keys(settings,setOf("appearance","locale","previousMeteredConsent","local") + if(settings.has("navigation"))setOf("navigation") else emptySet())
+        val portable=JSONObject(settings.toString()).apply{remove("local")};PortablePreferences.validate(portable);PortablePreferences.validateNavigation(portable)
         val local=settings.getJSONObject("local");BackupJson.keys(local,setOf("onboardingDone","reminderEnabled","reminderHour","reminderMinute") + if(root.integer("version")>=8L)setOf("tourVersion","tourCompleted","tourSkipped","tourSeenSteps") else emptySet())
         require(local.get("onboardingDone") is Boolean && local.get("reminderEnabled") is Boolean && local.integer("reminderHour") in 0..23 && local.integer("reminderMinute") in 0..59)
         if(root.integer("version")>=8L) {
@@ -324,7 +324,12 @@ class BackupRepository(
             stage.openHelper.readableDatabase.query("SELECT a.role,i.kind FROM personal_catalogue_anchors a JOIN personal_catalogue_identities i ON i.identityKey=a.identityKey").use {c->while(c.moveToNext()){val role=c.getString(0);val kind=c.getString(1);require(if(role=="work")kind in setOf("work","arrangement") else role==kind)}}
             for((table,type,key) in listOf(Triple("pieces","piece","CAST(id AS TEXT)"),Triple("sessions","session","CAST(id AS TEXT)"),Triple("session_parts","part","CAST(id AS TEXT)"),Triple("session_piece_links","link","CAST(sessionId AS TEXT)||':'||pieceId"),Triple("favorite_composers","favorite","composerId"),Triple("saved_recordings","recording","CAST(id AS TEXT)"))) {
                 val role=if(type=="favorite")"artist" else "work"
-                stage.openHelper.readableDatabase.query("SELECT $key FROM $table").use{c->while(c.moveToNext()) require(stage.personalCatalogueDao().anchors(type,c.getString(0)).any{it.role==role})}
+                stage.openHelper.readableDatabase.query("SELECT $key FROM $table").use{c->while(c.moveToNext()) {
+                    val value=c.getString(0)
+                    // A custom composer has no catalogue identity anchor by design.
+                    if(type=="favorite" && FavoriteComposers.isCustom(value)) continue
+                    require(stage.personalCatalogueDao().anchors(type,value).any{it.role==role})
+                }}
             }
             val state=identities.getJSONArray("personal_catalogue_state");require(state.length()==1 && state.getJSONObject(0).integer("id")==1L)
             require(UUID.fromString(state.getJSONObject(0).getString("scope")).toString()==state.getJSONObject(0).getString("scope"))

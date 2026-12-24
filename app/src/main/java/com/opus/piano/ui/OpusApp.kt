@@ -27,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material3.*
@@ -55,7 +56,28 @@ import java.time.format.DateTimeFormatter
 
 private enum class Destination(val label: String, val icon: ImageVector) {
     OVERVIEW("Home", Icons.Outlined.Home), HOME("Profile", Icons.Outlined.Person), REPERTOIRE("Library", Icons.Outlined.LibraryMusic),
-    ACTIVITY("Activity", Icons.Outlined.CalendarMonth), PRACTICE("Studio", Icons.Outlined.Piano)
+    ACTIVITY("Activity", Icons.Outlined.CalendarMonth), PRACTICE("Studio", Icons.Outlined.Piano);
+
+    fun route(): String = when (this) {
+        OVERVIEW -> Routes.OVERVIEW
+        HOME -> Routes.PROFILE
+        REPERTOIRE -> Routes.REPERTOIRE
+        ACTIVITY -> Routes.ACTIVITY
+        PRACTICE -> Routes.PRACTICE
+    }
+}
+
+private fun Destination.floatingItem(): FloatingNavigationItem {
+    val outline: NavigationIcon
+    val filled: NavigationIcon
+    when (this) {
+        Destination.OVERVIEW -> { outline = NavigationIcon.Vector(Icons.Outlined.Home); filled = NavigationIcon.Resource(R.drawable.ic_nav_home_filled) }
+        Destination.HOME -> { outline = NavigationIcon.Vector(Icons.Outlined.Person); filled = NavigationIcon.Resource(R.drawable.ic_nav_profile_filled) }
+        Destination.REPERTOIRE -> { outline = NavigationIcon.Resource(R.drawable.ic_nav_library_outline); filled = NavigationIcon.Resource(R.drawable.ic_nav_library_filled) }
+        Destination.ACTIVITY -> { outline = NavigationIcon.Vector(Icons.Outlined.CalendarMonth); filled = NavigationIcon.Vector(Icons.Filled.CalendarMonth) }
+        Destination.PRACTICE -> { outline = NavigationIcon.Vector(Icons.Outlined.Piano); filled = NavigationIcon.Vector(Icons.Filled.Piano) }
+    }
+    return FloatingNavigationItem(route(), label, outline, filled)
 }
 @Composable fun OpusApp(model: OpusViewModel, catalog: CatalogViewModel, experience: ExperienceViewModel, profile: ProfileViewModel, activity: ActivityViewModel) {
     ProfileEditor(profile)
@@ -74,6 +96,17 @@ private enum class Destination(val label: String, val icon: ImageVector) {
         awaitDispose { resolver.unregisterContentObserver(observer) }
     }
     val appearance = LocalAppearance.current
+    val navigationPreferences by context.appContainer.navigation.state.collectAsStateWithLifecycle()
+    val onboardingState by context.appContainer.onboarding.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { context.appContainer.onboarding.resolve(context.appContainer.database) }
+    if (!onboardingState.resolved) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+        return
+    }
+    if (onboardingState.needsOnboarding) {
+        OnboardingScreen(onboardingState, context.appContainer.onboarding, profile, activity)
+        return
+    }
     val library by model.library.collectAsStateWithLifecycle()
     val message by model.message.collectAsStateWithLifecycle()
     val nav = rememberNavController()
@@ -184,24 +217,33 @@ private enum class Destination(val label: String, val icon: ImageVector) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     // Apply keyboard avoidance once, before measuring navigation and child screens.
+    val destinations = listOf(Destination.OVERVIEW, Destination.REPERTOIRE, Destination.ACTIVITY, Destination.PRACTICE, Destination.HOME)
+    val selected = (if (current == SETTINGS_ROUTE) selectedTab(nav.previousBackStackEntry?.destination?.route ?: PROFILE_ROUTE) else selectedTab(current))
+    val select: (String) -> Unit = { route ->
+        focus.clearFocus()
+        keyboard?.hide()
+        nav.selectTopLevel(route)
+    }
+    val floatingItems = destinations.map { destination ->
+        val label = if (destination == Destination.ACTIVITY) L.s(R.string.activity_title) else L.fixed(destination.label)
+        destination.floatingItem().copy(label = label)
+    }
+    val legacyItems = destinations.map { destination ->
+        JournalNavigationItem(destination.name,
+            if (destination == Destination.ACTIVITY) L.s(R.string.activity_title) else L.fixed(destination.label), destination.icon)
+    }
     Scaffold(
         modifier = Modifier.imePadding(),
         snackbarHost = { SnackbarHost(snackbar) },
+        contentWindowInsets = if (navigationPreferences.floatingEnabled) WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal) else WindowInsets.safeDrawing,
         bottomBar = {
-            val destinations = listOf(Destination.OVERVIEW, Destination.REPERTOIRE, Destination.ACTIVITY, Destination.PRACTICE, Destination.HOME)
-            val selected = (if (current == SETTINGS_ROUTE) selectedTab(nav.previousBackStackEntry?.destination?.route ?: PROFILE_ROUTE) else selectedTab(current))
-            JournalNavigationBar(
-                items = destinations.map { destination ->
-                    JournalNavigationItem(destination.name,
-                        if (destination == Destination.ACTIVITY) L.s(R.string.activity_title) else L.fixed(destination.label), destination.icon)
-                },
-                selectedRoute = selected,
-                onSelect = { route ->
-                    focus.clearFocus()
-                    keyboard?.hide()
-                    nav.selectTopLevel(route)
-                },
-            )
+            if (!navigationPreferences.floatingEnabled) {
+                JournalNavigationBar(
+                    items = legacyItems,
+                    selectedRoute = selected,
+                    onSelect = select,
+                )
+            }
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
@@ -277,8 +319,22 @@ private enum class Destination(val label: String, val icon: ImageVector) {
               }
             }
           }
-          if (local != null && (replay || !local!!.onboardingDone ||
-                  (local!!.tourVersion > 0 && !local!!.tourCompleted && !local!!.tourSkipped))) {
+          if (navigationPreferences.floatingEnabled) {
+              Box(Modifier.align(Alignment.BottomCenter)) {
+                  FloatingNavigationBar(
+                      items = floatingItems,
+                      selectedRoute = selected,
+                      labelsVisible = navigationPreferences.labelsVisible,
+                      onSelect = select,
+                  )
+              }
+          }
+          // The new versioned onboarding owns first-run guidance. Its completion or skip must
+          // never auto-start the legacy GuidedTour; replay from About (replay=true) still works.
+          val autoTourSuppressed = onboardingState.gateVersion >= OnboardingRules.VERSION &&
+              (onboardingState.status == OnboardingRules.STATUS_COMPLETED || onboardingState.status == OnboardingRules.STATUS_SKIPPED)
+          if (local != null && (replay || (!autoTourSuppressed && (!local!!.onboardingDone ||
+                  (local!!.tourVersion > 0 && !local!!.tourCompleted && !local!!.tourSkipped))))) {
               CompositionLocalProvider(LocalTourAnchorRegistry provides tourAnchors) {
                   GuidedTourHost(
                       state = local!!,

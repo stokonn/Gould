@@ -79,24 +79,27 @@ import kotlinx.coroutines.withContext
                     label = { Text(L.s(R.string.msg_display_name_c787)) }, enabled = !busy, singleLine = true, modifier = Modifier.fillMaxWidth())
                 JournalSecondaryButton(onClick = { photo.launch("image/*") }, enabled = !busy) { Text(L.s(R.string.msg_choose_avatar_7fa8)) }
                 JournalTextButton(onClick = profile::defaultDraftAvatar, enabled = !busy) { Text(L.s(R.string.msg_use_default_avatar_62c9)) }
-                ArtistAutocomplete(current.value.artist, { change { v -> v.copy(artist = it) } }, enabled = !busy)
+                FavoriteComposersSettingsEditor(profile, enabled = !busy)
                 FavoriteWorksEditor(current.value.piece, enabled = !busy) { change { v -> v.copy(piece = it) } }
                 FavoritePeriodSelector(current.value.era, enabled = !busy) { change { v -> v.copy(era = it) } }
                 OutlinedTextField(current.value.biography, { change { v -> v.copy(biography = it.take(400)) } },
                     label = { Text(L.s(R.string.musical_bio)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                 val ids = StatisticLayout.normalize(current.value.statistics.split(','))
                 val names = mapOf("time" to L.s(R.string.msg_total_practice_a63c), "pieces" to L.s(R.string.msg_repertoire_pieces_e09d),
-                    "sessions" to L.s(R.string.msg_practice_sessions_60c7), "streak" to L.s(R.string.msg_current_streak_2ff8))
-                Text(L.fixed("Statistics"), style = MaterialTheme.typography.titleMedium)
+                    "sessions" to L.s(R.string.msg_practice_sessions_60c7), "streak" to L.s(R.string.statistics_weekly_streak),
+                    "daily_streak" to L.s(R.string.statistics_daily_streak))
+                Text(L.s(R.string.layout_shared_statistics_title), style = MaterialTheme.typography.titleMedium)
+                Text(L.s(R.string.layout_shared_statistics_hint), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 ids.forEachIndexed { index, id ->
-                    Text(names.getValue(id), style = MaterialTheme.typography.bodyMedium)
+                    Text(names[id] ?: id, style = MaterialTheme.typography.bodyMedium)
                     Row {
                         IconButton(enabled = !busy && index > 0, onClick = {
                             change { it.copy(statistics = ids.toMutableList().apply { java.util.Collections.swap(this, index, index - 1) }.joinToString(",")) }
-                        }) { Icon(Icons.Outlined.ArrowUpward, L.s(R.string.msg_move_names_id_earlier_11d2, names[id])) }
+                        }) { Icon(Icons.Outlined.ArrowUpward, L.s(R.string.msg_move_names_id_earlier_11d2, names[id] ?: id)) }
                         IconButton(enabled = !busy && index < ids.lastIndex, onClick = {
                             change { it.copy(statistics = ids.toMutableList().apply { java.util.Collections.swap(this, index, index + 1) }.joinToString(",")) }
-                        }) { Icon(Icons.Outlined.ArrowDownward, L.s(R.string.msg_move_names_id_later_4339, names[id])) }
+                        }) { Icon(Icons.Outlined.ArrowDownward, L.s(R.string.msg_move_names_id_later_4339, names[id] ?: id)) }
                     }
                 }
                 if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)

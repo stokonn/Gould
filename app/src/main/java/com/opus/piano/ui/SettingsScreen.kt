@@ -7,6 +7,7 @@ import com.opus.piano.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
@@ -14,6 +15,17 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.LibraryMusic
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Piano
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -42,8 +54,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
     var tux by remember {mutableStateOf(false)}
     var legal by remember { mutableStateOf(false) }
     var secret by remember { mutableStateOf(false) }
-    var taps by remember { mutableIntStateOf(0) }
-    var lastTap by remember { mutableLongStateOf(0) }
     val sessionCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { it?.let { uri -> profile.csv(uri,false) } }
     val partCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { it?.let { uri -> profile.csv(uri,true) } }
     val draftExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(com.opus.piano.data.drafts.DraftArchive.MIME_TYPE)) { uri ->
@@ -61,16 +71,37 @@ import androidx.lifecycle.viewmodel.compose.viewModel
     val restore = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(profile::inspect) }
     val usage by profile.cacheUsage.collectAsStateWithLifecycle()
     var discoverHistoryOn by remember { mutableStateOf(app.discoverHistory.enabled) }
+    val navigationPrefs by app.navigation.state.collectAsStateWithLifecycle()
+    val tapScope = rememberCoroutineScope()
+    val versionTap = remember(tapScope) {
+        AboutVersionTap(
+            scope = tapScope,
+            onUpdateCheck = { updateModel.check() },
+            isPracticeRunning = { model.timer.value.running },
+            onPracticeWarning = { profile.notice.value = L.s(R.string.msg_pause_practice_before_opening_bach_s_secret_9404) },
+            onEasterEgg = { secret = true; profile.curious() },
+        )
+    }
+    DisposableEffect(versionTap) { onDispose { versionTap.cancel() } }
     LaunchedEffect(Unit) { profile.measureCache() }
     replaceIdentity?.let {kind -> AlertDialog(onDismissRequest={replaceIdentity=null},title={Text(L.s(if(kind=="name") R.string.ui010_google_name else R.string.ui010_google_photo))},text={Text(L.s(R.string.ui010_identity_confirm))},confirmButton={JournalTextButton(onClick={if(kind=="name") profile.useGoogleName() else profile.replaceGooglePhoto();replaceIdentity=null}) {Text(L.s(R.string.ui010_apply))}},dismissButton={JournalTextButton(onClick={replaceIdentity=null}) {Text(L.s(R.string.ui010_keep_local))}})}
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { if(page.isEmpty()) TourAnchor("settings") { CatalogBack(L.s(R.string.settings_title)) { back() } }
-            else CatalogBack(page) { page="" } }
+                item {
+            if (page.isEmpty()) TourAnchor("settings") { CatalogBack(L.s(R.string.settings_title)) { back() } }
+            else if (page == "About") {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { CatalogBack(page) { page = "" } }
+                    IconButton(onClick = onboarding) {
+                        Icon(Icons.Outlined.Lightbulb, L.s(R.string.about_replay_intro), tint = MaterialTheme.colorScheme.primary.copy(alpha = .78f))
+                    }
+                }
+            } else CatalogBack(page) { page="" }
+        }
         if(page.isEmpty()) {
             listOf(
                 R.string.google_account to listOf("Google"),
                 R.string.settings_personalization to listOf("Profile"),
-                R.string.settings_appearance to listOf("Appearance & Customize","Language"),
+                R.string.settings_appearance to listOf("Appearance & Customize","Navigation","Language"),
                 R.string.studio_smart_practice to listOf("Smart Practice","Reminders"),
                 R.string.ui010_data_storage to listOf("Data & Storage","Privacy & Permissions"),
                 R.string.ui010_about_app to listOf("About")
@@ -78,10 +109,34 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                 Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     CompactSection(L.s(heading))
                     JournalCard(padding=PaddingValues(2.dp)) {
-                        names.forEachIndexed {i,name ->
-                            val title=when(name){"Google"->L.s(R.string.google_account);"Profile"->L.s(R.string.settings_profile);else->L.fixed(name)}
-                            val subtitle=if(name=="Profile") L.s(R.string.settings_profile_detail) else ""
-                            SettingsRow(title,subtitle,action={when(name){"Appearance & Customize"->openAppearance();"Profile"->profile.beginProfileEdit();else->page=name}},trailing={Text("›",color=MaterialTheme.colorScheme.primary)})
+                        names.forEachIndexed {i,name->
+                            val title=when(name){"Google"->L.s(R.string.google_account);"Profile"->L.s(R.string.settings_profile);"Appearance & Customize"->L.s(R.string.settings_appearance_row);"Navigation"->L.s(R.string.settings_navigation);"Language"->L.s(R.string.settings_language);"Smart Practice"->L.s(R.string.studio_smart_practice);"Reminders"->L.s(R.string.msg_practice_reminder_d5b9);"Data & Storage"->L.s(R.string.ui010_data_storage);"Privacy & Permissions"->L.s(R.string.settings_privacy_permissions);"About"->L.s(R.string.settings_about);else->L.fixed(name)}
+                            val subtitle=when(name){
+                                "Google"->L.s(R.string.settings_google_detail)
+                                "Profile"->L.s(R.string.settings_profile_detail)
+                                "Appearance & Customize"->L.s(R.string.settings_appearance_detail)
+                                "Navigation"->L.s(R.string.settings_navigation_detail)
+                                "Smart Practice"->L.s(R.string.settings_smart_detail)
+                                "Data & Storage"->L.s(R.string.settings_data_detail)
+                                "Privacy & Permissions"->L.s(R.string.settings_privacy_detail)
+                                "About"->L.s(R.string.settings_about_detail)
+                                else->""
+                            }
+                            SettingsRow(title,subtitle,action={when(name){"Appearance & Customize"->openAppearance();"Profile"->profile.beginProfileEdit();else->page=name}},trailing={Text("›",color=MaterialTheme.colorScheme.primary)},leading={
+                                Icon(when(name){
+                                    "Google"->Icons.Outlined.Person
+                                    "Profile"->Icons.Outlined.Person
+                                    "Appearance & Customize"->Icons.Outlined.Settings
+                                    "Navigation"->Icons.Outlined.LibraryMusic
+                                    "Language"->Icons.Outlined.Language
+                                    "Smart Practice"->Icons.Outlined.Piano
+                                    "Reminders"->Icons.Outlined.CloudOff
+                                    "Data & Storage"->Icons.Outlined.FileDownload
+                                    "Privacy & Permissions"->Icons.Outlined.Lock
+                                    "About"->Icons.Outlined.Lightbulb
+                                    else->Icons.Outlined.Settings
+                                }, null, Modifier.size(22.dp))
+                            })
                             if(i<names.lastIndex) HorizontalDivider(Modifier.padding(horizontal=12.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.5f))
                         }
                     }
@@ -89,6 +144,21 @@ import androidx.lifecycle.viewmodel.compose.viewModel
             }}
         }
         when(page) {
+            "Navigation" -> item { Panel {
+                SectionTitle(L.s(R.string.settings_navigation))
+                SettingsRow(
+                    L.s(R.string.floating_navigation_title),
+                    L.s(R.string.floating_navigation_detail),
+                    action = { app.navigation.setFloatingEnabled(!navigationPrefs.floatingEnabled) },
+                    trailing = { Switch(navigationPrefs.floatingEnabled, { app.navigation.setFloatingEnabled(it) }, modifier = Modifier.semantics { contentDescription = L.s(R.string.floating_navigation_title) }) },
+                )
+                SettingsRow(
+                    L.s(R.string.navigation_show_labels),
+                    L.s(R.string.navigation_show_labels_detail),
+                    action = { app.navigation.setLabelsVisible(!navigationPrefs.labelsVisible) },
+                    trailing = { Switch(navigationPrefs.labelsVisible, { app.navigation.setLabelsVisible(it) }, modifier = Modifier.semantics { contentDescription = L.s(R.string.navigation_show_labels) }) },
+                )
+            } }
             "Google" -> item {
                 Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
                     Text(L.s(R.string.google_identity_only),style=MaterialTheme.typography.bodyMedium)
@@ -210,20 +280,22 @@ import androidx.lifecycle.viewmodel.compose.viewModel
             }}
             icon?.let {Image(it.asImageBitmap(),L.s(R.string.goldberg_logo),Modifier.size(136.dp).combinedClickable(onClick={},onLongClick={tux=true}))}
             Text(L.s(R.string.app_name),style=MaterialTheme.typography.headlineLarge)
-            JournalTextButton(onClick = {
-                val now = android.os.SystemClock.elapsedRealtime()
-                taps = if (now-lastTap <= 1500) taps+1 else 1; lastTap=now
-                if (taps>=7) {
-                    taps=0
-                    if (model.timer.value.running) profile.notice.value=L.s(R.string.msg_pause_practice_before_opening_bach_s_secret_9404)
-                    else { secret=true; profile.curious() }
-                }
-            }) { Text(L.s(R.string.ui101_version,remember {context.packageManager.getPackageInfo(context.packageName,0).versionName.orEmpty()})) }
+            val versionName = remember { context.packageManager.getPackageInfo(context.packageName,0).versionName.orEmpty() }
+            // The version text is the only manual update-check control. A single tap checks after
+            // 1.5 s; seven taps in that window cancel the check and open the Harpsichord.
+            Text(
+                L.s(R.string.ui101_version, versionName),
+                modifier = Modifier
+                    .clickable(role = Role.Button, onClickLabel = L.s(R.string.about_version_action_label)) {
+                        versionTap.onTap(android.os.SystemClock.elapsedRealtime())
+                    }
+                    .semantics { contentDescription = L.s(R.string.about_version_action, versionName) }
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
             Column(Modifier.fillMaxWidth(),horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                JournalSecondaryButton(enabled = updateState !is UpdateUiState.Loading, onClick = updateModel::check) {
-                    Text(L.s(if (updateState is UpdateUiState.Loading) R.string.update_checking else R.string.update_check))
-                }
-                Text(L.s(R.string.update_note),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
                 when (val state = updateState) {
                     UpdateUiState.Idle, UpdateUiState.Loading -> Unit
                     is UpdateUiState.UpToDate -> Text(L.s(R.string.update_up_to_date, state.version),style=MaterialTheme.typography.bodySmall,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
@@ -241,10 +313,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
             BoxWithConstraints {
                 val stacked=maxWidth<340.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.15f
                 val actions:@Composable ()->Unit={
-                    JournalSecondaryButton(onClick=onboarding,modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_revisit_introduction_caf0),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
                     val uri=androidx.compose.ui.platform.LocalUriHandler.current
-                    JournalSecondaryButton(onClick={try {uri.openUri("https://github.com/stokonn/Gould")} catch(_:android.content.ActivityNotFoundException) {}},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text("GitHub")}
-                    JournalSecondaryButton(onClick={legal=true},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/3-6.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_privacy_licenses_2fee),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
+                    JournalSecondaryButton(onClick={try {uri.openUri("https://github.com/stokonn/Gould")} catch(_:android.content.ActivityNotFoundException) {}},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/2-4.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text("GitHub")}
+                    JournalSecondaryButton(onClick={legal=true},modifier=if(stacked) Modifier.fillMaxWidth() else Modifier.width(this.maxWidth/2-4.dp).heightIn(min=64.dp),contentPadding=PaddingValues(8.dp)) {Text(L.s(R.string.msg_privacy_licenses_2fee),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
                 }
                 if(stacked) Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {actions()}
                 else Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {actions()}

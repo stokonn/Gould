@@ -11,6 +11,8 @@ data class Appearance(
     val accent: String = "Gold", val cards: String = "Soft",
     val homeSections: List<String> = listOf("recent","statistics"), val hiddenHome: Set<String> = emptySet(),
     val metrics: List<String> = listOf("today","streak"),
+    /** The two shared profile statistics shown on Profile; distinct from the Home metrics. */
+    val profileMetrics: List<String> = listOf("time","pieces"),
     val profileSections: List<String> = listOf("statistics","activity","badges","frequent","history"), val hiddenProfile: Set<String> = emptySet(),
     val density: String = "Comfortable", val sort: String = "Recently practiced",
     /** Permanent theme ownership. Nocturne Ivory (stored as Gold) is always present; earned themes are never removed. */
@@ -21,6 +23,9 @@ object AppearanceRules {
     val profile = listOf("statistics","activity","badges","frequent","history")
     val metrics = listOf("today","week","month","streak","sessions","pieces")
     val defaultMetrics = listOf("today","streak")
+    /** Profile statistic ids shared with the `profile_settings.statistics` base configuration. */
+    val profileMetrics = listOf("time","pieces","sessions","streak","daily_streak")
+    val defaultProfileMetrics = listOf("time","pieces")
     /** Stable storage ids. Old theme names are replaced by the four new definitions in ThemeCatalog. */
     val accents = listOf("Gold","Olive","Rose","Slate")
     /** Permanent card-style ids; display names are Elevated, Outlined and Flat. */
@@ -61,6 +66,7 @@ object AppearanceRules {
             ?: (setOf("Gold") + storedAccent)
         return normalize(d.copy(accent=storedAccent,cards=prefs.getString("cards",d.cards)!!,
             homeSections=list("home",d.homeSections),hiddenHome=list("homeHidden",emptyList()).toSet(),metrics=list("metrics",d.metrics),
+            profileMetrics=list("profileMetrics",d.profileMetrics),
             profileSections=list("profile",d.profileSections),hiddenProfile=list("profileHidden",emptyList()).toSet(),
             density=prefs.getString("density",d.density)!!,sort=prefs.getString("sort",d.sort)!!,unlockedThemes=storedUnlocked))
     }
@@ -68,6 +74,7 @@ object AppearanceRules {
         val cards = canonicalCardStyle(a.cards) ?: DEFAULT_CARD_STYLE
         check(prefs.edit().putString("accent",a.accent).putString("cards",cards).putString("home",a.homeSections.joinToString(","))
             .putString("homeHidden",a.hiddenHome.joinToString(",")).putString("metrics",a.metrics.joinToString(","))
+            .putString("profileMetrics",a.profileMetrics.joinToString(","))
             .putString("profile",a.profileSections.joinToString(",")).putString("profileHidden",a.hiddenProfile.joinToString(","))
             .putString("density",a.density).putString("sort",a.sort)
             .putString("unlockedThemes",a.unlockedThemes.sorted().joinToString(",")).commit())
@@ -78,6 +85,7 @@ object AppearanceRules {
         val accent=canonicalAccent(a.accent) ?: "Gold"
         return a.copy(accent=accent.takeIf { it in unlocked } ?: "Gold",cards=canonicalCardStyle(a.cards) ?: DEFAULT_CARD_STYLE,
             homeSections=order(a.homeSections,home),hiddenHome=a.hiddenHome.intersect(home.toSet()),metrics=order(a.metrics,metrics).take(2),
+            profileMetrics=order(a.profileMetrics,profileMetrics).take(2),
             profileSections=order(a.profileSections,profile),hiddenProfile=a.hiddenProfile.intersect(profile.toSet()),
             density=a.density.takeIf { it in listOf("Compact","Comfortable") } ?: "Comfortable",sort=a.sort.takeIf { it in sorts } ?: "Recently practiced",
             unlockedThemes=unlocked)

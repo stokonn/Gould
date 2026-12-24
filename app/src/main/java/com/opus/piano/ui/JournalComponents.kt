@@ -25,10 +25,15 @@ import androidx.compose.ui.unit.dp
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=JournalSpace.page,vertical=JournalSpace.small),
         verticalArrangement=Arrangement.spacedBy(spacing),content=content)
 }
-@Composable internal fun SettingsRow(title: String, subtitle: String="", action: () -> Unit, trailing: @Composable () -> Unit = {}) {
+@Composable internal fun SettingsRow(title: String, subtitle: String="", action: () -> Unit, trailing: @Composable () -> Unit = {}, leading: (@Composable () -> Unit)? = null) {
     Surface(onClick=action,color=MaterialTheme.colorScheme.surface) {
-        Row(Modifier.fillMaxWidth().heightIn(min=52.dp).padding(horizontal=12.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) { Text(title,style=MaterialTheme.typography.bodyLarge);if(subtitle.isNotBlank()) Text(subtitle,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant) }
+        Row(Modifier.fillMaxWidth().heightIn(min=56.dp).padding(horizontal=12.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            leading?.let { icon ->
+                Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) { icon() }
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) { Text(title,style=MaterialTheme.typography.bodyLarge);if(subtitle.isNotBlank()) Text(subtitle,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant) }
             trailing()
         }
     }

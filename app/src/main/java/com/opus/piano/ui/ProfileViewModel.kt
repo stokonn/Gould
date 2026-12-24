@@ -67,7 +67,16 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
     private val backup = BackupRepository(app, db)
     val settings = db.personalDao().settings().map { it ?: ProfileSettings() }.stateIn(viewModelScope, SharingStarted.Eagerly, ProfileSettings())
     val local = db.practiceDao().local().map { it ?: LocalAppState() }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
-    fun finishOnboarding() = action { db.withTransaction { db.practiceDao().local((db.practiceDao().localNow() ?: LocalAppState()).copy(onboardingDone = true)) } }
+    fun finishOnboarding() {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    db.withTransaction { db.practiceDao().local((db.practiceDao().localNow() ?: LocalAppState()).copy(onboardingDone = true)) }
+                }
+            } catch (c: CancellationException) { throw c }
+            catch (_: Exception) { notice.value = L.s(R.string.msg_operation_failed_please_retry_e_message_orem_bb69, "profile") }
+        }
+    }
     suspend fun persistTour(seen: Set<String>, completed: Boolean?, skipped: Boolean?) = withContext(Dispatchers.IO) {
         db.withTransaction {
             val old=db.practiceDao().localNow() ?: LocalAppState()
@@ -299,8 +308,41 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
         it.copy(favoriteArtist=artist.trim().take(120), favoritePiece=piece.trim().take(240), favoriteEra=era.trim().take(80), biography=bio.trim().take(400))
     }
     fun username(value: String) = edit { identity.manualName(); it.copy(username = value.trim().take(80).ifBlank { "Musician" }) }
+    /** Onboarding name: a typed name is explicit manual identity; skipping leaves data untouched. */
+    fun onboardingName(value: String) {
+        val clean = value.trim().take(80)
+        if (clean.isBlank()) return
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    identity.manualName()
+                    db.withTransaction { val old = db.personalDao().getSettings() ?: ProfileSettings(); db.personalDao().saveSettings(old.copy(username = clean)) }
+                }
+            } catch (c: CancellationException) { throw c }
+            catch (_: Exception) { notice.value = L.s(R.string.msg_operation_failed_please_retry_e_message_orem_bb69, "profile") }
+        }
+    }
+    fun onboardingPeriod(value: String) {
+        val clean = value.trim().take(80)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    db.withTransaction { val old = db.personalDao().getSettings() ?: ProfileSettings(); db.personalDao().saveSettings(old.copy(favoriteEra = clean)) }
+                }
+            } catch (c: CancellationException) { throw c }
+            catch (_: Exception) { notice.value = L.s(R.string.msg_operation_failed_please_retry_e_message_orem_bb69, "profile") }
+        }
+    }
+    fun favoriteComposerCustom(name: String) {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { com.opus.piano.data.FavoriteComposerStore.addCustom(db, name) }
+            } catch (c: CancellationException) { throw c }
+            catch (_: Exception) { notice.value = L.s(R.string.ui010_favorite_failed) }
+        }
+    }
     fun resetAppearance() = action {
-        db.withTransaction { val old=db.personalDao().getSettings() ?: ProfileSettings();db.personalDao().saveSettings(old.copy(theme="System",typography="Editorial",statistics="time,pieces,sessions,streak,daily_streak")) }
+        db.withTransaction { val old=db.personalDao().getSettings() ?: ProfileSettings();db.personalDao().saveSettings(old.copy(theme="System",typography="Editorial",statistics=StatisticLayout.defaults.joinToString(","))) }
         getApplication<Application>().appContainer.appearance.reset()
     }
     fun theme(value: String) = edit { require(value in listOf("System", "Light", "Dark")); it.copy(theme = value) }
@@ -359,6 +401,10 @@ class ProfileViewModel(app: Application, private val savedState: SavedStateHandl
             app.recording.whileIdle {
                 app.localPlayback.stopAndAwait(); app.metronome.stop()
                 app.catalogRepository.restoreJournal { backup.restore(raw) }
+                // Restoring a backup must never unexpectedly start onboarding, and a legacy
+                // single favorite composer is moved into the unified favorites table.
+                app.onboarding.markRestored()
+                app.migrateFavoriteComposers()
                 // Imported history can complete a streak/milestone; persist that evaluation now
                 // instead of waiting for the badges screen to be opened again.
                 try { app.achievements.evaluate() }

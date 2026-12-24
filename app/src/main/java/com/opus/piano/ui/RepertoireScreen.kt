@@ -43,17 +43,12 @@ import com.opus.piano.data.catalogue.practiceMovements
     // with the Repertoire sort/practice stage, and survive switching between the two tabs.
     val catalogueSelection = rememberSaveable(saver = CatalogueFilterSelectionSaver) { CatalogueFilterSelection() }
     val works = remember(catalog.works) { catalog.works.associateBy { it.id } }
-    // Favorite composers are the same persisted favorites used by the catalogue and the profile;
-    // portraits and names resolve against the bundled catalogue by canonical artist id.
-    val favoritesState = profile?.favoriteComposers?.collectAsStateWithLifecycle(emptyList())
-    val favoriteComposers = favoritesState?.value.orEmpty()
     val app = androidx.compose.ui.platform.LocalContext.current.appContainer
     val catalogueFilters by produceState(com.opus.piano.data.catalogue.DiscoverFilters()) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { app.discover.filters() }.getOrDefault(com.opus.piano.data.catalogue.DiscoverFilters())
         }
     }
-    val catalogueArtists = catalogueFilters.artists
     // Saved pieces link to their catalogue work through the identity evidence; that id resolves
     // the piece's own artwork without ever falling back to the composer's portrait.
     val linkedWorkIds by produceState(emptyMap<Long,String>(), state.pieces.map { it.id }) {
@@ -125,13 +120,6 @@ import com.opus.piano.data.catalogue.practiceMovements
         if(selectedTab==1) DiscoverScreen({cataloguePage(it)},{detail(it)},{cataloguePage(it)},state,repository=catalogueRepository,embedded=true,modifier=Modifier.weight(1f),composerPage=composerPage,
             embeddedSelection=catalogueSelection, embeddedFilters=catalogueFilters, openCuratedWork=openBachWork)
         else LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-        // Original Repertoire composer section: canonical catalogue artists in saved favourite
-        // order, always placed above the works list. It is independent of the star gallery, which
-        // is a separate favourite-only view; this row keeps its own empty guard and navigation.
-        if (composerPage != null && profile != null) item(key = "favorite-composers") {
-            CatalogueFavoriteComposerRow(catalogueArtists, favoriteComposers, composerPage,
-                modifier = Modifier.testTag("repertoire-composer-section")) { id, selected -> profile.favoriteComposer(id, selected) }
-        }
         if (state.loading) item { EditorialSkeleton() }
         if (!state.loading && pieces.isEmpty()) item {
             Panel {

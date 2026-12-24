@@ -36,6 +36,18 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
     val identity by lazy { GoogleIdentity(app, database) }
     val media by lazy { MediaPreferences(app) }
     val appearance by lazy { AppearanceStore(app) }
+    val navigation by lazy { com.opus.piano.preferences.NavigationStore(app) }
+    val onboarding by lazy { com.opus.piano.data.OnboardingStore(app) }
+    /** Idempotent legacy-value migration into the unified favorite composer table. */
+    suspend fun migrateFavoriteComposers() {
+        runCatching {
+            com.opus.piano.data.FavoriteComposerStore.migrateLegacyFavoriteArtist(database) { name ->
+                runCatching {
+                    com.opus.piano.data.catalogue.resolveCatalogueArtist(name, discover.filters().artists)?.id
+                }.getOrNull()
+            }
+        }
+    }
     /** Canonical Gould Catalogue 2.0 store shared with [OpusApplication]. */
     val gouldCatalogue get() = app.gouldCatalogue
 

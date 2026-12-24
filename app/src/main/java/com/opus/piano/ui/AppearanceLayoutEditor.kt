@@ -25,6 +25,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.opus.piano.data.StatisticLayout
 
 /** Localized labels for the stable ids stored in Appearance. */
 internal fun homeSectionLabel(id: String): String = when (id) {
@@ -51,7 +53,7 @@ internal fun metricLabel(id: String): String = when (id) {
 }
 
 /** One editing surface for Home order/visibility, Profile order/visibility and the metric slots. */
-@Composable internal fun AppearanceLayoutTab() {
+@Composable internal fun AppearanceLayoutTab(profile: ProfileViewModel? = null) {
     val appearance = LocalAppearance.current
     val store = LocalContext.current.appContainer.appearance
     Column(
@@ -61,6 +63,41 @@ internal fun metricLabel(id: String): String = when (id) {
         HomeLayoutCard(appearance, store)
         ProfileLayoutCard(appearance, store)
         MetricsCard(appearance, store)
+        SharedStatisticsCard(profile)
+        ProfileMetricsCard(appearance, store)
+    }
+}
+
+/** Shared profile-statistics base configuration: order plus the optional daily streak. */
+@Composable private fun SharedStatisticsCard(profile: ProfileViewModel?) {
+    if (profile == null) return
+    val settings by profile.settings.collectAsStateWithLifecycle()
+    val ids = StatisticLayout.normalize(settings.statistics.split(','))
+    JournalCard {
+        Text(L.s(R.string.layout_shared_statistics_title), style = MaterialTheme.typography.titleMedium)
+        Text(L.s(R.string.layout_shared_statistics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        ids.forEachIndexed { index, id ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(profileMetricLabel(id), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                if (id == "daily_streak") {
+                    IconButton(onClick = { profile.statistics(ids - id) }) {
+                        Icon(Icons.Outlined.Close, L.s(R.string.favorite_composers_custom_remove, profileMetricLabel(id)))
+                    }
+                }
+                IconButton(enabled = index > 0, onClick = {
+                    profile.statistics(ids.toMutableList().apply { java.util.Collections.swap(this, index, index - 1) })
+                }) { Icon(Icons.Outlined.ArrowUpward, L.s(R.string.layout_move_up, profileMetricLabel(id))) }
+                IconButton(enabled = index < ids.lastIndex, onClick = {
+                    profile.statistics(ids.toMutableList().apply { java.util.Collections.swap(this, index, index + 1) })
+                }) { Icon(Icons.Outlined.ArrowDownward, L.s(R.string.layout_move_down, profileMetricLabel(id))) }
+            }
+        }
+        if ("daily_streak" !in ids) {
+            JournalTextButton(onClick = { profile.statistics(ids + "daily_streak") }) {
+                Text(L.s(R.string.statistics_add_daily_streak), style = MaterialTheme.typography.labelMedium)
+                Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            }
+        }
     }
 }
 
@@ -243,6 +280,63 @@ internal fun metricLabel(id: String): String = when (id) {
             AppearanceRules.metrics.forEach { id ->
                 DropdownMenuItem(
                     text = { Text(metricLabel(id)) },
+                    onClick = { onChoose(id); expanded = false },
+                )
+            }
+        }
+    }
+}
+
+/** Localized labels for the shared profile statistics; weekly and daily streak stay distinct. */
+internal fun profileMetricLabel(id: String): String = when (id) {
+    "time" -> L.s(R.string.profile_total_practice)
+    "pieces" -> L.s(R.string.profile_repertoire_pieces)
+    "sessions" -> L.s(R.string.profile_practice_sessions)
+    "streak" -> L.s(R.string.statistics_weekly_streak)
+    "daily_streak" -> L.s(R.string.statistics_daily_streak)
+    else -> L.fixed(id)
+}
+
+@Composable private fun ProfileMetricsCard(appearance: Appearance, store: AppearanceStore) {
+    JournalCard {
+        Text(L.s(R.string.layout_profile_metrics_title), style = MaterialTheme.typography.titleMedium)
+        Text(L.s(R.string.layout_profile_metrics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        appearance.profileMetrics.forEachIndexed { index, id ->
+            ProfileMetricChoice(
+                label = L.s(if (index == 0) R.string.msg_first_statistic_d223 else R.string.msg_second_statistic_6575),
+                selectedId = id,
+                onChoose = { value ->
+                    store.edit { it.copy(profileMetrics = replaceProfileMetric(it.profileMetrics, index, value)) }
+                },
+            )
+        }
+        JournalTextButton(onClick = { store.edit { it.copy(profileMetrics = AppearanceRules.defaultProfileMetrics) } }) {
+            Text(L.s(R.string.layout_restore_defaults), style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+private fun replaceProfileMetric(current: List<String>, index: Int, value: String): List<String> {
+    if (value !in AppearanceRules.profileMetrics || index !in 0..1) return current
+    val base = (current.filter { it in AppearanceRules.profileMetrics }.distinct() +
+        AppearanceRules.profileMetrics.filter { it !in current }).take(2).toMutableList()
+    val other = if (index == 0) 1 else 0
+    if (base[other] == value) { val previous = base[index]; base[index] = value; base[other] = previous }
+    else base[index] = value
+    return base.distinct().take(2)
+}
+
+@Composable private fun ProfileMetricChoice(label: String, selectedId: String, onChoose: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        JournalSecondaryButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("$label: ${profileMetricLabel(selectedId)}", Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Icon(Icons.Outlined.ExpandMore, null)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            AppearanceRules.profileMetrics.forEach { id ->
+                DropdownMenuItem(
+                    text = { Text(profileMetricLabel(id)) },
                     onClick = { onChoose(id); expanded = false },
                 )
             }

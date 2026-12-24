@@ -50,27 +50,34 @@ import java.time.*
     var showcaseEdit by rememberSaveable {mutableStateOf(false)}
     val avatar by produceState<android.graphics.Bitmap?>(null,settings.avatar) {value=withContext(Dispatchers.Default) {runCatching {val bytes=android.util.Base64.decode(settings.avatar,android.util.Base64.DEFAULT);android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size)}.getOrNull()}}
     val catalog by app.catalogRepository.snapshot.collectAsStateWithLifecycle(CatalogSnapshot(emptyList(),emptyList()))
-    // The Favorite Artist card must show the portrait of the artist it names. The displayed
-    // catalogue is the bundled one, so the stored display name is resolved to that catalogue's
-    // canonical artist identity; the legacy personal catalogue is only used for the optional
-    // life-dates line and never supplies the portrait.
-    val catalogueArtist by produceState<com.opus.piano.data.catalogue.CatalogueEntity?>(null, settings.favoriteArtist) {
-        val name = settings.favoriteArtist
-        value = if (name.isBlank()) null else withContext(Dispatchers.IO) {
-            runCatching {
-                com.opus.piano.data.catalogue.resolveCatalogueArtist(name, app.discover.filters().artists)
-            }.getOrNull()
+    val favorites by profile.favoriteComposers.collectAsStateWithLifecycle()
+    val catalogueArtists by produceState<List<com.opus.piano.data.catalogue.CatalogueEntity>>(emptyList(), favorites) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { app.discover.filters().artists }.getOrDefault(emptyList())
         }
     }
-    val artist=catalog.canonicalComposers.firstOrNull {catalogText(it.name)==catalogText(settings.favoriteArtist)}
-        ?: catalog.composers.firstOrNull {catalogText(it.name)==catalogText(settings.favoriteArtist)}
+    // One unified list: canonical catalogue favorites, custom composers, and a legacy
+    // favoriteArtist value that has not been migrated yet on this device.
+    val favoriteEntries: List<Triple<String?, String, Boolean>> = buildList {
+        favorites.forEach { fav ->
+            val catalogue = catalogueArtists.firstOrNull { it.id == fav.composerId }
+            if (catalogue != null) add(Triple(catalogue.id, catalogue.title, false))
+            else if (com.opus.piano.data.FavoriteComposers.isCustom(fav.composerId)) add(Triple(null, com.opus.piano.data.FavoriteComposers.customName(fav.composerId), true))
+            else add(Triple(null, L.s(R.string.favorite_composers_unavailable_name), false))
+        }
+        if (isEmpty() && settings.favoriteArtist.isNotBlank()) {
+            val legacyName = settings.favoriteArtist
+            val resolved = catalogueArtists.firstOrNull { catalogText(it.title) == catalogText(legacyName) }
+            add(Triple(resolved?.id, resolved?.title ?: legacyName, false))
+        }
+    }
     val showcased=settings.badgeIds.mapNotNull {id->badges.firstOrNull {it.definition.id==id && it.unlocked}}.take(5)
     val fontScale=LocalDensity.current.fontScale
     JournalViewport(spacing=12.dp) {
-        TourAnchor("profile") { EditorialHeader(L.fixed("Profile"),actions={
+        TourAnchor("profile") { EditorialHeader(L.s(R.string.settings_profile),actions={
             IconButton(onClick=allBadges) {Icon(Icons.Outlined.EmojiEvents,L.s(R.string.msg_badges_2c57),tint=MaterialTheme.colorScheme.primary)}
             customizeCosmetics?.let { action -> IconButton(onClick=action) { Icon(Icons.Outlined.CollectionsBookmark,L.s(R.string.activity_view_collection),tint=MaterialTheme.colorScheme.primary) } }
-            IconButton(onClick=settingsAction) {Icon(Icons.Outlined.Settings,L.fixed("Settings"),tint=MaterialTheme.colorScheme.primary)}
+            IconButton(onClick=settingsAction) {Icon(Icons.Outlined.Settings,L.s(R.string.settings_title),tint=MaterialTheme.colorScheme.primary)}
         }) }
         JournalCard(padding=PaddingValues(10.dp)) {
             Row(Modifier.padding(top=2.dp,bottom=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
@@ -117,14 +124,18 @@ import java.time.*
                         "time" to (localizedPracticeTime(combined?.allTimeDurationMillis ?: state.summary.totalMillis) to L.s(R.string.profile_total_practice)),
                         "pieces" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(state.pieces.size) to L.s(R.string.profile_repertoire_pieces)),
                         "sessions" to (java.text.NumberFormat.getIntegerInstance(L.locale).format(combined?.allTimeWorkouts ?: state.sessions.count(AchievementEngine::valid)) to L.s(R.string.profile_practice_sessions)),
-                        "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.activity_current_streak)),
-                        "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.activity_daily_streak)),
+                        "streak" to (L.quantity(R.plurals.activity_week_streak,combined?.currentWeeklyStreak ?: 0) to L.s(R.string.statistics_weekly_streak)),
+                        "daily_streak" to (L.quantity(R.plurals.days_count,combined?.dailyStreak ?: 0) to L.s(R.string.statistics_daily_streak)),
                     )
+                    val sharedProfileStatistics = StatisticLayout.normalize(settings.statistics.split(',')).take(2)
+                    val shownStatistics = if (appearance.profileMetrics == AppearanceRules.defaultProfileMetrics && sharedProfileStatistics.isNotEmpty())
+                        sharedProfileStatistics.filter { it in metrics }.ifEmpty { appearance.profileMetrics }
+                    else appearance.profileMetrics.filter { it in metrics }.ifEmpty { sharedProfileStatistics }
                     // Only two secondary statistics: the rest live in Activity or Settings.
                     BoxWithConstraints {
                         val columns=if(maxWidth<260.dp || fontScale>=1.8f) 1 else 2
                         Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                            StatisticLayout.normalize(settings.statistics.split(',')).take(2).chunked(columns).forEach {row->
+                            shownStatistics.chunked(columns).forEach {row->
                             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(JournalSpace.small)) {row.forEach {id->
                                     JournalCardSurface(modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min=76.dp)) {
                                         Column(Modifier.fillMaxHeight().padding(horizontal=6.dp,vertical=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
@@ -179,13 +190,23 @@ import java.time.*
             }
         }
         Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
-            CompactSection(L.s(R.string.favorite_artist))
+            CompactSection(L.s(R.string.ui010_favorite_composers))
             JournalCard {
-                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    ArtistPortrait(catalogueArtist?.id, settings.favoriteArtist, Modifier.size(width=52.dp,height=64.dp))
-                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                        Text(settings.favoriteArtist.ifBlank {L.s(R.string.ui010_select_artist)},style=MaterialTheme.typography.titleMedium)
-                        artist?.let {Text(listOf(L.fixed(it.epoch),it.years).filter {it.isNotBlank()}.joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+                if (favoriteEntries.isEmpty()) {
+                    Text(L.s(R.string.ui010_select_artist), style = MaterialTheme.typography.titleMedium)
+                } else {
+                    favoriteEntries.forEachIndexed { index, (artistId, name, isCustom) ->
+                        if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (artistId != null) ArtistPortrait(artistId, name, Modifier.size(width = 48.dp, height = 58.dp))
+                            else Icon(Icons.Outlined.Person, name, Modifier.size(36.dp), tint = MaterialTheme.colorScheme.primary)
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(name, style = MaterialTheme.typography.titleMedium)
+                                if (isCustom) {
+                                    Text(L.s(R.string.favorite_composers_custom_badge), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
                     }
                 }
                 if(settings.favoritePiece.isNotBlank() || settings.favoriteEra.isNotBlank()) {HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))}

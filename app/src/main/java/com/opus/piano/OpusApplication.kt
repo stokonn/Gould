@@ -19,6 +19,8 @@ class OpusApplication : Application(), ContainerOwner {
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
             runCatching { gouldCatalogue.ensureInstalledBlocking() }
             runCatching { BackupRepository(this@OpusApplication, database).replayPendingPreferences() }
+            runCatching { container.migrateFavoriteComposers() }
+            runCatching { container.onboarding.resolve(database) }
             // Guarded consistently with every other startup step: a preference or
             // resources failure must never crash the process during onCreate.
             runCatching { portablePreferences.restoreDesiredLocale() }
@@ -52,6 +54,7 @@ class OpusApplication : Application(), ContainerOwner {
     val catalogOnline by lazy { com.opus.piano.preferences.CatalogPreferences(this) }
     val quotes by lazy { com.opus.piano.data.DailyQuotes(this) }
     val appearance get() = container.appearance
+    val navigation get() = container.navigation
     val practiceRequest get() = container.practiceRequest
     val openPractice get() = container.openPractice
     val database get() = container.database

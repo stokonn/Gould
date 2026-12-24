@@ -24,8 +24,9 @@ class JournalEdits(private val db:OpusDatabase,
     private val catalogueComposerExists:suspend (String)->Boolean = {false}) {
     suspend fun favorite(id:String,selected:Boolean) {
         // One canonical id per composer: the legacy row and the bundled catalogue artist share it.
-        require(id.isNotBlank() && id.length<=128)
-        require(catalogueComposerExists(id) || db.catalogDao().composer(id)!=null)
+        // A custom composer uses the explicit `custom:<name>` id and needs no catalogue row.
+        require(FavoriteComposers.validId(id))
+        if(!FavoriteComposers.isCustom(id)) require(catalogueComposerExists(id) || db.catalogDao().composer(id)!=null)
         db.withTransaction {
             if(selected) db.journalEditsDao().insertFavorite(FavoriteComposer(id,System.currentTimeMillis())) else db.journalEditsDao().removeFavorite(id)
         }

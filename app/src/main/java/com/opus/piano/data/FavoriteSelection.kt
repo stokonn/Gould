@@ -39,6 +39,24 @@ object FavoriteWorks {
 }
 
 /**
+ * Unified favorite composer rows. Catalogue entries keep their canonical catalogue id; a
+ * composer that is not in the catalogue uses a stable `custom:<name>` id in the same
+ * `favorite_composers` table. Both kinds share one ordered list on every screen.
+ */
+object FavoriteComposers {
+    const val CUSTOM_PREFIX = "custom:"
+    const val MAX_CUSTOM_NAME = 120
+
+    fun isCustom(id: String): Boolean = id.startsWith(CUSTOM_PREFIX)
+    fun customId(name: String): String? {
+        val clean = name.trim().replace(Regex("\\s+"), " ").take(MAX_CUSTOM_NAME)
+        return if (clean.isEmpty()) null else CUSTOM_PREFIX + clean
+    }
+    fun customName(id: String): String = if (isCustom(id)) id.removePrefix(CUSTOM_PREFIX) else id
+    fun validId(id: String): Boolean = id.isNotBlank() && id.length <= 160
+}
+
+/**
  * Period options come from the bundled catalogue taxonomy. The fallback matches the reviewed
  * `classical-composers.json` periods when the catalogue is not yet available; no category is
  * invented and the stored value stays the canonical catalogue term.

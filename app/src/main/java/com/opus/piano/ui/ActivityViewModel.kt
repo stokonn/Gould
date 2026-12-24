@@ -171,6 +171,19 @@ class ActivityViewModel(private val repository: ActivityRepository) : ViewModel(
         refresh()
     }
 
+    /** Onboarding writes through the same ActivityRepository business rules as Activity. */
+    fun onboardingGoal(sessions: Int, minutes: Int?, onSaved: () -> Unit, onFailed: () -> Unit = {}) = viewModelScope.launch {
+        try {
+            repository.changeGoals(sessions, minutes)
+            onSaved()
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (error: Exception) {
+            _state.value = _state.value.copy(error = userMessage(error, R.string.activity_goal_save_failed))
+            onFailed()
+        }
+        refresh()
+    }
+
     fun addManual(day: LocalDate, minutes: Int) = viewModelScope.launch {
         try {
             repository.addManualActivity(day, minutes)

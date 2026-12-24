@@ -106,30 +106,76 @@ import kotlinx.coroutines.withContext
     }
 }
 
+/** Unified favorite display: a bundled catalogue artist, or a user-created custom composer. */
+internal sealed interface FavoriteComposerDisplay {
+    val key: String
+    val name: String
+    data class Catalogue(override val key: String, override val name: String) : FavoriteComposerDisplay
+    data class Custom(val id: String, override val name: String) : FavoriteComposerDisplay {
+        override val key get() = id
+    }
+}
+
+internal fun favoriteComposerDisplays(
+    favorites: List<FavoriteComposer>,
+    byId: Map<String, CatalogueEntity>,
+): List<FavoriteComposerDisplay> = favorites.mapNotNull { favorite ->
+    byId[favorite.composerId]?.let { FavoriteComposerDisplay.Catalogue(it.id, it.title) }
+        ?: if (FavoriteComposers.isCustom(favorite.composerId))
+            FavoriteComposerDisplay.Custom(favorite.composerId, FavoriteComposers.customName(favorite.composerId))
+        else null
+}
+
+@Composable private fun CustomFavoriteComposerCard(id: String, name: String, toggle: (String, Boolean) -> Unit) {
+    JournalCardSurface(Modifier.width(140.dp)) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box {
+                Surface(
+                    Modifier.fillMaxWidth().height(88.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                ) {
+                    Icon(Icons.Outlined.PersonOutline, L.s(R.string.favorite_composers_custom_badge), Modifier.fillMaxSize().padding(28.dp),
+                        tint = MaterialTheme.colorScheme.primary.copy(alpha = .55f))
+                }
+                ComposerFavoriteButton(id, name, true, toggle, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp))
+            }
+            Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(L.s(R.string.favorite_composers_custom_badge), style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
 /**
- * Compact Spotify-style shortcut row for the bundled catalogue: portraits and names resolved by
- * canonical artist id, in the order the favourites were saved. Absent while nothing is saved, so
- * the screen never reserves space for an empty section.
+ * Compact Spotify-style shortcut row for the bundled catalogue and custom composers: portraits and
+ * names in the order the favourites were saved. Absent while nothing is saved, so the screen never
+ * reserves space for an empty section.
  */
 @Composable internal fun CatalogueFavoriteComposerRow(artists:List<CatalogueEntity>,favorites:List<FavoriteComposer>,open:(String)->Unit,modifier:Modifier=Modifier,toggle:(String,Boolean)->Unit) {
     val byId=artists.associateBy {it.id}
-    val saved=favorites.mapNotNull {byId[it.composerId]}
+    val saved=favoriteComposerDisplays(favorites,byId)
     if(saved.isEmpty()) return
     val semantics=LocalJournalSemantics.current
     Column(modifier,verticalArrangement=Arrangement.spacedBy(10.dp)) {
         CompactSection(L.s(R.string.ui010_favorite_composers))
         LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-            items(saved,key={it.id}) {artist->
-                JournalCardSurface(onClick={open(artist.id)}) {
-                    Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                        Box {
-                            ArtistPortrait(artist.id,artist.title,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
-                            // Overlaid on the portrait so the shortcut stays compact at any width.
-                            ComposerFavoriteButton(artist.id,artist.title,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
-                                modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
+            items(saved,key={it.key}) {entry->
+                when(entry) {
+                    is FavoriteComposerDisplay.Catalogue -> {
+                        JournalCardSurface(onClick={open(entry.key)}) {
+                            Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                                Box {
+                                    ArtistPortrait(entry.key,entry.name,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
+                                    // Overlaid on the portrait so the shortcut stays compact at any width.
+                                    ComposerFavoriteButton(entry.key,entry.name,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
+                                        modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
+                                }
+                                Text(entry.name,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)
+                            }
                         }
-                        Text(artist.title,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)
                     }
+                    is FavoriteComposerDisplay.Custom -> CustomFavoriteComposerCard(entry.id, entry.name, toggle)
                 }
             }
         }
@@ -137,23 +183,31 @@ import kotlinx.coroutines.withContext
 }
 
 @Composable internal fun FavoriteComposerStrip(catalog:CatalogSnapshot,favorites:List<FavoriteComposer>,open:(String)->Unit,toggle:(String,Boolean)->Unit) {
-    val composers=favorites.mapNotNull {favorite->catalog.composers.find {it.id==favorite.composerId}}
+    val byId = catalog.composers.associate { composer ->
+        composer.id to CatalogueEntity(id = composer.id, kind = "ARTIST", title = composer.name)
+    }
+    val entries=favoriteComposerDisplays(favorites,byId)
     // No favorites, no section: the screen never reserves space for an empty shortcut row.
-    if(composers.isEmpty()) return
+    if(entries.isEmpty()) return
     val semantics=LocalJournalSemantics.current
     Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
         CompactSection(L.s(R.string.ui010_favorite_composers))
         LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-            items(composers,key={it.id}) {composer->
-                JournalCardSurface(onClick={open(composer.id)}) {
-                    Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                        Box {
-                            ComposerPortrait(composer,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
-                            ComposerFavoriteButton(composer,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
-                                modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
+            items(entries,key={it.key}) {entry->
+                when(entry) {
+                    is FavoriteComposerDisplay.Catalogue -> {
+                        JournalCardSurface(onClick={open(entry.key)}) {
+                            Column(Modifier.width(140.dp).padding(10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                                Box {
+                                    ArtistPortrait(entry.key,entry.name,Modifier.fillMaxWidth().height(88.dp),creditsOnClick=false)
+                                    ComposerFavoriteButton(entry.key,entry.name,true,toggle,tint=semantics.onScrim,container=semantics.scrimSoft,
+                                        modifier=Modifier.align(Alignment.TopEnd).padding(4.dp))
+                                }
+                                Text(entry.name,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)
+                            }
                         }
-                        Text(composer.name,style=MaterialTheme.typography.labelLarge,maxLines=2,overflow=TextOverflow.Ellipsis)
                     }
+                    is FavoriteComposerDisplay.Custom -> CustomFavoriteComposerCard(entry.id, entry.name, toggle)
                 }
             }
         }

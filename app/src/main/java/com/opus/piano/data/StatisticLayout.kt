@@ -2,9 +2,16 @@ package com.opus.piano.data
 
 /** Stable IDs are stored instead of translated labels. Unknown future IDs fall back safely. */
 object StatisticLayout {
+    /** `streak` is the weekly streak; `daily_streak` is the distinct daily streak. */
     val defaults = listOf("time", "pieces", "sessions", "streak")
-    fun normalize(ids: List<String>): List<String> = (ids.filter { it in defaults }.distinct() + defaults).distinct()
-    fun valid(raw: String): Boolean = raw.split(',').let { it.size == defaults.size && it.toSet() == defaults.toSet() }
+    val available = listOf("time", "pieces", "sessions", "streak", "daily_streak")
+    fun normalize(ids: List<String>): List<String> = (ids.filter { it in available }.distinct() + defaults).distinct()
+    /** Existing backups with exactly the four defaults and newer configs with daily_streak are valid. */
+    fun valid(raw: String): Boolean {
+        val ids = raw.split(',')
+        return ids.isNotEmpty() && ids.all { it in available } && ids.distinct() == ids
+    }
+    fun validIds(ids: List<String>): Boolean = ids.all { it in available } && ids.distinct() == ids
 }
 
 data class JournalSummary(

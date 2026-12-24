@@ -41,7 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
         Box(Modifier.fillMaxWidth().weight(1f)) {
             when (tab) {
                 0 -> ThemesTab(profile, settings, busy)
-                1 -> AppearanceLayoutTab()
+                1 -> AppearanceLayoutTab(profile)
                 2 -> TypographyTab(profile, settings, busy)
                 3 -> CosmeticCollectionContent(activity)
             }
