@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 internal sealed interface NavigationIcon {
     data class Vector(val image: ImageVector) : NavigationIcon
@@ -60,6 +61,23 @@ internal data class FloatingNavigationItem(
     val outline: NavigationIcon,
     val filled: NavigationIcon,
 )
+
+/**
+ * Bottom space scrollable screens must reserve so their last content clears the floating pill.
+ * It is 0 when the legacy bottom bar is active (Scaffold padding already applies there).
+ */
+internal val LocalFloatingNavigationClearance = staticCompositionLocalOf { 0.dp }
+
+/** Exact height of the floating bar plus a small visual gap, including the navigation bar inset. */
+@Composable
+internal fun floatingNavigationClearance(labelsVisible: Boolean): Dp {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val labelHeight = if (labelsVisible) with(density) { 16.sp.toDp() } + 1.dp else 0.dp
+    // Outer top 6 + surface top 6 + item box 44 + item vertical padding 4 + label + surface bottom 6
+    // + outer bottom 12 + navigation bar inset + 12 gap above the pill.
+    return bottomInset + 12.dp + 6.dp + 6.dp + 44.dp + 4.dp + labelHeight + 6.dp + 12.dp + 12.dp
+}
 
 @Composable
 private fun NavigationIconView(icon: NavigationIcon, tint: Color, modifier: Modifier) {

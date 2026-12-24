@@ -50,8 +50,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 }
 
 @Composable private fun ThemesTab(profile: ProfileViewModel, settings: ProfileSettings, busy: Boolean) {
+    val clearance = LocalFloatingNavigationClearance.current
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page).padding(bottom = clearance),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Panel {
@@ -76,8 +77,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 }
 
 @Composable private fun TypographyTab(profile: ProfileViewModel, settings: ProfileSettings, busy: Boolean) {
+    val clearance = LocalFloatingNavigationClearance.current
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page).padding(bottom = clearance),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Panel {

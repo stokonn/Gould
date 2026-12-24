@@ -1442,4 +1442,37 @@
         <item quantity="many">%1$d dní v týdnu</item>
         <item quantity="other">%1$d dní v týdnu</item>
     </plurals>
+    <string name="about_support_ko_fi">Podpořit na Ko-fi</string>
+    <string name="activity_additional_quest">Další úkol:</string>
+    <string name="activity_additional_quest_info">Odemkne se, když dosáhnete týdenního cíle minut.</string>
+    <string name="activity_goal_info_desc">O týdenním cíli</string>
+    <string name="activity_additional_quest_info_desc">O dalším úkolu</string>
+    <string name="activity_streak_freezes">Ochrany série</string>
+    <string name="activity_streak_freezes_value">%1$d/3</string>
+    <string name="activity_streak_freezes_info">Ochrana série chrání sérii jeden zameškaný týden.</string>
+    <string name="activity_streak_freezes_info_desc">O ochranách série</string>
+    <string name="activity_heatmap_summary">Intenzita denního cvičení.</string>
+    <string name="activity_heatmap_info_desc">O přehledu aktivity</string>
+    <string name="activity_legend">Legenda</string>
+    <string name="activity_reward_cosmetic">Kosmetická odměna</string>
+    <string name="activity_streaks_title">Série</string>
+    <string name="library_catalogue_filter">Filtrovat katalog</string>
+    <string name="library_catalogue_filter_count">Filtrovat katalog, vybráno %1$d</string>
+    <string name="home_momentum_title">Tempo cvičení</string>
+    <string name="profile_glance_title">Cvičení v kostce</string>
+    <string name="profile_last_seven_days">Posledních 7 dní</string>
+    <string name="profile_last_seven_days_empty">Za posledních 7 dní není zaznamenáno žádné cvičení.</string>
+    <string name="profile_chart_bar">%1$s: %2$s</string>
+    <string name="composer_profile_works_empty_title">Díla zatím nejsou součástí katalogu</string>
+    <string name="composer_profile_works_empty_body">Pro tohoto skladatele zatím nejsou v tomto zařízení uložena žádná díla. Gould si díla nevymýšlí.</string>
+    <string name="composer_profile_no_biography">Pro tohoto skladatele zatím není uložen žádný ověřený životopis.</string>
+    <string name="activity_cosmetic_category_avatar">Znak avatara</string>
+    <string name="activity_cosmetic_category_frame">Rám avatara</string>
+    <string name="activity_cosmetic_category_background">Pozadí profilu</string>
+    <string name="activity_cosmetic_category_heatmap">Barva přehledu</string>
+    <string name="activity_cosmetic_category_graph">Barva grafu</string>
+    <string name="activity_cosmetic_apply_hint">Aktivní doplňky se zobrazí v profilu a grafech.</string>
+    <string name="activity_cosmetic_clear">Odebrat</string>
+    <string name="composer_profile_born">Narození</string>
+    <string name="composer_profile_died">Úmrtí</string>
 </resources>

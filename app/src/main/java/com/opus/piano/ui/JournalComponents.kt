@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
         verticalArrangement=Arrangement.spacedBy(spacing),content=content)
 }
 @Composable internal fun SettingsRow(title: String, subtitle: String="", action: () -> Unit, trailing: @Composable () -> Unit = {}, leading: (@Composable () -> Unit)? = null) {
-    Surface(onClick=action,color=MaterialTheme.colorScheme.surface) {
-        Row(Modifier.fillMaxWidth().heightIn(min=56.dp).padding(horizontal=12.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+    Surface(onClick=action,color=androidx.compose.ui.graphics.Color.Transparent) {
+        Row(Modifier.fillMaxWidth().heightIn(min=56.dp).padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             leading?.let { icon ->
                 Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                     androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) { icon() }
@@ -166,7 +166,7 @@ import androidx.compose.ui.unit.dp
 }
 
 /** The reference panel treatment, derived entirely from active theme/card preferences. */
-@Composable internal fun JournalCard(modifier:Modifier=Modifier,padding:PaddingValues=PaddingValues(14.dp),content:@Composable ColumnScope.()->Unit) {
+@Composable internal fun JournalCard(modifier:Modifier=Modifier,padding:PaddingValues=PaddingValues(14.dp),verticalSpacing:androidx.compose.ui.unit.Dp?=null,content:@Composable ColumnScope.()->Unit) {
     val tokens = journalCardTokens()
     Surface(
         modifier.fillMaxWidth(),
@@ -176,7 +176,35 @@ import androidx.compose.ui.unit.dp
         tonalElevation = 0.dp,
         shadowElevation = tokens.shadowElevation,
     ) {
-        Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(tokens.verticalSpacing), content = content)
+        Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(verticalSpacing ?: tokens.verticalSpacing), content = content)
+    }
+}
+
+/** Card-styled action: same surface, shape, border and elevation as [JournalCard] in the active style. */
+@Composable internal fun JournalCardButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+    content: @Composable RowScope.() -> Unit,
+) {
+    val tokens = journalCardTokens()
+    Surface(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 48.dp),
+        enabled = enabled,
+        shape = tokens.shape,
+        color = tokens.fill,
+        border = tokens.border,
+        tonalElevation = 0.dp,
+        shadowElevation = tokens.shadowElevation,
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(contentPadding),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            content = content,
+        )
     }
 }
 

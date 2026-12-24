@@ -232,6 +232,7 @@ private fun Destination.floatingItem(): FloatingNavigationItem {
         JournalNavigationItem(destination.name,
             if (destination == Destination.ACTIVITY) L.s(R.string.activity_title) else L.fixed(destination.label), destination.icon)
     }
+    val navigationClearance = if (navigationPreferences.floatingEnabled) floatingNavigationClearance(navigationPreferences.labelsVisible) else 0.dp
     Scaffold(
         modifier = Modifier.imePadding(),
         snackbarHost = { SnackbarHost(snackbar) },
@@ -248,7 +249,7 @@ private fun Destination.floatingItem(): FloatingNavigationItem {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
           Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-            CompositionLocalProvider(LocalTourAnchorRegistry provides tourAnchors) {
+            CompositionLocalProvider(LocalTourAnchorRegistry provides tourAnchors, LocalFloatingNavigationClearance provides navigationClearance) {
               NavHost(navController = nav, startDestination = Routes.OVERVIEW, modifier = Modifier.widthIn(max = 840.dp).fillMaxSize(),
                 enterTransition = { fadeIn(tween(if (motionScale == 0f) 0 else 220)) }, exitTransition = { fadeOut(tween(if (motionScale == 0f) 0 else 150)) }) {
                 composable(Routes.OVERVIEW) {

@@ -1425,4 +1425,37 @@
         <item quantity="one">%1$d day a week</item>
         <item quantity="other">%1$d days a week</item>
     </plurals>
+    <string name="about_support_ko_fi">Support on Ko-fi</string>
+    <string name="activity_additional_quest">Additional Quest:</string>
+    <string name="activity_additional_quest_info">Unlocks when you reach your weekly minute goal.</string>
+    <string name="activity_goal_info_desc">About the weekly goal</string>
+    <string name="activity_additional_quest_info_desc">About the additional quest</string>
+    <string name="activity_streak_freezes">Streak freezes</string>
+    <string name="activity_streak_freezes_value">%1$d/3</string>
+    <string name="activity_streak_freezes_info">A streak freeze protects your streak for one missed week.</string>
+    <string name="activity_streak_freezes_info_desc">About streak freezes</string>
+    <string name="activity_heatmap_summary">Daily practice intensity.</string>
+    <string name="activity_heatmap_info_desc">About the activity heatmap</string>
+    <string name="activity_legend">Legend</string>
+    <string name="activity_reward_cosmetic">Cosmetic reward</string>
+    <string name="activity_streaks_title">Streaks</string>
+    <string name="library_catalogue_filter">Filter catalogue</string>
+    <string name="library_catalogue_filter_count">Filter catalogue, %1$d selected</string>
+    <string name="home_momentum_title">Practice momentum</string>
+    <string name="profile_glance_title">Practice at a glance</string>
+    <string name="profile_last_seven_days">Last 7 days</string>
+    <string name="profile_last_seven_days_empty">No practice recorded in the last 7 days.</string>
+    <string name="profile_chart_bar">%1$s: %2$s</string>
+    <string name="composer_profile_works_empty_title">Works are not bundled yet</string>
+    <string name="composer_profile_works_empty_body">No works for this composer are bundled on this device yet. Gould does not invent catalogue works.</string>
+    <string name="composer_profile_no_biography">No reviewed biography is bundled for this composer yet.</string>
+    <string name="activity_cosmetic_category_avatar">Avatar emblem</string>
+    <string name="activity_cosmetic_category_frame">Avatar frame</string>
+    <string name="activity_cosmetic_category_background">Profile backdrop</string>
+    <string name="activity_cosmetic_category_heatmap">Heatmap accent</string>
+    <string name="activity_cosmetic_category_graph">Chart accent</string>
+    <string name="activity_cosmetic_apply_hint">Equipped items appear on your Profile and charts.</string>
+    <string name="activity_cosmetic_clear">Remove</string>
+    <string name="composer_profile_born">Born</string>
+    <string name="composer_profile_died">Died</string>
 </resources>

@@ -41,7 +41,8 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
         val filtered = badges.filter { when (filter) { "Unlocked" -> it.unlocked; "Locked" -> !it.unlocked; "Practice" -> it.definition.category == BadgeCategory.PRACTICE; "Repertoire" -> it.definition.category == BadgeCategory.REPERTOIRE; "Composers" -> it.definition.category == BadgeCategory.COMPOSERS; else -> true } }
         when (sort) { "Rarity" -> filtered.sortedByDescending { it.definition.rarity.ordinal }; "Name" -> filtered.sortedBy { it.definition.localizedName }; "Recently unlocked" -> filtered.sortedByDescending { it.unlockedAt ?: Long.MIN_VALUE }; else -> filtered }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    val clearance = LocalFloatingNavigationClearance.current
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + clearance), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { TourAnchor("collection") { Heading(L.s(R.string.msg_the_permanent_collection_1719), L.s(R.string.msg_badges_2c57), L.s(R.string.msg_your_musical_achievements_496e)) } }
         error?.let { message -> item { CatalogFeedback(message) { model.retryEvaluation() } } }
         item {
@@ -259,7 +260,7 @@ internal fun localDateTime(timestamp: Long): String = com.opus.piano.i18n.Journa
 @Composable fun BadgeDetailScreen(id: String, model: ExperienceViewModel, back: () -> Unit) {
     val badges by model.badges.collectAsStateWithLifecycle()
     val badge = badges.firstOrNull { it.definition.id == id }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).padding(bottom = LocalFloatingNavigationClearance.current), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         CatalogBack(L.s(R.string.msg_the_badge_collection_2ae7), back)
         if (badge == null) { Text(if (badges.isEmpty()) L.s(R.string.msg_loading_achievement_789b) else L.s(R.string.msg_this_achievement_is_not_in_the_current_colle_a8c7)); return@Column }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { MedalArtwork(badge, Modifier.sizeIn(maxWidth = 224.dp, maxHeight = 224.dp).fillMaxWidth().aspectRatio(1f)) }
