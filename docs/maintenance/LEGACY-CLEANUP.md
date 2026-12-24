@@ -761,6 +761,28 @@ asset change, version bump or signing change was made.
   its startup reconciliation exactly as decided above; this phase added no management UI and
   deleted no subsystem code.
 
+## Gould 0.19.0 release synchronization — December 24, 2026
+
+- Audited and committed the remaining 0.19 working-tree implementation (onboarding,
+  unified favorite composers and custom entries, floating navigation, Settings/About
+  redesign, profile statistics/daily streak, layout customization, backup preference
+  support and tests) in logical commits without rewriting history. Added the 0.19
+  redesign screenshots and quotation verification record as documentation evidence.
+- Ran the RELEASE gate on the committed source: PASS in 38 s (506 app JVM tests /
+  68 classes, 63 activity-domain tests / 4 classes, lint 0 errors / 182 warnings,
+  all shared static checks and 105 Python tests). Built and statically verified the
+  signed 0.19.0 release APK with the documented init script; trusted certificate
+  SHA-256 matched. The host emulator crashed with SIGSEGV during guest boot on two
+  attempts, so APK installation and instrumentation execution are recorded as **not
+  executed**; owner physical-device acceptance remains pending.
+- Updated current documentation (README, CHANGELOG, release notes, wiki, privacy,
+  backup, architecture/status/handoff, iOS status and scripts README) for 0.19.0 and
+  Gould Catalogue 2.0 v3. Preserved historical release, verification, catalogue and
+  maintenance records rather than rewriting them.
+- Known tool debt: `scripts/check_curated_apk.py` still targets the removed 0.18
+  MusicBrainz `.dbz` bundle and fails against v3; the active catalogue gate is
+  `scripts/check_gould_catalogue_v3.py` (shared by `scripts/check_static.sh`).
+
 ## Codebase simplification — December 21, 2026
 
 Branch `main` (base `8b3d8af`). No commit, push, merge, tag, publication, Room schema change,

@@ -1,6 +1,6 @@
 # Gould Catalogue 2.0 — Phase 2 implementation report
 
-**Status (2026-12-22): implementation complete on Android; iOS implemented but not built here (no macOS/Xcode toolchain).** The earlier partial checkpoint is retained below as history. See the final 2026-12-22 section for executed checks and remaining blockers.
+**Status (2026-12-24): Android integrated into production repositories and screens (commit `e317cf2`); iOS integrated the v3 package and Swift reads (commit `31ecbea`) but was not built here (no macOS/Xcode toolchain).** The earlier partial checkpoint and the 2026-12-22 status are retained below as history. The old `musicbrainz-core-20261205` bundle and ingestion paths were removed in the integration; `gould-catalogue-v3` is the bundled canonical catalogue for 0.19.0. Android verification on 2026-12-24 passed the full RELEASE gate and packaged `assets/catalogue/gould-catalogue-v3/catalogue.db`; emulator execution and the Swift/Xcode build were not executed on this host.
 
 ## Implemented
 

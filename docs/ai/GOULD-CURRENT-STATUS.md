@@ -1,20 +1,26 @@
 # Gould current status
 
-## Repository state — December 17, 2026
+## Repository state — December 24, 2026
 
-- **Latest published release:** Gould **0.18.0**, GitHub pre-release (not Stable),
-  application ID `com.opus.piano`, versionCode 18. Release notes and asset details
-  are in [docs/releases/GOULD-0.18.md](../releases/GOULD-0.18.md) and the README.
+- **Latest published release:** Gould **0.19.0**, GitHub pre-release (not Stable),
+  application ID `com.opus.piano`, versionCode 19, versionName `0.19.0`.
+  Release notes and asset details are in
+  [docs/releases/GOULD-0.19.md](../releases/GOULD-0.19.md) and the README.
 - **Current source:** `app/build.gradle.kts` defines versionCode 19 and
-  versionName `0.19.0-dev` (or `0.19.0` with `-PgoldbergStable=true`). It contains
-  the unreleased card-style appearance redesign, layout/visibility/metrics
-  customization, unified streak rules and expanded achievement registry. No 0.19
-  release, tag or publication exists.
+  versionName `0.19.0` (or `0.19.0-dev` without `-PgoldbergStable=true`). The
+  0.19 work includes versioned onboarding, unified favorite composers with custom
+  entries, opt-in floating navigation, the redesigned Settings/About/Profile
+  surfaces, the card-style appearance system with layout/statistics
+  customization, unified streak rules and expanded achievements, Gould Catalogue
+  2.0 v3 and per-movement practice with additive Room 15→16 links.
 - **Architecture:** local-first Android Compose/Room app (`opus.db`, Room schema 16)
-  with a separate disposable bundled catalogue (`catalogue.dbz`), curated Bach and
-  Chopin JSON catalogues, `:activity-domain` Kotlin Multiplatform rules (JVM + iOS
-  targets) and the native SwiftUI `iosApp/`. Gould operates no product backend,
-  BFF, admin API or community database.
+  with a separate disposable bundled catalogue (`gould-catalogue-v3` package:
+  100 composers, 324 curated works, 602 movements, 6 collections), curated
+  Bach/Chopin profiles built from that store, `:activity-domain` Kotlin
+  Multiplatform rules (JVM + iOS targets) and the native SwiftUI `iosApp/`
+  consuming the same v3 package. Backup format 10 (journal schema 15) remains
+  current with readers for formats 1–9. Gould operates no product backend, BFF,
+  admin API or community database.
 - **Repository infrastructure:** verification is version-independent. Run
   `scripts/verify-fast.sh`, `scripts/verify-integration.sh` or
   `scripts/verify-release.sh` (decision matrix: [docs/VERIFICATION-MATRIX.md](../VERIFICATION-MATRIX.md)).
@@ -24,16 +30,35 @@
   Scripts are classified in [scripts/README.md](../../scripts/README.md).
 - **Documentation:** catalogue provenance and audits are under
   [docs/catalogue/](../catalogue/); release notes under [docs/releases/](../releases/);
-  historical checkpoints, verification/QA records and audit trails remain under
+  0.19 planning is in [docs/planning/gould-0.19/STAGE-CHECKLIST.md](../planning/gould-0.19/STAGE-CHECKLIST.md);
+  redesign captures and provenance are under [docs/redesign/](../redesign/).
+  Historical checkpoints, verification/QA records and audit trails remain under
   `docs/ai/`, `docs/planning/`, `docs/verification/` and `docs/maintenance/`; the
   card-style verification report and its 144 screenshots remain under
   [docs/design/](../design/); maintenance history is in
   [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md).
-- **Latest executed host verification (2026-12-17 cleanup worktree, base `21d1ffa`):** `verify-fast.sh`, `verify-integration.sh` (now including shared static checks) and `verify-release.sh` PASS; 516 app JVM tests and 63 activity-domain tests, 0 failures; `assembleDebug`, `assembleDebugAndroidTest` and `assembleRelease` BUILD SUCCESSFUL; lint PASS; 100 Python tests and all shared static checks PASS. Instrumentation execution, signing and physical-device acceptance were not performed.
+- **Latest executed host verification (2026-12-24, source commit `1fd10cd`, docs-only follow-ups):**
+  `scripts/verify-release.sh` PASS in 38 s (clean policy build, JVM suites,
+  `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
+  static checks); 506 app JVM tests / 68 classes and 63 activity-domain tests /
+  4 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 182 warnings;
+  105 Python tests and all shared static checks PASS (`check_gould_catalogue_v3`
+  SHA-256 `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`).
+  Signed release APK built with `goldbergStable=true` and the documented signing
+  init script: `Gould-0.19.0-release.apk`, 20,156,391 bytes, SHA-256
+  `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420`,
+  versionCode 19 / versionName 0.19.0, not debuggable/testOnly, V2 certificate
+  SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`,
+  ZIP integrity OK.
 - **Verification boundaries:** Android instrumentation compiles in CI but execution
-  requires an explicitly identified disposable emulator. Owner physical-device
+  requires an explicitly identified disposable emulator. The 0.19 host emulator
+  crashed with SIGSEGV during guest boot on two attempts, so APK installation and
+  instrumentation execution were **not executed**. Owner physical-device
   acceptance on the Samsung Galaxy A55 is performed only by the owner; agents must
-  never access the phone. Signing/publication remain owner-approved gates.
+  never access the phone. The Swift/iOS build was not executed on this Linux host.
+- **Legacy tool note:** `scripts/check_curated_apk.py` still targets the removed
+  0.18 MusicBrainz `.dbz` bundle and is not part of the current gate; the v3 gate
+  is `scripts/check_gould_catalogue_v3.py`.
 
 ## Active product constraints
 

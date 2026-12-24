@@ -1,6 +1,33 @@
-# Goldberg portable backups
+# Gould portable backups
 
-## Gould 0.14 development format — not yet released
+## Current format — Gould 0.19.0
+
+Gould 0.19.0 exports `goldberg-backup` **format 10** with `journalSchema` 15.
+The personal Android database `opus.db` is Room schema 16; the 15→16 migration
+adds composite per-movement session links with their own credited durations.
+Formats 1–9 remain readable, including the legacy format readers and the
+historical fixtures checked by `scripts/check_backup_fixtures.py` and
+`scripts/check_portable_v5_fixtures.py`.
+
+Format 10 preserves journal, identity, preference, recovery, studio, activity
+and movement sections. The preference section includes the existing appearance
+and locale data plus an optional `navigation` object (`floatingEnabled`,
+`labelsVisible`). Backups without that object (including older format-10 files)
+restore the safe defaults: floating navigation off and labels visible. Custom
+favorite composers use their stable `custom:<name>` identifiers and are accepted
+without a catalogue identity anchor; catalogue favorites keep their normal
+identity checks. Movement links from pre-schema-16 backups are normalized during
+validation instead of being rejected, and manual movement sessions use the
+Legacy timing-quality contract.
+
+Restore validates the complete archive in an isolated database before any
+replacement, requires explicit confirmation, and traces validation failures.
+JSON backups carry recording metadata but not audio bytes; media ZIP export is a
+separate explicit action. Backups are unencrypted. Android automatic cloud backup
+remains disabled; keep independent copies and do not uninstall the app to work
+around a restore or signing error.
+
+## Historical — Gould 0.14 development format (superseded)
 
 The 0.14 development branch exports `goldberg-backup` format 7 with journal schema 12. It retains the existing Room `opus.db` identity, adds only the Activity records (`activity_settings`, weekly goals/week metadata, manual Activity entries, cosmetic ownership/reward grants and loadout), and retains readers for formats 1–6. The 11→12 Room migration is additive; no database reset or destructive fallback is used.
 

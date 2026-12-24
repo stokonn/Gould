@@ -1,3 +1,16 @@
+## Gould 0.19.0 — onboarding, favorite composers, floating navigation and Catalogue 2.0 (pre-release)
+
+- Add versioned five-step onboarding for clean installations (name, favorite composers, period, weekly goal, summary) with progressive resume; existing installations and restored backups skip it automatically.
+- Unify favorite composers in one ordered list with custom `custom:<name>` entries, migration of the legacy single favorite composer, and an editor in Profile; remove the separate Repertoire favorite composer section.
+- Add opt-in Floating Navigation (Beta) with a show/hide labels setting and a redesigned Settings hub; About update checking now runs from the version text and keeps the seven-tap Harpsichord easter egg and introduction replay.
+- Complete the 0.19 card-style appearance system, separate Home and Profile statistics selection, add a daily streak statistic, unify Activity day-streak achievement rules and add ten audited achievements with compact expandable cards.
+- Replace the old MusicBrainz schema-2 bundle with Gould Catalogue 2.0 v3 (100 composers, 324 works, 602 movements, 6 collections, 2,024 aliases), preserving legacy alias resolution and adding the same v3 package to iOS.
+- Persist per-movement practice with composite session/movement links and durations (additive Room 15→16 migration), store Legacy timing quality for manual movement sessions, and strengthen backup validation and restore failure traces. Portable format 10 now round-trips favorite composers and optional navigation preferences while old backups keep safe defaults.
+- Complete practice continuation and Today's Practice widget projections; widgets never start the timer or microphone.
+- Targets Android 11 (minSdk 30), compile/target API 37, versionCode 19 and versionName `0.19.0`; application ID, database identity, backup compatibility and signing identity are unchanged.
+- Verified on 2026-12-24: `scripts/verify-release.sh` PASS (38 s); 506 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (182 warnings); all shared static checks and 105 Python tests PASS. The signed release APK (`Gould-0.19.0-release.apk`, 20,156,391 bytes, SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420`) is not debuggable, not testOnly, uses trusted certificate SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e` and passes APK Signature Scheme v2 verification. Published as a GitHub **pre-release**, not Stable. The release APK was not installed by an agent because the host emulator crashed during boot; owner physical-device acceptance remains pending.
+- [Release notes](docs/releases/GOULD-0.19.md) · [stage checklist](docs/planning/gould-0.19/STAGE-CHECKLIST.md) · [Catalogue 2.0 report](docs/architecture/catalogue-2.0-phase-2-implementation-report.md) · [redesign captures](docs/redesign/CAPTURE-EVIDENCE.md).
+
 ## Gould 0.18.0 — Bach catalogue, Work-based Repertoire and UX redesign (pre-release)
 
 - Add the reviewed 200-work Bach keyboard catalogue with 400 movements, both Anna Magdalena Notebook collections, licensed manuscript artwork and movement-level practice; Johann Sebastian Bach's Catalogue profile now shows this curated catalogue.

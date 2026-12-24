@@ -50,8 +50,11 @@ scripts/check_static.sh                    # shared pure-Python checks used by C
 
 RELEASE-only artifact/signing/upgrade/security gates keep their documented
 scripts (`verify_quality_apk.py`, `verify-upgrade-signing.sh`,
-`verify_emulator_upgrade.py`, `check_curated_apk.py`) and are executed by the
-release runbook, not duplicated here. The emulator upgrade script is an optional
+`verify_emulator_upgrade.py`, `check_gould_catalogue_v3.py`) and are executed by the
+release runbook, not duplicated here. `check_gould_catalogue_v3.py` validates the
+bundled Gould Catalogue 2.0 v3 package and is also run by `check_static.sh`;
+the legacy `check_curated_apk.py` targets the removed 0.18 `.dbz` bundle and is
+not part of the current gate. The emulator upgrade script is an optional
 CI/engineering tool, not the owner's acceptance path.
 
 ## Physical-device acceptance policy

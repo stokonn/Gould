@@ -1,8 +1,8 @@
 # Developer Guide — Gould
 
-> Gould 0.18.0 is the latest published pre-release, not Stable. The current
-> source is `0.19.0-dev` and also contains the shared Bach/Chopin catalogue and
-> Movement → Studio work that is not part of the published 0.18.0 APK.
+> Gould 0.19.0 is the latest published pre-release, not Stable. Current `main`
+> is versionCode 19 / versionName `0.19.0` (or `0.19.0-dev` without
+> `-PgoldbergStable=true`).
 
 ## Current architecture
 
@@ -16,21 +16,22 @@ native SwiftUI app in `iosApp/`. There is no first-party backend.
 | Area | Where it lives | Responsibility |
 |---|---|---|
 | App wiring | `OpusApplication.kt`, `AppContainer.kt`, `MainActivity.kt` | Single application-scoped container; repositories, databases, practice coordinator and schedulers are created once. |
-| Navigation/UI | `ui/` (`OpusApp.kt`, `AppNavigation.kt`, screens, `Theme.kt`, `ThemeColors.kt`) | Four destinations plus detail routes; one semantic theme system for Ivory/Nocturne and card styles. |
+| Navigation/UI | `ui/` (`OpusApp.kt`, `AppNavigation.kt`, screens, `Theme.kt`, `ThemeColors.kt`) | Five destinations (Home, Library, Activity, Studio, Profile) plus detail routes and optional floating navigation; one semantic theme system for Ivory/Nocturne and card styles. |
 | Practice | `practice/` (`PracticeCoordinator.kt`, `PracticeEngine.kt`) | Serialized commands and monotonic accounting. UI and services never own a competing timer. |
 | Personal data | `data/` (`OpusDatabase.kt`, repositories, `BackupRepository.kt`) | Room entities/DAOs, CSV export, journal backups and media archives. |
-| Bundled catalogue | `data/catalogue/` | Canonical catalogue: schema-2 entity store (`LocalCatalogueStore`, `DiscoverRepository`), curated composer catalogues (`ComposerCatalogue`), Work/Movement screens, portraits/artwork, provider adapters. |
+| Bundled catalogue | `data/catalogue/` | Canonical catalogue: read-only `GouldCatalogueStore` over the installed `gould-catalogue-v3` package, alias resolution, curated Bach/Chopin profiles built from that store (`ComposerCatalogue`), Work/Movement screens, portraits/artwork and optional provider adapters. |
 | Offline bundles | `data/offline/` | Consented, resumable catalogue-bundle downloads and installation. |
 | Identity, reminders, widgets | `identity/`, `reminders/`, `widgets/`, `service/`, `audio/` | Credential Manager profile, notification rescheduling, launcher widgets, foreground capture, playback. |
-| Manual update check | `update/`, `ui/UpdateViewModel.kt` | Pure version parser/selector and injectable HTTPS transport for the official GitHub releases endpoint; manual Settings → About action only, no APK download or install. |
+| Manual update check | `update/`, `ui/UpdateViewModel.kt`, `ui/AboutUpdateTap.kt` | Pure version parser/selector and injectable HTTPS transport for the official GitHub releases endpoint; triggered from the Settings → About version text, with no APK download or install. |
+| Onboarding, navigation and favorites | `data/OnboardingStore.kt`, `data/FavoriteComposerStore.kt`, `preferences/NavigationStore.kt`, `ui/OnboardingScreen.kt`, `ui/FloatingNavigationBar.kt`, `ui/FavoriteComposersEditor.kt` | Versioned first-run gate, unified catalogue/custom favorite composer list, and opt-in navigation presentation preferences. |
 | Local contribution drafts | `data/drafts/` | Device-local draft storage and archive export/import. Nothing leaves the device; the production transport is disabled. |
 
 **Data flow.** Compose screens observe ViewModels; ViewModels call repositories;
 repositories own Room access. Practice commands go through the application-scoped
 `PracticeCoordinator`, which persists a draft before publishing running state and
-reconciles completion idempotently. The bundled catalogue is installed from
-`app/src/main/assets/catalogue/musicbrainz-core-*/catalogue.dbz` into the separate,
-disposable catalogue database; personal `opus.db` is never replaced.
+reconciles completion idempotently. The bundled catalogue is validated and
+installed from `app/src/main/assets/catalogue/gould-catalogue-v3/` into the
+separate, disposable catalogue database; personal `opus.db` is never replaced.
 
 ## Canonical catalogue architecture
 
@@ -40,15 +41,20 @@ There is one catalogue architecture, with three deliberately separate layers:
    movement progress, movement-to-session links, favorites, recordings and settings.
    Room is authoritative here and migrations are additive and committed under `app/schemas/`.
 2. **Bundled entity catalogue — separate disposable database.**
-   `app/src/main/assets/catalogue/musicbrainz-core-*/catalogue.dbz` is installed through
-   `LocalCatalogueStore` and queried by `CatalogueRepository` / `DiscoverRepository` for
-   artists, works, arrangements and their relationships. Search, paging, provenance and
-   optional provider refresh live here. Reinstalling it never touches `opus.db`.
-3. **Curated composer catalogues — read-only JSON assets.**
-   `app/src/main/assets/bach/bach-catalogue.json` and `chopin/chopin-catalogue.json` are
-   parsed by `ComposerCatalogue` into composer profiles, sets, `CuratedWork` and
-   `CuratedMovement` rows. `ComposerCatalogues` resolves a work or collection id across all
-   curated catalogues, so Bach and Chopin share the same models, screens and navigation.
+   `app/src/main/assets/catalogue/gould-catalogue-v3/` (`catalogue.db`, manifest,
+   identity manifest and lock, portrait/artwork manifests) is the generated Gould
+   Catalogue 2.0 v3 package: 100 composers, 324 curated works, 602 movements,
+   6 collections and 2,024 aliases. `GouldCatalogueStore` validates its SHA-256
+   manifest and installs it into a separate disposable database;
+   `DiscoverRepository` and the work/movement screens query it using canonical
+   CIDs with exact typed alias resolution for saved references. Reinstalling it
+   never touches `opus.db`.
+3. **Curated composer profiles — built from the v3 store.**
+   `ComposerCatalogue.loadFromStore` builds composer profiles, sets,
+   `CuratedWork` and `CuratedMovement` rows from the canonical v3 store, so Bach
+   and Chopin share the same models, screens and navigation. The legacy
+   `bach-catalogue.json` / `chopin-catalogue.json` assets remain only for the
+   historical asset checks.
 
 **Work and Movement model.** A curated `CuratedWork` is the Repertoire unit: adding it creates
 one saved `Piece` whose `catalogWorkId` is the work id. Each `CuratedMovement` is a practice
@@ -70,11 +76,12 @@ composer profile sections live in `ComposerCatalogueScreens.kt`, and the movemen
 `CompositionScreen`. Practice selection always flows through the application-scoped
 `PracticeCoordinator`.
 
-**Adding a composer or work.** Add the asset JSON under `app/src/main/assets/<composer>/`,
-register its asset path in `ComposerCatalogue.loadAll`, and let the audits
-(`scripts/check_gould_*_catalogue.py`, `scripts/audit_*_catalogue.py`) validate ids,
-collections, duplicate catalogue identifiers and artwork references. No Bach-specific
-behavior belongs in the generic models, screens or navigation.
+**Changing catalogue data.** Regenerate the v3 package through
+`scripts/build_gould_catalogue_v3.py` from its checked-in identity manifest, and
+let `scripts/check_gould_catalogue_v3.py`, the curated Bach/Chopin audits and
+`scripts/check_static.sh` validate entity counts, CIDs, aliases, integrity and
+artwork/portrait manifests. No Bach-specific behavior belongs in the generic
+models, screens or navigation.
 
 **Legacy `catalog_*` Room tables.** These are retained as migration input only. They hold
 metadata that older installations cached from the retired Open Opus online catalogue;
@@ -107,18 +114,24 @@ see [AGENTS.md](../../AGENTS.md).
 
 ## Generated versus authoritative files
 
-- `app/src/main/assets/catalogue/*/catalogue.dbz` — **generated** by
-  `scripts/build_curated_bundle.py` from the audited dataset and **pinned** in
-  `scripts/curated-catalogue-pin.json`; the pin and audits, not the binary, are authoritative.
+- `app/src/main/assets/catalogue/gould-catalogue-v3/` — **generated** by
+  `scripts/build_gould_catalogue_v3.py` from the checked-in identity manifest;
+  the manifest, identity lock and `scripts/check_gould_catalogue_v3.py` are
+  authoritative for the bundled catalogue bytes.
 - `app/schemas/` — generated by Room, committed and authoritative for migrations.
-- `app/src/main/assets/*.json`, artwork and portraits — committed data assets;
-  regenerate only through the documented catalogue pipeline.
+- `app/src/main/assets/catalogue/artwork`, `portraits` and curated JSON — committed
+  data assets; regenerate only through the documented catalogue pipeline.
+- `docs/redesign/` — 0.19 development captures with provenance;
+  `docs/wiki/images/gould-0.19/` holds the wiki copies. They are not physical-device acceptance evidence.
 - `build/`, `app/build/`, `.gradle/` — disposable outputs. `build/curated-catalogue/`
   holds the cached source dataset and can be regenerated online.
 - `docs/catalogue/` — current catalogue provenance, audits and licensing records.
-- `docs/releases/`, `docs/verification/`, `docs/design/card-style-final-verification/`
-  — release notes, verification history and the final card-style visual verification.
-  Preserve existing evidence rather than rewriting it to look current.
+- `docs/releases/`, `docs/planning/`, `docs/verification/`,
+  `docs/design/card-style-final-verification/` — release notes, planning/verification
+  history and the historical 0.18 card-style visual verification. Preserve existing
+  evidence rather than rewriting it to look current.
+- `scripts/check_curated_apk.py` is retained legacy tooling for the removed 0.18
+  `.dbz` bundle; the active catalogue check is `scripts/check_gould_catalogue_v3.py`.
 
 ## Google local identity
 

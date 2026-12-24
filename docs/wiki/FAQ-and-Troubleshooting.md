@@ -1,8 +1,8 @@
 # FAQ & Troubleshooting — Gould
 
-## Gould 0.15.0 pre-release
+## Gould 0.19.0 pre-release
 
-Gould 0.15.0 is a pre-release, not Stable. Beta Week is a transition period: it can earn an independent weekly cosmetic when configured goals are met, but is excluded from official Streak and Freeze progress. Starting official tracking on Monday begins a normal week. A daily Miss is not by itself a failed weekly goal. Optional weekly minutes, when configured, are part of a perfect week's eligibility. A Freeze protects a closed week that missed its configured weekly requirements.
+Gould 0.19.0 is a pre-release, not Stable. Beta Week is a transition period: it can earn an independent weekly cosmetic when configured goals are met, but is excluded from official Streak and Freeze progress. Starting official tracking on Monday begins a normal week. A daily Miss is not by itself a failed weekly goal. Optional weekly minutes, when configured, are part of a perfect week's eligibility. A Freeze protects a closed week that missed its configured weekly requirements.
 
 Manual Activity is a separate local record, not a historical practice session and not microphone-verified activity. It may be entered for today or the previous two local calendar dates; future and older dates are rejected. This window does not depend on when Activity was first opened. Deletion requires confirmation. Existing practice journal dates and microphone-related achievements are not fabricated or rewritten.
 
@@ -10,13 +10,21 @@ Day Off labels an inactive date within the weekly session allowance. It does not
 
 Eligible rewards stay pending until Claim is tapped in Activity's Weekly Goal section. Ownership and the claim timestamp are saved together; an app restart preserves an unclaimed reward, and a claimed reward is not offered again. Older rewards already granted automatically remain owned and are not offered twice. If no unowned or pending cosmetic remains, a successful eligible week is recorded as collection complete without issuing a duplicate. Owned cosmetics are available through the Profile collection shortcut and can be equipped with Apply.
 
-Discover and the visible administration entry are hidden in the current release while their code is preserved. The exact historical Discover screenshot issue and any moderation defect have not been reproduced as part of this update; reactivation needs source review and focused regression tests.
+Library → Catalogue embeds the bundled catalogue search; Discover is not a separate top-level destination. The retired administration/community surface remains absent.
 
-> **Latest release:** [Gould 0.15.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.15.0). This is not Stable.
+> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). This is not Stable.
 
-> Gould 0.15.0 requires Android 11 (API 30) or later; Android 8–10 are supported by earlier releases only.
+> Gould 0.19.0 requires Android 11 (API 30) or later; Android 8–10 are supported by earlier releases only.
 
-**Where can I install the current release?** Download [Gould 0.15.0 Pre-release](https://github.com/stokonn/Gould/releases/tag/v0.15.0). Android 11+ is required.
+**Where can I install the current release?** Download [Gould 0.19.0 Pre-release](https://github.com/stokonn/Gould/releases/download/v0.19.0/Gould-0.19.0-release.apk). Android 11+ is required. Compare SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420` first.
+
+**Why does onboarding show after a fresh install?** A clean installation starts the five-step onboarding. Existing installations and restored backups are marked complete and skip it. You can change every answer later in Profile and Settings, or replay the introduction from About.
+
+**How do custom favorite composers work?** In the Profile editor, search the bundled catalogue or type a custom name. Custom entries are stored locally with a `custom:<name>` identifier and appear in Profile and the favorite composer gallery. They are included in portable backups.
+
+**Where is the floating navigation bar?** Settings → Navigation enables **Floating Navigation (Beta)** and **Show labels**. It is off by default; the legacy navigation bar remains the default. Hidden labels keep accessible content descriptions.
+
+**How do I check for updates?** Settings → About: tap the version text once to check the official GitHub releases API after a short delay. Seven taps open the Harpsichord easter egg (or show a practice warning while a session runs). Gould never downloads or installs an APK automatically.
 
 
 **Does my journal upload?** No. Practice, notes, drafts/recovery and backups remain local. Online provider queries process their necessary network metadata; Gould operates no backend service, so there is no journal-upload endpoint of any kind.
@@ -25,7 +33,7 @@ Discover and the visible administration entry are hidden in the current release 
 
 **Why are older metadata rights unknown?** A retained local snapshot is not new publication evidence. The original cache and personal records are preserved. Check Sources & credits or refresh through an approved provider when permitted.
 
-**Can I replace the app to fix a signature error?** Preserve your data and contact support; do not uninstall to bypass it. The current 0.13 release retains the compatible signing identity. Send minimal support details to stokonn.us@gmail.com, never credentials or an entire journal by default.
+**Can I replace the app to fix a signature error?** Preserve your data and contact support; do not uninstall to bypass it. The current 0.19.0 release retains the compatible signing identity. Send minimal support details to stokonn.us@gmail.com, never credentials or an entire journal by default.
 
 **Why is a recording missing after a JSON-only restore?** JSON carries its metadata. Transfer the separately exported media archive to restore its actual bytes. A missing file is shown as unavailable; it is not silently recreated.
 

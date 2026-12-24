@@ -9,7 +9,7 @@
 <p>A thoughtful, local-first piano practice companion for Android.<br />
 Build your repertoire, record your sessions, and see how far you've come.</p>
 
-<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.18.0"><strong>Gould 0.18.0 — latest pre-release</strong></a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
+<p><a href="https://github.com/stokonn/Gould/releases/tag/v0.19.0"><strong>Gould 0.19.0 — latest pre-release</strong></a> · <a href="docs/wiki/User-Guide.md">User guide</a></p>
 
 <p>
 <img alt="Android 11+" src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&amp;logoColor=white" />
@@ -24,7 +24,7 @@ Build your repertoire, record your sessions, and see how far you've come.</p>
 
 ## Your music. Your progress.
 
-> **Gould 0.18.0 is the latest published pre-release, not Stable.** It introduces Work-based Repertoire and the curated Bach catalogue in the redesigned 0.18 interface. The shared composer catalogue in the current source also provides a curated Chopin profile. See the [release notes](docs/releases/GOULD-0.18.md) for behavior and verification details.
+> **Gould 0.19.0 is the latest published pre-release, not Stable.** It adds versioned onboarding, unified favorite composers (including custom entries), opt-in floating navigation, a redesigned Settings/About layout, the Gould Catalogue 2.0 v3 package and expanded achievements. See the [release notes](docs/releases/GOULD-0.19.md) for behavior and verification details.
 
 Each eligible perfect week can earn its own claimable cosmetic. Beta Week can earn that weekly reward but does not count toward official Streak or Freeze progress; four consecutive perfect official Streak weeks award one additional Freeze.
 
@@ -32,7 +32,7 @@ Gould brings the practical parts of piano practice together without turning your
 
 | 🎼 **Repertoire & history** | ⏱️ **Practice Studio** | 🎙️ **Local recordings** |
 | :--- | :--- | :--- |
-| Organize works and pieces, add an entire Work from the catalogue, and revisit sessions, movement progress and practice history. The shared composer catalogue includes curated Bach and Chopin profiles. | Track manual sessions, use experimental Smart Practice, add notes, switch pieces, queue individual movements and use the metronome. | Record deliberately from **Record → Stop**, then replay, export or recover saved takes. |
+| Organize works and pieces, add an entire Work from the catalogue, and revisit sessions, movement progress and practice history. The bundled Gould Catalogue 2.0 v3 package includes curated Bach and Chopin profiles. | Track manual sessions, use experimental Smart Practice, add notes, switch pieces, queue individual movements and use the metronome. | Record deliberately from **Record → Stop**, then replay, export or recover saved takes. |
 
 | 📊 **Progress & achievements** | 📱 **Home-screen widgets** | 💾 **Backups & control** |
 | :--- | :--- | :--- |
@@ -42,31 +42,31 @@ Gould brings the practical parts of piano practice together without turning your
 
 <table>
   <tr>
-    <th align="center">Home</th>
-    <th align="center">Activity</th>
+    <th align="center">Home (opt-in floating navigation)</th>
     <th align="center">Profile</th>
+    <th align="center">Settings</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/home-burgundy-salon-elevated-dark.png" width="250" alt="Gould Home in English"></td>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/activity-burgundy-salon-elevated-dark.png" width="250" alt="Gould Practice Studio in English"></td>
-    <td align="center"><img src="docs/design/card-style-final-verification/screenshots/profile-burgundy-salon-elevated-dark.png" width="250" alt="Gould Profile in English"></td>
+    <td align="center"><img src="docs/redesign/screenshots/32-floating-labels-hidden-fixed.png" width="250" alt="Gould Home with floating navigation and labels hidden"></td>
+    <td align="center"><img src="docs/redesign/screenshots/09-profile.png" width="250" alt="Gould 0.19 Profile"></td>
+    <td align="center"><img src="docs/redesign/screenshots/10-settings-redesigned.png" width="250" alt="Gould 0.19 Settings hub"></td>
   </tr>
 </table>
 
-<sub>Screenshots of the Gould 0.18 interface, using fictional demo data. See the [0.18 capture evidence](docs/wiki/images/gould-0.18/CAPTURE-EVIDENCE.md) and [verification status](docs/wiki/Verification.md) for provenance and limitations.</sub>
+<sub>Development captures of the Gould 0.19 interface with test data. Home shows the opt-in floating navigation with labels hidden. See the [0.19 capture evidence](docs/redesign/CAPTURE-EVIDENCE.md) and [verification status](docs/wiki/Verification.md) for provenance and limitations.</sub>
 
 ## Get Gould
 
-**Latest published pre-release: [Gould 0.18.0](https://github.com/stokonn/Gould/releases/tag/v0.18.0)**. This is a pre-release, not Stable. [Gould 0.15.0](https://github.com/stokonn/Gould/releases/tag/v0.15.0), [Gould 0.14.0](https://github.com/stokonn/Gould/releases/tag/v0.14.0) and [Gould 0.13 — Project Renaissance](https://github.com/stokonn/Gould/releases/tag/v0.13) remain available as earlier releases.
+**Latest published pre-release: [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0)**. This is a pre-release, not Stable. [Gould 0.18.0](https://github.com/stokonn/Gould/releases/tag/v0.18.0), [Gould 0.15.0](https://github.com/stokonn/Gould/releases/tag/v0.15.0), [Gould 0.14.0](https://github.com/stokonn/Gould/releases/tag/v0.14.0) and [Gould 0.13 — Project Renaissance](https://github.com/stokonn/Gould/releases/tag/v0.13) remain available as earlier releases.
 
 - **Android:** 11 or newer (API 30+).
 - **Languages:** English and Czech, with light and dark appearance.
-- **Install:** download the signed [Gould-0.18.0-release.apk](https://github.com/stokonn/Gould/releases/download/v0.18.0/Gould-0.18.0-release.apk) from GitHub Releases; this is a **pre-release**, not Stable.
+- **Install:** download the signed [Gould-0.19.0-release.apk](https://github.com/stokonn/Gould/releases/download/v0.19.0/Gould-0.19.0-release.apk) from GitHub Releases; this is a **pre-release**, not Stable.
 - **Sideload safely:** read [Is it safe to sideload Gould?](docs/SAFE-SIDELOADING.md) for source, hash, compatibility and update checks.
 - **Already using Goldberg/Gould?** Export a backup before updating, then install over your existing compatible application. **Do not uninstall** just to bypass a signing or version mismatch.
-- **Release integrity:** SHA-256 `70e77ef8234146712168cd7210c933fb9f71281487e38a2b8e0a9688a524d8a6`.
+- **Release integrity:** SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420` (20,156,391 bytes).
 
-Gould 0.18.0 supports Android 11 (API 30) and newer, and compiles/targets API 37. Android 8–10 remain supported only by earlier releases.
+Gould 0.19.0 supports Android 11 (API 30) and newer, and compiles/targets API 37. Android 8–10 remain supported only by earlier releases.
 
 [All releases](https://github.com/stokonn/Gould/releases) · [Getting started](docs/wiki/Getting-Started.md) · [FAQ & troubleshooting](docs/wiki/FAQ-and-Troubleshooting.md)
 
@@ -86,7 +86,7 @@ For developers:
 
 - Start with [AGENTS.md](AGENTS.md) for repository and release-safety rules, and the [Developer Guide](docs/wiki/Developer-Guide.md) for architecture.
 - Use **JDK 17 or newer** (a local JDK 25 runtime is supported), the **Android SDK 37 platform** and the committed Gradle wrapper.
-- The current source uses a shared, data-driven composer catalogue to render curated Bach and Chopin profiles through the same Work and Movement screens. Room (`opus.db`) remains the Android personal database, alongside the JVM-targeted Kotlin Multiplatform domain module. See [the 0.18 release notes](docs/releases/GOULD-0.18.md), [Chopin catalogue notes](docs/catalogue/CHOPIN-CATALOGUE.md) and [catalogue provenance](docs/catalogue/).
+- The current source uses the bundled Gould Catalogue 2.0 v3 package (100 composers, 324 curated works, 602 movements, 6 collections and 2,024 aliases) to render curated Bach and Chopin profiles through the same Work and Movement screens. Room (`opus.db`, schema 16) remains the Android personal database, alongside the JVM-targeted Kotlin Multiplatform domain module. See [the 0.19 release notes](docs/releases/GOULD-0.19.md), [the Catalogue 2.0 implementation report](docs/architecture/catalogue-2.0-phase-2-implementation-report.md) and [catalogue provenance](docs/catalogue/).
 - Gould **0.13 Project Renaissance** remains available as an earlier [pre-release](https://github.com/stokonn/Gould/releases/tag/v0.13). See its [release notes](docs/releases/GOULD-0.13.md).
 - Verify changes with `scripts/verify-fast.sh`, `scripts/verify-integration.sh` or `scripts/verify-release.sh`; the decision matrix is [docs/VERIFICATION-MATRIX.md](docs/VERIFICATION-MATRIX.md) and evidence is recorded in `docs/verification/verification-audit.jsonl`.
 - Source compilation and CI are not substitutes for on-device, upgrade or release-signing acceptance. Published releases undergo separate checks.

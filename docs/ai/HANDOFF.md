@@ -4,33 +4,38 @@ Read [GOULD-CURRENT-STATUS.md](GOULD-CURRENT-STATUS.md), root
 [AGENTS.md](../../AGENTS.md), [docs/VERIFICATION-MATRIX.md](../VERIFICATION-MATRIX.md)
 and [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first.
 
-## Current state — December 17, 2026
+## Current state — December 24, 2026
 
-- Latest published: Gould **0.18.0** GitHub pre-release (not Stable). Current
-  source versionName `0.19.0-dev` / versionCode 19 contains the unreleased card-style
-  appearance redesign and expanded achievements.
-- Repository cleanup on branch `chore/repository-cleanup-universal` removed obsolete
-  Stage 8 harnesses, obsolete catalogue generators and stale generated design
-  artifacts while preserving historical checkpoints, verification/QA records and
-  audit trails under `docs/ai`, `docs/planning`, `docs/verification` and
-  `docs/maintenance`; consolidated static checks into `scripts/check_static.sh`
-  (now used by CI and all verification tiers); added `:activity-domain:jvmTest`
-  to the main JVM verification suite and CI; made `scripts/verify-audit.py`
-  version-independent with a stable audit trail at
-  `docs/verification/verification-audit.jsonl`; relocated current catalogue
-  provenance to `docs/catalogue/`; restored the preservation/restore-retry
-  instrumentation probes; and reimplemented the deleted Stage 3B fixture
-  validation as `scripts/check_portable_v5_fixtures.py`.
-- No commit or push was made as part of the cleanup without explicit owner
-  authorization.
+- Latest published: Gould **0.19.0** GitHub pre-release (not Stable), versionCode
+  19 for `com.opus.piano`. Release notes and APK details are in
+  [docs/releases/GOULD-0.19.md](../releases/GOULD-0.19.md).
+- Current `main` contains the complete 0.19 source: versioned onboarding,
+  unified favorite composers (catalogue and custom), opt-in floating navigation,
+  redesigned Settings/About/Profile, card-style appearance and layout/statistics
+  customization, unified streak rules and expanded achievements, Gould Catalogue
+  2.0 v3 on Android and iOS, per-movement practice links and backup fixes.
+- The outstanding implementation work from the working tree was committed in
+  logical commits (`feat(redesign)`, `test(redesign)`, `docs(redesign)`), followed
+  by release documentation/metadata commits. No history was rewritten and no
+  user work was discarded.
+- Host verification on 2026-12-24: `scripts/verify-release.sh` PASS; 506 app +
+  63 activity-domain JVM tests;
+  lint 0 errors; 105 Python tests and shared static checks PASS. Signed
+  `Gould-0.19.0-release.apk` was verified statically with the trusted certificate
+  and published as a GitHub pre-release.
+- Not executed: APK install/launch on an emulator (host emulator SIGSEGV during
+  boot), Android instrumentation runtime, iOS Xcode build/tests, and owner
+  physical-device acceptance on the Galaxy A55.
 
 ## Next steps
 
-1. Review the cleanup branch changes and run commit/push only with owner approval.
+1. Owner physical-device acceptance of 0.19.0 on the Samsung Galaxy A55.
 2. Keep future tooling/CI free of release-specific paths; update only
    `app/build.gradle.kts` for version changes.
-3. Owner-run physical-device acceptance and release signing/publication remain
-   separate gates; never perform them automatically.
+3. Plan removal or replacement of the obsolete `scripts/check_curated_apk.py`
+   (0.18 `.dbz` bundle check) with a v3-aware APK gate if needed.
+4. Owner-run physical-device acceptance and release signing/publication remain
+   separate gates for future releases; never perform them automatically.
 
 ## Protected boundaries
 

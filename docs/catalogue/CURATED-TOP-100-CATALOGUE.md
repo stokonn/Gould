@@ -1,5 +1,15 @@
 # Gould 0.18 — curated top-100 composer catalogue
 
+> **Historical provenance record (2026-12-24):** this page documents the 0.18
+> and 0.18.0 MusicBrainz schema-2 bundle. Gould 0.19.0 ships the generated
+> Gould Catalogue 2.0 v3 package at
+> `app/src/main/assets/catalogue/gould-catalogue-v3/` (100 composers, 324 works,
+> 602 movements, 6 collections, 2,024 aliases; SHA-256
+> `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`). See
+> [the Catalogue 2.0 implementation report](../architecture/catalogue-2.0-phase-2-implementation-report.md)
+> and `scripts/check_gould_catalogue_v3.py`. The 0.18 hashes below remain
+> historical evidence for that release, not the current package.
+
 Status: implemented, verified on host and integrated into `main` through PR #60
 (merge commit `3132496`, regular merge, no squash) on 2026-12-05. No tag, GitHub release
 or publication was performed. Version numbers, signing configuration, personal `opus.db`

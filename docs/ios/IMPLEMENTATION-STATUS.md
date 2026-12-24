@@ -1,6 +1,6 @@
 # Gould iOS — implementation status
 
-Last updated: 2026-12-06 · branch `docs/gould-0.18-integration-record`
+Last updated: 2026-12-24 · current `main` integrates Gould Catalogue 2.0 v3
 
 The iOS application is built from `iosApp/iosApp.xcodeproj`. It consumes the same
 shared `ActivityDomain` Kotlin Multiplatform framework and the same bundled
@@ -68,16 +68,22 @@ No catalogue, repertoire, favourite or practice rule is duplicated in Kotlin.
 
 ## Build
 
-The shared catalogue is not duplicated in the repository. The Xcode target:
+The shared catalogue is not duplicated in the repository. The current Xcode
+target (Gould Catalogue 2.0 integration, commit `31ecbea`) copies the
+`app/src/main/assets/catalogue/gould-catalogue-v3/` package (`catalogue.db`,
+`manifest.json`, `identity-manifest.json`, `identity-lock.sha256`,
+`portrait-manifest.json`, `artwork-manifest.json`) into the built `.app` when
+files are newer. The older 0.18 `.dbz` decompression phase below is retained as
+historical notes only.
 
-1. references `app/src/main/assets/catalogue/portraits`,
-   `app/src/main/assets/catalogue/artwork` and `classical-composers.json` as
-   resources;
-2. runs a "Decompress Catalogue" phase that gunzips
-   `app/src/main/assets/catalogue/musicbrainz-core-20261205/catalogue.dbz` into
-   the built `.app` as `catalogue.db` (skipped when up to date).
+> **2026-12-24 update:** `CatalogueStore.swift` now reads the normalized v3
+> package with 100 composers, 324 curated works, 602 movements, 6 collections and
+> 2,024 aliases, and `ClassicalComposers`/portrait/artwork resources remain shared
+> with Android. The Swift build and `LibraryStoreTests` were not executed on this
+> Linux host (no macOS/Xcode toolchain). This section preserves the earlier
+> 0.18 capture record as history.
 
-## Verification
+## Historical verification — 0.18 catalogue generation
 
 Actually executed on this Linux host:
 

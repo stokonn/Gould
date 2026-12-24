@@ -1,8 +1,8 @@
 # Credits & Licenses — Gould
 
-> Gould 0.18.0 is the latest published pre-release, not Stable.
+> Gould 0.19.0 is the latest published pre-release, not Stable.
 
-Project-owned application source is licensed under [GPL-3.0-or-later](https://github.com/stokonn/Gould/blob/main/LICENSE); project-owned documentation and original prose are licensed under [CC-BY-SA-4.0](https://github.com/stokonn/Gould/blob/main/LICENSE-DOCS). Third-party dependencies, fonts, artwork, quotations, provider content and catalogue data retain their own applicable terms. The bundled MusicBrainz Core subset is CC0; snapshot and extraction evidence are documented in the [catalogue provenance notes](../catalogue/CURATED-TOP-100-CATALOGUE.md) and [third-party licenses](../LICENSES.md).
+Project-owned application source is licensed under [GPL-3.0-or-later](https://github.com/stokonn/Gould/blob/main/LICENSE); project-owned documentation and original prose are licensed under [CC-BY-SA-4.0](https://github.com/stokonn/Gould/blob/main/LICENSE-DOCS). Third-party dependencies, fonts, artwork, quotations, provider content and catalogue data retain their own applicable terms. The bundled catalogue includes the CC0-derived MusicBrainz Core subset and curated Bach/Chopin data; provenance is documented in the [catalogue notes](https://github.com/stokonn/Gould/blob/main/docs/catalogue/), the [Catalogue 2.0 report](https://github.com/stokonn/Gould/blob/main/docs/architecture/catalogue-2.0-phase-2-implementation-report.md) and [third-party licenses](https://github.com/stokonn/Gould/blob/main/docs/LICENSES.md).
 
 Source facts, encyclopedic prose, portraits, scores and recordings have different rights. Catalogue details retain source/licence/attribution information; an entity identifier or deceased composer does not license media. Metadata lacking its original response stays unknown/unreviewed, rather than receiving an invented licence.
 

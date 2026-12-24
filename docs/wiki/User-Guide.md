@@ -1,6 +1,27 @@
 # User Guide — Gould
 
-> Gould 0.15.0 is the latest published pre-release, not Stable. Gould 0.18.0 is complete on `main` but has no published release or tag. Historical sections retain their original evidence.
+> **Latest release:** [Gould 0.19.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.19.0). This is not Stable. Historical sections retain their original evidence.
+
+## What changed in 0.19.0
+
+0.19.0 adds first-run onboarding, unified favorite composers, opt-in floating navigation and the Gould Catalogue 2.0 v3 package. Your database, backups and practice data are preserved.
+
+- **Onboarding** — a clean installation starts a five-step flow: name, favorite composers (including custom entries), favorite period, weekly goal and a summary. Answers save as you go and resume after interruption. Existing installations and restored backups skip onboarding. The old guided tour no longer starts automatically after onboarding; replay the introduction from the lightbulb action in About.
+- **Favorite composers** — Profile's editor holds one ordered list of catalogue and custom composers. Custom names appear with a Custom badge and are kept in backups. The old single favorite composer migrates automatically. Repertoire no longer shows a separate favorite composer section.
+- **Navigation** — Settings → Navigation has **Floating Navigation (Beta)** (off by default) and **Show labels**. The legacy bottom bar stays the default; hidden labels keep accessible names. The Settings hub was redesigned with section rows, icons and subtitles.
+- **About** — tap the version text once to check GitHub releases for an update after a short delay. Seven taps open the Harpsichord easter egg (or the practice warning while a session runs). The standalone update button, update note and replay button were removed.
+- **Profile and Home statistics** — Appearance layout editing selects the two Profile statistics and the shared statistics base list separately from Home statistics. A daily streak can be added alongside the weekly streak.
+- **Catalogue** — the bundled Gould Catalogue 2.0 v3 package replaces the old MusicBrainz `.dbz` bundle: 100 composers, 324 works, 602 movements, 6 collections and 2,024 aliases. Existing saved catalogue links resolve through the alias tables. Curated Bach and Chopin profiles, Work detail, collections, movements and search use the canonical v3 store.
+- **Achievements and practice** — Activity day-streak rules are unified and ten new achievements were added. Movement practice stores per-movement session links and durations (additive Room 15→16 migration); manual movement sessions use Legacy timing quality. Backup validation keeps format 10 compatible with formats 1–9 and traces restore failures. Practice continuation and the Today's Practice widget layout were completed.
+
+<p align="center">
+  <img src="images/gould-0.19/onboarding-name.png" width="170" alt="Onboarding name step">
+  <img src="images/gould-0.19/onboarding-complete.png" width="170" alt="Onboarding completion summary">
+  <img src="images/gould-0.19/home-floating.png" width="170" alt="Home with opt-in floating navigation and labels hidden">
+  <img src="images/gould-0.19/profile.png" width="170" alt="Profile with favorite composers">
+</p>
+
+These 0.19 development captures use test data and are not physical-device acceptance evidence. See [capture evidence](images/gould-0.19/CAPTURE-EVIDENCE.md).
 
 ## What changed in 0.18.0
 
@@ -37,12 +58,7 @@ The first partial week after Activity is initialized is a non-streak Beta Week; 
 
 Year navigation shows historical dates and hides future dates. Activity uses local calendar dates and records a time-zone identifier per observed week; existing practice session dates are not rewritten. Correcting manual history recomputes progression. A cosmetic already granted remains owned after a later correction.
 
-> **Latest release:** [Gould 0.15.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.15.0). This is not Stable.
-
-Gould 0.15.0 retains local practice workflows and adds the curated offline catalogue with opt-in online search, redesigned Library and Artist pages, guided onboarding and safer draft recovery. The [0.15 release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.15.md) describe this update; Activity and reward behaviour is described above.
-
-
-Use Library for your personal repertoire and the shared local catalogue. Discover is temporarily hidden from the current navigation while its implementation is preserved. Public catalogue rows are labelled separately from music saved in your repertoire; open details to add an eligible work or open its existing repertoire entry.
+Use Library for your personal repertoire and the shared local catalogue. Library → Catalogue embeds the catalogue search; Discover is not a separate top-level destination. Public catalogue rows are labelled separately from music saved in your repertoire; open details to add an eligible work or open its existing repertoire entry.
 
 Search uses saved catalogue data first. Automatic online provider search requires Settings consent. Source and licence information is available in Sources & credits. Existing cached metadata is retained; a local snapshot without its original provider response does not acquire approved rights merely by being copied.
 
@@ -60,11 +76,11 @@ The upper-right Previous action opens separate Practice History and Recordings t
 
 Profile presents the badge showcase above two centered statistics, followed by the current week's summary and favourite composer. The editor offers composer and era suggestions while preserving manual entries. Draft edits survive interruption. Leaving a changed editor offers Save, Discard or Keep editing; successful persistence is required before a save is acknowledged.
 
-Existing badges and unlock dates are retained. Six new badges use persisted practice, notes, verified recording and listening evidence. Unlock notices queue in the app and defer during active practice. Their View Badge action opens the corresponding badge.
+Existing badges and unlock dates are retained. Six badges added in 0.18 use persisted practice, notes, verified recording and listening evidence; 0.19 adds ten audited repertoire, rest, return and composer-path achievements and aligns day-streak badges with the canonical Activity day streak. Unlock notices queue in the app and defer during active practice. Their View Badge action opens the corresponding badge.
 
-### Achievement cards (current source)
+### Achievement cards (included in 0.19.0)
 
-The current source uses one single-column list of compact, expandable achievement cards. The redesigned cards are not part of the published 0.18.0 APK. The screenshot set currently on the wiki does not show them; the [0.13 badge captures](images/gould-0.13/CAPTURE-EVIDENCE.md) are historical and show the older layout.
+Gould 0.19.0 uses one single-column list of compact, expandable achievement cards. The redesigned cards were not part of the published 0.18.0 APK. The screenshot set currently on the wiki does not show them; the [0.13 badge captures](images/gould-0.13/CAPTURE-EVIDENCE.md) are historical and show the older layout.
 
 Each collapsed card shows only the badge artwork, name, rarity and one status line. An earned card shows its acquisition date. A locked card shows its current progress and a compact progress bar. Descriptions, unlock instructions and detailed explanations stay hidden until you tap the card.
 
@@ -74,7 +90,7 @@ All achievements use the same card component, artwork placement, spacing and tex
 
 Screen readers announce the card state as Collapsed or Expanded (Czech: Sbaleno or Rozbaleno). The layout supports larger font sizes, smaller screens and English/Czech text.
 
-The 0.13 badge screenshots remain historical evidence. No screenshot of the redesigned cards has been captured yet, because the disposable emulator did not finish booting; new captures require a working disposable emulator or owner device review.
+The 0.13 badge screenshots remain historical evidence. No screenshot of the redesigned cards is included in the 0.19 capture set; the host emulator crashed during boot on 2026-12-24.
 
 Add Continue Practice, Today's Practice and Weekly Activity from the Android launcher widget picker. None starts a timer or microphone. Continue Practice shows the current, draft, review or recovery state unchanged; when ready, it points to the latest piece or curated movement and selects it in Studio without starting capture. Today's Practice opens Activity and shows today's credited time and sessions. Weekly Activity opens Activity and adds current-week goal progress to its Monday–Sunday heatmap, with compact and expanded layouts. An unavailable or stale snapshot is labelled; it is not a newly verified zero. The widgets work from local data without online catalogue consent.
 

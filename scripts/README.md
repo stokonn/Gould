@@ -31,8 +31,9 @@ for when each verification tier may run.
 | `check_agent_policy.py` | Canonical policy keywords, `AppContainer` boundary, thin agent adapters and local Wiki navigation. |
 | `check_admin_retirement.py` | Fails if the retired backend/admin surface reappears. |
 | `check_publication_workflows.py` | Ensures workflows stay verification-only with least privilege and no release publishing. |
-| `check_curated_catalogue.py`, `check_curated_composers.py` | Reviewed bundled catalogue pin and composer data checks. |
-| `check_gould_bach_catalogue.py`, `check_gould_chopin_catalogue.py` | Curated Bach/Chopin JSON asset validation. |
+| `check_gould_catalogue_v3.py` | Read-only validation of the bundled Gould Catalogue 2.0 v3 package (`catalogue.db` hash, counts, CIDs, aliases, FKs, FTS). |
+| `check_curated_catalogue.py`, `check_curated_composers.py` | Legacy reviewed pin and composer data checks for historical assets. |
+| `check_gould_bach_catalogue.py`, `check_gould_chopin_catalogue.py` | Curated Bach/Chopin JSON asset validation (historical asset checks). |
 | `audit_canonical_catalogue.py`, `audit_bach_catalogue.py`, `audit_chopin_catalogue.py` | Catalogue audits; `--check` mode is mandatory in CI. Reports live in `docs/catalogue/`. |
 | `test_*.py` | Python regression tests discovered by `unittest discover -p 'test_*.py'`. |
 
@@ -60,7 +61,7 @@ Run deliberately when the bundled catalogue must change; working files go to
 | Script | Purpose |
 |---|---|
 | `verify-upgrade-signing.sh` | Compare published and candidate APK certificates with `apksigner`. |
-| `check_curated_apk.py` | Verify the packaged catalogue bytes against the reviewed pin. |
+| `check_curated_apk.py` | Legacy 0.18 MusicBrainz `.dbz` bundle APK check; not applicable to the current v3 package. Use `check_gould_catalogue_v3.py` plus APK archive inspection for the current catalogue. |
 | `verify_quality_apk.py` | APK layout/quality inspector for release audits. |
 | `verify_emulator_upgrade.py`, `upgrade_table_expectations.py` | Seeded in-place upgrade verification on an identified disposable emulator. |
 
