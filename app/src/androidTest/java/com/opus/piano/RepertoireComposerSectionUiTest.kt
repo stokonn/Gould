@@ -84,22 +84,15 @@ class RepertoireComposerSectionUiTest {
     @Test fun mainRepertoireKeepsComposerSectionAboveWorksAndOpensComposer() {
         var opened: String? = null
         openLibrary { opened = it }
-        compose.waitUntil(timeoutMillis = 90_000) {
-            compose.onAllNodesWithTag("repertoire-composer-section").fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithTag("repertoire-composer-section").assertIsDisplayed()
-        compose.onNodeWithText("Johann Sebastian Bach").assertIsDisplayed()
-        compose.onNodeWithText("Wolfgang Amadeus Mozart").assertIsDisplayed()
+        // Repertoire must not show favorite composers as a separate section; favorites are
+        // indicated only by the star in the composer profile.
+        compose.onNodeWithTag("repertoire-composer-section").assertDoesNotExist()
+        compose.onNodeWithText("Johann Sebastian Bach").assertDoesNotExist()
+        compose.onNodeWithText("Wolfgang Amadeus Mozart").assertDoesNotExist()
         compose.onNodeWithText("Ludwig van Beethoven").assertDoesNotExist()
 
-        // The composer section stays above the works list, not inside or after it.
-        val section = compose.onNodeWithTag("repertoire-composer-section").fetchSemanticsNode()
-        val works = compose.onNodeWithText(label(R.string.library_repertoire_empty_title)).fetchSemanticsNode()
-        assertTrue("Composer section must be above the works list", section.boundsInRoot.bottom <= works.boundsInRoot.top + 1f)
-
-        compose.onNodeWithText("Johann Sebastian Bach").performClick()
-        compose.waitUntil(timeoutMillis = 5_000) { opened == bachId }
-        assertEquals(bachId, opened)
+        // Empty repertoire still renders its empty state.
+        compose.onNodeWithText(label(R.string.library_repertoire_empty_title)).assertIsDisplayed()
     }
 
     @Test fun starGalleryShowsOnlyFavouritesAndOpensComposer() {
