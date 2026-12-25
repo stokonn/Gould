@@ -1,10 +1,11 @@
-# Gould 0.19.0 — pre-release
+# Gould 0.19.0 — latest official release
 
-Released: 2026-12-24 · Tag `v0.19.0` · **pre-release, not Stable**
+Released: 2026-12-24 · Tag `v0.19.0` · **latest official release; GitHub pre-release, not Stable**
 
 Gould 0.19 completes the 0.19 redesign with a new first-run onboarding flow,
 unified favorite composer management, opt-in floating navigation and the
-Gould Catalogue 2.0 v3 package. It is published as a GitHub **pre-release**.
+Gould Catalogue 2.0 v3 package. It is the latest official release. GitHub marks
+the release as a **pre-release**, not Stable.
 Owner physical-device acceptance on a Samsung Galaxy A55 remains outstanding,
 and the release APK could not be installed on this host because the disposable
 emulator crashed during boot.
@@ -158,7 +159,7 @@ a signing warning.
 
 ## Known limitations
 
-- Published as a **pre-release**; not Stable.
+- Latest official release. GitHub marks it as a **pre-release**; not Stable.
 - The signed APK was verified statically but not installed on a device by the
   agent. Owner physical-device acceptance on the Galaxy A55 is pending.
 - iOS is not part of this Android release; the iOS Catalogue 2.0 integration is

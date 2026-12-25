@@ -1,14 +1,17 @@
-# Gould 0.20.0 — pre-release
+# Gould 0.20.0 — unreleased development version
 
-Released: 2026-12-24 · Tag `v0.20.0` · **pre-release, not Stable**
+Prepared: 2026-12-24 · Status updated: 2026-12-25 · Tag `v0.20.0` · **under development; not officially released**
 
-Gould 0.20 is a UI and reporting release. It makes the floating navigation
-usable over long Library, Achievement, Cosmetics, Settings and Appearance
-content, replaces dense explanatory text with info popups, separates current
-progress from long-term history, and makes every cosmetic and composer profile
-honest about the bundled data. It is published as a GitHub **pre-release**.
+Gould 0.20 is an in-development UI and reporting update. It makes the floating
+navigation usable over long Library, Achievement, Cosmetics, Settings and
+Appearance content, replaces dense explanatory text with info popups, separates
+current progress from long-term history, and makes every cosmetic and composer
+profile honest about the bundled data. Version 0.19.0 remains the latest official
+release. The 0.20.0 GitHub release entry was converted to a draft, and the
+`v0.20.0` tag and local development APK were preserved.
 
-Owner physical-device acceptance on a Samsung Galaxy A55 remains outstanding.
+Owner physical-device acceptance on a Samsung Galaxy A55 remains outstanding
+before any future release decision.
 The release APK was not installed or launched on this host because the
 disposable emulator exited during guest boot.
 
@@ -142,8 +145,10 @@ Not executed:
 
 ## Install and upgrade
 
-The APK keeps application ID `com.opus.piano`, database identity `opus.db` and
-the previous signing identity, so a normal in-place upgrade is expected. No
+The 0.20.0 APK is a local development artifact, not a public download. The file
+details below identify that artifact. The APK keeps application ID
+`com.opus.piano`, database identity `opus.db` and the previous signing identity,
+so a normal in-place upgrade is expected. No
 destructive migration or backup format change was made. Do not uninstall or
 clear app data to work around a signing warning.
 
@@ -153,11 +158,12 @@ clear app data to work around a signing warning.
 
 ## Known limitations
 
+- Not officially released. Version 0.19.0 is the latest official release.
 - The host emulator cannot boot reliably, so installation, launch,
   instrumentation and visual review remain **NOT VERIFIED**.
 - Android and iOS instrumentation are compiled, not executed here.
 - The owner's physical-device acceptance and visual sign-off are still required
-  before this can be considered Stable.
+  before 0.20.0 can be considered for release.
 - The legacy `scripts/check_curated_apk.py` is not part of the current gate; the
   v3 gate is `scripts/check_gould_catalogue_v3.py`.
 

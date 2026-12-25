@@ -1,8 +1,9 @@
 # Developer Guide — Gould
 
-> Gould 0.20.0 is the latest published pre-release, not Stable. Current `main`
-> is versionCode 20 / versionName `0.20.0` (or `0.20.0-dev` without
-> `-PgoldbergStable=true`).
+> Latest official release: [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0).
+> Version 0.20.0 is under development and has not been officially released.
+> Current `main` is versionCode 20 / versionName `0.20.0` (or `0.20.0-dev`
+> without `-PgoldbergStable=true`).
 
 ## Current architecture
 

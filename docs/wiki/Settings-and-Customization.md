@@ -1,10 +1,10 @@
 # Settings & Customization — Gould
 
-> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable. Historical sections retain their original evidence.
+> **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released. Historical sections retain their original evidence.
 
-This guide describes the 0.20.0 settings and retained backup compatibility.
+This guide describes the settings in the unreleased 0.20.0 development source and retained backup compatibility.
 
-## Settings in 0.20.0
+## Settings in 0.20.0 (unreleased development)
 
 Settings groups use one aligned card layout with even row spacing. Reminders uses a Notifications icon, Data & Storage uses Folder, and About uses Explore. Settings, Appearance, Achievements, Cosmetics and Library reserve space for the floating navigation so the last row stays reachable.
 
@@ -12,7 +12,7 @@ About actions use the active card style. **Support on Ko-fi** opens `https://ko-
 
 Home now defaults to Today and This week. Profile shows long-term figures and a real seven-day chart; Activity shows weekly and daily streaks. Existing stored metric selections remain valid for backup compatibility.
 
-## Settings in 0.19.0
+## Settings in 0.19.0 (latest official release)
 
 The Settings hub is grouped into Google account, Personalization (Profile), Appearance (Appearance & Customize, Navigation, Language), Smart Practice (Smart Practice, Reminders), Data & Storage (Data & Storage, Privacy & Permissions) and About. Each row shows an icon and a short subtitle.
 

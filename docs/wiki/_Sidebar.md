@@ -1,6 +1,8 @@
 [**Gould**](Home)
 
-**Latest:** [Gould 0.20.0 (Pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0)
+**Latest official:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0)
+
+**In development:** Gould 0.20.0 (unreleased)
 
 ### Guides
 - [Getting Started](Getting-Started)

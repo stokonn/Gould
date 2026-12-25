@@ -1,8 +1,8 @@
 # FAQ & Troubleshooting — Gould
 
-## Gould 0.20.0 pre-release
+## Gould 0.19.0 latest official release
 
-Gould 0.20.0 is a pre-release, not Stable. Beta Week is a transition period: it can earn an independent weekly cosmetic when configured goals are met, but is excluded from official Streak and Freeze progress. Starting official tracking on Monday begins a normal week. A daily Miss is not by itself a failed weekly goal. Optional weekly minutes, when configured, are part of a perfect week's eligibility. A Freeze protects a closed week that missed its configured weekly requirements.
+Version 0.20.0 is under development and has not been officially released. Gould 0.19.0 is the latest official release; GitHub marks it as a pre-release. Beta Week is a transition period: it can earn an independent weekly cosmetic when configured goals are met, but is excluded from official Streak and Freeze progress. Starting official tracking on Monday begins a normal week. A daily Miss is not by itself a failed weekly goal. Optional weekly minutes, when configured, are part of a perfect week's eligibility. A Freeze protects a closed week that missed its configured weekly requirements.
 
 Manual Activity is a separate local record, not a historical practice session and not microphone-verified activity. It may be entered for today or the previous two local calendar dates; future and older dates are rejected. This window does not depend on when Activity was first opened. Deletion requires confirmation. Existing practice journal dates and microphone-related achievements are not fabricated or rewritten.
 
@@ -12,11 +12,11 @@ Eligible rewards stay pending until Claim is tapped in Activity's Weekly Goal se
 
 Library → Catalogue embeds the bundled catalogue search; Discover is not a separate top-level destination. The retired administration/community surface remains absent.
 
-> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable.
+> **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released.
 
-> Gould 0.20.0 requires Android 11 (API 30) or later; Android 8–10 are supported by earlier releases only.
+> Gould 0.19.0 and the 0.20.0 development source require Android 11 (API 30) or later; Android 8–10 are supported by earlier releases only.
 
-**Where can I install the current release?** Download [Gould 0.20.0 Pre-release](https://github.com/stokonn/Gould/releases/download/v0.20.0/Gould-0.20.0-release.apk). Android 11+ is required. Compare SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24` first.
+**Where can I install the current release?** Download [Gould 0.19.0 official release](https://github.com/stokonn/Gould/releases/download/v0.19.0/Gould-0.19.0-release.apk). Android 11+ is required. Compare SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420` first. The 0.20.0 development APK is not a public download.
 
 **Why does onboarding show after a fresh install?** A clean installation starts the five-step onboarding. Existing installations and restored backups are marked complete and skip it. You can change every answer later in Profile and Settings, or replay the introduction from About.
 
@@ -33,7 +33,7 @@ Library → Catalogue embeds the bundled catalogue search; Discover is not a sep
 
 **Why are older metadata rights unknown?** A retained local snapshot is not new publication evidence. The original cache and personal records are preserved. Check Sources & credits or refresh through an approved provider when permitted.
 
-**Can I replace the app to fix a signature error?** Preserve your data and contact support; do not uninstall to bypass it. The current 0.20.0 release retains the compatible signing identity. Send minimal support details to stokonn.us@gmail.com, never credentials or an entire journal by default.
+**Can I replace the app to fix a signature error?** Preserve your data and contact support; do not uninstall to bypass it. The latest official 0.19.0 release and the 0.20.0 development source retain the compatible signing identity. Send minimal support details to stokonn.us@gmail.com, never credentials or an entire journal by default.
 
 **Why is a recording missing after a JSON-only restore?** JSON carries its metadata. Transfer the separately exported media archive to restore its actual bytes. A missing file is shown as unavailable; it is not silently recreated.
 

@@ -2,6 +2,8 @@
 
 Date: 2026-12-24 · Version 0.20.0 · versionCode 20
 
+Status: unreleased development version. Gould 0.19.0 is the latest official release.
+
 ## Completed
 
 - [x] Shared info popup, card button and floating-navigation clearance components.
@@ -15,7 +17,7 @@ Date: 2026-12-24 · Version 0.20.0 · versionCode 20
 - [x] Composer profiles: factual birth/death/period fallback; honest no-biography and no-works states; hide empty collection sections.
 - [x] EN/CZ resources, plurals and placeholders.
 - [x] Unit tests updated/added; instrumentation tests updated and compiled.
-- [x] Version 0.20.0 / 20; release notes, README, Wiki and handoff updated.
+- [x] Version 0.20.0 / 20; development notes, README, Wiki and handoff updated with the release-status correction that keeps 0.20.0 unreleased.
 
 ## Verification
 

@@ -1,8 +1,8 @@
 # Changelog & Roadmap — Gould
 
-> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable.
+> **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released.
 
-## Gould 0.20.0 — published pre-release (versionCode 20)
+## Gould 0.20.0 — unreleased development version (versionCode 20)
 
 - Floating Navigation clearance on Library, Achievements, Badges, Cosmetics, Settings and Appearance. The last content row now clears the floating pill; the legacy bar adds no extra space.
 - Library search and category controls use the active card tokens, and the Catalogue filter is a compact icon-only action matching Repertoire filter and sort.
@@ -13,10 +13,10 @@
 - Settings uses Notifications, Folder and Explore icons with even card spacing. About actions are card-style and include Support on Ko-fi.
 - Version 0.20.0 / versionCode 20. No database, backup format or signing identity change.
 
-Signed APK: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`.
-See the [0.20.0 release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification).
+Local development APK: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`. It is not a public download or an official release. The `v0.20.0` tag remains, and the GitHub release entry is a draft.
+See the [0.20.0 development notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification).
 
-## Gould 0.19.0 — published pre-release (versionCode 19)
+## Gould 0.19.0 — latest official release (versionCode 19)
 
 - Versioned five-step onboarding for clean installations with progressive resume; existing installations and restored backups skip it, and the legacy auto-tour is suppressed while the introduction stays replayable from About.
 - Unified favorite composers with catalogue and custom `custom:<name>` entries, an editor in Profile, idempotent migration of the legacy single favorite composer, and removal of the separate Repertoire favorite composer section.
@@ -48,7 +48,7 @@ See [release notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOU
 
 ## Roadmap
 
-Development focuses on a clean, version-independent repository and continued local-first practice quality. No feature is promised for a future release; no performance or compatibility claim is made before repeatable measurement and verification. Owner physical-device acceptance of 0.20.0 remains pending, and the legacy `scripts/check_curated_apk.py` tool needs removal or replacement for the v3 catalogue package.
+Development focuses on a clean, version-independent repository and continued local-first practice quality. No feature is promised for a future release; no performance or compatibility claim is made before repeatable measurement and verification. Owner physical-device acceptance of 0.20.0 before any future release decision remains pending, and the legacy `scripts/check_curated_apk.py` tool needs removal or replacement for the v3 catalogue package.
 
 See [current project status](https://github.com/stokonn/Gould/blob/main/docs/ai/GOULD-CURRENT-STATUS.md) for the engineering handoff.
 

@@ -1,10 +1,10 @@
 # User Guide — Gould
 
-> **Latest release:** [Gould 0.20.0 (pre-release)](https://github.com/stokonn/Gould/releases/tag/v0.20.0). This is not Stable. Historical sections retain their original evidence.
+> **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released. Historical sections retain their original evidence.
 
-## What changed in 0.20.0
+## What is planned for 0.20.0 (unreleased development)
 
-0.20.0 changes how existing information is presented; your journal, backups and account stay the same.
+Version 0.20.0 is under development and has not been officially released. These changes are in the development source and are not in the 0.19.0 APK. They change how existing information is presented; your journal, backups and account stay the same.
 
 - **Home and Profile** — Home shows current progress in a Practice momentum card. Its default figures are Today and This week. Profile shows long-term figures and a real seven-day practice chart. The chart uses actual sessions and manual entries; a zero day is shown as a quiet marker, not a bar.
 - **Activity** — Weekly goal rules, Additional Quest, freezes and the detailed heatmap description are behind info icons. The weekly reward row shows its art, name and rarity. Activity shows weekly and daily streaks; all-time totals are on Profile.
@@ -16,7 +16,7 @@
 
 No screenshots were captured for 0.20.0. The visual changes are not visually verified.
 
-## What changed in 0.19.0
+## What changed in 0.19.0 (latest official release)
 
 0.19.0 adds first-run onboarding, unified favorite composers, opt-in floating navigation and the Gould Catalogue 2.0 v3 package. Your database, backups and practice data are preserved.
 

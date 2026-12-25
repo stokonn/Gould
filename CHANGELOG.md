@@ -1,4 +1,8 @@
-## Gould 0.20.0 — clearer progress, visible customization and honest profiles (pre-release)
+# Changelog
+
+> **Latest official release:** Gould **0.19.0**. Version **0.20.0** is under development and has not been officially released.
+
+## Gould 0.20.0 — clearer progress, visible customization and honest profiles (unreleased development version)
 
 - Clear floating navigation from Library, Achievements, Badge detail, Cosmetics, Settings and Appearance; the last row stays above the pill, and the legacy bar adds no extra space.
 - Make Library search and category controls use the active card style, and replace the Catalogue filter button with a compact icon that matches Repertoire filter and sort while retaining its menu and selection.
@@ -8,10 +12,10 @@
 - Give every bundled composer a factual profile with birth, death and period fallback plus honest no-biography/no-works empty states; Bach and Chopin keep their curated content.
 - Correct Settings icons to Notifications, Folder and Explore, align spacing, use card-style About actions and add Support on Ko-fi (`https://ko-fi.com/stokonn`).
 - Bump versionCode 20 / versionName `0.20.0`; application ID, database identity, backup format 10 / Room schema 16 and signing identity are unchanged.
-- Verified on 2026-12-24: INTEGRATION PASS (144 s) and RELEASE host gate PASS (149 s); 507 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (191 warnings); all shared static checks and 105 Python tests PASS. Signed APK `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`, versionCode 20, not debuggable/testOnly, trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`, V2 verified. Published as a GitHub **pre-release**, not Stable. The new disposable emulator exited during boot, so install/launch, instrumentation and visual review were not executed; owner physical-device acceptance remains pending.
+- Verified on 2026-12-24: INTEGRATION PASS (144 s) and RELEASE host gate PASS (149 s); 507 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (191 warnings); all shared static checks and 105 Python tests PASS. Signed APK `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`, versionCode 20, not debuggable/testOnly, trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`, V2 verified. This APK is a local development artifact, not a public release download. The 0.20.0 GitHub release entry is a draft, and the `v0.20.0` tag remains. The new disposable emulator exited during boot, so install/launch, instrumentation and visual review were not executed; owner physical-device acceptance remains pending.
 - [Release notes](docs/releases/GOULD-0.20.md) · [stage checklist](docs/planning/gould-0.20/STAGE-CHECKLIST.md).
 
-## Gould 0.19.0 — onboarding, favorite composers, floating navigation and Catalogue 2.0 (pre-release)
+## Gould 0.19.0 — onboarding, favorite composers, floating navigation and Catalogue 2.0 (latest official release; GitHub pre-release)
 
 - Add versioned five-step onboarding for clean installations (name, favorite composers, period, weekly goal, summary) with progressive resume; existing installations and restored backups skip it automatically.
 - Unify favorite composers in one ordered list with custom `custom:<name>` entries, migration of the legacy single favorite composer, and an editor in Profile; remove the separate Repertoire favorite composer section.
@@ -21,7 +25,7 @@
 - Persist per-movement practice with composite session/movement links and durations (additive Room 15→16 migration), store Legacy timing quality for manual movement sessions, and strengthen backup validation and restore failure traces. Portable format 10 now round-trips favorite composers and optional navigation preferences while old backups keep safe defaults.
 - Complete practice continuation and Today's Practice widget projections; widgets never start the timer or microphone.
 - Targets Android 11 (minSdk 30), compile/target API 37, versionCode 19 and versionName `0.19.0`; application ID, database identity, backup compatibility and signing identity are unchanged.
-- Verified on 2026-12-24: `scripts/verify-release.sh` PASS (38 s); 506 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (182 warnings); all shared static checks and 105 Python tests PASS. The signed release APK (`Gould-0.19.0-release.apk`, 20,156,391 bytes, SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420`) is not debuggable, not testOnly, uses trusted certificate SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e` and passes APK Signature Scheme v2 verification. Published as a GitHub **pre-release**, not Stable. The release APK was not installed by an agent because the host emulator crashed during boot; owner physical-device acceptance remains pending.
+- Verified on 2026-12-24: `scripts/verify-release.sh` PASS (38 s); 506 app JVM tests and 63 activity-domain tests with 0 failures; lint 0 errors (182 warnings); all shared static checks and 105 Python tests PASS. The signed release APK (`Gould-0.19.0-release.apk`, 20,156,391 bytes, SHA-256 `7d9a329e97250329da9d6654b1dcf638b4f78ffd03df0088af8199c475c38420`) is not debuggable, not testOnly, uses trusted certificate SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e` and passes APK Signature Scheme v2 verification. This is the latest official release. GitHub marks it as a **pre-release**, not Stable. The release APK was not installed by an agent because the host emulator crashed during boot; owner physical-device acceptance remains pending.
 - [Release notes](docs/releases/GOULD-0.19.md) · [stage checklist](docs/planning/gould-0.19/STAGE-CHECKLIST.md) · [Catalogue 2.0 report](docs/architecture/catalogue-2.0-phase-2-implementation-report.md) · [redesign captures](docs/redesign/CAPTURE-EVIDENCE.md).
 
 ## Gould 0.18.0 — Bach catalogue, Work-based Repertoire and UX redesign (pre-release)
