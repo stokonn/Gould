@@ -53,8 +53,6 @@ Gould brings the practical parts of piano practice together without turning your
   </tr>
 </table>
 
-<sub>These are preserved Gould 0.19 development captures with test data. No 0.20 screenshots were captured, so the 0.20 visual changes are not shown here and were not visually verified. See the [0.19 capture evidence](docs/redesign/CAPTURE-EVIDENCE.md) and [verification status](docs/wiki/Verification.md) for provenance and limitations.</sub>
-
 ## Get Gould
 
 **Latest official release: [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0)**. Version 0.20.0 is under development and has not been officially released; the [0.20.0 tag](https://github.com/stokonn/Gould/tree/v0.20.0) and local development APK are preserved.
