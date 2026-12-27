@@ -104,6 +104,7 @@ import com.opus.piano.service.SmartPracticeService
         }
     }
     if (timer.status == "Review") { PracticeReviewScreen(timer,model); return }
+    val clearance = LocalFloatingNavigationClearance.current
     Scaffold(bottomBar={
         Column(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
             JournalPrimaryButton(onClick={
@@ -120,7 +121,7 @@ import com.opus.piano.service.SmartPracticeService
             },enabled=timer.token.isNotEmpty() || timer.notes.isNotBlank() || timer.parts.any { it.notes.isNotBlank() },modifier=Modifier.fillMaxWidth()) { Text(L.s(R.string.msg_finish_review_04ae)) }
         }
     }) { padding ->
-    Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
+    Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).verticalScroll(rememberScrollState()).padding(20.dp).padding(bottom = clearance),verticalArrangement=Arrangement.spacedBy(20.dp)) {
         if (failedRecovery) {
             Text(L.s(R.string.recovery_failed))
             JournalPrimaryButton(onClick={model.practice.retryRecovery()}) { Text(L.s(R.string.practice_retry)) }
