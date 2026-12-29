@@ -16,6 +16,7 @@ checks=(
   check_publication_workflows
   check_gould_bach_catalogue
   check_gould_chopin_catalogue
+  check_artwork_coverage
 )
 for check in "${checks[@]}"; do
   echo "== $check"

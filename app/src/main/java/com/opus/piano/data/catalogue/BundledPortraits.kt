@@ -16,6 +16,7 @@ import java.security.MessageDigest
 class BundledPortraits(private val assets: AssetManager) {
     data class Entry(
         val composerId: String,
+        val name: String,
         val assetPath: String,
         val sha256: String,
         val bytes: Long,
@@ -80,6 +81,7 @@ class BundledPortraits(private val assets: AssetManager) {
                     id,
                     Entry(
                         composerId = id,
+                        name = o.optString("name"),
                         assetPath = o.getString("asset"),
                         sha256 = o.getString("sha256"),
                         bytes = o.getLong("bytes"),

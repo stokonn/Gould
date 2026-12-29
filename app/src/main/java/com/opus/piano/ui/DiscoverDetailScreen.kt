@@ -108,20 +108,27 @@ import kotlinx.coroutines.withContext
                 val favorite=favoriteComposers.any {it.composerId==artistId}
                 ComposerProfileHero(artistId,presentation?.title ?: data.entity.title,subtitle=composerProfileSubtitle(curated),favorite=favorite,
                     onToggleFavorite=profile?.let {p->{p.favoriteComposer(artistId,!favorite)}})
+                ComposerPortraitCreditAction(artistId)
             }
             item {
                 Column(verticalArrangement=Arrangement.spacedBy(JournalSpace.tiny)) {
                     // The work's own artwork, resolved by the work's catalogue id. No composer
                     // portrait is presented here as if it were this composition's cover.
-                    if(data.entity.kind in setOf("work","arrangement")) CompositionArtwork(
-                        workId=data.entity.id,
-                        composerId=data.relationships.firstOrNull {it.first.type=="credit" && it.first.role=="composer"}?.second?.id,
-                        modifier=Modifier.fillMaxWidth().heightIn(min=120.dp,max=220.dp),
-                        fallbackToComposer=false,
-                        description=presentation?.title ?: data.entity.title,
-                        // Without real artwork the slot stays a small, honest placeholder.
-                        placeholderHeight=96.dp,
-                    )
+                    if(data.entity.kind in setOf("work","arrangement")) {
+                        val composerId = data.relationships.firstOrNull {it.first.type=="credit" && it.first.role=="composer"}?.second?.id
+                        Column {
+                            CompositionArtwork(
+                                workId=data.entity.id,
+                                composerId=composerId,
+                                modifier=Modifier.fillMaxWidth().heightIn(min=120.dp,max=220.dp),
+                                fallbackToComposer=true,
+                                description=presentation?.title ?: data.entity.title,
+                                placeholderHeight=96.dp,
+                                maxSidePx=512,
+                            )
+                            WorkArtworkCreditAction(data.entity.id, composerId, true)
+                        }
+                    }
                     // An artist's name is already the hero headline above; other kinds keep a title.
                     if(data.entity.kind!="artist") Text(shownTitle(data.entity.kind,presentation?.title ?: data.entity.title),style=MaterialTheme.typography.headlineMedium,modifier=Modifier.semantics {heading()})
                     // A MusicBrainz artist credited as the composer of a work is a composer even

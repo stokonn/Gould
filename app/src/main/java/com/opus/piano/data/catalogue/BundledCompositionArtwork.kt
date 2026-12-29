@@ -28,6 +28,7 @@ import java.security.MessageDigest
 class BundledCompositionArtwork(private val assets: AssetManager) {
     data class Entry(
         val workId: String,
+        val title: String,
         val assetPath: String,
         val sha256: String,
         val bytes: Long,
@@ -83,6 +84,7 @@ class BundledCompositionArtwork(private val assets: AssetManager) {
                     id,
                     Entry(
                         workId = id,
+                        title = o.optString("title"),
                         assetPath = o.getString("asset"),
                         sha256 = o.getString("sha256"),
                         bytes = o.getLong("bytes"),

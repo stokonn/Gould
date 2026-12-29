@@ -25,58 +25,68 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.opus.piano.R
+import com.opus.piano.data.catalogue.ComposerCatalogues
 import com.opus.piano.i18n.L
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+private data class LoadedArtwork(val bitmap: android.graphics.Bitmap, val composerPortrait: Boolean)
 
 /**
  * One rectangular artwork slot for a composition, resolved through the shared image hierarchy:
  *
  * 1. the composition's own licensed bundled artwork (`BundledCompositionArtwork`, SHA-256 verified),
- * 2. only when `fallbackToComposer` is explicitly requested, the composer's licensed portrait,
+ * 2. only when `fallbackToComposer` is requested, the composer's licensed bundled portrait,
  * 3. a neutral, themed staff-lines placeholder.
  *
- * Composition slots default to no composer fallback: a portrait is never presented as a work's
- * cover. Nothing in the app currently opts back in, so every list row and hero shows either the
- * work's own artwork or the deliberate placeholder.
- * Loading and decoding happen off the main thread and are cached by the two bundled loaders.
+ * Work detail and list slots enable the composer fallback so every curated work has a meaningful
+ * visual representation. The credit action distinguishes a composer portrait from work-specific
+ * artwork and exposes the bundled licence and source. Decoding is off the main thread, uses the
+ * requested maximum side, and is cached by the bundled loaders.
  */
 @Composable internal fun CompositionArtwork(
     workId: String?,
     composerId: String?,
     modifier: Modifier,
     cornerRadius: Dp = 12.dp,
-    fallbackToComposer: Boolean = false,
+    fallbackToComposer: Boolean = true,
     description: String? = null,
-    /** A hero slot keeps its full size for real artwork, but an empty slot stays compact. */
     placeholderHeight: Dp? = null,
-    /**
-     * Large slots (`Fit`) show the whole licensed picture inside the same clipped shape; small
-     * thumbnails keep `Crop` so a 40–64 dp square stays filled instead of shrinking to a letterbox.
-     */
     contentScale: ContentScale = ContentScale.Crop,
+    maxSidePx: Int = 768,
 ) {
-    val app = LocalContext.current.appContainer
-    val artwork by produceState<android.graphics.Bitmap?>(null, workId) {
-        value = workId?.let { id -> withContext(Dispatchers.IO) { app.bundledArtwork.bitmap(id) } }
+    val context = LocalContext.current
+    val app = context.appContainer
+    val artworkLoader = app.bundledArtwork
+    val portraitLoader = app.bundledPortraits
+    val loaded by produceState<LoadedArtwork?>(null, workId, composerId, fallbackToComposer, maxSidePx) {
+        value = withContext(Dispatchers.IO) {
+            val own = workId?.let { id ->
+                runCatching { artworkLoader.bitmap(id, maxSidePx) }.getOrNull()
+            }
+            if (own != null) return@withContext LoadedArtwork(own, false)
+            if (!fallbackToComposer) return@withContext null
+            val resolvedComposer = composerId ?: workId?.let { id ->
+                runCatching {
+                    val all = ComposerCatalogues.load(context.applicationContext)
+                    all.catalogueOfWork(id)?.composer?.id
+                }.getOrNull()
+            }
+            resolvedComposer?.let { id ->
+                runCatching { portraitLoader.bitmap(id, minOf(maxSidePx, 512)) }.getOrNull()
+            }?.let { LoadedArtwork(it, true) }
+        }
     }
-    val composerPortrait by produceState<android.graphics.Bitmap?>(null, composerId, fallbackToComposer) {
-        value = if (fallbackToComposer) composerId?.let { id ->
-            withContext(Dispatchers.IO) { app.bundledPortraits.bitmap(id) }
-        } else null
-    }
-    val image = artwork ?: composerPortrait
     val shape = RoundedCornerShape(cornerRadius)
-    if (image != null) {
+    if (loaded != null) {
         Image(
-            image.asImageBitmap(),
-            contentDescription = description,
+            loaded!!.bitmap.asImageBitmap(),
+            contentDescription = if (loaded!!.composerPortrait) listOfNotNull(description, L.s(R.string.artwork_composer_portrait)).joinToString(" · ")
+            else description,
             modifier = modifier.clip(shape),
             contentScale = contentScale,
         )
     } else {
-        // Deliberate fallback: a tinted staff-lines panel with one music note. It reads as
-        // "no artwork for this work yet" instead of borrowing an unrelated composer portrait.
         val placeholder = if (placeholderHeight != null) modifier.height(placeholderHeight) else modifier
         Box(
             placeholder.clip(shape).background(

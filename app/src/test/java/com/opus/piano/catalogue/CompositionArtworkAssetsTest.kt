@@ -100,6 +100,78 @@ class CompositionArtworkAssetsTest {
         assertEquals("manifest references a missing file", emptySet<String>(), referenced - shipped)
     }
 
+    /**
+     * Gould 0.20 artwork coverage: every curated work must show either its own verified work
+     * artwork or a verified composer portrait fallback with full credit metadata. Lookups use
+     * exact CIDs/aliases and the exact composer key only, never titles.
+     */
+    @Test fun everyCuratedWorkHasArtworkOrCreditedPortraitFallback() {
+        val identity = JSONObject(File(ASSETS, "gould-catalogue-v3/identity-manifest.json").readText())
+        val entities = identity.getJSONArray("entities")
+        val composersByKey = mutableMapOf<String, String>()
+        val works = mutableListOf<JSONObject>()
+        for (i in 0 until entities.length()) {
+            val entity = entities.getJSONObject(i)
+            when (entity.optString("kind")) {
+                "composer" -> composersByKey[entity.getString("key")] = entity.getString("cid")
+                "work" -> works += entity
+            }
+        }
+        assertEquals("curated work count", 324, works.size)
+        val artwork = JSONObject(MANIFEST.readText())
+        val artworkWorks = artwork.getJSONObject("works")
+        val artworkAliases = artwork.optJSONObject("aliases") ?: JSONObject()
+        val portraits = JSONObject(File(ASSETS, "gould-catalogue-v3/portrait-manifest.json").readText())
+        val portraitEntries = portraits.getJSONObject("composers")
+        val portraitAliases = portraits.optJSONObject("aliases") ?: JSONObject()
+
+        var ownArtwork = 0
+        var portraitFallback = 0
+        val uncovered = mutableListOf<String>()
+        for (work in works) {
+            val cid = work.getString("cid")
+            val record = work.getJSONObject("record")
+            val artworkWorkId = if (record.isNull("artworkWorkId")) null else record.optString("artworkWorkId")
+            val artworkKey = listOfNotNull(cid, artworkWorkId)
+                .firstOrNull { artworkWorks.has(it) }
+                ?: listOfNotNull(cid, artworkWorkId).firstNotNullOfOrNull { key ->
+                    artworkAliases.optString(key).takeIf { artworkAliases.has(key) && artworkWorks.has(it) }
+                }
+            if (artworkKey != null) {
+                ownArtwork++
+                continue
+            }
+            val composerCid = composersByKey.getValue(work.getString("composerKey"))
+            val portraitKey = when {
+                portraitEntries.has(composerCid) -> composerCid
+                portraitAliases.has(composerCid) -> portraitAliases.optString(composerCid)
+                else -> null
+            }
+            val portrait = portraitKey?.takeIf { portraitEntries.has(it) }?.let { portraitEntries.getJSONObject(it) }
+            if (portrait == null) {
+                uncovered += cid
+                continue
+            }
+            assertTrue("portrait for $cid missing credit", portrait.optString("credit").isNotBlank())
+            assertTrue("portrait for $cid missing author", portrait.optString("author").isNotBlank())
+            assertTrue("portrait for $cid missing license", portrait.optString("license").isNotBlank())
+            assertTrue("portrait for $cid missing source",
+                portrait.optString("sourceUrl").startsWith("https://commons.wikimedia.org/wiki/File:"))
+            val file = File(ASSETS, portrait.getString("asset"))
+            assertTrue("missing portrait ${portrait.getString("asset")}", file.isFile)
+            val bytes = file.readBytes()
+            assertEquals("portrait byte count", portrait.getLong("bytes"), bytes.size.toLong())
+            val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
+                .joinToString("") { "%02x".format(it) }
+            assertEquals("portrait sha256", portrait.getString("sha256"), digest)
+            portraitFallback++
+        }
+        assertEquals("uncovered works", emptyList<String>(), uncovered)
+        assertEquals("coverage total", works.size, ownArtwork + portraitFallback)
+        assertEquals("work-specific artwork count", 22, ownArtwork)
+        assertEquals("credited portrait fallback count", 302, portraitFallback)
+    }
+
     private fun unresolvedLegacyWorkIds(): Set<String> {
         val identities = JSONObject(File(ASSETS, "gould-catalogue-v3/identity-manifest.json").readText())
         val aliases = identities.getJSONArray("aliases")

@@ -45,7 +45,7 @@ import com.opus.piano.i18n.L
                     .heightIn(min=32.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                     // Works carry their own licensed artwork here too; other kinds keep the
                     // category glyph so the panel stays compact.
-                    if(entity.kind=="work") CompositionArtwork(entity.id,null,Modifier.size(40.dp),cornerRadius=8.dp,fallbackToComposer=false,description=entity.title)
+                    if(entity.kind=="work") CompositionArtwork(entity.id,null,Modifier.size(40.dp),cornerRadius=8.dp,fallbackToComposer=true,description=entity.title,maxSidePx=160)
                     else Icon(categoryIcon(entity.kind),null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
                     Text(shownTitle(entity.kind,entity.title),Modifier.weight(1f),style=MaterialTheme.typography.titleSmall,
                         maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -79,7 +79,8 @@ internal class OfflineRow(val title:String,val composer:String,val meta:String,v
     JournalCardSurface(onClick=open) {
         Column(Modifier.width(150.dp)) {
             Box(Modifier.fillMaxWidth().height(88.dp)) {
-                Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.surfaceVariant) {Icon(categoryIcon(entity.kind),null,Modifier.fillMaxSize().padding(26.dp),tint=MaterialTheme.colorScheme.primary)}
+                if (entity.kind=="work" || entity.kind=="arrangement") CompositionArtwork(entity.id, null, Modifier.fillMaxSize(), cornerRadius = 12.dp, fallbackToComposer = true, description = entity.title, maxSidePx = 256)
+                else Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.surfaceVariant) {Icon(categoryIcon(entity.kind),null,Modifier.fillMaxSize().padding(26.dp),tint=MaterialTheme.colorScheme.primary)}
                 AvailabilityPill(online=false,modifier=Modifier.align(Alignment.BottomStart).padding(6.dp))
                 IconButton(onClick=remove,modifier=Modifier.align(Alignment.TopEnd).size(32.dp)) {Icon(Icons.Outlined.Close,L.s(R.string.discover_remove),Modifier.size(16.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)}
             }
@@ -109,7 +110,7 @@ internal class OfflineRow(val title:String,val composer:String,val meta:String,v
             // The composer portrait is never substituted for work artwork in a list row.
             else if(entity.kind=="work" || entity.kind=="arrangement") CompositionArtwork(
                 workId=entity.id,composerId=info?.composerIds?.firstOrNull(),
-                modifier=Modifier.size(width=56.dp,height=44.dp),fallbackToComposer=false,description=entity.title
+                modifier=Modifier.size(width=56.dp,height=44.dp),fallbackToComposer=true,description=entity.title,maxSidePx=192
             )
             else Icon(categoryIcon(entity.kind),null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(20.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {

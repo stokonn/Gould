@@ -34,6 +34,7 @@ for when each verification tier may run.
 | `check_gould_catalogue_v3.py` | Read-only validation of the bundled Gould Catalogue 2.0 v3 package (`catalogue.db` hash, counts, CIDs, aliases, FKs, FTS). |
 | `check_curated_catalogue.py`, `check_curated_composers.py` | Legacy reviewed pin and composer data checks for historical assets. |
 | `check_gould_bach_catalogue.py`, `check_gould_chopin_catalogue.py` | Curated Bach/Chopin JSON asset validation (historical asset checks). |
+| `check_artwork_coverage.py` | Validates that all 324 curated works resolve to hash-verified work artwork or a credited composer-portrait fallback; unresolved legacy assets never count. |
 | `audit_canonical_catalogue.py`, `audit_bach_catalogue.py`, `audit_chopin_catalogue.py` | Catalogue audits; `--check` mode is mandatory in CI. Reports live in `docs/catalogue/`. |
 | `test_*.py` | Python regression tests discovered by `unittest discover -p 'test_*.py'`. |
 

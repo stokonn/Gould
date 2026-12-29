@@ -1,0 +1,22 @@
+{
+  "stage": "gould-0.20",
+  "generated": "2026-12-29",
+  "totalCuratedWorks": 324,
+  "workSpecificArtwork": 22,
+  "creditedComposerPortraitFallback": 302,
+  "uncoveredWorks": 0,
+  "coveragePercent": 100.0,
+  "retainedUnresolvedLegacyAssets": 54,
+  "perComposer": {
+    "Frédéric Chopin": {
+      "total": 124,
+      "workArtwork": 17,
+      "portraitFallback": 107
+    },
+    "Johann Sebastian Bach": {
+      "total": 200,
+      "workArtwork": 5,
+      "portraitFallback": 195
+    }
+  }
+}
