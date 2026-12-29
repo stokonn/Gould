@@ -163,14 +163,31 @@ private fun toggleSelection(selected:List<String>,value:String):List<String> =
     val description = if (iconOnly && selectedCount > 0) L.s(R.string.library_catalogue_filter_count, selectedCount) else iconDescription
     Box {
         // Always present in the header; it only opens once the catalogue's filter values exist.
+        if (iconOnly) {
+            // Match the bare Repertoire filter: no square Surface, border or fill.
+            IconButton(
+                onClick = { expanded = true },
+                enabled = enabled,
+                modifier = modifier.semantics { contentDescription = description },
+            ) {
+                BadgedBox(badge = {
+                    if (selectedCount > 0) Badge { Text(selectedCount.toString()) }
+                }) {
+                    icon?.let {
+                        Icon(
+                            it,
+                            null,
+                            Modifier.size(22.dp),
+                            tint = if (selectedCount > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        } else {
         Surface(onClick={expanded=true},enabled=enabled,modifier=modifier.semantics { contentDescription = description },shape=MaterialTheme.shapes.small,
             color=if(selectedCount>0)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
             border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
-            if (iconOnly) {
-                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                    icon?.let { Icon(it,null,Modifier.size(22.dp),tint=if(selectedCount>0)MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary) }
-                }
-            } else {
+            run {
                 // Compact by design: the control wraps its own content inside the right-aligned
                 // filter strip instead of claiming a full row.
                 Row(Modifier.heightIn(min=48.dp).padding(horizontal=10.dp),
@@ -184,6 +201,7 @@ private fun toggleSelection(selected:List<String>,value:String):List<String> =
                     Icon(Icons.Outlined.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+        }
         }
         DropdownMenu(expanded,{expanded=false},modifier=Modifier.widthIn(min=220.dp).heightIn(max=380.dp)) {
             content { expanded=false }
