@@ -69,7 +69,7 @@ class RedesignReadinessTest {
         val appearance = PortablePreferences.encode(a).apply { remove("profileMetrics") }
         val payload = JSONObject().put("appearance", appearance).put("locale", "cs").put("previousMeteredConsent", false)
         val restored = PortablePreferences.validate(payload)
-        assertEquals(listOf("time", "pieces"), restored.profileMetrics)
+        assertEquals(listOf("total_practice", "repertoire_pieces"), restored.profileMetrics)
         assertEquals(a, restored)
     }
 

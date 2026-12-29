@@ -1,15 +1,18 @@
 package com.opus.piano.ui
 
-import com.opus.piano.appContainer
 import com.opus.piano.i18n.L
 import com.opus.piano.R
 import com.opus.piano.preferences.Appearance
 import com.opus.piano.preferences.AppearanceRules
-import com.opus.piano.preferences.AppearanceStore
+import com.opus.piano.preferences.CardHeight
+import com.opus.piano.preferences.CardLayout
+import com.opus.piano.preferences.CardWidth
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -17,190 +20,204 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.opus.piano.data.StatisticLayout
+import kotlinx.coroutines.launch
 
-/** Localized labels for the stable ids stored in Appearance. */
-internal fun homeSectionLabel(id: String): String = when (id) {
+/** Draft for one screen. Only layout and statistics are staged; visual settings stay immediate. */
+data class ScreenDraft(val layout: List<CardLayout>, val statistics: List<String>) {
+    fun encode(): String = statistics.joinToString(",") + "|" + AppearanceRules.encodeLayout(layout)
+    companion object {
+        fun decode(raw: String): ScreenDraft? {
+            val parts = raw.split('|', limit = 2)
+            if (parts.size != 2) return null
+            val stats = AppearanceRules.canonicalHomeStatistics(parts[0].split(',').filter { it.isNotBlank() })
+            val layout = AppearanceRules.decodeLayout(parts[1]) ?: return null
+            return ScreenDraft(layout, stats)
+        }
+    }
+}
+
+internal fun draftFor(appearance: Appearance, profile: Boolean): ScreenDraft =
+    if (profile) ScreenDraft(AppearanceRules.profileLayout(appearance), AppearanceRules.profileStatistics(appearance))
+    else ScreenDraft(AppearanceRules.homeLayout(appearance), AppearanceRules.homeStatistics(appearance))
+
+internal fun homeCardLabel(id: String): String = when (id) {
+    "greeting" -> L.s(R.string.customization_card_greeting)
     "recent" -> L.s(R.string.home_continue_eyebrow)
     "statistics" -> L.s(R.string.label_statistics)
+    "weekly_goal" -> L.s(R.string.activity_sessions_goal)
+    "quote" -> L.s(R.string.daily_quote)
     else -> L.fixed(id)
 }
-internal fun profileSectionLabel(id: String): String = when (id) {
+
+internal fun profileCardLabel(id: String): String = when (id) {
+    "profile_header" -> L.s(R.string.customization_card_profile_header)
     "statistics" -> L.s(R.string.label_statistics)
     "activity" -> L.s(R.string.msg_practice_activity_767e)
     "badges" -> L.s(R.string.msg_badge_showcase_6868)
     "frequent" -> L.s(R.string.msg_most_practiced_1b36)
     "history" -> L.s(R.string.msg_session_history_d7e9)
-    else -> L.fixed(id)
-}
-internal fun metricLabel(id: String): String = when (id) {
-    "today" -> L.s(R.string.label_today)
-    "week" -> L.s(R.string.label_this_week)
-    "month" -> L.s(R.string.label_this_month)
-    "streak" -> L.s(R.string.activity_daily_streak)
-    "sessions" -> L.s(R.string.profile_practice_sessions)
-    "pieces" -> L.s(R.string.profile_repertoire_pieces)
+    "favorites" -> L.s(R.string.ui010_favorite_composers)
     else -> L.fixed(id)
 }
 
-/** One editing surface for Home order/visibility, Profile order/visibility and the metric slots. */
-@Composable internal fun AppearanceLayoutTab(profile: ProfileViewModel? = null) {
-    val appearance = LocalAppearance.current
-    val store = LocalContext.current.appContainer.appearance
+private fun widthLabel(width: CardWidth): String = when (width) {
+    CardWidth.FULL -> L.s(R.string.customization_width_full)
+    CardWidth.TWO_THIRDS -> L.s(R.string.customization_width_two_thirds)
+    CardWidth.HALF -> L.s(R.string.customization_width_half)
+    CardWidth.THIRD -> L.s(R.string.customization_width_third)
+}
+
+private fun heightLabel(height: CardHeight): String = when (height) {
+    CardHeight.COMPACT -> L.s(R.string.customization_height_compact)
+    CardHeight.REGULAR -> L.s(R.string.customization_height_regular)
+    CardHeight.TALL -> L.s(R.string.customization_height_tall)
+}
+
+/**
+ * The single Home/Profile collage editor. Production screens and this editor share [CollageLayout],
+ * [BalancedHome] and [ProfileScreen], so the preview is the real card implementation, not a mock.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun CollageEditor(
+    profileScreen: Boolean,
+    draft: ScreenDraft,
+    onDraftChange: (ScreenDraft) -> Unit,
+    saved: ScreenDraft,
+    preview: @Composable (ScreenDraft) -> Unit,
+    extraSettings: @Composable () -> Unit = {},
+) {
+    val allowed = if (profileScreen) AppearanceRules.profileCardIds else AppearanceRules.homeCardIds
+    val defaults = if (profileScreen) AppearanceRules.defaultProfileLayout() else AppearanceRules.defaultHomeLayout()
+    val defaultStats = if (profileScreen) AppearanceRules.defaultProfileStatistics else AppearanceRules.defaultHomeStatistics
+    val label: (String) -> String = if (profileScreen) ::profileCardLabel else ::homeCardLabel
+    val clearance = LocalFloatingNavigationClearance.current
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page).padding(bottom = LocalFloatingNavigationClearance.current),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(JournalSpace.page).padding(bottom = clearance),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        HomeLayoutCard(appearance, store)
-        ProfileLayoutCard(appearance, store)
-        MetricsCard(appearance, store)
-        SharedStatisticsCard(profile)
-        ProfileMetricsCard(appearance, store)
-    }
-}
+        JournalCard {
+            CompactSection(L.s(R.string.layout_preview))
+            Text(L.s(R.string.customization_preview_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Box(
+                Modifier.fillMaxWidth().height(380.dp).clip(RoundedCornerShape(18.dp))
+                    .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f)), RoundedCornerShape(18.dp)),
+            ) {
+                preview(draft)
+            }
+        }
 
-/** Shared profile-statistics base configuration: order plus the optional daily streak. */
-@Composable private fun SharedStatisticsCard(profile: ProfileViewModel?) {
-    if (profile == null) return
-    val settings by profile.settings.collectAsStateWithLifecycle()
-    val ids = StatisticLayout.normalize(settings.statistics.split(','))
-    JournalCard {
-        Text(L.s(R.string.layout_shared_statistics_title), style = MaterialTheme.typography.titleMedium)
-        Text(L.s(R.string.layout_shared_statistics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        ids.forEachIndexed { index, id ->
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(profileMetricLabel(id), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                if (id == "daily_streak") {
-                    IconButton(onClick = { profile.statistics(ids - id) }) {
-                        Icon(Icons.Outlined.Close, L.s(R.string.favorite_composers_custom_remove, profileMetricLabel(id)))
-                    }
+        JournalCard {
+            CompactSection(L.s(if (profileScreen) R.string.layout_profile_metrics_title else R.string.layout_metrics_title))
+            Text(L.s(R.string.layout_metrics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            draft.statistics.forEachIndexed { index, id ->
+                StatisticChoice(
+                    label = L.s(if (index == 0) R.string.msg_first_statistic_d223 else R.string.msg_second_statistic_6575),
+                    selectedId = id,
+                    profileScreen = profileScreen,
+                    onChoose = { value ->
+                        val updated = if (profileScreen) AppearanceRules.replaceProfileMetric(draft.statistics, index, value)
+                        else AppearanceRules.replaceMetric(draft.statistics, index, value)
+                        onDraftChange(draft.copy(statistics = updated))
+                    },
+                )
+            }
+            Text(L.s(R.string.customization_statistics_limit), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+
+        JournalCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    CompactSection(L.s(R.string.customization_cards_title))
+                    Text(L.s(R.string.layout_drag_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(enabled = index > 0, onClick = {
-                    profile.statistics(ids.toMutableList().apply { java.util.Collections.swap(this, index, index - 1) })
-                }) { Icon(Icons.Outlined.ArrowUpward, L.s(R.string.layout_move_up, profileMetricLabel(id))) }
-                IconButton(enabled = index < ids.lastIndex, onClick = {
-                    profile.statistics(ids.toMutableList().apply { java.util.Collections.swap(this, index, index + 1) })
-                }) { Icon(Icons.Outlined.ArrowDownward, L.s(R.string.layout_move_down, profileMetricLabel(id))) }
+                JournalTextButton(
+                    onClick = { onDraftChange(ScreenDraft(defaults, defaultStats)) },
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                ) { Text(L.s(R.string.layout_restore_defaults), style = MaterialTheme.typography.labelMedium) }
             }
-        }
-        if ("daily_streak" !in ids) {
-            JournalTextButton(onClick = { profile.statistics(ids + "daily_streak") }) {
-                Text(L.s(R.string.statistics_add_daily_streak), style = MaterialTheme.typography.labelMedium)
-                Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            if (draft.layout.isEmpty()) {
+                Text(L.s(R.string.layout_no_sections), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        }
-    }
-}
-
-@Composable private fun HomeLayoutCard(appearance: Appearance, store: AppearanceStore) {
-    SectionLayoutCard(
-        title = L.s(R.string.msg_home_layout_e196),
-        order = appearance.homeSections,
-        hidden = appearance.hiddenHome,
-        label = ::homeSectionLabel,
-        onMove = { id, delta ->
-            store.edit { it.copy(homeSections = AppearanceRules.move(it.homeSections, id, delta)) }
-        },
-        onToggle = { id, hide ->
-            store.edit { it.copy(hiddenHome = AppearanceRules.toggleHidden(it.hiddenHome, id, hide)) }
-        },
-        onReset = { store.edit { it.copy(homeSections = AppearanceRules.home, hiddenHome = emptySet()) } },
-    )
-}
-
-@Composable private fun ProfileLayoutCard(appearance: Appearance, store: AppearanceStore) {
-    SectionLayoutCard(
-        title = L.s(R.string.msg_profile_layout_5879),
-        order = appearance.profileSections,
-        hidden = appearance.hiddenProfile,
-        label = ::profileSectionLabel,
-        onMove = { id, delta ->
-            store.edit { it.copy(profileSections = AppearanceRules.move(it.profileSections, id, delta)) }
-        },
-        onToggle = { id, hide ->
-            store.edit { it.copy(hiddenProfile = AppearanceRules.toggleHidden(it.hiddenProfile, id, hide)) }
-        },
-        onReset = { store.edit { it.copy(profileSections = AppearanceRules.profile, hiddenProfile = emptySet()) } },
-    )
-}
-
-@Composable private fun SectionLayoutCard(
-    title: String,
-    order: List<String>,
-    hidden: Set<String>,
-    label: (String) -> String,
-    onMove: (String, Int) -> Unit,
-    onToggle: (String, Boolean) -> Unit,
-    onReset: () -> Unit,
-) {
-    val visible = AppearanceRules.visible(order, hidden)
-    JournalCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            JournalTextButton(onClick = onReset, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                Text(L.s(R.string.layout_restore_defaults), style = MaterialTheme.typography.labelMedium)
-            }
-        }
-        Text(L.s(R.string.layout_drag_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            order.forEachIndexed { index, id ->
-                SectionRow(
-                    id = id,
-                    label = label(id),
-                    hidden = id in hidden,
+            draft.layout.forEachIndexed { index, card ->
+                CardEditorRow(
+                    card = card,
+                    label = label(card.id),
                     canMoveUp = index > 0,
-                    canMoveDown = index < order.lastIndex,
-                    onMove = { delta -> onMove(id, delta) },
-                    onToggle = { hide -> onToggle(id, hide) },
+                    canMoveDown = index < draft.layout.lastIndex,
+                    onMove = { delta -> onDraftChange(draft.copy(layout = AppearanceRules.moveCard(draft.layout, card.id, delta))) },
+                    onWidth = { width ->
+                        onDraftChange(draft.copy(layout = draft.layout.map { if (it.id == card.id) it.copy(width = width) else it }))
+                    },
+                    onHeight = { height ->
+                        onDraftChange(draft.copy(layout = draft.layout.map { if (it.id == card.id) it.copy(minHeight = height) else it }))
+                    },
+                    onRemove = { onDraftChange(draft.copy(layout = draft.layout.filterNot { it.id == card.id })) },
                 )
             }
         }
-        CompactSection(L.s(R.string.layout_preview))
-        JournalSubtleCard(padding = PaddingValues(10.dp)) {
-            if (visible.isEmpty()) {
-                Text(L.s(R.string.layout_no_sections), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+        JournalCard {
+            CompactSection(L.s(R.string.customization_available_cards))
+            val present = draft.layout.map { it.id }.toSet()
+            val absent = allowed.filterNot { it in present }
+            if (absent.isEmpty()) {
+                Text(L.s(R.string.customization_all_cards_visible), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
-                visible.forEach { id ->
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Outlined.DragHandle, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(label(id), style = MaterialTheme.typography.bodyMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    absent.forEach { id ->
+                        val spec = defaults.firstOrNull { it.id == id } ?: CardLayout(id)
+                        JournalSecondaryButton(
+                            onClick = {
+                                if (draft.layout.none { it.id == id }) onDraftChange(draft.copy(layout = draft.layout + spec))
+                            },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        ) {
+                            Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(label(id), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
             }
         }
+
+        if (draft != saved) {
+            Text(L.s(R.string.customization_unsaved_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        }
+        extraSettings()
     }
 }
 
-@Composable private fun SectionRow(
-    id: String,
+@Composable private fun CardEditorRow(
+    card: CardLayout,
     label: String,
-    hidden: Boolean,
     canMoveUp: Boolean,
     canMoveDown: Boolean,
     onMove: (Int) -> Unit,
-    onToggle: (Boolean) -> Unit,
+    onWidth: (CardWidth) -> Unit,
+    onHeight: (CardHeight) -> Unit,
+    onRemove: () -> Unit,
 ) {
     val density = LocalDensity.current
     val threshold = with(density) { 56.dp.toPx() }
-    var drag by remember(id) { mutableFloatStateOf(0f) }
+    var drag by remember(card.id) { mutableFloatStateOf(0f) }
     Surface(
         shape = MaterialTheme.shapes.medium,
-        color = if (hidden) MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = .55f) else MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (hidden) .25f else .5f)),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f)),
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Box(
-                    Modifier.size(48.dp).pointerInput(id) {
+                    Modifier.size(48.dp).pointerInput(card.id, canMoveUp, canMoveDown) {
                         detectDragGesturesAfterLongPress(
                             onDragStart = { drag = 0f },
                             onDragEnd = { drag = 0f },
@@ -208,8 +225,8 @@ internal fun metricLabel(id: String): String = when (id) {
                             onDrag = { change, amount ->
                                 change.consume()
                                 drag += amount.y
-                                if (drag > threshold) { onMove(1); drag -= threshold }
-                                else if (drag < -threshold) { onMove(-1); drag += threshold }
+                                if (drag > threshold && canMoveDown) { onMove(1); drag -= threshold }
+                                else if (drag < -threshold && canMoveUp) { onMove(-1); drag += threshold }
                             },
                         )
                     },
@@ -218,126 +235,67 @@ internal fun metricLabel(id: String): String = when (id) {
                     Icon(Icons.Outlined.DragHandle, L.s(R.string.layout_drag_handle, label), Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (hidden) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                        textDecoration = if (hidden) TextDecoration.LineThrough else null,
-                    )
-                    Text(
-                        L.s(if (hidden) R.string.layout_hidden_status else R.string.layout_visible_status),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (hidden) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
-                    )
+                    Text(label, style = MaterialTheme.typography.bodyLarge)
+                    Text("${widthLabel(card.width)} · ${heightLabel(card.minHeight)}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
-                Switch(
-                    checked = !hidden,
-                    onCheckedChange = { checked -> onToggle(!checked) },
-                    modifier = Modifier.semantics {
-                        contentDescription = L.s(if (hidden) R.string.layout_show_section else R.string.layout_hide_section, label)
-                    },
-                )
+                IconButton(onClick = onRemove) {
+                    Icon(Icons.Outlined.RemoveCircleOutline, L.s(R.string.layout_hide_section, label))
+                }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                IconButton(onClick = { onMove(-1) }, enabled = canMoveUp) {
-                    Icon(Icons.Outlined.ArrowUpward, L.s(R.string.layout_move_up, label))
-                }
-                IconButton(onClick = { onMove(1) }, enabled = canMoveDown) {
-                    Icon(Icons.Outlined.ArrowDownward, L.s(R.string.layout_move_down, label))
-                }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                DimensionMenu(label = L.s(R.string.customization_width), value = widthLabel(card.width), values = CardWidth.entries, valueLabel = ::widthLabel, onChoose = onWidth, modifier = Modifier.weight(1f))
+                DimensionMenu(label = L.s(R.string.customization_min_height), value = heightLabel(card.minHeight), values = CardHeight.entries, valueLabel = ::heightLabel, onChoose = onHeight, modifier = Modifier.weight(1f))
+                IconButton(onClick = { onMove(-1) }, enabled = canMoveUp) { Icon(Icons.Outlined.ArrowUpward, L.s(R.string.layout_move_up, label)) }
+                IconButton(onClick = { onMove(1) }, enabled = canMoveDown) { Icon(Icons.Outlined.ArrowDownward, L.s(R.string.layout_move_down, label)) }
             }
         }
     }
 }
 
-@Composable private fun MetricsCard(appearance: Appearance, store: AppearanceStore) {
-    JournalCard {
-        Text(L.s(R.string.layout_metrics_title), style = MaterialTheme.typography.titleMedium)
-        Text(L.s(R.string.layout_metrics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        appearance.metrics.forEachIndexed { index, id ->
-            MetricChoice(
-                label = L.s(if (index == 0) R.string.msg_first_statistic_d223 else R.string.msg_second_statistic_6575),
-                selectedId = id,
-                onChoose = { value ->
-                    store.edit { it.copy(metrics = AppearanceRules.replaceMetric(it.metrics, index, value)) }
-                },
-            )
+@Composable private fun <T> DimensionMenu(
+    label: String,
+    value: String,
+    values: List<T>,
+    valueLabel: (T) -> String,
+    onChoose: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box(modifier) {
+        JournalSecondaryButton(
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+        ) {
+            Text("$label: $value", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Icon(Icons.Outlined.ExpandMore, null, Modifier.size(16.dp))
         }
-        JournalTextButton(onClick = { store.edit { it.copy(metrics = AppearanceRules.defaultMetrics) } }) {
-            Text(L.s(R.string.layout_restore_defaults), style = MaterialTheme.typography.labelMedium)
+        DropdownMenu(open, { open = false }) {
+            values.forEach { option ->
+                DropdownMenuItem(text = { Text(valueLabel(option)) }, onClick = { onChoose(option); open = false })
+            }
         }
     }
 }
 
-@Composable private fun MetricChoice(label: String, selectedId: String, onChoose: (String) -> Unit) {
+@Composable private fun StatisticChoice(
+    label: String,
+    selectedId: String,
+    profileScreen: Boolean,
+    onChoose: (String) -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         JournalSecondaryButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("$label: ${metricLabel(selectedId)}", Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("$label: ${PracticeStatistics.label(selectedId)}", Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Icon(Icons.Outlined.ExpandMore, null)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            AppearanceRules.metricsChoices.forEach { id ->
+            AppearanceRules.statistics.forEach { id ->
                 DropdownMenuItem(
-                    text = { Text(metricLabel(id)) },
+                    text = { Text(PracticeStatistics.label(id)) },
                     onClick = { onChoose(id); expanded = false },
-                )
-            }
-        }
-    }
-}
-
-/** Localized labels for the shared profile statistics; weekly and daily streak stay distinct. */
-internal fun profileMetricLabel(id: String): String = when (id) {
-    "time" -> L.s(R.string.profile_total_practice)
-    "pieces" -> L.s(R.string.profile_repertoire_pieces)
-    "sessions" -> L.s(R.string.profile_practice_sessions)
-    "streak" -> L.s(R.string.statistics_weekly_streak)
-    "daily_streak" -> L.s(R.string.statistics_daily_streak)
-    else -> L.fixed(id)
-}
-
-@Composable private fun ProfileMetricsCard(appearance: Appearance, store: AppearanceStore) {
-    JournalCard {
-        Text(L.s(R.string.layout_profile_metrics_title), style = MaterialTheme.typography.titleMedium)
-        Text(L.s(R.string.layout_profile_metrics_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        appearance.profileMetrics.forEachIndexed { index, id ->
-            ProfileMetricChoice(
-                label = L.s(if (index == 0) R.string.msg_first_statistic_d223 else R.string.msg_second_statistic_6575),
-                selectedId = id,
-                onChoose = { value ->
-                    store.edit { it.copy(profileMetrics = replaceProfileMetric(it.profileMetrics, index, value)) }
-                },
-            )
-        }
-        JournalTextButton(onClick = { store.edit { it.copy(profileMetrics = AppearanceRules.defaultProfileMetrics) } }) {
-            Text(L.s(R.string.layout_restore_defaults), style = MaterialTheme.typography.labelMedium)
-        }
-    }
-}
-
-private fun replaceProfileMetric(current: List<String>, index: Int, value: String): List<String> {
-    if (value !in AppearanceRules.profileMetrics || index !in 0..1) return current
-    val base = (current.filter { it in AppearanceRules.profileMetrics }.distinct() +
-        AppearanceRules.profileMetrics.filter { it !in current }).take(2).toMutableList()
-    val other = if (index == 0) 1 else 0
-    if (base[other] == value) { val previous = base[index]; base[index] = value; base[other] = previous }
-    else base[index] = value
-    return base.distinct().take(2)
-}
-
-@Composable private fun ProfileMetricChoice(label: String, selectedId: String, onChoose: (String) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        JournalSecondaryButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("$label: ${profileMetricLabel(selectedId)}", Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Icon(Icons.Outlined.ExpandMore, null)
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            AppearanceRules.profileMetrics.forEach { id ->
-                DropdownMenuItem(
-                    text = { Text(profileMetricLabel(id)) },
-                    onClick = { onChoose(id); expanded = false },
+                    leadingIcon = { if (id == selectedId) Icon(Icons.Outlined.Check, null) else null },
                 )
             }
         }

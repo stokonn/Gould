@@ -52,7 +52,7 @@ class Stage3bBackupTest {
         try {
             val source=fixture();e.repo().validate(source);e.repo().restore(source)
             val actual=JSONObject(e.repo().export());val original=JSONObject(source)
-            assertEquals(10,actual.getInt("version"));assertEquals(15,actual.getInt("journalSchema"));assertFalse(actual.getJSONObject("sections").getJSONObject("studio").getJSONObject("data").getBoolean("audioFilesIncluded"))
+            assertEquals(11,actual.getInt("version"));assertEquals(15,actual.getInt("journalSchema"));assertFalse(actual.getJSONObject("sections").getJSONObject("studio").getJSONObject("data").getBoolean("audioFilesIncluded"))
             // v5 predates the additive sessionTitle column; migration defaults it to an empty string.
             val originalJournal=JSONObject(sections(original,"journal").toString())
             originalJournal.getJSONArray("sessions").objects().forEach { if(!it.has("sessionTitle")) it.put("sessionTitle","") }

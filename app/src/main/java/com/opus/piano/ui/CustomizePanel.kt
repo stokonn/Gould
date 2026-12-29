@@ -58,55 +58,6 @@ import com.opus.piano.preferences.*
             }
         }
     }
-    JournalCard {
-        CompactSection(L.s(R.string.ui010_color_and_surfaces))
-        Text(L.s(R.string.ui010_card_style_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Choice(
-            L.s(R.string.msg_card_style_f910),
-            listOf(AppearanceRules.CARD_ELEVATED, AppearanceRules.CARD_FLAT, AppearanceRules.CARD_OUTLINED),
-            a.cards,
-            modifier = Modifier.fillMaxWidth(),
-        ) { value ->
-            store.edit { it.copy(cards = AppearanceRules.canonicalCardStyle(value) ?: AppearanceRules.DEFAULT_CARD_STYLE) }
-        }
-        Text(L.s(R.string.ui010_card_style_preview), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        // Show the sample on the page background so Flat remains visibly distinct from the parent panel.
-        Box(
-            Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.background)
-                .padding(10.dp),
-        ) {
-            JournalCardSurface(
-                style = a.cards,
-                modifier = Modifier.fillMaxWidth().semantics {
-                    contentDescription = L.s(R.string.ui010_card_style_preview_accessibility, L.fixed(a.cards))
-                },
-            ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Icon(Icons.Outlined.MusicNote, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(L.s(R.string.theme_preview_title), style = MaterialTheme.typography.titleSmall)
-                        Text(L.s(R.string.theme_preview_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text(L.s(R.string.theme_preview_practice), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-    }
-    JournalCard {
-        CompactSection(L.s(R.string.ui010_repertoire_display))
-        Choice(L.s(R.string.msg_density_f916), listOf("Compact", "Comfortable"), a.density, modifier = Modifier.fillMaxWidth()) { value ->
-            store.edit { it.copy(density = value) }
-        }
-        Choice(L.s(R.string.msg_sort_adc4), AppearanceRules.sorts, a.sort, modifier = Modifier.fillMaxWidth()) { value ->
-            store.edit { it.copy(sort = value) }
-        }
-    }
     JournalSecondaryButton(onClick = { reset = true }) { Text(L.s(R.string.msg_reset_appearance_6a59)) }
     if (reset) AlertDialog(
         onDismissRequest = { reset = false },

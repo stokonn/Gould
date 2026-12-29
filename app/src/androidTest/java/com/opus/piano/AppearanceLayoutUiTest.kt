@@ -52,7 +52,7 @@ class AppearanceLayoutUiTest {
                 accent = "Gold",
                 unlockedThemes = setOf("Gold", "Olive", "Slate", "Rose"),
             )) {
-                AppearanceScreen(profile, activityVm) {}
+                AppearanceScreen(profile, activityVm, back = {})
             }
         }
         listOf(
@@ -67,7 +67,7 @@ class AppearanceLayoutUiTest {
     @Test fun homeShowsEmptyStateWhenAllSectionsAreHidden() {
         val activity = ActivityViewModel(compose.activity.appContainer.activityRepository)
         compose.activity.setContent {
-            OpusTheme("Light", appearance = Appearance(hiddenHome = setOf("recent", "statistics"))) {
+            OpusTheme("Light", appearance = Appearance(homeLayout = emptyList())) {
                 BalancedHome(LibraryState(), "Test", {}, {}, {}, activity)
             }
         }

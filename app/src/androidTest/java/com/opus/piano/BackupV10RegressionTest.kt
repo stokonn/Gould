@@ -134,13 +134,13 @@ class BackupV10RegressionTest {
         }
     }
 
-    private suspend fun exportedV10(): String {
+    private suspend fun exportedCurrent(): String {
         val env = Env(context)
         try {
             seedSource(env)
             val exported = env.repo().export()
             val root = JSONObject(exported)
-            assertEquals(10, root.getInt("version"))
+            assertEquals(11, root.getInt("version"))
             assertEquals(15, root.getInt("journalSchema"))
             assertEquals(7, root.getJSONObject("sections").length())
             assertTrue(root.getJSONObject("sections").has("movements"))
@@ -156,7 +156,7 @@ class BackupV10RegressionTest {
     }
 
     @Test fun v10BackupImportsIntoCleanDatabaseAndPreservesAllRecords() = runBlocking {
-        val exported = exportedV10()
+        val exported = exportedCurrent()
         val destination = Env(context)
         try {
             destination.repo().validate(exported)
@@ -204,7 +204,7 @@ class BackupV10RegressionTest {
     }
 
     @Test fun schema15ShapedV10BackupWithoutLinkDurationStillImports() = runBlocking<Unit> {
-        val root = JSONObject(exportedV10())
+        val root = JSONObject(exportedCurrent())
         // A schema-15 backup has one session-level link per session and no durationMillis column.
         val links = sections(root, "movements").getJSONArray("movement_session_links")
         links.remove(1)
@@ -227,8 +227,36 @@ class BackupV10RegressionTest {
         }
     }
 
+    @Test fun v11RequiresBothLayoutsAndV10WithoutLayoutsStillImports() = runBlocking<Unit> {
+        val exported = exportedCurrent()
+        val current = JSONObject(exported)
+        assertEquals(11, current.getInt("version"))
+        val appearance = sections(current, "preferences").getJSONObject("appearance")
+        assertTrue(appearance.has("homeLayout") && appearance.has("profileLayout"))
+        val destination = Env(context)
+        try {
+            val missingProfile = JSONObject(exported)
+            sections(missingProfile, "preferences").getJSONObject("appearance").remove("profileLayout")
+            rejected { destination.repo().validate(signed(missingProfile)) }
+            val missingHome = JSONObject(exported)
+            sections(missingHome, "preferences").getJSONObject("appearance").remove("homeLayout")
+            rejected { destination.repo().validate(signed(missingHome)) }
+            // A real v10 / schema 15 backup has no layout arrays and still imports with defaults.
+            val legacy = JSONObject(exported)
+            legacy.put("version", 10)
+            legacy.put("journalSchema", 15)
+            sections(legacy, "preferences").getJSONObject("appearance").remove("homeLayout")
+            sections(legacy, "preferences").getJSONObject("appearance").remove("profileLayout")
+            destination.repo().validate(signed(legacy))
+            destination.repo().restore(signed(legacy))
+            assertEquals(4, destination.db.dao().allPieces().size)
+        } finally {
+            destination.close()
+        }
+    }
+
     @Test fun v9BackupWithoutMovementsImportsAndRoundTripsPersonalData() = runBlocking<Unit> {
-        val root = JSONObject(exportedV10())
+        val root = JSONObject(exportedCurrent())
         root.put("version", 9)
         root.put("journalSchema", 14)
         root.getJSONObject("sections").remove("movements")
@@ -254,7 +282,7 @@ class BackupV10RegressionTest {
     }
 
     @Test fun exportClearImportExportPreservesMeaningfulDataAndRelationships() = runBlocking<Unit> {
-        val exported = exportedV10()
+        val exported = exportedCurrent()
         val destination = Env(context)
         try {
             destination.repo().restore(exported)
@@ -273,14 +301,14 @@ class BackupV10RegressionTest {
             for (key in listOf("appearance", "locale", "previousMeteredConsent", "local")) {
                 assertEquals("preference $key", before.get(key).toString(), after.get(key).toString())
             }
-            assertTrue(reExported.getInt("version") == 10 && reExported.getInt("journalSchema") == 15)
+            assertTrue(reExported.getInt("version") == 11 && reExported.getInt("journalSchema") == 15)
         } finally {
             destination.close()
         }
     }
 
     @Test fun invalidChecksumsUnsupportedVersionsAndRequiredSectionsAreRejected() = runBlocking<Unit> {
-        val exported = exportedV10()
+        val exported = exportedCurrent()
         val destination = Env(context)
         try {
             destination.repo().restore(fixture())

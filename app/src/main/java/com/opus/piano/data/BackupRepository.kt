@@ -71,7 +71,7 @@ class BackupRepository(
         val budget=Budget()
         val local=db.practiceDao().localNow() ?: LocalAppState()
         fun section(data:JSONObject)=JSONObject().put("version",1).put("data",data).put("sha256",BackupJson.hash(data))
-        val root=JSONObject().put("format","goldberg-backup").put("version",10).put("journalSchema",15).put("createdAt",System.currentTimeMillis())
+        val root=JSONObject().put("format","goldberg-backup").put("version",11).put("journalSchema",15).put("createdAt",System.currentTimeMillis())
         val journal=JSONObject();journalTables.forEach {journal.put(it,rows(it,budget))};canonicalTimingQuality(journal)
         val identities=JSONObject();identityTables.forEach {identities.put(it,rows(it,budget))}
         val pending=db.backupStateDao().state()?.takeIf{it.status=="pending"}
@@ -99,7 +99,7 @@ class BackupRepository(
     suspend fun receive(input:java.io.InputStream):File=withContext(Dispatchers.IO){files.receive(File(directory,"input-${UUID.randomUUID()}.json"),input)}
     private fun sections(root:JSONObject):Map<String,JSONObject> {
         BackupJson.keys(root,setOf("format","version","journalSchema","createdAt","sections","sha256"))
-        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L) || (root.integer("version")==9L && root.integer("journalSchema")==14L) || (root.integer("version")==10L && root.integer("journalSchema")==15L)) && root.integer("createdAt")>0)
+        require(root.getString("format")=="goldberg-backup" && ((root.integer("version")==5L && root.integer("journalSchema")==10L) || (root.integer("version")==6L && root.integer("journalSchema")==11L) || (root.integer("version")==7L && root.integer("journalSchema")==12L) || (root.integer("version")==8L && root.integer("journalSchema")==13L) || (root.integer("version")==9L && root.integer("journalSchema")==14L) || (root.integer("version")==10L && root.integer("journalSchema")==15L) || (root.integer("version")==11L && root.integer("journalSchema")==15L)) && root.integer("createdAt")>0)
         val expected=root.getString("sha256");root.remove("sha256")
         try {require(BackupJson.hash(root)==expected){"Backup integrity mismatch"}} finally {root.put("sha256",expected)}
         val sections=root.getJSONObject("sections");BackupJson.keys(sections,setOf("journal","identities","preferences","recovery") + (if(root.integer("version")>=6L)setOf("studio") else emptySet()) + (if(root.integer("version")>=7L)setOf("activity") else emptySet()) + (if(root.integer("version")>=10L)setOf("movements") else emptySet()))
@@ -269,9 +269,15 @@ class BackupRepository(
         }
     }
     private suspend fun validate(root:JSONObject):String {
-        if(root.integer("version") !in setOf(5L,6L,7L,8L,9L,10L))return legacy.validate(root.toString())
+        if(root.integer("version") !in setOf(5L,6L,7L,8L,9L,10L,11L))return legacy.validate(root.toString())
         val s=sections(root);val settings=s.getValue("preferences")
         BackupJson.keys(settings,setOf("appearance","locale","previousMeteredConsent","local") + if(settings.has("navigation"))setOf("navigation") else emptySet())
+        // Format 11 always writes both explicit layouts. Older backups may omit them and receive
+        // the legacy-derived/default layout in PortablePreferences.validate.
+        if (root.integer("version") >= 11L) {
+            val appearance = settings.getJSONObject("appearance")
+            require(appearance.has("homeLayout") && appearance.has("profileLayout")) { "Backup v11 requires layouts" }
+        }
         val portable=JSONObject(settings.toString()).apply{remove("local")};PortablePreferences.validate(portable);PortablePreferences.validateNavigation(portable)
         val local=settings.getJSONObject("local");BackupJson.keys(local,setOf("onboardingDone","reminderEnabled","reminderHour","reminderMinute") + if(root.integer("version")>=8L)setOf("tourVersion","tourCompleted","tourSkipped","tourSeenSteps") else emptySet())
         require(local.get("onboardingDone") is Boolean && local.get("reminderEnabled") is Boolean && local.integer("reminderHour") in 0..23 && local.integer("reminderMinute") in 0..59)
@@ -360,7 +366,7 @@ class BackupRepository(
         val previous=exportSnapshot();phase("destination_preserved")
         val source=files.publish(File(directory,"import-${BackupJson.hash(root)}.json"),root)
         val sourceHash=BackupJson.hash(root)
-        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L,10L)
+        val isStructured=root.integer("version") in setOf(5L,6L,7L,8L,9L,10L,11L)
         val sections=if(isStructured)sections(root) else emptyMap()
         currentPhase="database transaction: destination retention"
         transactionStarted=true

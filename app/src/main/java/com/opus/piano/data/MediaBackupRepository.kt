@@ -41,7 +41,7 @@ class MediaBackupRepository(
         // studio section). Full format validation already ran in
         // BackupRepository validate() for every restore path; this gate is the
         // studio-section contract for the local_audio rows below.
-        require(root.integer("version") in setOf(6L,7L,8L,9L,10L))
+        require(root.integer("version") in setOf(6L,7L,8L,9L,10L,11L))
         val data=root.getJSONObject("sections").getJSONObject("studio").getJSONObject("data")
         val array=StudioBackup.tables(data).getJSONArray("local_audio")
         return (0 until array.length()).map {StudioBackup.audio(array.getJSONObject(it))}

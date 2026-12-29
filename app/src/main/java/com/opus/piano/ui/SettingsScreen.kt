@@ -41,7 +41,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class,ExperimentalLayoutApi::class)
-@Composable internal fun SettingsScreen(profile: ProfileViewModel, model: OpusViewModel, onboarding: () -> Unit, back: () -> Unit, openAppearance: () -> Unit) {
+@Composable internal fun SettingsScreen(profile: ProfileViewModel, model: OpusViewModel, onboarding: () -> Unit, back: () -> Unit, openAppearance: () -> Unit, openProfileCustomization: (() -> Unit)? = null) {
     var page by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     androidx.activity.compose.BackHandler(page.isNotEmpty()) { page="" }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -127,7 +127,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
                                 "About"->L.s(R.string.settings_about_detail)
                                 else->""
                             }
-                            SettingsRow(title,subtitle,action={when(name){"Appearance & Customize"->openAppearance();"Profile"->profile.beginProfileEdit();else->page=name}},trailing={Text("›",color=MaterialTheme.colorScheme.primary)},leading={
+                            SettingsRow(title,subtitle,action={when(name){"Appearance & Customize"->openAppearance();"Profile"->(openProfileCustomization?.invoke() ?: profile.beginProfileEdit());else->page=name}},trailing={Text("›",color=MaterialTheme.colorScheme.primary)},leading={
                                 Icon(when(name){
                                     "Google"->Icons.Outlined.Person
                                     "Profile"->Icons.Outlined.Person
