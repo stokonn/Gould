@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -30,7 +32,7 @@ import kotlinx.coroutines.withContext
 
 // ---------------------------------------------------------------------------------------------
 
-@Composable internal fun CatalogueWorkScreen(workId: String, back: () -> Unit, openStudio: () -> Unit = {}) {
+@Composable internal fun CatalogueWorkScreen(workId: String, back: () -> Unit, openStudio: () -> Unit = {}, openComposer: (String) -> Unit = {}) {
     val catalogues = rememberComposerCatalogues()
     val app = LocalContext.current.appContainer
     val scope = rememberCoroutineScope()
@@ -68,15 +70,20 @@ import kotlinx.coroutines.withContext
                 workId = work.artworkWorkId,
                 composerId = catalogue.composer.id,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp, max = 260.dp),
-                fallbackToComposer = false,
+                fallbackToComposer = true,
                 description = work.title,
                 placeholderHeight = 120.dp,
                 contentScale = ContentScale.Fit,
             )
         }
+        item { WorkArtworkCreditAction(work.artworkWorkId, catalogue.composer.id, true) }
         item {
             Text(work.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-            Text(listOf(catalogue.composer.name, work.catalogLabel, work.key).filter { it.isNotBlank() }.joinToString(" · "),
+            Text(catalogue.composer.name, style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clickable(role = Role.Button,
+                    onClickLabel = L.s(R.string.msg_explore_composer_e4ca)) { openComposer(catalogue.composer.id) })
+            Text(listOf(work.catalogLabel, work.key).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             set?.takeIf { it.title != work.title }?.let {
                 Text(it.title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -146,15 +153,17 @@ import kotlinx.coroutines.withContext
                 StateCount(summary.planned, movementStateShortLabel(LearningStatus.PLANNED), LearningStatus.PLANNED, Modifier.weight(1f))
             }
         }
-        item { Text(L.s(R.string.bach_parts), style = MaterialTheme.typography.titleMedium) }
-        units.chunked(4).forEach { row ->
-            item(key = "row-${row.first().id}") {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { movement ->
-                        val status = progress.firstOrNull { it.movementId == movement.id }?.status ?: LearningStatus.PLANNED
-                        MovementTile(movement, status, Modifier.weight(1f)) { openMovement = movement.id }
+        if (units.size > 1) {
+            item { Text(L.s(R.string.bach_parts), style = MaterialTheme.typography.titleMedium) }
+            units.chunked(4).forEach { row ->
+                item(key = "row-${row.first().id}") {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { movement ->
+                            val status = progress.firstOrNull { it.movementId == movement.id }?.status ?: LearningStatus.PLANNED
+                            MovementTile(movement, status, Modifier.weight(1f)) { openMovement = movement.id }
+                        }
+                        repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                     }
-                    repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
@@ -164,8 +173,10 @@ import kotlinx.coroutines.withContext
             JournalCardSurface(onClick = { openMovement = selected.id }, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(selected.title, style = MaterialTheme.typography.titleSmall)
-                        Text(L.s(R.string.bach_parts_hint), style = MaterialTheme.typography.labelSmall,
+                        Text(if (units.size == 1) L.s(R.string.bach_whole_work) else selected.title,
+                            style = MaterialTheme.typography.titleSmall)
+                        Text(L.s(if (units.size == 1) R.string.bach_whole_work_hint else R.string.bach_parts_hint),
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     StateBadge(status)

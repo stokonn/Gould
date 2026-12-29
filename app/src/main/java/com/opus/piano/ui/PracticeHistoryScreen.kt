@@ -29,9 +29,11 @@ import kotlinx.coroutines.CancellationException
 
 /** Keyset paging stays bounded and stable even when newer sessions arrive. */
 @Composable internal fun PracticeHistoryScreen(back:()->Unit, pieceId:Long?=null, catalogId:String?=null) {
-    val dao=(LocalContext.current.appContainer).database.practiceDao()
+    val context = LocalContext.current
+    val dao=context.appContainer.database.practiceDao()
     var sessions by remember(pieceId,catalogId) { mutableStateOf<List<PracticeSession>>(emptyList()) }
     var parts by remember(pieceId,catalogId) { mutableStateOf<Map<Long,List<SessionPart>>>(emptyMap()) }
+    var movementBySession by remember(pieceId,catalogId) { mutableStateOf<Map<Long,Long>>(emptyMap()) }
     var request by remember(pieceId,catalogId) { mutableIntStateOf(0) }
     var more by remember(pieceId,catalogId) { mutableStateOf(true) }
     var loading by remember { mutableStateOf(true) }
@@ -44,7 +46,11 @@ import kotlinx.coroutines.CancellationException
             val page=dao.historyPage(pieceId,catalogId,cursor?.completedAt ?: Long.MAX_VALUE,cursor?.id ?: Long.MAX_VALUE,31)
             val batch=page.take(30)
             val rows=if(batch.isEmpty()) emptyMap() else dao.historyParts(batch.map { it.id }).groupBy { it.sessionId }
-            sessions=(sessions+batch).distinctBy { it.id }; parts=parts+rows; more=page.size>30
+            val movementRows=if(catalogId==null || batch.isEmpty()) emptyMap() else {
+                context.appContainer.database.movementDao().links().filter { it.workId==catalogId && it.sessionId in batch.map { s -> s.id } }
+                    .groupBy { it.sessionId }.mapValues { (_, links) -> links.sumOf { it.durationMillis } }
+            }
+            sessions=(sessions+batch).distinctBy { it.id }; parts=parts+rows; movementBySession=movementBySession+movementRows; more=page.size>30
         } catch(c:CancellationException) { throw c }
         catch(_:Exception) { failed=true }
         finally { loading=false }
@@ -54,9 +60,11 @@ import kotlinx.coroutines.CancellationException
         if(!loading && !failed && sessions.isEmpty()) item { Text(L.s(R.string.msg_no_sessions_yet_your_practice_will_appear_he_37e7)) }
         items(sessions,key={it.id}) { s ->
             val entries=parts[s.id].orEmpty()
-            val focused=if ((pieceId!=null || catalogId!=null) && entries.isNotEmpty()) entries.filter {
+            val pieceFocused=if ((pieceId!=null || catalogId!=null) && entries.isNotEmpty()) entries.filter {
                 (pieceId!=null && it.pieceId==pieceId) || (catalogId!=null && it.catalogWorkId==catalogId)
             }.sumOf { it.durationMillis } else if(pieceId==null && catalogId==null || pieceId!=null && s.pieceId==pieceId || catalogId!=null && s.catalogWorkId==catalogId) s.durationMillis else 0L
+            val movementFocused=movementBySession[s.id] ?: 0L
+            val focused=maxOf(pieceFocused, movementFocused).coerceAtMost(s.durationMillis)
             SessionRow(s,entries,focused,untimed=(pieceId!=null || catalogId!=null) && focused==0L)
         }
         if(loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }

@@ -83,6 +83,32 @@ object PracticeInsights {
         val annotated=links.filter {(pieceId!=null && it.pieceId==pieceId)||(catalogId!=null && it.catalogWorkId==catalogId)}.mapNotNull {link->sessions.firstOrNull {it.id==link.sessionId}?.copy(durationMillis=0)}
         return (measured+annotated).distinctBy {it.id}.sortedWith(compareByDescending<PracticeSession> {it.completedAt}.thenByDescending {it.id})
     }
+
+    /**
+     * One work-level history for a saved piece and its curated movements. A session linked to
+     * both the piece and a movement is returned once; its credited time is the session duration,
+     * never the sum of two independent attributions. Movement-only sessions are included too.
+     */
+    fun forWork(
+        sessions: List<PracticeSession>, parts: List<SessionPart>, pieceId: Long?, catalogId: String?,
+        links: List<SessionPieceLink> = emptyList(), movementLinks: List<MovementSessionLink> = emptyList(),
+        workIds: Set<String> = listOfNotNull(catalogId).toSet(),
+    ): List<PracticeSession> {
+        val byId = sessions.filter(AchievementEngine::valid).associateBy { it.id }
+        val pieceRows = forPiece(sessions, parts, pieceId, catalogId, links).associateBy { it.id }
+        val grouped = movementLinks.filter { it.workId in workIds }.groupBy { it.sessionId }
+        val result = linkedMapOf<Long, PracticeSession>()
+        pieceRows.forEach { (id, row) -> result[id] = row }
+        grouped.forEach { (sessionId, creditedLinks) ->
+            val parent = byId[sessionId] ?: return@forEach
+            val credited = creditedLinks.sumOf { it.durationMillis }.coerceIn(0L, parent.durationMillis)
+            val existing = result[sessionId]
+            result[sessionId] = parent.copy(
+                durationMillis = if (existing != null) maxOf(existing.durationMillis, credited).coerceAtMost(parent.durationMillis) else credited,
+            )
+        }
+        return result.values.sortedWith(compareByDescending<PracticeSession> { it.completedAt }.thenByDescending { it.id })
+    }
     /**
      * Repertoire-piece targets from the shared journal attribution. Movement sessions have
      * `pieceId = null`, so they never appear here; [movementPracticeTargets] handles them.

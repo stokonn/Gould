@@ -36,6 +36,8 @@ interface PracticeDao {
                 ((:pieceId IS NOT NULL AND l.pieceId=:pieceId) OR (:catalogId IS NOT NULL AND l.catalogWorkId=:catalogId))) OR
             EXISTS (SELECT 1 FROM session_parts p WHERE p.sessionId=s.id
                 AND ((:pieceId IS NOT NULL AND p.pieceId=:pieceId) OR (:catalogId IS NOT NULL AND p.catalogWorkId=:catalogId))) OR
+            EXISTS (SELECT 1 FROM movement_session_links ml WHERE ml.sessionId=s.id
+                AND :catalogId IS NOT NULL AND ml.workId=:catalogId) OR
             (NOT EXISTS (SELECT 1 FROM session_parts p WHERE p.sessionId=s.id) AND
                 ((:pieceId IS NOT NULL AND s.pieceId=:pieceId) OR (:catalogId IS NOT NULL AND s.catalogWorkId=:catalogId))))
         ORDER BY s.completedAt DESC, s.id DESC LIMIT :limit""")

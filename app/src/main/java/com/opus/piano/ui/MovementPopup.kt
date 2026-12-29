@@ -120,17 +120,20 @@ private fun durationLabel(millis: Long): String {
                 workId = work.artworkWorkId,
                 composerId = catalogue.composer.id,
                 modifier = Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)),
-                fallbackToComposer = false,
+                fallbackToComposer = true,
                 description = work.title,
                 placeholderHeight = 72.dp,
+                maxSidePx = 192,
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(movement.title, style = MaterialTheme.typography.headlineSmall)
-                Text(L.s(R.string.bach_movement_of, movement.position, work.practiceMovements.size),
+                Text(if (work.practiceMovements.size == 1) L.s(R.string.bach_whole_work)
+                    else L.s(R.string.bach_movement_of, movement.position, work.practiceMovements.size),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(work.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        WorkArtworkCreditAction(work.artworkWorkId, catalogue.composer.id, true)
         HorizontalDivider()
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(L.s(R.string.bach_my_progress), style = MaterialTheme.typography.titleMedium)

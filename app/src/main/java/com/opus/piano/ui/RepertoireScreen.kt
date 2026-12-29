@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.opus.piano.data.*
 import com.opus.piano.data.catalogue.DiscoverRepository
 import com.opus.piano.data.catalogue.practiceMovements
+import com.opus.piano.data.catalogue.resolve
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable internal fun RepertoireScreen(state: LibraryState, catalog: CatalogSnapshot, model: OpusViewModel, detail: (Long) -> Unit, cataloguePage:(String)->Unit, catalogueRepository: DiscoverRepository? = null, composerPage: ((String)->Unit)? = null, profile: ProfileViewModel? = null, openBachWork: (String) -> Unit = {}, openFavoriteComposers: (() -> Unit)? = null) {
@@ -64,8 +65,8 @@ import com.opus.piano.data.catalogue.practiceMovements
     val movementProgress by app.movements.allProgress().collectAsStateWithLifecycle(emptyList())
     val workTotals by app.movements.workPracticeTotals().collectAsStateWithLifecycle(emptyList())
     val workTotalsById = remember(workTotals) { workTotals.associateBy { it.workId } }
-    val curatedWorksByPiece = remember(state.pieces, catalogues) {
-        state.pieces.mapNotNull { piece -> catalogues?.work(piece.catalogWorkId.orEmpty())?.let { piece.id to it } }.toMap()
+    val curatedWorksByPiece = remember(state.pieces, linkedWorkIds, catalogues) {
+        state.pieces.mapNotNull { piece -> catalogues?.resolve(piece, linkedWorkIds[piece.id])?.let { piece.id to it } }.toMap()
     }
     val statusesByWork = remember(movementProgress) { movementProgress.groupBy { it.workId } }
     val curatedWorkStages = remember(curatedWorksByPiece, statusesByWork) {
@@ -151,9 +152,10 @@ import com.opus.piano.data.catalogue.practiceMovements
                     Row(verticalAlignment = Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                         // A saved composition shows its own licensed artwork (resolved by the work's
                         // catalogue id) or the neutral music placeholder — never the composer's portrait.
+                        val rowComposerId = workCatalogue?.composer?.id ?: works[linkedWorkIds[piece.id] ?: piece.catalogWorkId]?.composerId ?: work?.let { w -> catalogues?.catalogueOfWork(w.id)?.composer?.id }
                         CompositionArtwork(work?.artworkWorkId ?: linkedWorkIds[piece.id] ?: piece.catalogWorkId,
-                            null,
-                            Modifier.size(width=44.dp,height=54.dp),fallbackToComposer=false,description=rowTitle)
+                            rowComposerId,
+                            Modifier.size(width=44.dp,height=54.dp), fallbackToComposer=true, description=rowTitle, maxSidePx=192)
                         PieceRowContent(rowTitle,rowComposer,
                             (work?.catalogLabel ?: works[piece.catalogWorkId]?.catalogLabel)?.takeIf { it.isNotBlank() && !catalogText(rowTitle).contains(catalogText(it)) }.orEmpty(),
                             Modifier.weight(1f),
@@ -163,8 +165,9 @@ import com.opus.piano.data.catalogue.practiceMovements
                             var expanded by remember { mutableStateOf(false) }
                             IconButton(onClick = { expanded = true }) { Icon(Icons.Outlined.MoreVert, L.s(R.string.msg_actions_for_piece_title_311c, rowTitle)) }
                             DropdownMenu(expanded, { expanded = false }) {
-                                // A canonical work entry is not renamed: its identity is the catalogue Work.
-                                if (work == null) DropdownMenuItem(text = { Text(L.s(R.string.msg_edit_5301)) }, onClick = { expanded = false; editingId = piece.id; editor = true })
+                                // Editing stays available through this explicit action, even when the
+                                // row itself opens the canonical work detail.
+                                DropdownMenuItem(text = { Text(L.s(R.string.msg_edit_5301)) }, onClick = { expanded = false; editingId = piece.id; editor = true })
                                 DropdownMenuItem(text = { Text(L.s(R.string.msg_delete_f6fd)) }, onClick = { expanded = false; deleting = piece })
                             }
                         }

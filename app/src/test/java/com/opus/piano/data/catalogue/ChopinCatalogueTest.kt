@@ -54,6 +54,23 @@ class ChopinCatalogueTest {
         assertEquals(24, preludes.practiceMovements.size)
     }
 
+    @Test fun nocturneOp27StaysOneWorkWithTwoMovements() {
+        val op27 = catalogue().work("chopin-nocturne-op-27") ?: error("missing Op. 27")
+        assertEquals("Two Nocturnes, Op. 27", op27.title)
+        assertEquals(2, op27.movements.size)
+        assertEquals(2, op27.practiceMovements.size)
+        assertEquals(listOf("chopin-nocturne-op-27-m1", "chopin-nocturne-op-27-m2"), op27.movements.map { it.id })
+    }
+
+    @Test fun nocturneNo20IsOneWorkWithOneStablePracticeUnit() {
+        val nocturne = catalogue().work("chopin-nocturne-b-49") ?: error("missing Nocturne no. 20")
+        assertEquals("Nocturne no. 20 in C-sharp minor", nocturne.title)
+        assertEquals(0, nocturne.movements.size)
+        assertEquals(1, nocturne.practiceMovements.size)
+        assertEquals("${nocturne.id}-m1", nocturne.practiceMovements.single().id)
+        assertEquals(nocturne.title, nocturne.practiceMovements.single().title)
+    }
+
     @Test fun etudesAreTwoWorksOfTwelve() {
         val catalogue = catalogue()
         assertEquals(12, catalogue.work("chopin-etudes-op-10")!!.movements.size)

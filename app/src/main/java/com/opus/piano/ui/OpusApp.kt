@@ -280,8 +280,9 @@ private fun Destination.floatingItem(): FloatingNavigationItem {
                         activity = activity,
                     )
                 }
-                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }, back = { nav.popBackStack() }, openAppearance = { nav.navigate(Routes.APPEARANCE) }) }
-                composable(Routes.APPEARANCE) { AppearanceScreen(profile, activity, back = { nav.popBackStack() }) }
+                composable(Routes.SETTINGS) { SettingsScreen(profile, model, { replay = true }, back = { nav.popBackStack() }, openAppearance = { nav.navigate(Routes.APPEARANCE) }, openProfileCustomization = { nav.navigate("appearance/section/profile") }) }
+                composable(Routes.APPEARANCE) { AppearanceScreen(profile, activity, back = { nav.popBackStack() }, library = library, badges = badges) }
+                composable(Routes.APPEARANCE_SECTION) { route -> AppearanceScreen(profile, activity, back = { nav.popBackStack() }, initialSection = route.arguments?.getString("section").orEmpty(), library = library, badges = badges) }
                 composable(Routes.PROFILE) {
                     ProfileScreen(library, badges, profile, { nav.navigate(SETTINGS_ROUTE) }, { nav.navigate("BADGES") }, { nav.navigate("history") }, badgeDetail = { nav.navigate("badge/$it") }, customizeCosmetics = { nav.navigate("COSMETICS") }, activity = activity)
                 }
@@ -292,13 +293,13 @@ private fun Destination.floatingItem(): FloatingNavigationItem {
                     FavoriteComposersScreen(profile.favoriteComposers, back={nav.popBackStack()}, openComposer={nav.navigate("discover/entity/$it")})
                 }
                 composable(Routes.ACTIVITY) { ActivityScreen(activity) { nav.navigate(Routes.COSMETICS) } }
-                composable(Routes.COSMETICS) { CosmeticCollectionScreen(activity) { nav.popBackStack() } }
+                composable(Routes.COSMETICS) { AppearanceScreen(profile, activity, back = { nav.popBackStack() }, initialSection = "cosmetics", library = library, badges = badges) }
                 composable(Routes.DISCOVER_ENTITY) { route -> DiscoverDetailScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("discover/entity/$it")}, {nav.navigate("piece/$it")}, profile=profile, openWork={nav.navigate("bach/work/$it")}, openCollection={nav.navigate("bach/collection/$it")}) }
                 // One curated Work detail and one collection screen serve every composer.
-                composable(Routes.BACH_WORK) { route -> CatalogueWorkScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.selectTopLevel(Routes.PRACTICE)}) }
+                composable(Routes.BACH_WORK) { route -> CatalogueWorkScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.selectTopLevel(Routes.PRACTICE)}, openComposer = { nav.navigate("discover/entity/$it") }) }
                 composable(Routes.BACH_COLLECTION) { route -> CatalogueCollectionScreen(route.arguments?.getString("id").orEmpty(), {nav.popBackStack()}, {nav.navigate("bach/work/$it")}) }
                 composable(Routes.PIECE) { route ->
-                    CompositionScreen(route.arguments?.getString("id")?.toLongOrNull() ?: -1L, library, catalog, model, { nav.popBackStack() }, { nav.navigate("discover/entity/$it") }, { id, source -> if (id != null) nav.navigate("history/piece/$id") else if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") }) { piece ->
+                    CompositionScreen(route.arguments?.getString("id")?.toLongOrNull() ?: -1L, library, catalog, model, { nav.popBackStack() }, { nav.navigate("discover/entity/$it") }, { id, source -> if (source != null) nav.navigate("history/catalog/${android.net.Uri.encode(source)}") else if (id != null) nav.navigate("history/piece/$id") }) { piece ->
                         model.practice.command {
                             if (state.value.token.isEmpty()) select(piece) else notice.value=L.s(R.string.pending_session)
                         }

@@ -90,6 +90,38 @@ class PracticeContinuityTest {
         assertEquals("bach-bwv-988-m1", (targets[1] as ContinueTarget.MovementPractice).movementId)
     }
 
+    @Test fun workHistoryIncludesMovementLinkedSessionsOnceWithCreditedTime() {
+        val sessions = listOf(
+            session(1, 7, 100_000, 90_000),
+            session(2, null, 200_000, 120_000),
+            session(3, null, 150_000, 50_000),
+            session(4, null, 300_000, 60_000),
+        )
+        val parts = listOf(SessionPart(id = 1, sessionId = 1, pieceId = 7, durationMillis = 90_000))
+        val pieceLinks = listOf(SessionPieceLink(sessionId = 1, pieceId = 7, title = "Session 1",
+            composer = "Composer", catalogWorkId = "work-a", composerId = null, musicalEra = "", addedAt = 1L))
+        val movementLinks = listOf(
+            link(1, "work-a", "work-a-m1", 30_000),
+            link(1, "work-a", "work-a-m2", 40_000),
+            link(2, "work-a", "work-a-m1", 45_000),
+            link(2, "work-other", "work-other-m1", 60_000),
+            link(3, "work-a", "work-a-m1", 40_000),
+            link(3, "work-a", "work-a-m2", 30_000),
+            link(4, "work-other", "work-other-m1", 60_000),
+        )
+        val rows = PracticeInsights.forWork(
+            sessions, parts, pieceId = 7, catalogId = "work-a", links = pieceLinks,
+            movementLinks = movementLinks, workIds = setOf("work-a"),
+        )
+        assertEquals(listOf(2L, 3L, 1L), rows.map { it.id })
+        // A movement-only session is credited only for its own work's links, not its whole length.
+        assertEquals(45_000L, rows.first { it.id == 2L }.durationMillis)
+        // Summed movement links never exceed the parent session duration.
+        assertEquals(50_000L, rows.first { it.id == 3L }.durationMillis)
+        // A session already attributed to the piece is returned once, never doubled by movement links.
+        assertEquals(90_000L, rows.first { it.id == 1L }.durationMillis)
+    }
+
     @Test fun pieceSessionWithPartsKeepsExistingAttributionAndSelection() {
         val pieces = listOf(piece(7, "Prelude"), piece(8, "Fugue"))
         val sessions = listOf(session(1, null, 100_000, 90_000))
