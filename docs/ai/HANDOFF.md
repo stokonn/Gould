@@ -4,7 +4,7 @@ Read [GOULD-CURRENT-STATUS.md](GOULD-CURRENT-STATUS.md), root
 [AGENTS.md](../../AGENTS.md), [docs/VERIFICATION-MATRIX.md](../VERIFICATION-MATRIX.md)
 and [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first.
 
-## Current state — December 25, 2026
+## Current state — December 29, 2026
 
 - Latest official release: Gould **0.19.0**, GitHub pre-release (not Stable),
   versionCode 19 for `com.opus.piano`. Release notes are in
@@ -12,22 +12,26 @@ and [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first
 - Current `main` contains the complete **unreleased 0.20.0 development source**,
   versionCode 20: separated Home/Profile/Activity statistics, a real seven-day
   Profile chart, floating-navigation clearance, Activity info popups and
-  Additional Quest, card-token Library controls, compact Catalogue filter,
-  visible cosmetics, factual composer profiles with honest empty states, and
-  card-style About actions including Support on Ko-fi.
+  Additional Quest, card-token Library controls, frame-free compact Catalogue
+  filter, visible cosmetics, factual composer profiles with honest empty states,
+  card-style About actions including Support on Ko-fi, unified six-section
+  customization with a real collage editor, exact work identity and
+  movement-linked history, whole-work wording for single-unit works, and
+  credited artwork coverage for all 324 curated works (22 work-specific + 302
+  credited portrait fallbacks). Backup format is now 11 and remains readable
+  for formats 1–10.
 - Version 0.20.0 is under development and has not been officially released. Its
   GitHub release entry is a draft, and the `v0.20.0` tag and local development
   APK are preserved. Development notes are in
   [docs/releases/GOULD-0.20.md](../releases/GOULD-0.20.md).
 - The 0.20 work is committed in logical commits. No history was rewritten and no
   user work was discarded.
-- Host verification on 2026-12-24: `scripts/verify-release.sh` PASS; 507 app +
-  63 activity-domain JVM tests; lint 0 errors; 105 Python tests and shared static
-  checks PASS. Signed `Gould-0.20.0-release.apk` was verified statically with the
-  trusted certificate.
-- Not executed: APK install/launch on an emulator (the `gould020-verify` AVD
-  exited during boot), Android instrumentation runtime, visual review, iOS
-  Xcode build/tests, and owner physical-device acceptance on the Galaxy A55.
+- Host verification on 2026-12-29 from clean commit `5c6aa90`: `scripts/verify-release.sh` PASS in 173 s; 517 app + 63 activity-domain JVM tests; lint 0 errors / 208 warnings; artwork coverage 324/324; 105 Python tests and shared static checks PASS. Signed `Gould-0.20.0-release.apk` (20,252,575 bytes, SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`) was verified statically with the trusted certificate. The 2026-12-24 run remains in the verification audit trail.
+- Not executed: APK install/launch on an emulator (the 2026-12-24
+  `gould020-verify` attempt exited during boot; not retried), Android
+  instrumentation runtime, visual review, iOS Xcode build/tests, and owner
+  physical-device acceptance on the Galaxy A55. The 2026-12-29 UI changes were
+  not visually inspected.
 
 ## Next steps
 

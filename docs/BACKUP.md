@@ -2,23 +2,31 @@
 
 ## Current development format — Gould 0.20.0 (unreleased)
 
-The unreleased Gould 0.20.0 development source exports `goldberg-backup` **format 10** with `journalSchema` 15.
+The unreleased Gould 0.20.0 development source exports `goldberg-backup` **format 11** with `journalSchema` 15.
 The personal Android database `opus.db` is Room schema 16; the 15→16 migration
 adds composite per-movement session links with their own credited durations.
-Formats 1–9 remain readable, including the legacy format readers and the
+Formats 1–10 remain readable, including the legacy format readers and the
 historical fixtures checked by `scripts/check_backup_fixtures.py` and
 `scripts/check_portable_v5_fixtures.py`.
 
-Format 10 preserves journal, identity, preference, recovery, studio, activity
-and movement sections. The preference section includes the existing appearance
-and locale data plus an optional `navigation` object (`floatingEnabled`,
-`labelsVisible`). Backups without that object (including older format-10 files)
-restore the safe defaults: floating navigation off and labels visible. Custom
-favorite composers use their stable `custom:<name>` identifiers and are accepted
-without a catalogue identity anchor; catalogue favorites keep their normal
-identity checks. Movement links from pre-schema-16 backups are normalized during
-validation instead of being rejected, and manual movement sessions use the
-Legacy timing-quality contract.
+Format 11 preserves journal, identity, preference, recovery, studio, activity
+and movement sections. Its appearance payload adds explicit `homeLayout` and
+`profileLayout` arrays (cards with `id`, `width` and `minHeight`) and canonical
+statistic identifiers in `metrics` / `profileMetrics`; format 11 requires both
+layout arrays. Backups without layouts (formats 1–10) derive the Home/Profile
+layout from the old section order and hidden sets, and legacy statistic ids map
+to canonical ids. Earned themes are unioned with existing ownership on restore,
+so restoring an older backup never revokes them.
+
+The preference section also includes the existing appearance and locale data
+plus an optional `navigation` object (`floatingEnabled`, `labelsVisible`).
+Backups without that object (including older format-10 files) restore the safe
+defaults: floating navigation off and labels visible. Custom favorite composers
+use their stable `custom:<name>` identifiers and are accepted without a
+catalogue identity anchor; catalogue favorites keep their normal identity checks.
+Movement links from pre-schema-16 backups are normalized during validation
+instead of being rejected, and manual movement sessions use the Legacy
+timing-quality contract.
 
 Restore validates the complete archive in an isolated database before any
 replacement, requires explicit confirmation, and traces validation failures.

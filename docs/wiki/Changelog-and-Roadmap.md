@@ -11,9 +11,14 @@
 - Avatar emblems stay visible over profile photos; frames render as a visible ring; backgrounds paint the profile card; cosmetic previews show real category effects and equipped items can be removed.
 - Every composer profile shows factual birth, death and period data, and honest empty states when no reviewed biography or works are bundled. Bach and Chopin continue to show their curated content.
 - Settings uses Notifications, Folder and Explore icons with even card spacing. About actions are card-style and include Support on Ko-fi.
-- Version 0.20.0 / versionCode 20. No database, backup format or signing identity change.
+- One unified customization screen with Home, Profile, Themes and colours, Card style, Typography and Cosmetics sections. Home and Profile are real responsive collages; cards can be removed, restored, reordered and resized. Layout and statistics use Save/Cancel drafts; themes, card style, typography, cosmetics, profile details, favorite composers and badge showcase apply immediately. Each screen shows at most two statistics. Profile details, favorite composers and badge showcase move out of the profile editor.
+- Saved repertoire entries resolve to curated works only by exact identifiers. Composer names on work detail open the composer profile. Goldberg Variations stays one work; Chopin Op. 27 stays one work with two movements; single-unit works such as Nocturne no. 20 show whole-work wording, never "Part 1 of 1".
+- "Your practice" on the composition screen is redesigned as one status/action/metrics surface plus status and history cards; work history includes movement-linked sessions.
+- Artwork coverage is 324/324 curated works: 22 hash-verified work-specific images and 302 hash-verified credited composer-portrait fallbacks. Work, composition and movement detail expose an Image credit action. The 54 unresolved legacy artwork entries remain retained but are never shown or counted.
+- The square frame around the Catalogue filter is removed; only the bare filter icon remains.
+- Version 0.20.0 / versionCode 20. Room schema 16, `opus.db` and signing identity are unchanged. Backup format 11 adds explicit Home/Profile layouts and canonical statistics and is additive; older formats 1–10 remain readable and earned themes stay permanent.
 
-Local development APK: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256 `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`. It is not a public download or an official release. The `v0.20.0` tag remains, and the GitHub release entry is a draft.
+Local development APK: `Gould-0.20.0-release.apk`, 20,252,575 bytes, SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`. It is not a public download or an official release. The `v0.20.0` tag remains, and the GitHub release entry is a draft.
 See the [0.20.0 development notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification).
 
 ## Gould 0.19.0 — latest official release (versionCode 19)

@@ -12,6 +12,10 @@ About actions use the active card style. **Support on Ko-fi** opens `https://ko-
 
 Home now defaults to Today and This week. Profile shows long-term figures and a real seven-day chart; Activity shows weekly and daily streaks. Existing stored metric selections remain valid for backup compatibility.
 
+**Appearance & Customize** is one destination with six sections: Home, Profile, Themes and colours, Card style, Typography and Cosmetics. Home and Profile use a responsive collage editor that renders the same real cards as the production screens. Each content card can be removed, restored, reordered, or given a width (full, two-thirds, half or third) and a minimum height. Layout and statistics are drafts with explicit Save and Cancel; leaving with unsaved changes asks before discarding them. Themes, card style, typography, cosmetics, profile details, favorite composers and badge showcase apply immediately. Each screen shows at most two statistics. Profile details, favorite composers and the badge showcase now live in the Profile section instead of being repeated in the profile editor. Profile and piece editors remain available.
+
+Backup format 11 writes the explicit Home and Profile card layouts and canonical statistics. Formats 1–10 remain readable: missing layouts are derived from the old section order and visibility, and missing or legacy statistic ids map to canonical defaults. Earned themes are permanent and are never revoked by a restore.
+
 ## Settings in 0.19.0 (latest official release)
 
 The Settings hub is grouped into Google account, Personalization (Profile), Appearance (Appearance & Customize, Navigation, Language), Smart Practice (Smart Practice, Reminders), Data & Storage (Data & Storage, Privacy & Permissions) and About. Each row shows an icon and a short subtitle.

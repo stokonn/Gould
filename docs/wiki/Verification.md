@@ -36,35 +36,40 @@ preserved. The unreleased source is versionCode 20 for `com.opus.piano` and is
 signed with the same trusted certificate
 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`.
 
-Host verification on 2026-12-24 from the 0.20.0 development working tree:
+Host verification on 2026-12-29 from clean commit `5c6aa90`:
 
-- `scripts/verify-release.sh` — **PASS** in 149 s (clean policy build, JVM suites,
+- `scripts/verify-release.sh` — **PASS** in 173 s (clean policy build, JVM suites,
   `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
   static checks).
-- JVM suites — **507 app tests / 68 classes** and **63 activity-domain tests /
+- JVM suites — **517 app tests / 70 classes** and **63 activity-domain tests /
   4 classes**, 0 failures, 0 errors, 0 skipped.
-- Lint — **0 errors**, 191 warnings; `assembleDebugAndroidTest` compiles.
+- Lint — **0 errors**, 208 warnings; `assembleDebugAndroidTest` compiles.
 - Static checks — all PASS: migrations v1→v16, historical backup fixtures,
-  portable v5 fixtures, EN/CZ localization (1,415 resources), history paging, UI
+  portable v5 fixtures, EN/CZ localization (1,455 resources), history paging, UI
   literals, agent policy, admin retirement, publication workflows, curated
-  Bach/Chopin audits, `check_gould_catalogue_v3.py` (SHA-256
+  Bach/Chopin audits, artwork coverage (22 work-specific + 302 credited portrait
+  fallbacks = 324/324 curated works), `check_gould_catalogue_v3.py` (SHA-256
   `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`) and 105
   Python tests.
-- Local development APK: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256
-  `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`.
+- Local development APK: `Gould-0.20.0-release.apk`, 20,252,575 bytes, SHA-256
+  `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`.
   Package `com.opus.piano`, versionCode 20, versionName `0.20.0`, minSdk 30,
   targetSdk 37, no `debuggable` or `testOnly` attribute; APK Signature Scheme v2
-  verified; ZIP integrity verified. It is not a public download or an official
-  release.
+  verified with trusted certificate
+  `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`; ZIP
+  integrity verified. It is not a public download or an official release. The
+  2026-12-24 verification run remains in the audit trail.
 
 Not executed for 0.20.0:
 
-- **APK installation/launch on an emulator** — the new disposable
+- **APK installation/launch on an emulator** — the 2026-12-24 disposable
   `gould020-verify` AVD exited during guest boot before `sys.boot_completed`
-  became 1. The APK was not installed or launched by an agent.
+  became 1. The APK was not installed or launched by an agent; not retried on
+  2026-12-29.
 - **Android instrumentation execution** — compiled only; no emulator runtime.
 - **Visual/accessibility review** — no 0.20.0 screenshots were captured, so the
-  visual changes are not visually verified.
+  visual changes are not visually verified; the 2026-12-29 UI changes were not
+  visually inspected.
 - **iOS build/tests** — no macOS/Xcode toolchain exists on this Linux host.
 - **Owner physical-device acceptance** on a Samsung Galaxy A55 — performed only
   by the owner; pending for 0.20.0 before any future release decision.

@@ -13,6 +13,9 @@ Version 0.20.0 is under development and has not been officially released. These 
 - **Composers** — Every bundled composer shows birth, death and period facts when available. Profiles without bundled works or a reviewed biography say so; nothing is invented. Bach and Chopin keep their curated works and biographies.
 - **Settings and About** — Settings groups align consistently. About uses card-style actions and includes **Support on Ko-fi**.
 - **Navigation** — The floating navigation no longer covers the last rows on Library, Achievements, Cosmetics, Settings or Appearance.
+- **Customization** — One Appearance & Customize screen holds Home, Profile, Themes and colours, Card style, Typography and Cosmetics. Home and Profile are real card collages with removable, restorable, reorderable and resizable cards. Layout and statistics use Save/Cancel; themes, card style, typography, cosmetics, profile details, favorite composers and badge showcase apply immediately. Each screen shows at most two statistics. Backup format 11 stores explicit layouts and canonical statistics while formats 1–10 stay readable.
+- **Works and practice** — Saved entries resolve to curated works by exact identity. Composer names on work detail open the composer profile. Goldberg Variations stays one work; Chopin Op. 27 stays one work with two movements; single-unit works such as Nocturne no. 20 say "Whole work", never "Part 1 of 1". "Your practice" is redesigned, and work history includes movement-linked sessions.
+- **Artwork** — Every curated work shows hash-verified work artwork (22) or a credited composer-portrait fallback (302). Work, composition and movement detail show an Image credit action with author, credit, licence and source. The Catalogue filter no longer has a square frame.
 
 No screenshots were captured for 0.20.0. The visual changes are not visually verified.
 

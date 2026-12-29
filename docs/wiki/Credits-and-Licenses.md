@@ -8,6 +8,8 @@ Source facts, encyclopedic prose, portraits, scores and recordings have differen
 
 The former public cloud catalogue service was retired on 2026-11-25 (see [backend retirement](../architecture/BACKEND-RETIRED-2026-11-25.md)). Existing project, font, artwork and source credits remain preserved. See the [privacy notice](https://github.com/stokonn/Gould/blob/main/docs/PRIVACY.md) for processing information.
 
+Composition artwork and composer-portrait fallbacks retain their full author, credit, source-page and licence metadata. The dated 0.20 coverage report (`docs/catalogue/GOULD-020-ARTWORK-COVERAGE.md`) records 22 hash-verified work-specific images and 302 hash-verified credited composer-portrait fallbacks covering all 324 curated works; the 54 historical entries for unresolved source identities are retained but never shown. The app exposes an Image credit action on work, composition and movement detail.
+
 The Home quote card uses original AI-generated landscape artwork authorized for this project, not a third-party photograph or a copy of the private moodboard. The quotation source and translator credits remain unchanged. Private design references are excluded from the app and public repository.
 
 Gould uses Kotlin, AndroidX, Jetpack Compose, Material 3, Room and their respective open-source licenses. Cormorant Garamond and Inter ship with their Open Font License notices. See the bundled notices and [LICENSES.md](../LICENSES.md) for full details, including the unresolved Google identity dependency licensing question and the owner's recorded release authorization.

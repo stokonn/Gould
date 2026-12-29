@@ -1,6 +1,6 @@
 # Gould current status
 
-## Repository state — December 25, 2026
+## Repository state — December 29, 2026
 
 - **Latest official release:** Gould **0.19.0**, GitHub pre-release (not Stable),
   application ID `com.opus.piano`, versionCode 19, versionName `0.19.0`.
@@ -15,15 +15,21 @@
   current progress, long-term history and continuity; clears floating navigation
   from long lists; moves dense Activity text into info popups; applies card
   tokens to Library controls and About actions; makes cosmetics and composer
-  profiles show real effects and honest empty states; and adds Support on Ko-fi.
+  profiles show real effects and honest empty states; adds Support on Ko-fi; and
+  (2026-12-29) unifies customization in a six-section collage editor, resolves
+  exact work identity and movement-linked history, shows credible artwork for all
+  324 curated works (22 work-specific + 302 credited portrait fallbacks), removes
+  the square catalogue filter frame, and writes additive backup format 11 while
+  still reading formats 1–10.
 - **Architecture:** local-first Android Compose/Room app (`opus.db`, Room schema 16)
   with a separate disposable bundled catalogue (`gould-catalogue-v3` package:
   100 composers, 324 curated works, 602 movements, 6 collections), curated
   Bach/Chopin profiles built from that store, `:activity-domain` Kotlin
   Multiplatform rules (JVM + iOS targets) and the native SwiftUI `iosApp/`
-  consuming the same v3 package. Backup format 10 (journal schema 15) remains
-  current with readers for formats 1–9. Gould operates no product backend, BFF,
-  admin API or community database.
+  consuming the same v3 package. Backup format 11 (journal schema 15) is current
+  with readers for formats 1–10; the additive layout/statistics change is
+  non-destructive and earned themes remain permanent. Gould operates no product
+  backend, BFF, admin API or community database.
 - **Repository infrastructure:** verification is version-independent. Run
   `scripts/verify-fast.sh`, `scripts/verify-integration.sh` or
   `scripts/verify-release.sh` (decision matrix: [docs/VERIFICATION-MATRIX.md](../VERIFICATION-MATRIX.md)).
@@ -40,23 +46,28 @@
   card-style verification report and its 144 screenshots remain under
   [docs/design/](../design/); maintenance history is in
   [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md).
-- **Latest executed host verification (2026-12-24, 0.20.0 working tree):**
-  `scripts/verify-release.sh` PASS in 149 s (clean policy build, JVM suites,
+- **Latest executed host verification (2026-12-29, clean commit `5c6aa90`):**
+  `scripts/verify-release.sh` PASS in 173 s (clean policy build, JVM suites,
   `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
-  static checks); 507 app JVM tests / 68 classes and 63 activity-domain tests /
-  4 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 191 warnings;
-  105 Python tests and all shared static checks PASS (`check_gould_catalogue_v3`
-  SHA-256 `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`).
+  static checks); 517 app JVM tests / 70 classes and 63 activity-domain tests /
+  4 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 208 warnings;
+  artwork coverage check PASS (22 work-specific + 302 credited portrait fallbacks
+  = 324/324 curated works); 105 Python tests and all shared static checks PASS
+  (`check_gould_catalogue_v3` SHA-256
+  `65f21991e7595c42a3d3122aea8f3baaab7a14e9f05a54def3f5d24c674519d3`).
   Local development APK built with `goldbergStable=true` and the documented signing
-  init script: `Gould-0.20.0-release.apk`, 20,203,099 bytes, SHA-256
-  `e0e6875b6eaf949c04bfc2eaf900636a428ffaf4e0e1bd6f208ebed99adcde24`,
+  init script (normal dependency resolution; an `--offline` attempt missed the
+  uncached `compose-group-mapping:2.4.21` artifact):
+  `Gould-0.20.0-release.apk`, 20,252,575 bytes, SHA-256
+  `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`,
   versionCode 20 / versionName 0.20.0, not debuggable/testOnly, V2 certificate
   SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`,
-  ZIP integrity OK.
+  ZIP integrity OK. The 2026-12-24 run remains in the verification audit trail.
 - **Verification boundaries:** Android instrumentation compiles in CI but execution
-  requires an explicitly identified disposable emulator. The 0.20 host emulator
-  (`gould020-verify`) exited during guest boot before boot completed, so APK
-  installation, launch, instrumentation and visual review were **not executed**.
+  requires an explicitly identified disposable emulator.   The 2026-12-24 0.20 host emulator
+  (`gould020-verify`) exited during guest boot before boot completed; the
+  2026-12-29 run did not retry install/launch. APK installation, launch,
+  instrumentation runtime and visual review remain **not executed**.
   Owner physical-device acceptance on the Samsung Galaxy A55 is performed only by
   the owner; agents must never access the phone. The Swift/iOS build was not
   executed on this Linux host.
