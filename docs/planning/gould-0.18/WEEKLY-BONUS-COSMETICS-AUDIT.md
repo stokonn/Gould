@@ -231,3 +231,11 @@ in the iOS parity card. Regression coverage is in
 `app/src/test/java/com/opus/piano/WeeklyCosmeticRewardStateTest.kt`.
 
 created by stokonn with love <3
+
+## 2026-12-31 update — Avatar category retired
+
+The AVATAR category and its three symbols were removed completely in Gould 0.20.1.
+The historical rows above remain as the audit trail of the 0.18 design. New builds
+cannot list, unlock, equip or render those symbols; legacy backups and local data
+that reference them are sanitized on restore and startup while unrelated cosmetics
+and progress are preserved.

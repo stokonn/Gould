@@ -213,21 +213,22 @@ final class ActivityStore: ObservableObject {
             lastError = tr("activity.loadFailed")
             return
         }
-        guard Self.isValid(payload) else {
+        let sanitized = Self.sanitized(payload)
+        guard Self.isValid(sanitized) else {
             unreadableExistingFile = true
             lastError = tr("activity.loadFailed")
             return
         }
-        workouts = payload.workouts
-        goals = payload.goals
-        weeks = payload.weeks
-        rewardGrants = payload.rewards
-        ownedCosmetics = payload.ownedCosmetics
-        loadout = payload.loadout
-        practiceDraft = payload.practiceDraft
+        workouts = sanitized.workouts
+        goals = sanitized.goals
+        weeks = sanitized.weeks
+        rewardGrants = sanitized.rewards
+        ownedCosmetics = sanitized.ownedCosmetics
+        loadout = sanitized.loadout
+        practiceDraft = sanitized.practiceDraft
         // Legacy iOS activity files have no reward-era activation date. Start
         // reward eligibility at this migration, never retroactively from entries.
-        firstUseDay = payload.firstUseDay ?? EpochDay.of(Date())
+        firstUseDay = sanitized.firstUseDay ?? EpochDay.of(Date())
     }
 
     private func payload(workouts: [StoredWorkout]? = nil, goals: [StoredGoal]? = nil,
@@ -420,8 +421,12 @@ final class ActivityStore: ObservableObject {
     @discardableResult
     func restoreBackup(_ data: Data) -> Bool {
         guard data.count <= 64 * 1_024 * 1_024,
-              var restored = try? JSONDecoder().decode(StorePayload.self, from: data),
-              Self.isValid(restored) else {
+              let decoded = try? JSONDecoder().decode(StorePayload.self, from: data) else {
+            lastError = tr("activity.loadFailed")
+            return false
+        }
+        var restored = Self.sanitized(decoded)
+        guard Self.isValid(restored) else {
             lastError = tr("activity.loadFailed")
             return false
         }
@@ -451,6 +456,31 @@ final class ActivityStore: ObservableObject {
             lastError = tr("activity.saveFailed")
             return false
         }
+    }
+
+    /// Drops retired cosmetic identifiers from older files and turns their grants into
+    /// neutral COLLECTION_COMPLETE history so the removed symbol can never return.
+    private static func sanitized(_ payload: StorePayload) -> StorePayload {
+        let cosmetics = Dictionary(uniqueKeysWithValues: ActivityCosmetics.shared.all.map { ($0.id, $0) })
+        let owned = payload.ownedCosmetics.filter { cosmetics[$0.cosmeticId] != nil }
+        let ownedIds = Set(owned.map(\.cosmeticId))
+        let loadout = payload.loadout.filter { item in
+            guard let cosmetic = cosmetics[item.cosmeticId] else { return false }
+            return Self.categoryName(cosmetic.category) == item.category && ownedIds.contains(item.cosmeticId)
+        }
+        let rewards = payload.rewards.map { reward -> StoredRewardGrant in
+            if reward.result == ActivityRewardsKt.REWARD_RESULT_COSMETIC {
+                if let id = reward.cosmeticId, cosmetics[id] != nil { return reward }
+                return StoredRewardGrant(weekMonday: reward.weekMonday, cosmeticId: nil,
+                                         result: ActivityRewardsKt.REWARD_RESULT_COLLECTION_COMPLETE,
+                                         grantedAt: reward.grantedAt,
+                                         acknowledgedAt: reward.acknowledgedAt > 0 ? reward.acknowledgedAt : max(reward.grantedAt, 1))
+            }
+            return reward
+        }
+        return StorePayload(firstUseDay: payload.firstUseDay, workouts: payload.workouts, goals: payload.goals,
+                            weeks: payload.weeks, rewards: rewards, ownedCosmetics: owned, loadout: loadout,
+                            practiceDraft: payload.practiceDraft)
     }
 
     private static func isValid(_ payload: StorePayload) -> Bool {
@@ -886,7 +916,6 @@ final class ActivityStore: ObservableObject {
 
     static func categoryName(_ category: CosmeticCategory) -> String {
         switch category {
-        case .avatar: "AVATAR"
         case .frame: "FRAME"
         case .background: "BACKGROUND"
         case .heatmap: "HEATMAP"

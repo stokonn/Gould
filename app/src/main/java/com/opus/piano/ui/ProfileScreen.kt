@@ -118,10 +118,8 @@ import java.time.*
                             // Badges are identity, so their default position stays above the statistics.
                             "profile_header" -> {
                                 val profileTokens = journalCardTokens()
-                                val avatarCosmetic = equipped["AVATAR"]
                                 val frameCosmetic = equipped["FRAME"]
                                 val backgroundCosmetic = equipped["BACKGROUND"]
-                                val avatarColor = avatarCosmetic?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) } ?: MaterialTheme.colorScheme.primary
                                 val frameColor = frameCosmetic?.let { androidx.compose.ui.graphics.Color(it.color.toInt()) }
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
@@ -152,27 +150,9 @@ import java.time.*
                                                     ),
                                                 ) {
                                                     if (avatar != null) Image(avatar!!.asImageBitmap(), L.s(R.string.msg_profile_avatar_1671), contentScale = ContentScale.Crop)
-                                                    else if (avatarCosmetic != null) {
-                                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                                            Text(cosmeticEmblem(avatarCosmetic), style = MaterialTheme.typography.headlineLarge, color = avatarColor)
-                                                        }
-                                                    } else {
+                                                    else {
                                                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                                             Icon(Icons.Outlined.Person, L.s(R.string.msg_default_avatar_400b), Modifier.padding(24.dp), tint = MaterialTheme.colorScheme.primary)
-                                                        }
-                                                    }
-                                                }
-                                                if (avatar != null && avatarCosmetic != null) {
-                                                    Surface(
-                                                        modifier = Modifier.align(Alignment.BottomEnd).size(36.dp),
-                                                        shape = CircleShape,
-                                                        color = MaterialTheme.colorScheme.surface,
-                                                        border = androidx.compose.foundation.BorderStroke(2.dp, avatarColor),
-                                                        tonalElevation = 2.dp,
-                                                        shadowElevation = 2.dp,
-                                                    ) {
-                                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                                            Text(cosmeticEmblem(avatarCosmetic), style = MaterialTheme.typography.titleMedium, color = avatarColor)
                                                         }
                                                     }
                                                 }

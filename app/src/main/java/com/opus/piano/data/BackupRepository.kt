@@ -255,7 +255,7 @@ class BackupRepository(
                 if(grant.acknowledgedAt>0) require(grant.cosmeticId?.let(owned::get)?.sourceWeekMonday==grant.weekMonday)
             } else require(grant.result=="COLLECTION_COMPLETE" && grant.cosmeticId==null)
         }
-        dao.allLoadout().forEach { equipped -> require(equipped.category in setOf("AVATAR","FRAME","BACKGROUND","HEATMAP","GRAPH") && equipped.cosmeticId in owned && ActivityCosmetics.byId[equipped.cosmeticId]?.category?.name==equipped.category) }
+        dao.allLoadout().forEach { equipped -> require(equipped.category in ActivityCosmetics.all.map{it.category.name}.toSet() && equipped.cosmeticId in owned && ActivityCosmetics.byId[equipped.cosmeticId]?.category?.name==equipped.category) }
     }
     private fun insertRecovery(target:OpusDatabase,recovery:JSONObject,includeDraft:Boolean=true) {
         val sql=target.openHelper.writableDatabase
@@ -318,7 +318,7 @@ class BackupRepository(
                 insertRows(stage,"practice_completion_evidence",recovery.getJSONArray("completions"))
                 insertRecovery(stage,recovery)
                 s["studio"]?.let {studio->val data=StudioBackup.tables(studio);StudioSchema.tables.forEach {table->insertRows(stage,table,data.getJSONArray(table))}}
-                s["activity"]?.let {activity->activityTables.forEach {table->insertRows(stage,table,activity.getJSONArray(table))};validateActivityRows(stage)}
+                s["activity"]?.let {activity->val sanitized=ActivityBackupSanitizer.sanitize(activity);activityTables.forEach {table->insertRows(stage,table,sanitized.getJSONArray(table))};validateActivityRows(stage)}
                 movements?.let {data->insertRows(stage,"movement_progress",data.getJSONArray("movement_progress"));insertRows(stage,"movement_session_links",requireNotNull(normalizedLinks))}
             }
             if(s.containsKey("studio")) StudioBackup.validate(stage)
@@ -392,12 +392,13 @@ class BackupRepository(
                 for(table in identityTables)insertRows(db,table,sections.getValue("identities").getJSONArray(table))
                 currentPhase="database transaction: activity"
                 sections["activity"]?.let { activity ->
+                    val sanitized=ActivityBackupSanitizer.sanitize(activity)
                     activityTables.forEach { table ->
-                        val values=activity.getJSONArray(table)
+                        val values=sanitized.getJSONArray(table)
                         for(index in 0 until values.length()) insertRows(db,table,JSONArray().put(values.getJSONObject(index)),ignore=true)
                     }
-                    restoreActivityOrigin(sql,activity.getJSONArray("activity_settings"))
-                    restoreActivityGoals(activity.getJSONArray("activity_weekly_goals"))
+                    restoreActivityOrigin(sql,sanitized.getJSONArray("activity_settings"))
+                    restoreActivityGoals(sanitized.getJSONArray("activity_weekly_goals"))
                 }
                 currentPhase="database transaction: recovery"
                 val recovery=sections.getValue("recovery")
@@ -432,6 +433,8 @@ class BackupRepository(
                 legacy.insert(db,legacy.parse(root.toString()))
                 sql.execSQL("INSERT INTO personal_catalogue_state VALUES(1,?)",arrayOf(UUID.randomUUID().toString()))
             }
+            // Also sanitize destination rows so an older local profile cannot keep a retired symbol.
+            ActivityRepository.sanitizeRemovedCosmetics(sql)
             // Journal formats written before Activity existed carry no history origin.
             if(!sections.containsKey("activity")) anchorActivityOrigin(sql)
             db.experienceDao().unlock(originalUnlocks) // Permanent awards survive restoring an older journal.

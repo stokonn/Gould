@@ -1449,7 +1449,6 @@
     <string name="composer_profile_works_empty_title">Works are not bundled yet</string>
     <string name="composer_profile_works_empty_body">No works for this composer are bundled on this device yet. Gould does not invent catalogue works.</string>
     <string name="composer_profile_no_biography">No reviewed biography is bundled for this composer yet.</string>
-    <string name="activity_cosmetic_category_avatar">Avatar emblem</string>
     <string name="activity_cosmetic_category_frame">Avatar frame</string>
     <string name="activity_cosmetic_category_background">Profile backdrop</string>
     <string name="activity_cosmetic_category_heatmap">Heatmap accent</string>

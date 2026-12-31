@@ -106,6 +106,7 @@ interface ActivityDao {
         ORDER BY g.weekMonday DESC LIMIT 1""") suspend fun currentClaimedReward(): ActivityRewardGrant?
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun grant(value: ActivityRewardGrant): Long
     @Query("UPDATE activity_reward_grants SET acknowledgedAt=:now WHERE weekMonday=:monday AND acknowledgedAt=0") suspend fun acknowledgeReward(monday: String, now: Long): Int
+    @Query("UPDATE activity_reward_grants SET result='COLLECTION_COMPLETE', cosmeticId=NULL, acknowledgedAt=CASE WHEN acknowledgedAt>0 THEN acknowledgedAt ELSE :now END WHERE weekMonday=:monday") suspend fun retireRemovedReward(monday: String, now: Long): Int
 
     @Query("SELECT * FROM cosmetic_loadout ORDER BY category") fun loadout(): Flow<List<CosmeticLoadout>>
     @Query("SELECT * FROM cosmetic_loadout ORDER BY category") suspend fun allLoadout(): List<CosmeticLoadout>

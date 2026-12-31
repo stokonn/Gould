@@ -1,6 +1,8 @@
 package com.opus.piano.data
 
+import androidx.room.RoomDatabase
 import androidx.room.withTransaction
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.opus.piano.activity.domain.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -48,6 +50,23 @@ class ActivityRepository(
     val pendingReward: Flow<ActivityRewardGrant?> get() = db.activityDao().pendingReward()
     val claimedReward: Flow<ActivityRewardGrant?> get() = db.activityDao().latestClaimedReward()
     val practiceSessions: Flow<List<PracticeSession>> get() = db.dao().observeSessions()
+    companion object {
+        /** Removes retired cosmetic identifiers from local data and legacy backups. */
+        fun sanitizeRemovedCosmetics(sql: SupportSQLiteDatabase) {
+            val valid = ActivityCosmetics.all
+            val ids = valid.map { it.id }
+            val idPlaceholders = ids.joinToString(",") { "?" }
+            sql.execSQL("DELETE FROM cosmetic_ownership WHERE cosmeticId NOT IN ($idPlaceholders)", ids.toTypedArray())
+            val pairs = valid.joinToString(" OR ") { "(category=? AND cosmeticId=?)" }
+            val pairArgs = valid.flatMap { listOf(it.category.name, it.id) }.toTypedArray()
+            sql.execSQL("DELETE FROM cosmetic_loadout WHERE NOT ($pairs) OR cosmeticId NOT IN (SELECT cosmeticId FROM cosmetic_ownership)", pairArgs)
+            sql.execSQL("UPDATE activity_reward_grants SET result='COLLECTION_COMPLETE', cosmeticId=NULL WHERE result='COSMETIC' AND (cosmeticId IS NULL OR cosmeticId NOT IN ($idPlaceholders))", ids.toTypedArray())
+        }
+
+        val cleanupCallback = object : RoomDatabase.Callback() {
+            override fun onOpen(db: SupportSQLiteDatabase) = sanitizeRemovedCosmetics(db)
+        }
+    }
 
     fun activityChanges(): Flow<Pair<List<PracticeSession>, List<ManualActivityEntry>>> =
         kotlinx.coroutines.flow.combine(practiceSessions, manualEntries) { sessions, manual -> sessions to manual }
@@ -199,9 +218,11 @@ class ActivityRepository(
     }
 
     suspend fun changeLoadout(category: String, cosmeticId: String?) {
-        require(category in setOf("AVATAR", "FRAME", "BACKGROUND", "HEATMAP", "GRAPH"))
+        require(category in ActivityCosmetics.all.map { it.category.name }.toSet())
         if (cosmeticId == null) db.activityDao().clearLoadout(category)
         else {
+            val cosmetic = ActivityCosmetics.byId[cosmeticId]
+            require(cosmetic != null && cosmetic.category.name == category) { "Cosmetic is not available." }
             require(db.activityDao().owns(cosmeticId)) { "Cosmetic is not owned." }
             db.activityDao().equip(CosmeticLoadout(category, cosmeticId))
         }
@@ -214,6 +235,11 @@ class ActivityRepository(
         val reward = dao.grant(weekMonday) ?: return@withTransaction false
         if (!ActivityRewards.claimable(reward.cosmeticId, reward.result, reward.acknowledgedAt)) return@withTransaction false
         val cosmeticId = checkNotNull(reward.cosmeticId) { "Claimable rewards always carry a cosmetic." }
+        // A retired cosmetic can never be granted or returned to the collection.
+        if (cosmeticId !in ActivityCosmetics.byId) {
+            dao.retireRemovedReward(weekMonday, now)
+            return@withTransaction false
+        }
 
         // Older 0.14 builds granted ownership automatically. Treat such rows as claimed
         // during upgrade instead of offering the same cosmetic a second time.

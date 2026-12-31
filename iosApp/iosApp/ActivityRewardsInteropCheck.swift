@@ -22,7 +22,7 @@ enum ActivityRewardsInteropCheck {
         let cosmetics = ActivityCosmetics.shared
         let all: [ActivityCosmetic] = cosmetics.all
         let byId = cosmetics.byId
-        let indexed: ActivityCosmetic? = byId["avatar_ivory_note"]
+        let indexed: ActivityCosmetic? = byId["frame_meadow"]
 
         let rewards = ActivityRewards.shared
         let streak = ActivityDomainKt.weeklyStreakSummary(
@@ -48,7 +48,6 @@ enum ActivityRewardsInteropCheck {
         )
         _ = rewards.claimable(cosmeticId: nil, result: ActivityRewardsKt.REWARD_RESULT_COLLECTION_COMPLETE, acknowledgedAt: Int64(1))
 
-        _ = CosmeticCategory.avatar
         _ = CosmeticCategory.frame
         _ = CosmeticCategory.background
         _ = CosmeticCategory.heatmap

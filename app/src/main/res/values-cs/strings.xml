@@ -1466,7 +1466,6 @@
     <string name="composer_profile_works_empty_title">Díla zatím nejsou součástí katalogu</string>
     <string name="composer_profile_works_empty_body">Pro tohoto skladatele zatím nejsou v tomto zařízení uložena žádná díla. Gould si díla nevymýšlí.</string>
     <string name="composer_profile_no_biography">Pro tohoto skladatele zatím není uložen žádný ověřený životopis.</string>
-    <string name="activity_cosmetic_category_avatar">Znak avatara</string>
     <string name="activity_cosmetic_category_frame">Rám avatara</string>
     <string name="activity_cosmetic_category_background">Pozadí profilu</string>
     <string name="activity_cosmetic_category_heatmap">Barva přehledu</string>

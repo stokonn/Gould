@@ -31,6 +31,7 @@ class AppContainer internal constructor(private val app: OpusApplication, intern
             .addMigrations(*OpusDatabase.ALL_MIGRATIONS)
             .addCallback(com.opus.piano.data.PersonalCatalogueBridge.callback)
             .addCallback(com.opus.piano.data.BackupState.callback)
+            .addCallback(ActivityRepository.cleanupCallback)
             .build()
     }
     val identity by lazy { GoogleIdentity(app, database) }

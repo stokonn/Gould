@@ -1,6 +1,6 @@
 package com.opus.piano.activity.domain
 
-enum class CosmeticCategory { AVATAR, FRAME, BACKGROUND, HEATMAP, GRAPH }
+enum class CosmeticCategory { FRAME, BACKGROUND, HEATMAP, GRAPH }
 enum class CosmeticRarity(val weight: Int) { COMMON(60), RARE(25), EPIC(12), LEGENDARY(3) }
 data class ActivityCosmetic(
     val id: String,
@@ -15,9 +15,6 @@ data class ActivityCosmetic(
 /** Original, code-drawn Gould collection. IDs are permanent backup/storage identifiers. */
 object ActivityCosmetics {
     val all = listOf(
-        ActivityCosmetic("avatar_ivory_note", "Ivory Note", "Slonovinová nota", CosmeticCategory.AVATAR, CosmeticRarity.COMMON, "Earned from a weekly minutes goal", 0xFFD7C6A7),
-        ActivityCosmetic("avatar_nocturne_bloom", "Nocturne Bloom", "Noční květ", CosmeticCategory.AVATAR, CosmeticRarity.RARE, "Earned from a weekly minutes goal", 0xFF778B86),
-        ActivityCosmetic("avatar_golden_treble", "Golden Treble", "Zlatý houslový klíč", CosmeticCategory.AVATAR, CosmeticRarity.EPIC, "Earned from a weekly minutes goal", 0xFFC5A45F),
         ActivityCosmetic("frame_quiet_line", "Quiet Line", "Jemná linka", CosmeticCategory.FRAME, CosmeticRarity.COMMON, "Earned from a weekly minutes goal", 0xFF8B806F),
         ActivityCosmetic("frame_meadow", "Meadow", "Louka", CosmeticCategory.FRAME, CosmeticRarity.RARE, "Earned from a weekly minutes goal", 0xFF66856B),
         ActivityCosmetic("frame_burgundy", "Burgundy", "Vínová", CosmeticCategory.FRAME, CosmeticRarity.EPIC, "Earned from a weekly minutes goal", 0xFF9B5963),

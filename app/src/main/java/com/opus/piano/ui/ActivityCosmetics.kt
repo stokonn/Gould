@@ -116,13 +116,8 @@ import com.opus.piano.i18n.L
 
 @Composable internal fun CosmeticPreview(cosmetic: ActivityCosmetic, modifier: Modifier = Modifier) {
     val color = Color(cosmetic.color.toInt())
-    val shape = if (cosmetic.category == CosmeticCategory.AVATAR) CircleShape else RoundedCornerShape(14.dp)
-    Box(modifier.clip(shape).background(color.copy(alpha = .18f)), contentAlignment = Alignment.Center) {
+    Box(modifier.clip(RoundedCornerShape(14.dp)).background(color.copy(alpha = .18f)), contentAlignment = Alignment.Center) {
         when (cosmetic.category) {
-            CosmeticCategory.AVATAR ->
-                Box(Modifier.fillMaxSize().padding(6.dp), contentAlignment = Alignment.Center) {
-                    Text(cosmeticEmblem(cosmetic), color = color, style = MaterialTheme.typography.headlineMedium)
-                }
             CosmeticCategory.FRAME ->
                 Box(
                     Modifier.fillMaxSize().padding(9.dp).clip(CircleShape)
@@ -156,13 +151,7 @@ import com.opus.piano.i18n.L
     }
 }
 
-internal fun cosmeticEmblem(cosmetic: ActivityCosmetic): String = when {
-    cosmetic.id.contains("golden") || cosmetic.id.contains("treble") -> "𝄞"
-    else -> "♫"
-}
-
 internal fun cosmeticCategoryLabel(category: CosmeticCategory): String = L.s(when (category) {
-    CosmeticCategory.AVATAR -> R.string.activity_cosmetic_category_avatar
     CosmeticCategory.FRAME -> R.string.activity_cosmetic_category_frame
     CosmeticCategory.BACKGROUND -> R.string.activity_cosmetic_category_background
     CosmeticCategory.HEATMAP -> R.string.activity_cosmetic_category_heatmap

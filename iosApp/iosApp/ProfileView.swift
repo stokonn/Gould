@@ -94,14 +94,13 @@ struct ProfileView: View {
                 Circle()
                     .stroke(color(equipped(.frame)) ?? journal.primary.opacity(0.5), lineWidth: 5)
                     .frame(width: 112, height: 112)
-                Text(avatarGlyph)
-                    .journalFont(.displayMedium).fontWeight(.semibold)
-                    .foregroundStyle(color(equipped(.avatar)) ?? journal.primary)
+                Image(systemName: "music.note")
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(journal.primary)
                     .accessibilityHidden(true)
             }
             Text(tr("profile.title"))
                 .journalFont(.title2)
-            if let avatar = equipped(.avatar) { Text(cosmeticName(avatar)).journalFont(.bodyMedium) }
             if let frame = equipped(.frame) { Text(tr("profile.frame", cosmeticName(frame))).journalFont(.bodySmall).foregroundStyle(.secondary) }
             if let background = equipped(.background) { Text(tr("profile.background", cosmeticName(background))).journalFont(.bodySmall).foregroundStyle(.secondary) }
             Button(tr("cosmetic.collection")) { showCollection = true }
@@ -110,11 +109,6 @@ struct ProfileView: View {
         .frame(maxWidth: .infinity)
         .journalCard()
         .accessibilityElement(children: .contain)
-    }
-
-    private var avatarGlyph: String {
-        guard let cosmetic = equipped(.avatar) else { return "♫" }
-        return cosmetic.id.contains("golden") ? "𝄞" : "♫"
     }
 
     private func color(_ cosmetic: ActivityCosmetic?) -> Color? {

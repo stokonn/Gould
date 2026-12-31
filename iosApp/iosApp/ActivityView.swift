@@ -567,7 +567,7 @@ private func rarityName(_ rarity: CosmeticRarity) -> String {
 private struct CosmeticSwatch: View {
     let cosmetic: ActivityCosmetic
     var body: some View {
-        Text(cosmetic.category == .avatar ? "♫" : cosmetic.category == .frame ? "◉" : cosmetic.category == .background ? "▧" : cosmetic.category == .heatmap ? "▦" : "⌁")
+        Text(cosmetic.category == .frame ? "◉" : cosmetic.category == .background ? "▧" : cosmetic.category == .heatmap ? "▦" : "⌁")
             .journalFont(.title2)
             .foregroundStyle(Color(hex: UInt32(truncatingIfNeeded: cosmetic.color)))
             .frame(width: 52, height: 52)

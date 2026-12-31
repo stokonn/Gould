@@ -27,7 +27,7 @@ class WeeklyCosmeticRewardStateTest {
     private val grant = ActivityRewardGrant(monday.toString(), "cosmetic.test", "COSMETIC", 10L)
 
     /**
-     * Regression: the Activity screen previewed "Golden Treble" for a week whose grant was
+     * Regression: the Activity screen previewed one cosmetic for a week whose grant was
      * "Rose Lines". Week.monday is an epoch day, so the raw value was used as the seed instead of
      * the ISO Monday that grants are keyed by — the preview named a cosmetic it could never grant.
      */
