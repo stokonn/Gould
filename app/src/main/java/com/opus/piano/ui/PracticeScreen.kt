@@ -106,7 +106,10 @@ import com.opus.piano.service.SmartPracticeService
     if (timer.status == "Review") { PracticeReviewScreen(timer,model); return }
     val clearance = LocalFloatingNavigationClearance.current
     Scaffold(bottomBar={
-        Column(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        // Keep the three action buttons above the floating navigation panel. The shared clearance
+        // already includes the navigation-bar inset, the pill height (including its labels) and a gap,
+        // so it follows size and visibility changes on every screen size and orientation.
+        Column(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp).padding(bottom = clearance),verticalArrangement=Arrangement.spacedBy(4.dp)) {
             JournalPrimaryButton(onClick={
                 if(timer.running) model.practice.command { pause() }
                 else if(timer.token.isNotEmpty() && timer.smart!=smart) convert=true else start()

@@ -23,6 +23,24 @@ class FloatingNavigationClearanceTest {
         )
     }
 
+    @Test fun studioActionButtonsReserveClearanceAndKeepTheirActions() {
+        val practice = source("src/main/java/com/opus/piano/ui/PracticeScreen.kt")
+        val bottomBar = practice.substringAfter("Scaffold(bottomBar={").substringBefore("}) { padding ->")
+        assertTrue(
+            "Studio action buttons must reserve the floating-navigation clearance",
+            bottomBar.contains(".padding(bottom = clearance)"),
+        )
+        for (key in listOf("msg_start_practice_ae1b", "msg_record_audio", "msg_finish_review_04ae")) {
+            assertTrue("Studio action button $key must remain in the action bar", bottomBar.contains(key))
+        }
+        assertTrue("Continue/Start action must keep pausing and starting", bottomBar.contains("model.practice.command { pause() }"))
+        assertTrue("Record action must still open recording consent", bottomBar.contains("recordConsent = true"))
+        assertTrue("Evaluate/Finish action must still finish the session", bottomBar.contains("model.finish()"))
+        val bar = source("src/main/java/com/opus/piano/ui/FloatingNavigationBar.kt")
+        assertTrue("Clearance must follow label visibility", bar.contains("val labelHeight = if (labelsVisible)"))
+        assertTrue("Clearance must include the system navigation-bar inset", bar.contains("WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()"))
+    }
+
     @Test fun clearanceIsSharedWithExistingTabsAndZeroForLegacyBar() {
         val bar = source("src/main/java/com/opus/piano/ui/FloatingNavigationBar.kt")
         assertTrue(bar.contains("internal val LocalFloatingNavigationClearance = staticCompositionLocalOf { 0.dp }"))
