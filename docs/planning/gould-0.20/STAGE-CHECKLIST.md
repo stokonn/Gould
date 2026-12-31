@@ -13,11 +13,17 @@ Status: unreleased development version. Gould 0.19.0 is the latest official rele
 - [x] Floating-navigation clearance on Library, Achievements, Badge detail, Cosmetics, Settings and Appearance only.
 - [x] Statistics: Home current progress (Today + This week default), Profile long-term figures, real seven-day chart, Activity continuity.
 - [x] Unified session + manual-entry calculations for Home and Profile chart.
-- [x] Cosmetics: avatar emblem over photo; visible frame ring; full profile-card background; real previews; category labels; remove action; Graph chart accent.
+- [x] Cosmetics: visible frame ring; full profile-card background; real previews; category labels; remove action; Graph chart accent (Avatar emblem category removed in 0.20.1).
 - [x] Composer profiles: factual birth/death/period fallback; honest no-biography and no-works states; hide empty collection sections.
 - [x] EN/CZ resources, plurals and placeholders.
 - [x] Unit tests updated/added; instrumentation tests updated and compiled.
 - [x] Version 0.20.0 / 20; development notes, README, Wiki and handoff updated with the release-status correction that keeps 0.20.0 unreleased.
+
+### 2026-12-31 follow-up (0.20.1)
+
+- [x] Studio action bar reserves the shared floating-navigation clearance so Continue/Start, Record audio and Finish/Evaluate are never covered by the floating panel.
+- [x] Avatar cosmetic category and symbols removed completely; legacy backups/profiles sanitized on restore and startup; regression tests added.
+- [x] Version 0.20.1 / versionCode 21.
 
 ### 2026-12-29 follow-up (remaining approved areas)
 

@@ -2,13 +2,19 @@
 
 > **Latest official release:** Gould **0.19.0**. Version **0.20.0** is under development and has not been officially released.
 
+## Gould 0.20.1 — Studio action-bar clearance and Avatar symbol removal (unreleased development version)
+
+- Fix Studio: reserve the shared floating-navigation clearance in the action bar so Continue/Start, Record audio and Finish/Evaluate stay accessible above the floating panel at every size, orientation and label setting.
+- Remove the Avatar cosmetic category and its symbols completely from the catalogue, rewards, profile rendering, Android/iOS, strings and tests. Older backups and local profiles are sanitized on restore and startup: removed ownership, grants and loadout are cleared or retired as neutral history, while unrelated cosmetics and profile data survive.
+- Bump versionCode 21 / versionName `0.20.1`; application ID, database identity, schema 16, backup formats 1–11 and signing identity are unchanged.
+
 ## Gould 0.20.0 — clearer progress, visible customization and honest profiles (unreleased development version)
 
 - Clear floating navigation from Library, Achievements, Badge detail, Cosmetics, Settings and Appearance; the last row stays above the pill, and the legacy bar adds no extra space.
 - Make Library search and category controls use the active card style, and replace the Catalogue filter button with a compact icon that matches Repertoire filter and sort while retaining its menu and selection.
 - Redesign Activity: remove the subtitle, move goal rules, Additional Quest, freezes and heatmap detail into info popups, name the Additional Quest reward with art/name/rarity, add a Legend and freeze balance, and keep only weekly/daily streaks there.
 - Separate progress reporting: Home defaults to Today and This week in one Practice momentum card; Profile shows long-term figures and a real seven-day chart from unified session and manual-entry data; Activity owns continuity. Home and Profile totals now include manual entries consistently.
-- Apply cosmetics visibly: avatar emblems stay over photos, frame rings and full profile-card backgrounds render, previews show category effects, items name their category, equipped items can be removed, and the Graph accent drives the new chart.
+- Apply cosmetics visibly: frame rings and full profile-card backgrounds render, previews show category effects, items name their category, equipped items can be removed, and the Graph accent drives the new chart (the Avatar emblem category was removed in 0.20.1).
 - Give every bundled composer a factual profile with birth, death and period fallback plus honest no-biography/no-works empty states; Bach and Chopin keep their curated content.
 - Correct Settings icons to Notifications, Folder and Explore, align spacing, use card-style About actions and add Support on Ko-fi (`https://ko-fi.com/stokonn`).
 - Bump versionCode 20 / versionName `0.20.0`; application ID, database identity, backup format 10 / Room schema 16 and signing identity are unchanged.

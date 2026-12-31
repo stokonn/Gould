@@ -14,8 +14,8 @@ android {
         minSdk = 30
         targetSdk = 37
         // Single logical location for the application version.
-        versionCode = 20
-        versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.20.0" else "0.20.0-dev"
+        versionCode = 21
+        versionName = if (providers.gradleProperty("goldbergStable").orNull == "true") "0.20.1" else "0.20.1-dev"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

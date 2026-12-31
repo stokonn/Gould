@@ -2,6 +2,11 @@
 
 > **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released.
 
+## Gould 0.20.1 — unreleased development version (versionCode 21)
+
+- Move the Studio Continue/Start, Record audio and Finish/Evaluate action buttons above the floating navigation panel using the shared adaptive clearance; no action is covered at any screen size, orientation or label setting.
+- Remove the Avatar cosmetic category and its symbols completely from the catalogue, reward selection, profile rendering, Android and iOS, strings and tests. Legacy backups and local profiles that contain an old Avatar ownership, grant or loadout are sanitized on restore and startup; unrelated cosmetics and progress remain.
+
 ## Gould 0.20.0 — unreleased development version (versionCode 20)
 
 - Floating Navigation clearance on Library, Achievements, Badges, Cosmetics, Settings and Appearance. The last content row now clears the floating pill; the legacy bar adds no extra space.
