@@ -4,13 +4,15 @@ Read [GOULD-CURRENT-STATUS.md](GOULD-CURRENT-STATUS.md), root
 [AGENTS.md](../../AGENTS.md), [docs/VERIFICATION-MATRIX.md](../VERIFICATION-MATRIX.md)
 and [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first.
 
-## Current state — December 29, 2026
+## Current state — December 31, 2026
 
 - Latest official release: Gould **0.19.0**, GitHub pre-release (not Stable),
   versionCode 19 for `com.opus.piano`. Release notes are in
   [docs/releases/GOULD-0.19.md](../releases/GOULD-0.19.md).
-- Current `main` contains the complete **unreleased 0.20.0 development source**,
-  versionCode 20: separated Home/Profile/Activity statistics, a real seven-day
+- Current `main` contains the complete **unreleased 0.20.1 development source**,
+  versionCode 21, on top of the 0.20.0 development work: Studio action buttons now
+  reserve the floating-navigation clearance, and the Avatar cosmetic category and
+  symbols are removed with legacy backup/local-data sanitization. 0.20.0 details: separated Home/Profile/Activity statistics, a real seven-day
   Profile chart, floating-navigation clearance, Activity info popups and
   Additional Quest, card-token Library controls, frame-free compact Catalogue
   filter, visible cosmetics, factual composer profiles with honest empty states,
@@ -20,22 +22,22 @@ and [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md) first
   credited artwork coverage for all 324 curated works (22 work-specific + 302
   credited portrait fallbacks). Backup format is now 11 and remains readable
   for formats 1–10.
-- Version 0.20.0 is under development and has not been officially released. Its
-  GitHub release entry is a draft, and the `v0.20.0` tag and local development
+- Version 0.20.1 is under development and has not been officially released; no
+  tag or GitHub release was created for it. Version 0.20.0 is also unreleased:
+  its GitHub release entry is a draft, and the `v0.20.0` tag and local development
   APK are preserved. Development notes are in
   [docs/releases/GOULD-0.20.md](../releases/GOULD-0.20.md).
 - The 0.20 work is committed in logical commits. No history was rewritten and no
   user work was discarded.
-- Host verification on 2026-12-29 from clean commit `5c6aa90`: `scripts/verify-release.sh` PASS in 173 s; 517 app + 63 activity-domain JVM tests; lint 0 errors / 208 warnings; artwork coverage 324/324; 105 Python tests and shared static checks PASS. Signed `Gould-0.20.0-release.apk` (20,252,575 bytes, SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`) was verified statically with the trusted certificate. The 2026-12-24 run remains in the verification audit trail.
-- Not executed: APK install/launch on an emulator (the 2026-12-24
-  `gould020-verify` attempt exited during boot; not retried), Android
-  instrumentation runtime, visual review, iOS Xcode build/tests, and owner
-  physical-device acceptance on the Galaxy A55. The 2026-12-29 UI changes were
-  not visually inspected.
+- Host verification on 2026-12-31 from clean commit `90d8f6c`: `scripts/verify-release.sh` PASS in 196 s; 520 app + 65 activity-domain JVM tests; lint 0 errors / 208 warnings; artwork coverage 324/324; 105 Python tests and shared static checks PASS. Signed `Gould-0.20.1-release.apk` (20,252,127 bytes, SHA-256 `6aa8d617dc49291213d6c6b96b13ce775146c1cc03e790e4dc54305021d74eb1`) is kept in `.gould-0201-release/` and was verified statically with the trusted certificate. The 2026-12-29 run remains in the verification audit trail.
+- Not executed: APK install/launch on an emulator, Android instrumentation
+  runtime (including the new `AvatarRemovalRegressionTest`), visual review, iOS
+  Xcode build/tests, and owner physical-device acceptance on the Galaxy A55. The
+  0.20.1 Studio layout change was not visually inspected on a device or emulator.
 
 ## Next steps
 
-1. Owner physical-device acceptance and visual review of 0.20.0 on the Samsung Galaxy A55 before any future release decision.
+1. Owner physical-device acceptance and visual review of 0.20.1 on the Samsung Galaxy A55 before any future release decision.
 2. Keep future tooling/CI free of release-specific paths; update only
    `app/build.gradle.kts` for version changes.
 3. Plan removal or replacement of the obsolete `scripts/check_curated_apk.py`
