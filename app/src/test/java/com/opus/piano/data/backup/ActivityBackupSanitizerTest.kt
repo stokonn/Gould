@@ -49,6 +49,7 @@ class ActivityBackupSanitizerTest {
         val retired = grants.getJSONObject(0)
         assertEquals("COLLECTION_COMPLETE", retired.getString("result"))
         assertTrue(retired.isNull("cosmeticId"))
+        assertEquals(11L, retired.getLong("acknowledgedAt"))
         assertEquals("frame_meadow", grants.getJSONObject(1).getString("cosmeticId"))
         assertEquals("COSMETIC", grants.getJSONObject(1).getString("result"))
 
@@ -66,6 +67,13 @@ class ActivityBackupSanitizerTest {
         val sanitized = ActivityBackupSanitizer.sanitize(legacy)
         assertEquals(0, sanitized.getJSONArray("cosmetic_ownership").length())
         assertEquals(0, sanitized.getJSONArray("cosmetic_loadout").length())
+        sanitized.getJSONArray("activity_reward_grants").let { grants ->
+            for (index in 0 until grants.length()) {
+                val grant = grants.getJSONObject(index)
+                assertEquals("COLLECTION_COMPLETE", grant.getString("result"))
+                assertTrue(grant.getLong("acknowledgedAt") > 0L)
+            }
+        }
         val text = sanitized.toString()
         legacyIds.forEach { id -> assertFalse(id, text.contains(id)) }
         assertTrue(known.none { it.startsWith("avatar_") })

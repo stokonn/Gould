@@ -47,6 +47,10 @@ object ActivityBackupSanitizer {
                     if (cosmeticId == null || cosmeticId !in valid) {
                         row.put("result", RESULT_COLLECTION_COMPLETE)
                         row.put("cosmeticId", JSONObject.NULL)
+                        // Keep retired history valid for validators that require a positive acknowledgement.
+                        if (row.optLong("acknowledgedAt", 0L) <= 0L) {
+                            row.put("acknowledgedAt", row.optLong("grantedAt", 1L).coerceAtLeast(1L))
+                        }
                     }
                 }
             }

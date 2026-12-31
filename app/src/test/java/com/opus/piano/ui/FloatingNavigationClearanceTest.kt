@@ -1,5 +1,6 @@
 package com.opus.piano.ui
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -10,12 +11,16 @@ class FloatingNavigationClearanceTest {
         return file.readText()
     }
 
-    @Test fun studioScrollableContentReservesFloatingNavigationClearance() {
+    @Test fun studioScrollableContentAvoidsDoubleFloatingNavigationClearance() {
         val practice = source("src/main/java/com/opus/piano/ui/PracticeScreen.kt")
         val column = practice.substringAfter("verticalScroll(rememberScrollState())").substringBefore("{")
         assertTrue(
-            "Studio content must reserve the shared floating-navigation clearance below its 20dp padding",
-            column.contains(".padding(20.dp).padding(bottom = clearance)"),
+            "Studio content must keep its end padding",
+            column.contains(".padding(20.dp)"),
+        )
+        assertFalse(
+            "Studio content must not reserve clearance twice now the action bar clears the panel",
+            column.contains("padding(bottom = clearance)"),
         )
         assertTrue(
             "Studio must read the shared LocalFloatingNavigationClearance",

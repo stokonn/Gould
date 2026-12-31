@@ -7,7 +7,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The Avatar cosmetic category and its symbols were removed completely in 0.20.1. */
+/** The Avatar cosmetic category and its symbols were removed completely from the 0.20.0 development source. */
 class AvatarCosmeticRemovalTest {
     private val removedIds = listOf("avatar_ivory_note", "avatar_nocturne_bloom", "avatar_golden_treble")
 

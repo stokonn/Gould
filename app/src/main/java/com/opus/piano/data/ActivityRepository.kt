@@ -60,7 +60,7 @@ class ActivityRepository(
             val pairs = valid.joinToString(" OR ") { "(category=? AND cosmeticId=?)" }
             val pairArgs = valid.flatMap { listOf(it.category.name, it.id) }.toTypedArray()
             sql.execSQL("DELETE FROM cosmetic_loadout WHERE NOT ($pairs) OR cosmeticId NOT IN (SELECT cosmeticId FROM cosmetic_ownership)", pairArgs)
-            sql.execSQL("UPDATE activity_reward_grants SET result='COLLECTION_COMPLETE', cosmeticId=NULL WHERE result='COSMETIC' AND (cosmeticId IS NULL OR cosmeticId NOT IN ($idPlaceholders))", ids.toTypedArray())
+            sql.execSQL("UPDATE activity_reward_grants SET result='COLLECTION_COMPLETE', cosmeticId=NULL, acknowledgedAt=CASE WHEN acknowledgedAt>0 THEN acknowledgedAt ELSE MAX(grantedAt,1) END WHERE result='COSMETIC' AND (cosmeticId IS NULL OR cosmeticId NOT IN ($idPlaceholders))", ids.toTypedArray())
         }
 
         val cleanupCallback = object : RoomDatabase.Callback() {
