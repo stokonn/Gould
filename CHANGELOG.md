@@ -2,11 +2,12 @@
 
 > **Latest official release:** Gould **0.19.0**. Version **0.20.0** is under development and has not been officially released.
 
-## Gould 0.20.1 — Studio action-bar clearance and Avatar symbol removal (unreleased development version)
+## Gould 0.20.0 development update — Studio action-bar clearance and Avatar symbol removal (unreleased)
 
-- Fix Studio: reserve the shared floating-navigation clearance in the action bar so Continue/Start, Record audio and Finish/Evaluate stay accessible above the floating panel at every size, orientation and label setting.
+- Fix Studio: reserve the shared floating-navigation clearance in the action bar so Continue/Start, Record audio and Finish/Evaluate stay accessible above the floating panel at every size, orientation and label setting. Scroll content no longer reserves the clearance a second time.
 - Remove the Avatar cosmetic category and its symbols completely from the catalogue, rewards, profile rendering, Android/iOS, strings and tests. Older backups and local profiles are sanitized on restore and startup: removed ownership, grants and loadout are cleared or retired as neutral history, while unrelated cosmetics and profile data survive.
-- Bump versionCode 21 / versionName `0.20.1`; application ID, database identity, schema 16, backup formats 1–11 and signing identity are unchanged.
+- Keep versionCode 20 / versionName `0.20.0` (or `0.20.0-dev` without `-PgoldbergStable=true`); application ID, database identity, schema 16, backup formats 1–11 and signing identity are unchanged.
+- Final audit on 2026-12-31: RELEASE host gate PASS from clean commit `daffeb3`; 520 app JVM tests and 65 activity-domain tests; lint 0 errors / 208 warnings; static checks and 105 Python tests PASS. Signed local APK `Gould-0.20.0-final-audit.apk`, 20,252,127 bytes, SHA-256 `e8d890db5dc132ea68dcd372793e2f585fa94b6c3bc8b55d98290a5b6841abc4`. Not released, tagged or published.
 
 ## Gould 0.20.0 — clearer progress, visible customization and honest profiles (unreleased development version)
 
@@ -14,7 +15,7 @@
 - Make Library search and category controls use the active card style, and replace the Catalogue filter button with a compact icon that matches Repertoire filter and sort while retaining its menu and selection.
 - Redesign Activity: remove the subtitle, move goal rules, Additional Quest, freezes and heatmap detail into info popups, name the Additional Quest reward with art/name/rarity, add a Legend and freeze balance, and keep only weekly/daily streaks there.
 - Separate progress reporting: Home defaults to Today and This week in one Practice momentum card; Profile shows long-term figures and a real seven-day chart from unified session and manual-entry data; Activity owns continuity. Home and Profile totals now include manual entries consistently.
-- Apply cosmetics visibly: frame rings and full profile-card backgrounds render, previews show category effects, items name their category, equipped items can be removed, and the Graph accent drives the new chart (the Avatar emblem category was removed in 0.20.1).
+- Apply cosmetics visibly: frame rings and full profile-card backgrounds render, previews show category effects, items name their category, equipped items can be removed, and the Graph accent drives the new chart (the Avatar emblem category was removed in this 0.20.0 development source).
 - Give every bundled composer a factual profile with birth, death and period fallback plus honest no-biography/no-works empty states; Bach and Chopin keep their curated content.
 - Correct Settings icons to Notifications, Folder and Explore, align spacing, use card-style About actions and add Support on Ko-fi (`https://ko-fi.com/stokonn`).
 - Bump versionCode 20 / versionName `0.20.0`; application ID, database identity, backup format 10 / Room schema 16 and signing identity are unchanged.

@@ -1,6 +1,6 @@
 # Gould 0.20.0 — implementation checklist
 
-Date: 2026-12-24 · Updated: 2026-12-29 · Version 0.20.0 · versionCode 20
+Date: 2026-12-24 · Updated: 2026-12-31 · Version 0.20.0 · versionCode 20
 
 Status: unreleased development version. Gould 0.19.0 is the latest official release.
 
@@ -13,17 +13,17 @@ Status: unreleased development version. Gould 0.19.0 is the latest official rele
 - [x] Floating-navigation clearance on Library, Achievements, Badge detail, Cosmetics, Settings and Appearance only.
 - [x] Statistics: Home current progress (Today + This week default), Profile long-term figures, real seven-day chart, Activity continuity.
 - [x] Unified session + manual-entry calculations for Home and Profile chart.
-- [x] Cosmetics: visible frame ring; full profile-card background; real previews; category labels; remove action; Graph chart accent (Avatar emblem category removed in 0.20.1).
+- [x] Cosmetics: visible frame ring; full profile-card background; real previews; category labels; remove action; Graph chart accent (Avatar emblem category removed in the final 0.20.0 development update).
 - [x] Composer profiles: factual birth/death/period fallback; honest no-biography and no-works states; hide empty collection sections.
 - [x] EN/CZ resources, plurals and placeholders.
 - [x] Unit tests updated/added; instrumentation tests updated and compiled.
 - [x] Version 0.20.0 / 20; development notes, README, Wiki and handoff updated with the release-status correction that keeps 0.20.0 unreleased.
 
-### 2026-12-31 follow-up (0.20.1)
+### 2026-12-31 final audit (0.20.0)
 
-- [x] Studio action bar reserves the shared floating-navigation clearance so Continue/Start, Record audio and Finish/Evaluate are never covered by the floating panel.
-- [x] Avatar cosmetic category and symbols removed completely; legacy backups/profiles sanitized on restore and startup; regression tests added.
-- [x] Version 0.20.1 / versionCode 21.
+- [x] Studio action bar reserves the shared floating-navigation clearance so Continue/Start, Record audio and Finish/Evaluate are never covered by the floating panel; scroll content no longer reserves clearance a second time.
+- [x] Avatar cosmetic category and symbols removed completely; legacy backups/profiles sanitized on restore and startup; retired grants keep valid history timestamps; regression tests added.
+- [x] Version 0.20.0 / versionCode 20 kept unchanged.
 
 ### 2026-12-29 follow-up (remaining approved areas)
 
@@ -56,6 +56,17 @@ Status: unreleased development version. Gould 0.19.0 is the latest official rele
   SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`.
 - APK metadata: package `com.opus.piano`, versionCode 20, versionName 0.20.0, minSdk 30, target/compile SDK 37, no `debuggable` or `testOnly`; V2 signature verified with trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`; `unzip -t` clean.
 - Offline release attempt failed only because `org.jetbrains.kotlin:compose-group-mapping:2.4.21` was not cached; the dependency-resolving build succeeded.
+
+## Verification — 2026-12-31
+
+- RELEASE host gate: PASS in 164 s from clean commit `daffeb3`; clean policy build, JVM suites, `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared static checks.
+- JVM: 520 app tests / 71 classes; 65 activity-domain tests / 5 classes; 0 failures, 0 errors, 0 skipped.
+- Lint: 0 errors, 208 warnings.
+- Static checks: PASS, including artwork coverage 324/324 (22 work-specific + 302 credited portrait fallbacks), 1,454 translatable EN/CZ resources and 105 Python tests.
+- Signed APK: `Gould-0.20.0-final-audit.apk`, 20,252,127 bytes,
+  SHA-256 `e8d890db5dc132ea68dcd372793e2f585fa94b6c3bc8b55d98290a5b6841abc4`.
+- APK metadata: package `com.opus.piano`, versionCode 20, versionName 0.20.0, minSdk 30, target/compile SDK 37, no `debuggable` or `testOnly`; V2 signature verified with trusted certificate `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`; `unzip -t` clean.
+- Focused tests: `FloatingNavigationClearanceTest` and `ActivityBackupSanitizerTest` passed. One FAST script invocation with an unsupported comma test filter failed before running tests; the audit trail records that failure.
 
 ## Not executed
 

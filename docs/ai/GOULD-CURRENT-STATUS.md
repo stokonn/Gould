@@ -6,12 +6,13 @@
   application ID `com.opus.piano`, versionCode 19, versionName `0.19.0`.
   Release notes and asset details are in
   [docs/releases/GOULD-0.19.md](../releases/GOULD-0.19.md) and the README.
-- **Unreleased development version:** Gould **0.20.1** is under development and
-  has not been officially released. The current source defines versionCode 21
-  and versionName `0.20.1` (or `0.20.1-dev` without `-PgoldbergStable=true`).
-  The 0.20.1 follow-up fixes Studio action-bar clearance above the floating
-  navigation panel and removes the Avatar cosmetic category and symbols
-  completely, including legacy backup/local-data sanitization.
+- **Unreleased development version:** Gould **0.20.0** is under development and
+  has not been officially released. The current source keeps versionCode 20
+  and versionName `0.20.0` (or `0.20.0-dev` without `-PgoldbergStable=true`).
+  The final 2026-12-31 audit fixes Studio action-bar clearance above the floating
+  navigation panel, removes duplicate scroll clearance, and removes the Avatar
+  cosmetic category and symbols completely, including legacy backup/local-data
+  sanitization.
   The `v0.20.0` tag and local development APK are preserved, and the GitHub
   release entry is a draft. Development notes and asset details are in
   [docs/releases/GOULD-0.20.md](../releases/GOULD-0.20.md). The 0.20 work separates
@@ -49,19 +50,20 @@
   card-style verification report and its 144 screenshots remain under
   [docs/design/](../design/); maintenance history is in
   [docs/maintenance/LEGACY-CLEANUP.md](../maintenance/LEGACY-CLEANUP.md).
-- **Latest executed host verification (2026-12-31, clean commit `90d8f6c`):**
-  `scripts/verify-release.sh` PASS in 196 s (clean policy build, JVM suites,
+- **Latest executed host verification (2026-12-31 final audit, clean commit `daffeb3`):**
+  `scripts/verify-release.sh` PASS in 164 s (clean policy build, JVM suites,
   `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
   static checks); 520 app JVM tests / 71 classes and 65 activity-domain tests /
   5 classes with 0 failures, 0 errors, 0 skipped; lint 0 errors / 208 warnings;
   artwork coverage check PASS (324/324 curated works); 105 Python tests and all
-  shared static checks PASS. Signed development APK `Gould-0.20.1-release.apk`,
+  shared static checks PASS. Signed development APK `Gould-0.20.0-final-audit.apk`,
   20,252,127 bytes, SHA-256
-  `6aa8d617dc49291213d6c6b96b13ce775146c1cc03e790e4dc54305021d74eb1`,
-  versionCode 21 / versionName 0.20.1, not debuggable/testOnly, V2 certificate
+  `e8d890db5dc132ea68dcd372793e2f585fa94b6c3bc8b55d98290a5b6841abc4`,
+  versionCode 20 / versionName 0.20.0, not debuggable/testOnly, V2 certificate
   SHA-256 `53eface4978f03dd7f0d7f1eb97ab94eed97055fe04a2a0fab9a7f280141d59e`,
-  ZIP integrity OK. Kept locally in `.gould-0201-release/`; not published, tagged
-  or attached to any GitHub release.
+  ZIP integrity OK. Kept locally in `.gould-020-release/`; not published, tagged
+  or attached to any GitHub release. An earlier 0.20.1 development verification run
+  remains in the audit trail; its version identity was superseded by this audit.
 - **Previous executed host verification (2026-12-29, clean commit `5c6aa90`):**
   `scripts/verify-release.sh` PASS in 173 s (clean policy build, JVM suites,
   `:activity-domain:jvmTest`, instrumentation compilation, lint and all shared
@@ -83,7 +85,7 @@
   requires an explicitly identified disposable emulator.   The 2026-12-24 0.20 host emulator
   (`gould020-verify`) exited during guest boot before boot completed; the
   2026-12-29 run did not retry install/launch.   APK installation, launch,
-  instrumentation runtime and visual review remain **not executed** for 0.20.1.
+  instrumentation runtime and visual review remain **not executed** for this 0.20.0 final audit.
   Owner physical-device acceptance on the Samsung Galaxy A55 is performed only by
   the owner; agents must never access the phone. The Swift/iOS build was not
   executed on this Linux host.

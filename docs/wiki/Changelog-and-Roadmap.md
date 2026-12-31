@@ -2,9 +2,9 @@
 
 > **Latest official release:** [Gould 0.19.0](https://github.com/stokonn/Gould/releases/tag/v0.19.0). Version 0.20.0 is under development and has not been officially released.
 
-## Gould 0.20.1 — unreleased development version (versionCode 21)
+## Gould 0.20.0 development update — unreleased (versionCode 20)
 
-- Move the Studio Continue/Start, Record audio and Finish/Evaluate action buttons above the floating navigation panel using the shared adaptive clearance; no action is covered at any screen size, orientation or label setting.
+- Move the Studio Continue/Start, Record audio and Finish/Evaluate action buttons above the floating navigation panel using the shared adaptive clearance; no action is covered at any screen size, orientation or label setting. Studio scroll content no longer reserves clearance a second time.
 - Remove the Avatar cosmetic category and its symbols completely from the catalogue, reward selection, profile rendering, Android and iOS, strings and tests. Legacy backups and local profiles that contain an old Avatar ownership, grant or loadout are sanitized on restore and startup; unrelated cosmetics and progress remain.
 
 ## Gould 0.20.0 — unreleased development version (versionCode 20)
@@ -13,7 +13,7 @@
 - Library search and category controls use the active card tokens, and the Catalogue filter is a compact icon-only action matching Repertoire filter and sort.
 - Activity removes the subtitle and moves goal rules, Additional Quest, freezes and heatmap details into info popups. The reward row now shows the reward art, name, rarity and a clear lock state; Week Overview has a Legend and a freeze balance row. All-time totals moved to Profile, leaving Activity with weekly/daily streaks.
 - Home defaults to Today and This week in one Practice momentum card. Profile shows long-term figures plus a real seven-day chart using unified session and manual-entry data. Zero days are baseline markers, not bars; the Graph cosmetic accents the chart.
-- Avatar emblems stay visible over profile photos; frames render as a visible ring; backgrounds paint the profile card; cosmetic previews show real category effects and equipped items can be removed.
+- Frame rings render as a visible ring; backgrounds paint the profile card; cosmetic previews show real category effects and equipped items can be removed. The Avatar emblem category was removed in this development source.
 - Every composer profile shows factual birth, death and period data, and honest empty states when no reviewed biography or works are bundled. Bach and Chopin continue to show their curated content.
 - Settings uses Notifications, Folder and Explore icons with even card spacing. About actions are card-style and include Support on Ko-fi.
 - One unified customization screen with Home, Profile, Themes and colours, Card style, Typography and Cosmetics sections. Home and Profile are real responsive collages; cards can be removed, restored, reordered and resized. Layout and statistics use Save/Cancel drafts; themes, card style, typography, cosmetics, profile details, favorite composers and badge showcase apply immediately. Each screen shows at most two statistics. Profile details, favorite composers and badge showcase move out of the profile editor.
@@ -23,7 +23,7 @@
 - The square frame around the Catalogue filter is removed; only the bare filter icon remains.
 - Version 0.20.0 / versionCode 20. Room schema 16, `opus.db` and signing identity are unchanged. Backup format 11 adds explicit Home/Profile layouts and canonical statistics and is additive; older formats 1–10 remain readable and earned themes stay permanent.
 
-Local development APK: `Gould-0.20.0-release.apk`, 20,252,575 bytes, SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`. It is not a public download or an official release. The `v0.20.0` tag remains, and the GitHub release entry is a draft.
+Local development APK: `Gould-0.20.0-release.apk`, 20,252,575 bytes, SHA-256 `3623135c7b3c3b10f03d3e566d51730315840282416f10b8d3465d9e10005087`. Final audit rebuild: `Gould-0.20.0-final-audit.apk`, 20,252,127 bytes, SHA-256 `e8d890db5dc132ea68dcd372793e2f585fa94b6c3bc8b55d98290a5b6841abc4`. These are local development artifacts, not public downloads or official releases. The `v0.20.0` tag remains, and the GitHub release entry is a draft.
 See the [0.20.0 development notes](https://github.com/stokonn/Gould/blob/main/docs/releases/GOULD-0.20.md) and [Verification](Verification).
 
 ## Gould 0.19.0 — latest official release (versionCode 19)
